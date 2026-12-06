@@ -1,0 +1,330 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  ArrowRight,
+  CheckCircle2,
+  ExternalLink,
+  MessageSquarePlus,
+  Paperclip,
+  Send,
+} from 'lucide-react';
+import { toast } from 'sonner';
+import { WorkspaceShell } from '@/src/components/layout/AppShell';
+import { Button } from '@/src/components/ui/button';
+import { Input } from '@/src/components/ui/primitives';
+import { useAppState } from '@/src/features/store/AppStateContext';
+import { useI18n } from '@/src/lib/i18n';
+import { cn } from '@/src/lib/utils';
+
+const SUGGESTED_PROMPTS = [
+  'I need to get a passport. How do I do that?',
+  'What documents are required to renew my driving licence?',
+  'What should I do if I lose my National Identity Card?',
+  'How can I obtain a birth certificate?',
+  'Check my document readiness.',
+];
+
+export default function AssistantPage() {
+  const { t, language } = useI18n();
+  const [searchParams] = useSearchParams();
+  const {
+    conversations,
+    createConversation,
+    sendChatMessage,
+  } = useAppState();
+
+  const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
+  const [inputText, setInputText] = useState('');
+  const [sending, setSending] = useState(false);
+  const attachInputRef = useRef<HTMLInputElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const activeConversation =
+    conversations.find((c) => c.id === activeConvId) ?? conversations[0];
+
+  useEffect(() => {
+    const srvParam = searchParams.get('service');
+    if (srvParam && activeConversation && activeConversation.messages.length === 0) {
+      setInputText(`Tell me the required documents and steps for ${srvParam.replace(/-/g, ' ')}.`);
+    }
+  }, [searchParams, activeConversation]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [activeConversation?.messages.length]);
+
+  const handleNewConversation = () => {
+    const created = createConversation(language);
+    setActiveConvId(created.id);
+  };
+
+  const handleSend = async (promptOverride?: string) => {
+    const text = (promptOverride ?? inputText).trim();
+    if (!text || sending) return;
+
+    let targetId = activeConversation?.id;
+    if (!targetId) {
+      const created = createConversation(language);
+      targetId = created.id;
+      setActiveConvId(created.id);
+    }
+
+    if (!promptOverride) {
+      setInputText('');
+    }
+    setSending(true);
+    await sendChatMessage(targetId, text, language);
+    setSending(false);
+  };
+
+  const handleAttachment = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    toast.success(`Attached "${file.name}" for readiness check inquiry.`);
+    void handleSend(`Check my document readiness. I attached ${file.name}.`);
+    e.target.value = '';
+  };
+
+  return (
+    <WorkspaceShell
+      title={t('assistant.title')}
+      breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('nav.assistant') }]}
+      actions={
+        <Button size="sm" variant="outline" onClick={handleNewConversation}>
+          <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+          {t('assistant.newChat')}
+        </Button>
+      }
+    >
+      <div className="grid min-h-[640px] overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+        {/* Conversation Sidebar */}
+        <aside className="border-b border-slate-200 p-4 lg:col-span-3 lg:border-b-0 lg:border-r dark:border-slate-800">
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              {t('assistant.conversations')}
+            </h2>
+          </div>
+
+          <div className="space-y-1.5">
+            {conversations.map((conv) => (
+              <button
+                key={conv.id}
+                type="button"
+                onClick={() => setActiveConvId(conv.id)}
+                className={cn(
+                  'w-full rounded-lg px-3 py-2 text-left text-xs transition-colors cursor-pointer',
+                  conv.id === activeConversation?.id
+                    ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
+                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                )}
+              >
+                <p className="truncate">{conv.title}</p>
+                <p className="mt-0.5 text-[11px] font-normal text-slate-500 tabular-nums dark:text-slate-400">
+                  {conv.messages.length} messages
+                </p>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-6 border-t border-slate-200 pt-4 dark:border-slate-800">
+            <p className="mb-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+              {t('assistant.suggestedTitle')}
+            </p>
+            <div className="flex flex-col gap-1.5">
+              {SUGGESTED_PROMPTS.map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  onClick={() => void handleSend(prompt)}
+                  className="rounded-lg border border-slate-200 px-2.5 py-2 text-left text-xs text-slate-700 transition-colors hover:border-blue-700 hover:bg-blue-50/40 dark:border-slate-800 dark:text-slate-300 dark:hover:border-blue-500 cursor-pointer"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Active Chat Area */}
+        <section className="flex flex-col lg:col-span-9">
+          <div className="border-b border-slate-200 bg-slate-50/60 px-5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
+            Simulated RAG guidance in English, Sinhala, and Tamil · Reference data only (not official government advice)
+          </div>
+
+          <div className="flex-1 space-y-5 overflow-y-auto p-5 max-h-[540px]">
+            {!activeConversation || activeConversation.messages.length === 0 ? (
+              <div className="flex h-full flex-col items-center justify-center py-12 text-center">
+                <h2 className="font-display text-xl font-semibold text-slate-900 dark:text-white">
+                  Ask about any Sri Lankan citizen service
+                </h2>
+                <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">
+                  Start by asking a question or picking a topic below to receive tailored checklists and readiness steps.
+                </p>
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                  {SUGGESTED_PROMPTS.slice(0, 3).map((prompt) => (
+                    <Button
+                      key={prompt}
+                      size="sm"
+                      variant="outline"
+                      onClick={() => void handleSend(prompt)}
+                    >
+                      {prompt}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              activeConversation.messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={cn(
+                    'flex flex-col gap-2',
+                    msg.role === 'user' ? 'items-end' : 'items-start'
+                  )}
+                >
+                  <div
+                    className={cn(
+                      'max-w-2xl rounded-xl px-4 py-3 text-sm leading-relaxed',
+                      msg.role === 'user'
+                        ? 'bg-blue-700 text-white dark:bg-blue-600'
+                        : 'border border-slate-200 bg-slate-50 text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100'
+                    )}
+                  >
+                    <p>{msg.content}</p>
+                  </div>
+
+                  {msg.role === 'assistant' && msg.structuredCard && (
+                    <div className="w-full max-w-2xl rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                      <p className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+                        {msg.structuredCard.title}
+                      </p>
+                      {msg.structuredCard.subtitle && (
+                        <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                          {msg.structuredCard.subtitle}
+                        </p>
+                      )}
+
+                      {msg.structuredCard.items && msg.structuredCard.items.length > 0 && (
+                        <ul className="mt-3 space-y-2 border-t border-slate-100 pt-3 dark:border-slate-800">
+                          {msg.structuredCard.items.map((item) => (
+                            <li key={item.label} className="flex items-start gap-2 text-xs">
+                              <CheckCircle2
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-700 dark:text-blue-400"
+                                aria-hidden="true"
+                              />
+                              <div>
+                                <span className="font-medium text-slate-900 dark:text-slate-100">
+                                  {item.label}
+                                </span>
+                                {item.detail && (
+                                  <span className="block text-slate-500 dark:text-slate-400">
+                                    {item.detail}
+                                  </span>
+                                )}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {msg.structuredCard.followUpOptions && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {msg.structuredCard.followUpOptions.map((opt) => (
+                            <Button
+                              key={opt.label}
+                              size="sm"
+                              variant="outline"
+                              onClick={() => void handleSend(opt.prompt)}
+                            >
+                              {opt.label}
+                            </Button>
+                          ))}
+                        </div>
+                      )}
+
+                      {msg.structuredCard.primaryAction && (
+                        <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                          <Link to={msg.structuredCard.primaryAction.route}>
+                            <Button size="sm" variant="default">
+                              {msg.structuredCard.primaryAction.label}
+                              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                            </Button>
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {msg.role === 'assistant' && msg.sources && msg.sources.length > 0 && (
+                    <details className="w-full max-w-2xl rounded-lg border border-slate-200 px-3 py-2 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+                      <summary className="cursor-pointer font-medium text-slate-700 dark:text-slate-300">
+                        {t('assistant.sourcesLabel')} ({msg.sources.length})
+                      </summary>
+                      <div className="mt-2 space-y-2 border-t border-slate-100 pt-2 dark:border-slate-800">
+                        {msg.sources.map((src) => (
+                          <div key={src.id} className="flex flex-wrap items-center justify-between gap-2">
+                            <span>
+                              {src.title} · {src.department}
+                            </span>
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
+                            >
+                              Source
+                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </div>
+              ))
+            )}
+            <div ref={messagesEndRef} />
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void handleSend();
+            }}
+            className="border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div className="flex items-center gap-2">
+              <input
+                ref={attachInputRef}
+                type="file"
+                accept=".pdf,.jpg,.jpeg,.png"
+                className="hidden"
+                onChange={handleAttachment}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                aria-label={t('assistant.attach')}
+                onClick={() => attachInputRef.current?.click()}
+              >
+                <Paperclip className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Input
+                aria-label="Ask AI Assistant"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder={t('assistant.placeholder')}
+                className="flex-1"
+              />
+              <Button type="submit" disabled={sending || !inputText.trim()}>
+                <Send className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden sm:inline">{t('assistant.send')}</span>
+              </Button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </WorkspaceShell>
+  );
+}

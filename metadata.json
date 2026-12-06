@@ -1,0 +1,10 @@
+{
+  "name": "Remix CivicReady — Sri Lankan Citizen Document Readiness Platform",
+  "description": "AI-assisted citizen guidance, document checklist verification, and readiness preparation platform for Sri Lankan government services.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

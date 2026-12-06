@@ -1,0 +1,230 @@
+import { Link, useParams } from 'react-router-dom';
+import { Download, ExternalLink, Printer } from 'lucide-react';
+import { WorkspaceShell } from '@/src/components/layout/AppShell';
+import { StatusIndicator } from '@/src/components/shared/StatusIndicator';
+import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
+import { Button } from '@/src/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card';
+import { Progress } from '@/src/components/ui/primitives';
+import { useAppState } from '@/src/features/store/AppStateContext';
+import { useI18n } from '@/src/lib/i18n';
+import { formatDateShort } from '@/src/lib/utils';
+
+export default function ReportPage() {
+  const { id } = useParams<{ id: string }>();
+  const { t } = useI18n();
+  const { reports } = useAppState();
+  const report = reports.find((r) => r.id === id) ?? reports[0];
+
+  const handleExportJson = () => {
+    if (!report) return;
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${report.id}-readiness-report.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  if (!report) {
+    return (
+      <WorkspaceShell title="Readiness Report">
+        <Card className="p-8 text-center">
+          <p className="text-sm text-slate-600 dark:text-slate-400">
+            No readiness assessment report found.
+          </p>
+          <div className="mt-4">
+            <Link to="/dashboard">
+              <Button>Return to Dashboard</Button>
+            </Link>
+          </div>
+        </Card>
+      </WorkspaceShell>
+    );
+  }
+
+  return (
+    <WorkspaceShell
+      title={`${report.serviceName} — Readiness Report`}
+      breadcrumbs={[
+        { label: 'Dashboard', to: '/dashboard' },
+        { label: 'Readiness Report' },
+      ]}
+      actions={
+        <div className="flex items-center gap-2 no-print">
+          <Button size="sm" variant="outline" onClick={handleExportJson}>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            Export JSON
+          </Button>
+          <Button size="sm" variant="default" onClick={() => window.print()}>
+            <Printer className="h-4 w-4" aria-hidden="true" />
+            Print Report
+          </Button>
+        </div>
+      }
+    >
+      <div className="space-y-6">
+        <UnofficialNotice
+          title={t('common.unofficialReport')}
+          description="This report evaluates uploaded demonstration documents against sample requirement rules. It does not indicate official government approval or verify legal authenticity."
+        />
+
+        {/* Score Overview */}
+        <Card>
+          <CardHeader>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Generated {formatDateShort(report.generatedAt)} · {t('common.unofficialReport')}
+                </p>
+                <CardTitle className="mt-1 text-xl">{report.serviceName}</CardTitle>
+                <CardDescription>
+                  Explainable mandatory requirement score: {report.mandatorySatisfied} of{' '}
+                  {report.mandatoryTotal} mandatory requirements satisfied.
+                </CardDescription>
+              </div>
+              <StatusIndicator status={report.status} />
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-baseline justify-between">
+              <span className="text-sm font-medium text-slate-700 dark:text-slate-300">
+                Overall Preparation Readiness
+              </span>
+              <span className="font-display text-3xl font-bold tabular-nums text-slate-900 dark:text-white">
+                {report.overallScore}%
+              </span>
+            </div>
+            <Progress value={report.overallScore} label="Overall readiness score" />
+
+            <ul className="space-y-1 pt-2 text-xs text-slate-600 dark:text-slate-400">
+              {report.recommendations.map((rec) => (
+                <li key={rec}>• {rec}</li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        {/* Requirement Breakdown Table */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Requirement Breakdown</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr className="border-b border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                    <th className="py-2.5 pr-4 font-medium">Requirement</th>
+                    <th className="py-2.5 pr-4 font-medium">Type</th>
+                    <th className="py-2.5 pr-4 font-medium">Status</th>
+                    <th className="py-2.5 font-medium">Notes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                  {report.validationResults.map((row) => (
+                    <tr key={row.requirementId}>
+                      <td className="py-3 pr-4 font-medium text-slate-900 dark:text-slate-100">
+                        {row.requirementTitle}
+                      </td>
+                      <td className="py-3 pr-4 text-xs text-slate-600 dark:text-slate-400">
+                        {row.mandatory ? 'Mandatory' : 'Optional'}
+                      </td>
+                      <td className="py-3 pr-4">
+                        <StatusIndicator status={row.status} />
+                      </td>
+                      <td className="py-3 text-xs text-slate-600 dark:text-slate-400">
+                        {row.notes}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Cross-Document Consistency */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Cross-Document Consistency Findings</CardTitle>
+          </CardHeader>
+          <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
+            {report.consistencyIssues.length === 0 ? (
+              <p className="text-sm text-slate-500">
+                Upload at least two analyzed documents to enable cross-document comparison.
+              </p>
+            ) : (
+              report.consistencyIssues.map((issue) => (
+                <div key={issue.id} className="space-y-1.5 py-3.5 first:pt-0 last:pb-0">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-medium text-slate-900 dark:text-slate-100">
+                      {issue.fieldLabel}
+                    </p>
+                    <StatusIndicator status={issue.status} />
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{issue.explanation}</p>
+                  <p className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Recommendation: {issue.recommendation}
+                  </p>
+                </div>
+              ))
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Prioritized Action Plan & Official Sources */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <Card className="lg:col-span-7">
+            <CardHeader>
+              <CardTitle>Next Steps Action Plan</CardTitle>
+            </CardHeader>
+            <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
+              {report.actionPlan.map((act, idx) => (
+                <div key={act.id} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                  <span className="font-mono text-xs font-semibold text-blue-700 pt-0.5 dark:text-blue-400">
+                    0{idx + 1}.
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                      {act.title}
+                    </p>
+                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+                      {act.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card className="lg:col-span-5">
+            <CardHeader>
+              <CardTitle>Official Source References</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {report.officialSources.map((src) => (
+                <div key={src.id} className="rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-800">
+                  <p className="font-medium text-slate-900 dark:text-slate-100">{src.title}</p>
+                  <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                    {src.department} · Retrieved {src.retrievedAt}
+                  </p>
+                  <a
+                    href={src.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1.5 inline-flex items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
+                  >
+                    {src.url}
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </WorkspaceShell>
+  );
+}

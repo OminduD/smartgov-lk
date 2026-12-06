@@ -1,0 +1,279 @@
+export type SupportedLanguage = 'en' | 'si' | 'ta';
+
+export type ServiceCategory =
+  | 'travel_passport'
+  | 'identity_civil'
+  | 'transport_licensing'
+  | 'police_clearance'
+  | 'other_certificates';
+
+export type ChecklistStatus =
+  | 'not_uploaded'
+  | 'pending_review'
+  | 'requirement_satisfied'
+  | 'missing_information'
+  | 'unclear_document'
+  | 'requires_correction'
+  | 'manual_review_required';
+
+export type ConsistencyStatus =
+  | 'confirmed_match'
+  | 'potential_mismatch'
+  | 'missing_information'
+  | 'uncertain_extraction'
+  | 'manual_review_required';
+
+export type ReadinessStatus =
+  | 'ready_for_preparation'
+  | 'partially_ready'
+  | 'action_required'
+  | 'manual_review_required';
+
+export type VerificationStatus = 'verified_reference' | 'demonstration_data' | 'needs_confirmation';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  preferredLanguage: SupportedLanguage;
+  authProvider: 'google' | 'email' | 'guest';
+  consentGiven: boolean;
+  consentTimestamp?: string;
+  district?: string;
+}
+
+export interface SourceReference {
+  id: string;
+  title: string;
+  department: string;
+  url: string;
+  retrievedAt: string;
+  verificationStatus: VerificationStatus;
+  section?: string;
+  language: SupportedLanguage;
+}
+
+export interface EligibilityQuestion {
+  id: string;
+  prompt: string;
+  promptSi?: string;
+  promptTa?: string;
+  type: 'single_choice' | 'boolean';
+  options: Array<{
+    value: string;
+    label: string;
+    labelSi?: string;
+    labelTa?: string;
+  }>;
+  required: boolean;
+  helpText?: string;
+}
+
+export interface ServiceRequirement {
+  id: string;
+  serviceId: string;
+  documentType: string;
+  title: string;
+  description: string;
+  mandatory: boolean;
+  appliesWhen?: Record<string, string | boolean>;
+  acceptedFormats: string[];
+  requiredFields: string[];
+  notes?: string;
+  verificationStatus: VerificationStatus;
+}
+
+export interface ServiceFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface GovernmentService {
+  id: string;
+  slug: string;
+  name: string;
+  nameSi: string;
+  nameTa: string;
+  category: ServiceCategory;
+  department: string;
+  shortDescription: string;
+  description: string;
+  eligibilitySummary: string[];
+  procedureSteps: string[];
+  feesNote: string;
+  processingTimeNote: string;
+  verificationStatus: VerificationStatus;
+  lastReviewed: string;
+  officialSources: SourceReference[];
+  eligibilityQuestions: EligibilityQuestion[];
+  requirements: ServiceRequirement[];
+  faqs: ServiceFAQ[];
+}
+
+export interface ExtractedField {
+  key: string;
+  label: string;
+  value: string;
+  confidence: number;
+  isSensitive?: boolean;
+  maskedValue?: string;
+}
+
+export interface DocumentAnalysis {
+  documentId: string;
+  detectedType: string;
+  readabilityScore: number;
+  imageQuality: 'clear' | 'acceptable' | 'unclear';
+  extractedFields: ExtractedField[];
+  missingFields: string[];
+  expiryStatus: 'valid' | 'expiring_soon' | 'expired' | 'not_applicable';
+  warnings: string[];
+  analyzedAt: string;
+  isSimulated: boolean;
+}
+
+export interface UploadedDocument {
+  id: string;
+  sessionId?: string;
+  requirementId?: string;
+  fileName: string;
+  fileSizeBytes: number;
+  mimeType: string;
+  documentType: string;
+  uploadedAt: string;
+  previewUrl?: string;
+  analysis?: DocumentAnalysis;
+  status: ChecklistStatus;
+  isDemoSample?: boolean;
+}
+
+export interface ValidationResult {
+  requirementId: string;
+  requirementTitle: string;
+  mandatory: boolean;
+  status: ChecklistStatus;
+  matchedDocumentId?: string;
+  notes: string;
+  missingFields: string[];
+}
+
+export interface ConsistencyIssue {
+  id: string;
+  fieldKey: string;
+  fieldLabel: string;
+  status: ConsistencyStatus;
+  severity: 'info' | 'warning' | 'error';
+  comparedDocuments: Array<{
+    documentId: string;
+    documentName: string;
+    extractedValue: string;
+  }>;
+  explanation: string;
+  recommendation: string;
+}
+
+export interface ActionItem {
+  id: string;
+  priority: 'high' | 'medium' | 'low';
+  category: 'obtain' | 'correct' | 'replace' | 'confirm' | 'next_step';
+  title: string;
+  description: string;
+  departmentOrResource?: string;
+  relatedRequirementId?: string;
+}
+
+export interface ReadinessReport {
+  id: string;
+  sessionId: string;
+  serviceId: string;
+  serviceName: string;
+  generatedAt: string;
+  overallScore: number;
+  status: ReadinessStatus;
+  mandatoryTotal: number;
+  mandatorySatisfied: number;
+  optionalTotal: number;
+  optionalSatisfied: number;
+  validationResults: ValidationResult[];
+  missingRequirements: ValidationResult[];
+  correctionRequired: ValidationResult[];
+  consistencyIssues: ConsistencyIssue[];
+  recommendations: string[];
+  actionPlan: ActionItem[];
+  officialSources: SourceReference[];
+  isUnofficialAssessment: true;
+  isDemoData: boolean;
+}
+
+export interface ApplicationSession {
+  id: string;
+  userId: string;
+  serviceId: string;
+  serviceName: string;
+  currentStep: number;
+  completedSteps: number[];
+  eligibilityAnswers: Record<string, string | boolean>;
+  documentIds: string[];
+  latestReportId?: string;
+  status: 'in_progress' | 'assessed' | 'archived';
+  updatedAt: string;
+  createdAt: string;
+}
+
+export interface StructuredAssistantCard {
+  type: 'service_overview' | 'checklist' | 'readiness_summary' | 'clarification';
+  serviceId?: string;
+  title: string;
+  subtitle?: string;
+  items?: Array<{
+    label: string;
+    detail?: string;
+    status?: string;
+    mandatory?: boolean;
+  }>;
+  followUpOptions?: Array<{
+    label: string;
+    prompt: string;
+  }>;
+  primaryAction?: {
+    label: string;
+    route: string;
+  };
+}
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: string;
+  language: SupportedLanguage;
+  detectedServiceId?: string;
+  structuredCard?: StructuredAssistantCard;
+  sources?: SourceReference[];
+}
+
+export interface ChatConversation {
+  id: string;
+  title: string;
+  serviceId?: string;
+  language: SupportedLanguage;
+  updatedAt: string;
+  messages: ChatMessage[];
+}
+
+export interface KnowledgeChunk {
+  id: string;
+  serviceId: string;
+  sourceTitle: string;
+  officialUrl: string;
+  department: string;
+  serviceCategory: ServiceCategory;
+  language: SupportedLanguage;
+  publicationDate?: string;
+  retrievalDate: string;
+  documentIdentifier: string;
+  pageNumber?: number;
+  verificationStatus: VerificationStatus;
+  content: string;
+  keywords: string[];
+}
