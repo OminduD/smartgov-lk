@@ -93,6 +93,24 @@
     "officialSources": "Official website and source references",
     "faqs": "Frequently asked questions"
   },
+  "workflow": {
+    "step1": "Requirements",
+    "step2": "Eligibility",
+    "step3": "Checklist",
+    "step4": "Upload",
+    "step5": "Analysis",
+    "step6": "Readiness",
+    "step7": "Action Plan",
+    "chooseFile": "Choose file",
+    "sample_complete": "Analyze sample",
+    "sample_incomplete": "Analyze incomplete sample",
+    "sample_unreadable": "Analyze unreadable sample",
+    "sample_inconsistent": "Analyze inconsistent sample",
+    "chatPrivacy": "Ask about a supported Sri Lankan government service. Keep personal information out of chat.",
+    "askService": "Ask about a government service",
+    "autoReply": "Detect reply language from the question",
+    "translatedReply": "AI translation from reviewed English sources"
+  },
   "status": {
     "not_uploaded": "Not uploaded",
     "pending_review": "Pending review",

@@ -1,0 +1,110 @@
+import express, { type Request, type RequestHandler } from 'express';
+import { randomUUID } from 'node:crypto';
+import { resolve } from 'node:path';
+import { z } from 'zod';
+import { findService, supportedServices } from '../src/data/services/registry';
+import { filterApplicableRequirements } from '../src/lib/validation/readinessEngine';
+import { createGenerator, type Generate } from './ai/gemini';
+import type { getConfig } from './config';
+import { answerQuestion } from './controllers/chat';
+import { createEvidenceService } from './documents/evidence';
+import { maxDocumentBytes } from './documents/files';
+import { ApiError, handleError } from './errors';
+import { scenarioAnswers, validateScenario } from './validation';
+
+const asyncRoute = (handler: (req: Request) => Promise<unknown>): RequestHandler =>
+  (req, res, next) => { void handler(req).then((data) => res.json({ ok: true, data }), next); };
+
+function rateLimit(max: number): RequestHandler {
+  const hits = new Map<string, number>();
+  let end = Date.now() + 60_000;
+  return (req, _res, next) => {
+    if (Date.now() >= end) {
+      hits.clear();
+      end = Date.now() + 60_000;
+    }
+    const address = req.ip ?? 'unknown';
+    const total = hits.get('total') ?? 0;
+    const count = hits.get(address) ?? 0;
+    if (total >= max * 3 || count >= max) return next(new ApiError(429, 'RATE_LIMIT', 'Too many requests. Wait a minute and try again.'));
+    hits.set('total', total + 1);
+    hits.set(address, count + 1);
+    next();
+  };
+}
+
+export function createApp(config: ReturnType<typeof getConfig>, generate: Generate = createGenerator(config), staticDirectory?: string) {
+  const app = express();
+  app.disable('x-powered-by');
+  const api = express.Router();
+  let activeModelRequests = 0;
+  const boundedGenerate: Generate = async (request) => {
+    if (activeModelRequests >= 4) throw new ApiError(503, 'AI_BUSY', 'All analysis slots are busy. Try again shortly.');
+    activeModelRequests++;
+    try {
+      return await generate(request);
+    } finally {
+      activeModelRequests--;
+    }
+  };
+  const evidence = createEvidenceService(boundedGenerate);
+  const aiRateLimit = rateLimit(15);
+  api.use((req, res, next) => {
+    const requestId = randomUUID();
+    res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Request-ID': requestId });
+    if (process.env.NODE_ENV === 'production') {
+      const started = Date.now();
+      res.once('finish', () => {
+        if (res.statusCode >= 400) console.log(JSON.stringify({
+          event: 'api_error', requestId, status: res.statusCode, durationMs: Date.now() - started,
+        }));
+      });
+    }
+    // Fetch Metadata describes the browser's public URL even when a proxy rewrites Host.
+    const origin = req.get('origin');
+    const site = req.get('sec-fetch-site');
+    const matchesHost = ['http://', 'https://'].some((scheme) => origin === scheme + req.get('host'));
+    const isCrossSite = site === 'cross-site' || origin === 'null';
+    if (isCrossSite || (origin && site !== 'same-origin' && !matchesHost)) {
+      return next(new ApiError(403, 'ORIGIN_DENIED', 'Open CivicReady directly in its browser tab to send this request.'));
+    }
+    next();
+  });
+  api.use(rateLimit(100));
+  api.use(express.json({ limit: '16kb' }));
+  api.get('/health', (_req, res) => {
+    res.json({ ok: true, data: { status: 'ok', aiConfigured: Boolean(config.GEMINI_API_KEY), syntheticAnalysisEnabled: config.ENABLE_SYNTHETIC_ANALYSIS === 'true' } });
+  });
+  api.get('/services', (_req, res) => res.json({ ok: true, data: supportedServices }));
+  api.get('/services/:id', (req, res, next) => {
+    const definition = findService(req.params.id);
+    if (!definition) return next(new ApiError(404, 'SERVICE_NOT_FOUND', 'CivicReady does not cover this service yet.'));
+    res.json({ ok: true, data: definition.service });
+  });
+  api.get('/services/:id/checklist', (req, res, next) => {
+    const service = findService(req.params.id)?.service;
+    if (!service) return next(new ApiError(404, 'SERVICE_NOT_FOUND', 'CivicReady does not cover this service yet.'));
+    const answers = validateScenario(service, scenarioAnswers.parse(req.query));
+    const unresolved = service.eligibilityQuestions.filter((question) => question.required && !Object.hasOwn(answers, question.id)).map((question) => question.id);
+    res.json({ ok: true, data: { requirements: answers.scopeConfirmed === 'no' ? [] : filterApplicableRequirements(service.requirements, answers), unresolved } });
+  });
+  api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate)));
+  api.post('/documents/analyze', aiRateLimit, (_req, _res, next) => {
+    if (config.ENABLE_SYNTHETIC_ANALYSIS !== 'true') return next(new ApiError(403, 'ANALYSIS_DISABLED', 'The operator has disabled synthetic document analysis.'));
+    next();
+  }, express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }),
+  asyncRoute((req) => evidence.analyze(req.query, req.body, req.get('content-type'))));
+  api.delete('/documents/:id', (req, res) => {
+    evidence.remove(z.uuid().parse(req.query.sessionId), z.uuid().parse(req.params.id));
+    res.json({ ok: true });
+  });
+  api.post('/readiness/assess', (req, res) => res.json({ ok: true, data: evidence.assess(req.body) }));
+  api.use((_req, _res, next) => next(new ApiError(404, 'API_NOT_FOUND', 'This API route does not exist.')));
+  app.use('/api', api);
+  if (staticDirectory) {
+    app.use(express.static(staticDirectory));
+    app.get('*', (_req, res) => res.sendFile(resolve(staticDirectory, 'index.html')));
+  }
+  app.use(handleError);
+  return app;
+}

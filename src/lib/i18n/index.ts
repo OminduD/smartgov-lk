@@ -39,10 +39,10 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string | un
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<SupportedLanguage>(() => {
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'en' || saved === 'si' || saved === 'ta') {
-        return saved;
-      }
+      try {
+        const saved = window.localStorage.getItem(STORAGE_KEY);
+        if (saved === 'en' || saved === 'si' || saved === 'ta') return saved;
+      } catch { /* Preferences still work for this session. */ }
     }
     return 'en';
   });
@@ -50,7 +50,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = (lang: SupportedLanguage) => {
     setLanguageState(lang);
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem(STORAGE_KEY, lang);
+      try { window.localStorage.setItem(STORAGE_KEY, lang); } catch { /* Preferences still work for this session. */ }
     }
   };
 

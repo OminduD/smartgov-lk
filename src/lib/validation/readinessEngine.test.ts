@@ -45,21 +45,20 @@ test('sanitizeUserText strips angle brackets and control chars', () => {
   assert.equal(sanitizeUserText('<script>alert(1)</script> Hello'), 'scriptalert(1)/script Hello');
 });
 
-test('filterApplicableRequirements adapts passport checklist to adult vs minor vs renewal', () => {
+test('filterApplicableRequirements applies verified passport conditions', () => {
   const passport = MOCK_SERVICES.find((s) => s.id === 'passport-new')!;
   const adultFirst = filterApplicableRequirements(passport.requirements, {
-    applicationType: 'first_time',
-    applicantAgeGroup: 'adult',
+    scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no',
   });
-  const minorFirst = filterApplicableRequirements(passport.requirements, {
-    applicationType: 'first_time',
-    applicantAgeGroup: 'minor',
+  const specialCase = filterApplicableRequirements(passport.requirements, {
+    scopeConfirmed: 'yes', marriedName: 'yes', includeProfession: 'yes',
   });
 
   assert.equal(adultFirst.some((r) => r.id === 'req-passport-nic'), true);
-  assert.equal(adultFirst.some((r) => r.id === 'req-passport-parent-consent'), false);
-  assert.equal(minorFirst.some((r) => r.id === 'req-passport-parent-consent'), true);
-  assert.equal(minorFirst.some((r) => r.id === 'req-passport-nic'), false);
+  assert.equal(adultFirst.length, 4);
+  assert.equal(specialCase.length, 6);
+  assert.ok(specialCase.every((requirement) => requirement.sourceIds?.length));
+  assert.ok(!specialCase.some((requirement) => /Grama Niladhari/.test(requirement.title)));
 });
 
 test('evaluateNameMatch flags initial-expansion differences for manual review rather than hard rejection', () => {
@@ -81,19 +80,22 @@ test('compareNicValues matches legacy 9-digit V format to corresponding 12-digit
 
 test('calculateReadinessAssessment enforces missing mandatory gate and detects cross-document name note', () => {
   const passport = MOCK_SERVICES.find((s) => s.id === 'passport-new')!;
-  const session = INITIAL_APPLICATION_SESSIONS[0];
+  const session = { ...INITIAL_APPLICATION_SESSIONS[0], eligibilityAnswers: { scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no' } };
   const report = calculateReadinessAssessment({
     reportId: 'test-report',
     session,
     service: passport,
-    documents: SYNTHETIC_PASSPORT_DOCUMENTS,
+    documents: SYNTHETIC_PASSPORT_DOCUMENTS.slice(0, 3).map((document) => {
+      if (document.requirementId !== 'req-passport-form' || !document.analysis) return document;
+      return { ...document, analysis: { ...document.analysis, extractedFields: [
+        ...document.analysis.extractedFields, { key: 'applicantSignature', label: 'Signature', value: 'present', confidence: 1 },
+      ] } };
+    }),
   });
 
-  // 4 of 5 adult mandatory requirements satisfied -> 80%
-  assert.equal(report.mandatoryTotal, 5);
-  assert.equal(report.mandatorySatisfied, 4);
-  assert.equal(report.overallScore, 80);
-  // Missing Grama Niladhari confirmation prevents "ready_for_preparation"
+  assert.equal(report.mandatoryTotal, 4);
+  assert.equal(report.mandatorySatisfied, 3);
+  assert.equal(report.overallScore, 75);
   assert.notEqual(report.status, 'ready_for_preparation');
   assert.equal(report.missingRequirements.length, 1);
   assert.equal(
@@ -136,4 +138,33 @@ test('RAG and assistant detect passport intent and provide sources', () => {
   });
   assert.equal(msg.detectedServiceId, 'passport-new');
   assert.equal(msg.structuredCard?.type, 'clarification');
+  assert.ok(msg.sources?.every((source) => !source.id.includes('kb-dl')));
+});
+
+test('pending and empty mandatory sets cannot produce a ready status', () => {
+  const service = MOCK_SERVICES[0];
+  const session = { ...INITIAL_APPLICATION_SESSIONS[0], eligibilityAnswers: { scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no' } };
+  const documents = [{ ...SYNTHETIC_PASSPORT_DOCUMENTS[0], analysis: undefined, status: 'pending_review' as const }];
+  for (const requirements of [[service.requirements[0]], []]) {
+    const report = calculateReadinessAssessment({ service: { ...service, requirements }, session, documents, reportId: 'pending' });
+    assert.equal(report.overallScore, 0);
+    assert.notEqual(report.status, 'ready_for_preparation');
+    assert.equal(report.pendingRequirements?.length, requirements.length);
+  }
+});
+
+test('optional and non-applicable requirements do not reduce readiness', () => {
+  const passport = MOCK_SERVICES[0];
+  const session = { ...INITIAL_APPLICATION_SESSIONS[0], eligibilityAnswers: { scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no' } };
+  const mandatory = passport.requirements.find((item) => item.id === 'req-passport-birth-cert')!;
+  const photo = passport.requirements.find((item) => item.id === 'req-passport-photo-slip')!;
+  const conditional = passport.requirements.find((item) => item.id === 'req-passport-marriage')!;
+  const documents = [SYNTHETIC_PASSPORT_DOCUMENTS[1]];
+  const report = calculateReadinessAssessment({
+    reportId: 'optional', session, documents,
+    service: { ...passport, requirements: [mandatory, { ...photo, mandatory: false }, conditional] },
+  });
+  assert.equal(report.overallScore, 100);
+  assert.equal(report.status, 'ready_for_preparation');
+  assert.equal(report.validationResults.length, 2);
 });

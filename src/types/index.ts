@@ -80,6 +80,7 @@ export interface ServiceRequirement {
   acceptedFormats: string[];
   requiredFields: string[];
   notes?: string;
+  sourceIds?: string[];
   verificationStatus: VerificationStatus;
 }
 
@@ -196,6 +197,8 @@ export interface ReadinessReport {
   optionalSatisfied: number;
   validationResults: ValidationResult[];
   missingRequirements: ValidationResult[];
+  pendingRequirements?: ValidationResult[];
+  unresolvedConditions?: string[];
   correctionRequired: ValidationResult[];
   consistencyIssues: ConsistencyIssue[];
   recommendations: string[];
@@ -250,6 +253,7 @@ export interface ChatMessage {
   detectedServiceId?: string;
   structuredCard?: StructuredAssistantCard;
   sources?: SourceReference[];
+  claims?: { text: string; sourceIds: string[] }[];
 }
 
 export interface ChatConversation {

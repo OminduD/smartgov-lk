@@ -6,7 +6,7 @@ import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Input } from '@/src/components/ui/primitives';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
-import { MOCK_SERVICES } from '@/src/data/mock/services';
+import { supportedServices } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 
 export default function LandingPage() {
@@ -16,7 +16,7 @@ export default function LandingPage() {
   const [heroImgError, setHeroImgError] = useState(false);
   const [prepImgError, setPrepImgError] = useState(false);
 
-  const popularServices = MOCK_SERVICES.slice(0, 6);
+  const popularServices = supportedServices;
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -89,7 +89,7 @@ export default function LandingPage() {
               <div className="relative h-64 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 sm:h-80 lg:h-full dark:border-slate-800 dark:bg-slate-800">
                 {!heroImgError ? (
                   <img
-                    src="/src/assets/images/hero_civic_service_1796442607466.jpg"
+                    src={heroImage}
                     alt="Sri Lankan citizen organizing government service application folders at a sunlit desk"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgError(true)}
@@ -148,7 +148,7 @@ export default function LandingPage() {
                   <Card key={service.id} className="flex flex-col justify-between transition-colors hover:border-slate-300 dark:hover:border-slate-700">
                     <CardHeader className="pb-3">
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {service.department} <span aria-hidden="true">·</span> {t('common.demoBadge')}
+                        {service.department}
                       </p>
                       <CardTitle className="text-base">{displayName}</CardTitle>
                       <CardDescription className="line-clamp-2 pt-1">
@@ -181,7 +181,7 @@ export default function LandingPage() {
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3] dark:border-slate-800 dark:bg-slate-800">
                 {!prepImgError ? (
                   <img
-                    src="/src/assets/images/civic_document_prep_1796442608176.jpg"
+                    src={preparationImage}
                     alt="Minimalist document checklist folder and binder ready for citizen submission"
                     referrerPolicy="no-referrer"
                     onError={() => setPrepImgError(true)}
@@ -228,7 +228,7 @@ export default function LandingPage() {
               </div>
 
               <div className="pt-1">
-                <Link to="/applications/app-passport-demo">
+                <Link to="/services/passport-new">
                   <Button variant="default">
                     Try Passport Readiness Demo
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -293,3 +293,5 @@ export default function LandingPage() {
     </div>
   );
 }
+import heroImage from '@/src/assets/images/hero_civic_service_1796442607466.jpg';
+import preparationImage from '@/src/assets/images/civic_document_prep_1796442608176.jpg';

@@ -7,7 +7,8 @@ import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Skeleton } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
-import { mockApiClient } from '@/src/lib/api/mockApiClient';
+import { civicApi } from '@/src/lib/api/civicApi';
+import { findService } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import type { GovernmentService } from '@/src/types';
 
@@ -22,9 +23,13 @@ export default function ServiceDetailPage() {
   useEffect(() => {
     let active = true;
     setLoading(true);
-    mockApiClient.getServiceById(id || '').then((res) => {
+    civicApi.service(id || '').then((result) => {
       if (!active) return;
-      setService(res.ok ? res.data : null);
+      setService(result);
+      setLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setService(null);
       setLoading(false);
     });
     return () => {
@@ -34,10 +39,6 @@ export default function ServiceDetailPage() {
 
   const handleStartCheck = () => {
     if (!service) return;
-    if (service.id === 'passport-new') {
-      navigate('/applications/app-passport-demo');
-      return;
-    }
     const session = createOrGetSessionForService(service.id);
     navigate(`/applications/${session.id}`);
   };
@@ -78,8 +79,7 @@ export default function ServiceDetailPage() {
             <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-start dark:border-slate-800">
               <div className="space-y-2">
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {service.department} <span aria-hidden="true">·</span> Last reviewed {service.lastReviewed}{' '}
-                  <span aria-hidden="true">·</span> {t('common.demoBadge')}
+                  {service.department} <span aria-hidden="true">·</span> Last reviewed {service.lastReviewed}
                 </p>
                 <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
                   {language === 'si'
@@ -142,15 +142,15 @@ export default function ServiceDetailPage() {
                             {req.title}
                           </p>
                           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            {req.mandatory ? 'Mandatory' : 'Conditional / Optional'} ·{' '}
-                            {req.verificationStatus === 'verified_reference'
-                              ? 'Reference rule'
-                              : 'Demonstration data'}
+                            {req.appliesWhen ? 'Required when applicable' : req.mandatory ? 'Mandatory' : 'Optional'}
                           </span>
                         </div>
                         <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                           {req.description}
                         </p>
+                        {service.officialSources.filter((source) => req.sourceIds?.includes(source.id)).map((source) =>
+                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="mt-1 block text-xs text-blue-700 underline dark:text-blue-300">{source.title}</a>
+                        )}
                       </div>
                     ))}
                   </CardContent>
@@ -162,12 +162,12 @@ export default function ServiceDetailPage() {
                   </CardHeader>
                   <CardContent>
                     <ol className="space-y-3 text-sm text-slate-700 dark:text-slate-300">
-                      {service.procedureSteps.map((step, idx) => (
-                        <li key={step} className="flex items-start gap-3">
+                      {findService(service.id)?.steps.map((step, idx) => (
+                        <li key={step.text} className="flex items-start gap-3">
                           <span className="font-mono text-xs font-semibold text-blue-700 pt-0.5 dark:text-blue-400">
                             0{idx + 1}.
                           </span>
-                          <span>{step}</span>
+                          <div>{step.text}<br /><a href={step.source.url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 underline dark:text-blue-300">{step.source.title}</a></div>
                         </li>
                       ))}
                     </ol>
@@ -240,7 +240,7 @@ export default function ServiceDetailPage() {
                           rel="noreferrer"
                           className="mt-2 inline-flex items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
                         >
-                          {src.url}
+                          Open official source
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
                       </div>

@@ -5,7 +5,6 @@ import {
   ArrowRight,
   CheckCircle2,
   FileCheck2,
-  RotateCcw,
   Trash2,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -16,8 +15,8 @@ import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Progress } from '@/src/components/ui/primitives';
-import { MOCK_SERVICES } from '@/src/data/mock/services';
-import { SYNTHETIC_PASSPORT_DOCUMENTS } from '@/src/data/mock/seedData';
+import { findService } from '@/src/data/services/registry';
+import { useI18n } from '@/src/lib/i18n';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { filterApplicableRequirements } from '@/src/lib/validation/readinessEngine';
 import { cn } from '@/src/lib/utils';
@@ -34,10 +33,13 @@ const WORKFLOW_STEPS = [
 
 export default function ApplicationWorkflowPage() {
   const { id } = useParams<{ id: string }>();
+  return <ApplicationWorkflow key={id} id={id} />;
+}
+
+function ApplicationWorkflow({ id }: { id?: string }) {
+  const { t } = useI18n();
   const navigate = useNavigate();
   const {
-    user,
-    updateUser,
     sessions,
     documents,
     reports,
@@ -47,13 +49,14 @@ export default function ApplicationWorkflowPage() {
     runSessionAssessment,
   } = useAppState();
 
-  const session = sessions.find((s) => s.id === id) ?? sessions[0];
-  const service =
-    MOCK_SERVICES.find((s) => s.id === session?.serviceId) ?? MOCK_SERVICES[0];
+  const session = sessions.find((s) => s.id === id);
+  const service = findService(session?.serviceId)?.service;
+  const [uploading, setUploading] = useState(false);
+  const [assessing, setAssessing] = useState(false);
 
   const [activeStep, setActiveStep] = useState<number>(session?.currentStep || 1);
   const [selectedReqIdForUpload, setSelectedReqIdForUpload] = useState<string>(
-    service.requirements[0]?.id || ''
+    service?.requirements[0]?.id || ''
   );
 
   const sessionDocs = useMemo(
@@ -67,15 +70,15 @@ export default function ApplicationWorkflowPage() {
   const applicableRequirements = useMemo(
     () =>
       filterApplicableRequirements(
-        service.requirements,
+        service?.requirements ?? [],
         session?.eligibilityAnswers || {}
       ),
-    [service.requirements, session?.eligibilityAnswers]
+    [service?.requirements, session?.eligibilityAnswers]
   );
 
   const latestReport = reports.find((r) => r.id === session?.latestReportId);
 
-  if (!session) {
+  if (!session || !service) {
     return (
       <WorkspaceShell title="Application Not Found">
         <Card className="p-8 text-center">
@@ -93,6 +96,16 @@ export default function ApplicationWorkflowPage() {
   }
 
   const goToStep = (nextStep: number) => {
+    if (uploading || assessing) return;
+    if (nextStep >= 4 && service.eligibilityQuestions.some((question) => !session.eligibilityAnswers[question.id])) {
+      toast.error('Answer the checklist questions before uploading evidence.');
+      setActiveStep(2);
+      return;
+    }
+    if (nextStep >= 3 && session.eligibilityAnswers.scopeConfirmed === 'no') {
+      toast.error('Consult the department’s official guidance for your situation.');
+      return;
+    }
     const completed = Array.from(new Set([...session.completedSteps, activeStep]));
     setActiveStep(nextStep);
     updateSession(session.id, {
@@ -110,19 +123,20 @@ export default function ApplicationWorkflowPage() {
     });
   };
 
-  const handleRunAssessmentAndNext = () => {
-    const rep = runSessionAssessment(session.id);
-    if (rep) {
-      toast.success(`Readiness check complete: ${rep.overallScore}% mandatory items satisfied.`);
-      goToStep(6);
+  const handleRunAssessmentAndNext = async () => {
+    if (assessing || uploading) return;
+    setAssessing(true);
+    try {
+      const report = await runSessionAssessment(session.id);
+      if (report) {
+        toast.success(`Readiness check complete: ${report.overallScore}% mandatory items satisfied.`);
+        goToStep(6);
+      }
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Unable to assess documents.');
+    } finally {
+      setAssessing(false);
     }
-  };
-
-  const handleRestorePassportDemoBundle = () => {
-    for (const demoDoc of SYNTHETIC_PASSPORT_DOCUMENTS) {
-      addDocument({ ...demoDoc, sessionId: session.id });
-    }
-    toast.success('Loaded synthetic passport demonstration bundle (4 uploaded, 1 missing GN certificate).');
   };
 
   const selectedRequirement =
@@ -167,7 +181,10 @@ export default function ApplicationWorkflowPage() {
                 <button
                   key={item.step}
                   type="button"
-                  onClick={() => setActiveStep(item.step)}
+                  aria-label={item.title}
+                  aria-current={isCurrent ? 'step' : undefined}
+                  disabled={uploading || assessing}
+                  onClick={() => goToStep(item.step)}
                   className={cn(
                     'flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer',
                     isCurrent
@@ -178,7 +195,7 @@ export default function ApplicationWorkflowPage() {
                   )}
                 >
                   <span className="font-mono text-[11px]">{item.step}.</span>
-                  <span className="truncate">{item.title}</span>
+                  <span className="truncate">{t(`workflow.step${item.step}`)}</span>
                 </button>
               );
             })}
@@ -191,7 +208,7 @@ export default function ApplicationWorkflowPage() {
             <CardHeader>
               <CardTitle>Step 1: Identify service requirements</CardTitle>
               <CardDescription>
-                {service.department} · Demonstration reference guide
+                {service.department} · In-person preparation guide
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
@@ -298,7 +315,7 @@ export default function ApplicationWorkflowPage() {
               <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
                 {applicableRequirements.map((req) => {
                   const matched = sessionDocs.find(
-                    (d) => d.requirementId === req.id || d.documentType === req.documentType
+                    (d) => d.requirementId === req.id
                   );
                   return (
                     <div
@@ -312,6 +329,9 @@ export default function ApplicationWorkflowPage() {
                         <p className="text-xs text-slate-600 dark:text-slate-400">
                           {req.description} · Accepted: {req.acceptedFormats.join(', ')}
                         </p>
+                        {service.officialSources.filter((source) => req.sourceIds?.includes(source.id)).map((source) =>
+                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 underline dark:text-blue-300">{source.title}</a>
+                        )}
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
                         <StatusIndicator status={matched?.status || 'not_uploaded'} />
@@ -352,7 +372,7 @@ export default function ApplicationWorkflowPage() {
               <CardHeader>
                 <CardTitle>Step 4: Upload documents</CardTitle>
                 <CardDescription>
-                  Select a checklist item and upload a scan/photo or load synthetic demonstration documents.
+                  Select a checklist item and analyze a fictional document with Gemini.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
@@ -366,6 +386,7 @@ export default function ApplicationWorkflowPage() {
                   <select
                     id="target-requirement-select"
                     value={selectedRequirement?.id || ''}
+                    disabled={uploading}
                     onChange={(e) => setSelectedReqIdForUpload(e.target.value)}
                     className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   >
@@ -377,27 +398,15 @@ export default function ApplicationWorkflowPage() {
                   </select>
                 </div>
 
-                <DocumentUploader
-                  compact
+                {selectedRequirement && <DocumentUploader
+                  key={selectedRequirement.id}
                   sessionId={session.id}
-                  requirementId={selectedRequirement?.id}
-                  defaultDocumentType={selectedRequirement?.documentType || 'Birth Certificate'}
-                  consentGiven={user.consentGiven}
-                  onConsentChange={(consent) => updateUser({ consentGiven: consent })}
-                  onDocumentAnalyzed={(doc) => addDocument(doc)}
-                />
+                  serviceId={service.id}
+                  requirementId={selectedRequirement.id}
+                  onBusyChange={setUploading}
+                  onDocumentAnalyzed={addDocument}
+                />}
 
-                {service.id === 'passport-new' && (
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs dark:border-slate-800 dark:bg-slate-950">
-                    <span className="text-slate-600 dark:text-slate-400">
-                      Need quick test files for the passport demo?
-                    </span>
-                    <Button size="sm" variant="ghost" onClick={handleRestorePassportDemoBundle}>
-                      <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                      Load Passport Demo Bundle
-                    </Button>
-                  </div>
-                )}
 
                 <div className="flex justify-between pt-2">
                   <Button variant="outline" onClick={() => goToStep(3)}>
@@ -458,15 +467,15 @@ export default function ApplicationWorkflowPage() {
         {activeStep === 5 && (
           <Card>
             <CardHeader>
-              <CardTitle>Step 5: Simulated Document Analysis & Extraction</CardTitle>
+              <CardTitle>Step 5: Gemini document analysis</CardTitle>
               <CardDescription>
-                Inspect extracted fields, image quality scores, and any detected field warnings.
+                Inspect which fields were present, the readability classification and any warnings.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {sessionDocs.length === 0 ? (
                 <div className="rounded-lg border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
-                  No documents uploaded yet. Return to Step 4 to upload documents or load the demo bundle.
+                  No documents analyzed yet. Return to Step 4 to analyze a synthetic document.
                 </div>
               ) : (
                 <div className="grid gap-4 md:grid-cols-2">
@@ -481,7 +490,7 @@ export default function ApplicationWorkflowPage() {
                             {doc.documentType}
                           </p>
                           <p className="text-xs text-slate-500 dark:text-slate-400">
-                            {doc.fileName} · Simulated Extraction
+                            {doc.fileName} · Synthetic evidence
                           </p>
                         </div>
                         <StatusIndicator status={doc.status} />
@@ -490,7 +499,7 @@ export default function ApplicationWorkflowPage() {
                       {doc.analysis && (
                         <>
                           <div className="flex items-center gap-4 text-xs text-slate-600 tabular-nums dark:text-slate-400">
-                            <span>Readability: {doc.analysis.readabilityScore}/100</span>
+                            <span>Readability: {doc.analysis.imageQuality}</span>
                             <span>Quality: {doc.analysis.imageQuality}</span>
                           </div>
                           <dl className="grid grid-cols-1 gap-1.5 border-t border-slate-100 pt-2.5 text-xs dark:border-slate-800">
@@ -515,7 +524,7 @@ export default function ApplicationWorkflowPage() {
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   Back
                 </Button>
-                <Button onClick={handleRunAssessmentAndNext}>
+                <Button disabled={assessing || uploading} onClick={handleRunAssessmentAndNext}>
                   <FileCheck2 className="h-4 w-4" aria-hidden="true" />
                   Calculate Readiness Results
                 </Button>

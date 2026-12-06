@@ -6,7 +6,7 @@ import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Input, Skeleton } from '@/src/components/ui/primitives';
-import { mockApiClient } from '@/src/lib/api/mockApiClient';
+import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
 import { cn } from '@/src/lib/utils';
 import type { GovernmentService, ServiceCategory } from '@/src/types';
@@ -14,10 +14,8 @@ import type { GovernmentService, ServiceCategory } from '@/src/types';
 const CATEGORIES: Array<{ id: 'all' | ServiceCategory; label: string }> = [
   { id: 'all', label: 'All Services' },
   { id: 'travel_passport', label: 'Passports' },
-  { id: 'identity_civil', label: 'NIC & Civil Records' },
-  { id: 'transport_licensing', label: 'Driving Licences' },
-  { id: 'police_clearance', label: 'Police Clearance' },
-  { id: 'other_certificates', label: 'Other Certificates' },
+  { id: 'identity_civil', label: 'Civil records' },
+  { id: 'transport_licensing', label: 'Driving licences' },
 ];
 
 export default function ServicesPage() {
@@ -25,23 +23,31 @@ export default function ServicesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [category, setCategory] = useState<'all' | ServiceCategory>('all');
-  const [services, setServices] = useState<GovernmentService[]>([]);
+  const [catalogue, setCatalogue] = useState<GovernmentService[]>([]);
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const services = catalogue.filter((service) =>
+    (category === 'all' || service.category === category) &&
+    [service.name, service.nameSi, service.nameTa, service.department, service.description, ...service.requirements.map((item) => item.title)]
+      .some((text) => text.toLowerCase().includes(query.trim().toLowerCase()))
+  );
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    mockApiClient.getServices({ query, category }).then((res) => {
+    civicApi.services().then((result) => {
       if (!active) return;
-      if (res.ok) {
-        setServices(res.data);
-      }
+      setCatalogue(result);
+      setLoading(false);
+    }).catch((cause: unknown) => {
+      if (!active) return;
+      setError(cause instanceof Error ? cause.message : 'Services could not be loaded.');
       setLoading(false);
     });
     return () => {
       active = false;
     };
-  }, [query, category]);
+  }, []);
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
@@ -57,6 +63,7 @@ export default function ServicesPage() {
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-10 sm:px-6">
+        {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}
         <div className="space-y-2">
           <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
             {t('services.title')}

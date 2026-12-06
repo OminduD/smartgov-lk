@@ -7,6 +7,7 @@ import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Progress } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
+import { findService } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { formatDateShort } from '@/src/lib/utils';
 
@@ -14,7 +15,8 @@ export default function ReportPage() {
   const { id } = useParams<{ id: string }>();
   const { t } = useI18n();
   const { reports } = useAppState();
-  const report = reports.find((r) => r.id === id) ?? reports[0];
+  const report = reports.find((r) => r.id === id);
+  const definition = findService(report?.serviceId);
 
   const handleExportJson = () => {
     if (!report) return;
@@ -67,7 +69,7 @@ export default function ReportPage() {
       <div className="space-y-6">
         <UnofficialNotice
           title={t('common.unofficialReport')}
-          description="This report evaluates uploaded demonstration documents against sample requirement rules. It does not indicate official government approval or verify legal authenticity."
+          description="This report measures synthetic evidence against CivicReady’s preparation checklist. The government determines authenticity, eligibility and approval."
         />
 
         {/* Score Overview */}
@@ -129,7 +131,8 @@ export default function ReportPage() {
                         {row.requirementTitle}
                       </td>
                       <td className="py-3 pr-4 text-xs text-slate-600 dark:text-slate-400">
-                        {row.mandatory ? 'Mandatory' : 'Optional'}
+                        {definition?.service.requirements.find((item) => item.id === row.requirementId)?.appliesWhen
+                          ? 'Conditional, applies' : row.mandatory ? 'Mandatory' : 'Optional'}
                       </td>
                       <td className="py-3 pr-4">
                         <StatusIndicator status={row.status} />
@@ -142,6 +145,16 @@ export default function ReportPage() {
                 </tbody>
               </table>
             </div>
+            {!!report.unresolvedConditions?.length && (
+              <div className="mt-4 text-sm">
+                <p className="font-medium">Unresolved checklist questions</p>
+                <ul className="list-disc pl-5">
+                  {report.unresolvedConditions.map((id) => (
+                    <li key={id}>{definition?.service.eligibilityQuestions.find((question) => question.id === id)?.prompt ?? id}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -188,7 +201,7 @@ export default function ReportPage() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                      {act.title}
+                      {act.title} <span className="text-xs text-slate-500">· {act.priority} priority</span>
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
                       {act.description}
@@ -216,14 +229,25 @@ export default function ReportPage() {
                     rel="noreferrer"
                     className="mt-1.5 inline-flex items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
                   >
-                    {src.url}
+                    Open official source
                     <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
+                  <p className="hidden [overflow-wrap:anywhere] print:block">{src.url}</p>
                 </div>
               ))}
             </CardContent>
           </Card>
         </div>
+        {definition && <Card>
+          <CardHeader><CardTitle>Official application instructions</CardTitle></CardHeader>
+          <CardContent>
+            <ol className="list-decimal space-y-2 pl-5 text-sm">
+              {definition.steps.map((step) => <li key={step.text}>{step.text}{' '}
+                <a href={step.source.url} target="_blank" rel="noreferrer" className="text-blue-700 underline dark:text-blue-300">{step.source.title}</a>
+              </li>)}
+            </ol>
+          </CardContent>
+        </Card>}
       </div>
     </WorkspaceShell>
   );

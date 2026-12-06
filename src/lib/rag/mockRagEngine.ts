@@ -26,11 +26,11 @@ export function queryKnowledgeBaseSync(input: RagQueryInput): RagQueryResult {
     .split(/\s+/)
     .filter((t) => t.length > 1);
 
-  const scored = MOCK_KNOWLEDGE_CHUNKS.map((chunk) => {
+  const candidates = input.serviceId
+    ? MOCK_KNOWLEDGE_CHUNKS.filter((chunk) => chunk.serviceId === input.serviceId)
+    : MOCK_KNOWLEDGE_CHUNKS;
+  const scored = candidates.map((chunk) => {
     let score = 0;
-    if (input.serviceId && chunk.serviceId === input.serviceId) {
-      score += 5;
-    }
     for (const kw of chunk.keywords) {
       if (normalizedQuery.includes(kw)) {
         score += 3;

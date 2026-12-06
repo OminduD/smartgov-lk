@@ -18,7 +18,6 @@ import { cn } from '@/src/lib/utils';
 
 export function PublicHeader() {
   const { t } = useI18n();
-  const { user } = useAppState();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navLinks = [
@@ -62,9 +61,9 @@ export function PublicHeader() {
         {/* Zone 3: Language switcher + 1 primary action */}
         <div className="hidden md:flex items-center gap-3 shrink-0">
           <LanguageSelector />
-          <Link to={user.authProvider === 'guest' ? '/login' : '/dashboard'}>
+          <Link to="/dashboard">
             <Button size="sm" variant="default">
-              {user.authProvider === 'guest' ? t('nav.login') : t('nav.dashboard')}
+              {t('nav.dashboard')}
             </Button>
           </Link>
         </div>
@@ -97,11 +96,11 @@ export function PublicHeader() {
               </Link>
             ))}
             <Link
-              to="/login"
+              to="/dashboard"
               onClick={() => setMobileOpen(false)}
               className="mt-2"
             >
-              <Button className="w-full">{t('nav.login')}</Button>
+              <Button className="w-full">{t('nav.dashboard')}</Button>
             </Link>
           </nav>
         </div>
@@ -162,7 +161,7 @@ export function WorkspaceShell({
     { to: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard },
     { to: '/assistant', label: t('nav.assistant'), icon: MessageSquare },
     { to: '/services', label: t('nav.services'), icon: Search },
-    { to: '/applications/app-passport-demo', label: 'Passport Check', icon: FileCheck2 },
+    { to: '/services/passport-new', label: 'Passport Check', icon: FileCheck2 },
     { to: '/documents', label: t('nav.documents'), icon: FolderOpen },
     { to: '/settings', label: t('nav.settings'), icon: Settings },
   ];
@@ -215,10 +214,10 @@ export function WorkspaceShell({
               </p>
             </div>
             <Link
-              to="/login"
+              to="/settings"
               className="shrink-0 font-medium text-blue-700 hover:underline dark:text-blue-400"
             >
-              {user.authProvider === 'guest' ? t('nav.login') : 'Account'}
+              {t('nav.settings')}
             </Link>
           </div>
         </div>
@@ -227,7 +226,7 @@ export function WorkspaceShell({
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 dark:border-slate-800 dark:bg-slate-900 no-print">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
@@ -260,7 +259,7 @@ export function WorkspaceShell({
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <div className="lg:hidden">
                 <LanguageSelector />
               </div>

@@ -3,7 +3,7 @@ import { cn } from '@/src/lib/utils';
 
 export function UnofficialNotice({
   title = 'Unofficial Preparation & Demonstration Environment',
-  description = 'This platform guides document preparation using demonstration data and simulated checks. It is not an official government portal and does not issue legal approvals or verify document authenticity.',
+  description = 'CivicReady provides unofficial preparation guidance. Use fictional files only. The responsible government department determines authenticity, eligibility and approval.',
   className,
 }: {
   title?: string;

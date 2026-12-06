@@ -18,7 +18,6 @@ export default function SettingsPage() {
     documents,
     clearAllDocuments,
     resetDemoData,
-    signOutMock,
   } = useAppState();
 
   const [name, setName] = useState(user.name);
@@ -132,22 +131,10 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Privacy & Document Controls</CardTitle>
             <CardDescription>
-              Manage AI document preparation consent and stored demonstration files.
+              Clear temporary synthetic evidence and start a fresh guest session.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <label className="flex items-start gap-3 text-sm cursor-pointer">
-              <input
-                type="checkbox"
-                checked={user.consentGiven}
-                onChange={(e) => updateUser({ consentGiven: e.target.checked })}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-blue-700"
-              />
-              <span className="text-slate-700 dark:text-slate-300">
-                Allow simulated document analysis during this demonstration session.
-              </span>
-            </label>
-
             <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <Button
                 variant="destructive"
@@ -165,20 +152,10 @@ export default function SettingsPage() {
                 size="sm"
                 onClick={() => {
                   resetDemoData();
-                  toast.success('Demonstration data restored.');
+                  toast.success('Guest session cleared.');
                 }}
               >
-                Reset Demo Data
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  signOutMock();
-                  toast.success('Signed out to guest mode.');
-                }}
-              >
-                Switch to Guest Mode
+                Reset Guest Session
               </Button>
             </div>
           </CardContent>

@@ -1,0 +1,37 @@
+import { z } from 'zod';
+import type { GovernmentService } from '../src/types';
+import { ApiError } from './errors';
+
+export const language = z.enum(['en', 'si', 'ta']);
+export const chatRequest = z.strictObject({
+  message: z.string().trim().min(1).max(1200),
+  language: language.optional(),
+  serviceId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
+  history: z.array(z.strictObject({
+    role: z.enum(['user', 'assistant']),
+    content: z.string().max(1200),
+  })).max(6).default([]),
+});
+export const scenarioAnswers = z.record(z.string().regex(/^[a-zA-Z][a-zA-Z0-9]{0,39}$/), z.union([z.string().max(50), z.boolean()]))
+  .refine((answers) => Object.keys(answers).length <= 12);
+export const assessmentRequest = z.strictObject({
+  sessionId: z.uuid(),
+  serviceId: z.string().max(64).optional(),
+  answers: scenarioAnswers,
+  evidenceIds: z.array(z.uuid()).max(8),
+});
+export const uploadQuery = z.object({
+  sessionId: z.uuid(),
+  serviceId: z.string().max(64).optional(),
+  requirementId: z.string().max(64),
+  syntheticConsent: z.literal('yes'),
+});
+
+export function validateScenario(service: GovernmentService, answers: z.infer<typeof scenarioAnswers>) {
+  for (const [key, value] of Object.entries(answers)) {
+    if (!service.eligibilityQuestions.some((question) => question.id === key && question.options.some((option) => option.value === value))) {
+      throw new ApiError(400, 'INVALID_SCENARIO', 'Choose the listed answers for this service.');
+    }
+  }
+  return answers;
+}

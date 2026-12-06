@@ -31,7 +31,8 @@ export function filterApplicableRequirements(
 function normalizeNameTokens(name: string): string[] {
   return name
     .toLowerCase()
-    .replace(/[^a-z\s]/g, ' ')
+    .normalize('NFKC')
+    .replace(/[^\p{L}\p{M}\s]/gu, ' ')
     .split(/\s+/)
     .filter(Boolean);
 }
@@ -245,7 +246,7 @@ export function compareCrossDocumentConsistency(
   // 4. Address comparison
   const addressEntries = getFieldEntries('address');
   if (addressEntries.length >= 2) {
-    const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
     const baseline = norm(addressEntries[0].rawValue);
     const allClose = addressEntries.every((e) => {
       const target = norm(e.rawValue);
@@ -307,14 +308,24 @@ export function calculateReadinessAssessment(params: {
   documents: UploadedDocument[];
 }): ReadinessReport {
   const { reportId, session, service, documents } = params;
-  const applicableRequirements = filterApplicableRequirements(
+  const scopeDeclined = session.eligibilityAnswers.scopeConfirmed === 'no';
+  const applicableRequirements = scopeDeclined ? [] : filterApplicableRequirements(
     service.requirements,
     session.eligibilityAnswers
   );
+  const unresolvedConditions = service.eligibilityQuestions
+    .filter((question) => question.required && !question.options.some(
+      (option) => option.value === session.eligibilityAnswers[question.id]
+    ))
+    .map((question) => question.id);
+  if (scopeDeclined) unresolvedConditions.push('scopeConfirmed');
+  const matchedIds = new Set<string>();
 
   const validationResults: ValidationResult[] = applicableRequirements.map((req) => {
     const matchedDoc = documents.find(
-      (doc) => doc.requirementId === req.id || doc.documentType === req.documentType
+      (doc) => !matchedIds.has(doc.id)
+        && (!doc.requirementId || doc.requirementId === req.id)
+        && doc.documentType === req.documentType
     );
 
     if (!matchedDoc) {
@@ -330,8 +341,9 @@ export function calculateReadinessAssessment(params: {
       };
     }
 
+    matchedIds.add(matchedDoc.id);
     const analysis = matchedDoc.analysis;
-    if (!analysis) {
+    if (!analysis || matchedDoc.status === 'pending_review') {
       return {
         requirementId: req.id,
         requirementTitle: req.title,
@@ -343,14 +355,24 @@ export function calculateReadinessAssessment(params: {
       };
     }
 
-    let derivedStatus: ChecklistStatus = matchedDoc.status;
+    const missingFields = [...new Set([
+      ...analysis.missingFields,
+      ...req.requiredFields.filter((key) => !analysis.extractedFields.some(
+        (field) => field.key === key && field.value.trim() && field.confidence >= 0.7
+      )),
+    ])];
+    let derivedStatus: ChecklistStatus;
     if (analysis.imageQuality === 'unclear') {
       derivedStatus = 'unclear_document';
+    } else if (matchedDoc.status === 'manual_review_required' && analysis.detectedType === 'Unidentified document') {
+      derivedStatus = 'manual_review_required';
+    } else if (analysis.detectedType !== req.documentType || matchedDoc.status === 'requires_correction') {
+      derivedStatus = 'requires_correction';
     } else if (analysis.expiryStatus === 'expired') {
       derivedStatus = 'requires_correction';
-    } else if (analysis.missingFields.length > 0) {
+    } else if (missingFields.length > 0) {
       derivedStatus = 'missing_information';
-    } else if (analysis.warnings.length > 0) {
+    } else if (analysis.warnings.length > 0 || matchedDoc.status === 'manual_review_required') {
       derivedStatus = 'manual_review_required';
     } else {
       derivedStatus = 'requirement_satisfied';
@@ -365,9 +387,9 @@ export function calculateReadinessAssessment(params: {
       notes:
         analysis.warnings[0] ||
         (derivedStatus === 'requirement_satisfied'
-          ? 'All expected key fields detected in demonstration check.'
+          ? 'All expected key fields met the configured readiness checks.'
           : 'Requires citizen attention before office visit.'),
-      missingFields: analysis.missingFields,
+      missingFields,
     };
   });
 
@@ -383,7 +405,7 @@ export function calculateReadinessAssessment(params: {
 
   const mandatoryTotal = mandatoryResults.length;
   const overallScore =
-    mandatoryTotal > 0 ? Math.round((mandatorySatisfied / mandatoryTotal) * 100) : 100;
+    mandatoryTotal > 0 ? Math.round((mandatorySatisfied / mandatoryTotal) * 100) : 0;
 
   const missingRequirements = validationResults.filter(
     (r) => r.mandatory && r.status === 'not_uploaded'
@@ -395,10 +417,16 @@ export function calculateReadinessAssessment(params: {
       r.status === 'requires_correction'
   );
   const manualReviewItems = validationResults.filter(
-    (r) => r.status === 'manual_review_required'
+    (r) => r.mandatory && r.status === 'manual_review_required'
   );
+  const pendingRequirements = mandatoryResults.filter((r) => r.status === 'pending_review');
 
-  const consistencyIssues = compareCrossDocumentConsistency(documents);
+  const mandatoryDocumentIds = new Set(mandatoryResults
+    .filter((r) => r.status === 'requirement_satisfied')
+    .map((r) => r.matchedDocumentId));
+  const consistencyIssues = compareCrossDocumentConsistency(
+    documents.filter((document) => mandatoryDocumentIds.has(document.id))
+  );
   const hasConsistencyErrors = consistencyIssues.some(
     (c) => c.status === 'potential_mismatch'
   );
@@ -408,17 +436,34 @@ export function calculateReadinessAssessment(params: {
 
   // Rule: Missing mandatory documents ALWAYS prevent "ready_for_preparation"
   let status: ReadinessStatus;
-  if (missingRequirements.length > 0 || correctionRequired.length > 0 || hasConsistencyErrors) {
+  if (!mandatoryTotal || missingRequirements.length > 0 || correctionRequired.some((item) => item.mandatory) || hasConsistencyErrors) {
     status = overallScore >= 50 && missingRequirements.length <= 1 && !hasConsistencyErrors
       ? 'partially_ready'
       : 'action_required';
-  } else if (manualReviewItems.length > 0 || hasConsistencyManualReview) {
+  } else if (pendingRequirements.length || unresolvedConditions.length || manualReviewItems.length || hasConsistencyManualReview) {
     status = 'manual_review_required';
   } else {
     status = 'ready_for_preparation';
   }
 
   const actionPlan: ActionItem[] = [];
+  if (pendingRequirements.length || unresolvedConditions.length || !mandatoryTotal) {
+    actionPlan.push({
+      id: 'act-complete-checks', priority: 'high', category: 'confirm',
+      title: 'Complete the remaining readiness checks',
+      description: 'Confirm that this guide applies to your situation, answer the checklist questions and wait for required analyses to finish.',
+    });
+  }
+  for (const item of manualReviewItems) {
+    actionPlan.push({
+      id: `act-review-${item.requirementId}`,
+      priority: 'high',
+      category: 'confirm',
+      title: `Review: ${item.requirementTitle}`,
+      description: 'Check the flagged details or upload a clearer fictional sample before reassessing.',
+      relatedRequirementId: item.requirementId,
+    });
+  }
 
   for (const missing of missingRequirements) {
     actionPlan.push({
@@ -426,7 +471,7 @@ export function calculateReadinessAssessment(params: {
       priority: 'high',
       category: 'obtain',
       title: `Obtain and upload: ${missing.requirementTitle}`,
-      description: `This is a mandatory requirement for ${service.name}. Prepare the original document and a clear photocopy before your appointment.`,
+      description: applicableRequirements.find((requirement) => requirement.id === missing.requirementId)?.description ?? missing.notes,
       departmentOrResource: service.department,
       relatedRequirementId: missing.requirementId,
     });
@@ -467,7 +512,7 @@ export function calculateReadinessAssessment(params: {
     priority: actionPlan.length === 0 ? 'high' : 'low',
     category: 'next_step',
     title: 'Confirm official counter requirements and appointment slot',
-    description: `Bring all original documents and certified photocopies to ${service.department}. Review official fees and current appointment rules before travelling.`,
+    description: `Follow the linked instructions from ${service.department} for originals, copies and current submission arrangements.`,
     departmentOrResource: service.department,
   });
 
@@ -481,7 +526,7 @@ export function calculateReadinessAssessment(params: {
   }
   if (hasConsistencyManualReview || hasConsistencyErrors) {
     recommendations.push(
-      'Cross-document check flagged a name or identifier variation to review before submitting forms.'
+      'Review the cross-document differences before submitting the application.'
     );
   }
 
@@ -499,12 +544,14 @@ export function calculateReadinessAssessment(params: {
     optionalSatisfied,
     validationResults,
     missingRequirements,
+    pendingRequirements,
+    unresolvedConditions,
     correctionRequired,
     consistencyIssues,
     recommendations,
     actionPlan,
     officialSources: service.officialSources,
     isUnofficialAssessment: true,
-    isDemoData: true,
+    isDemoData: documents.some((document) => document.isDemoSample || document.analysis?.isSimulated),
   };
 }

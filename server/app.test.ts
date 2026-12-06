@@ -1,0 +1,324 @@
+import { once } from 'node:events';
+import { randomUUID } from 'node:crypto';
+import type { AddressInfo } from 'node:net';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { syntheticPassportPdf } from '../src/data/syntheticPassport';
+import { createApp } from './app';
+import { getConfig } from './config';
+import type { Generate } from './ai/gemini';
+import { providerError } from './ai/gemini';
+import { answerQuestion, detectReplyLanguage, validateCitations } from './controllers/chat';
+import { validateDocumentBytes } from './documents/files';
+import { isRecentIssueDate, readCalendarDate } from './documents/evidence';
+import { findService, serviceRegistry } from '../src/data/services/registry';
+import { identifyService, passportPassages, retrievePassages } from './knowledge/retrieval';
+import { ApiError } from './errors';
+
+const question = 'I need to get a passport. How do I do that?';
+const answers = { scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no' };
+const evidence = [
+  { id: 'req-passport-form', type: 'k35a', keys: ['fullName', 'dateOfBirth', 'identificationNumber', 'applicantSignature'] },
+  { id: 'req-passport-birth-cert', type: 'birth_certificate', keys: ['fullName', 'dateOfBirth'] },
+  { id: 'req-passport-nic', type: 'nic', keys: ['fullName', 'identificationNumber'] },
+  { id: 'req-passport-photo-slip', type: 'photo_acknowledgment', keys: ['documentNumber'] },
+];
+const fields: Record<string, string> = {
+  fullName: 'Mira Example', dateOfBirth: '1992-04-17', identificationNumber: 'SYNTHETIC-CASE-017',
+  applicantSignature: 'present', documentNumber: 'SYNTHETIC-PHOTO-017',
+};
+
+test('provider failures map to actionable, secret-free errors', () => {
+  const cases = [
+    [Object.assign(new Error('opaque-provider-details'), { status: 429 }), 'AI_RATE_LIMIT'],
+    [Object.assign(new Error('API_KEY_INVALID: opaque-provider-details'), { status: 400 }), 'AI_CONFIGURATION'],
+    [Object.assign(new Error('opaque-provider-details'), { status: 400 }), 'AI_INPUT_REJECTED'],
+    [Object.assign(new Error('opaque-provider-details'), { status: 404 }), 'AI_MODEL_UNAVAILABLE'],
+    [new DOMException('opaque-provider-details', 'TimeoutError'), 'AI_TIMEOUT'],
+    [new TypeError('opaque-provider-details'), 'AI_UNAVAILABLE'],
+  ] as const;
+  for (const [error, expected] of cases) {
+    const safe = providerError(error);
+    assert.equal(safe.code, expected);
+    assert.doesNotMatch(safe.message, /opaque-provider-details/);
+  }
+});
+
+test('service identification handles ambiguity, unrelated queries, contextual questions and scripts', () => {
+  const input = { language: 'en' as const, history: [] };
+  assert.equal(identifyService({ ...input, message: question }), 'passport-new');
+  assert.equal(identifyService({ ...input, message: 'How do I apply?' }), 'clarify');
+  assert.equal(identifyService({ ...input, message: 'How do I apply?', serviceId: 'passport-new' }), 'passport-new');
+  assert.equal(identifyService({ ...input, message: 'How do I renew my passport?' }), 'unsupported');
+  assert.equal(identifyService({ ...input, message: 'Tell me a joke', serviceId: 'passport-new' }), 'clarify');
+  assert.equal(identifyService({ ...input, message: 'கடவுச்சீட்டு' }), 'passport-new');
+  assert.equal(identifyService({ ...input, message: 'විදේශ ගමන් බලපත්‍රය' }), 'passport-new');
+  assert.equal(identifyService({ ...input, message: 'I lost my identity card' }), 'unsupported');
+  assert.equal(identifyService({ ...input, message: 'How can I get a driving licence?' }), 'driving-licence-new');
+  assert.equal(identifyService({ ...input, message: 'I need a copy of my birth certificate' }), 'birth-certificate-copy');
+  assert.equal(identifyService({ ...input, message: 'I need a driving licence and a passport' }), 'clarify');
+  assert.equal(identifyService({ ...input, message: 'රියදුරු බලපත්‍රය' }), 'driving-licence-new');
+  assert.equal(identifyService({ ...input, message: 'பிறப்புச் சான்றிதழ் நகல்' }), 'birth-certificate-copy');
+});
+
+test('retrieval isolates services, returns query-relevant evidence, and rejects empty evidence', () => {
+  const unrelated = { ...passportPassages[0], id: 'driving', serviceId: 'driving-licence', text: question, keywords: ['passport', 'apply'] };
+  const matches = retrievePassages('passport-new', question, [unrelated, ...passportPassages]);
+  assert.ok(matches.length);
+  assert.ok(matches.every((entry) => entry.serviceId === 'passport-new'));
+  assert.equal(retrievePassages('passport-new', 'Can I apply for a passport online?')[0].id, 'online-channel');
+  assert.ok(retrievePassages('driving-licence-new', 'Do I need my birth certificate?').every((item) => item.serviceId === 'driving-licence-new'));
+  const tamilFollowUp = retrievePassages('birth-certificate-copy', 'என்ன ஆவணங்கள் தேவை?');
+  assert.ok(tamilFollowUp.some((item) => item.id === 'req-birth-b63'));
+  assert.ok(tamilFollowUp.every((item) => item.serviceId === 'birth-certificate-copy'));
+  assert.equal(retrievePassages('passport-new', 'How long does this take?')[0].id, 'passport-fees-time');
+  assert.deepEqual(retrievePassages('passport-new', 'the'), []);
+  assert.deepEqual(retrievePassages('passport-new', question, [unrelated]), []);
+});
+
+test('every catalogue requirement has a verified source, scoped extraction profile and a synthetic sample', () => {
+  const ids = new Set<string>();
+  for (const definition of serviceRegistry) {
+    for (const item of definition.service.requirements) {
+      assert.ok(!ids.has(item.id));
+      ids.add(item.id);
+      assert.ok(item.sourceIds?.every((id) => definition.service.officialSources.some((source) => source.id === id && source.verificationStatus === 'verified_reference')));
+      assert.ok(definition.evidence[item.id]?.kind);
+      assert.match(syntheticPassportPdf(item.id, 'complete'), /SYNTHETIC DEMO/);
+    }
+  }
+});
+
+test('issue date rules reject future and invalid dates and clamp end-of-month cutoffs', () => {
+  const today = new Date('2026-08-31T13:00:00Z');
+  assert.equal(readCalendarDate('2026-02-30'), undefined);
+  assert.equal(isRecentIssueDate('2026-02-28', 6, today), true);
+  assert.equal(isRecentIssueDate('2026-02-27', 6, today), false);
+  assert.equal(isRecentIssueDate('2026-09-01', 6, today), false);
+});
+
+test('auto language selects the script while explicit preference wins and facts stay scoped', async () => {
+  assert.equal(detectReplyLanguage('What documents do I need?'), 'en');
+  assert.equal(detectReplyLanguage('රියදුරු බලපත්‍රය'), 'si');
+  const result = await answerQuestion({ message: 'பிறப்புச் சான்றிதழ் நகல்', language: 'si' }, async ({ parts }) => {
+    const prompt = JSON.parse(parts[0].text!);
+    assert.equal(prompt.language, 'si');
+    assert.ok(prompt.passages.every(({ id }: { id: string }) => /birth|ebmd/.test(id)));
+    return { claims: [{ text: 'Form B 63', passageIds: ['birth-certificate-copy-procedure-1'] }], followUps: [], insufficientEvidence: false };
+  });
+  assert.equal(result.language, 'si');
+  assert.equal(result.sources?.[0].id, 'rgd-b63');
+});
+
+test('expanded HTTP journeys keep service, conditional rows and duplicate evidence isolated', async (t) => {
+  let documentCalls = 0;
+  const generate: Generate = async ({ task, parts }) => {
+    const prompt = JSON.parse(parts[0].text!);
+    if (task === 'chat') {
+      return { claims: [{ text: 'Use the published procedure.', passageIds: [prompt.passages[0].id] }], followUps: [], insufficientEvidence: false };
+    }
+    documentCalls++;
+    return {
+      documentType: prompt.expectedKind,
+      readability: 'clear',
+      limitation: 'none',
+      fields: prompt.requestedFields.map(({ key, presenceOnly }: { key: string; presenceOnly: boolean }) => ({
+        key, certainty: 'visible',
+        value: presenceOnly ? 'present' : key === 'issueDate' ? new Date().toISOString().slice(0, 10) : fields[key],
+      })),
+    };
+  };
+  const server = createApp(getConfig({ ENABLE_SYNTHETIC_ANALYSIS: 'true' }), generate).listen(0, '127.0.0.1');
+  t.after(() => { server.close(); });
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+  const post = (path: string, body: unknown) => fetch(base + path, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const sessionId = randomUUID();
+  const upload = (serviceId: string, requirementId: string, fixtureId = requirementId) => fetch(base + '/documents/analyze?' +
+    new URLSearchParams({ sessionId, serviceId, requirementId, syntheticConsent: 'yes' }), {
+    method: 'POST', headers: { 'content-type': 'application/pdf' }, body: syntheticPassportPdf(fixtureId, 'complete'),
+  });
+  const birth = findService('birth-certificate-copy')!.service;
+  const driving = findService('driving-licence-new')!.service;
+  for (const definition of [findService(birth.id)!, findService(driving.id)!]) {
+    const chat = await (await post('/chat', { message: definition.suggestedQuestion, language: 'en' })).json();
+    assert.equal(chat.data.detectedServiceId, definition.service.id);
+    assert.ok(chat.data.sources.every(({ id }: { id: string }) => definition.service.officialSources.some((source) => source.id === id)));
+  }
+  const b63 = await (await upload(birth.id, 'req-birth-b63')).json();
+  const repeated = await (await upload(birth.id, 'req-birth-b63')).json();
+  assert.equal(repeated.data.id, b63.data.id);
+  assert.equal(documentCalls, 1);
+  assert.equal((await upload(birth.id, 'req-birth-payment', 'req-birth-b63')).status, 409);
+  assert.equal((await upload(driving.id, 'req-birth-b63')).status, 404);
+  const receipt = await (await upload(birth.id, 'req-birth-payment')).json();
+  const evidenceIds = [b63.data.id, receipt.data.id];
+  const assess = (serviceId: string, answers: Record<string, string>, ids = evidenceIds) =>
+    post('/readiness/assess', { sessionId, serviceId, answers, evidenceIds: ids });
+  const counter = await (await assess(birth.id, { scopeConfirmed: 'yes', postalDelivery: 'no' })).json();
+  assert.equal(counter.data.status, 'ready_for_preparation');
+  const postal = await (await assess(birth.id, { scopeConfirmed: 'yes', postalDelivery: 'yes' })).json();
+  assert.equal(postal.data.overallScore, 67);
+  assert.equal(postal.data.missingRequirements[0].requirementId, 'req-birth-envelope');
+  assert.equal((await assess(driving.id, { scopeConfirmed: 'yes' })).status, 409);
+  assert.equal((await assess(driving.id, { scopeConfirmed: 'yes', postalDelivery: 'yes' }, [])).status, 400);
+  const licenceEvidence: string[] = [];
+  for (const requirement of driving.requirements) {
+    const result = await (await upload(driving.id, requirement.id)).json();
+    assert.equal(result.data.status, 'requirement_satisfied');
+    licenceEvidence.push(result.data.id);
+  }
+  const licence = await (await assess(driving.id, { scopeConfirmed: 'yes' }, licenceEvidence)).json();
+  assert.equal(licence.data.status, 'ready_for_preparation');
+  assert.equal(licence.data.overallScore, 100);
+  assert.equal(licence.data.officialSources[0].id, 'dmt-new-driving');
+});
+
+test('citation validation rejects invented IDs, malformed output and model-provided links', () => {
+  const passages = retrievePassages('passport-new', question);
+  const claim = { text: 'Complete Form K35A.', passageIds: ['procedure-1'] };
+  assert.ok(validateCitations({ claims: [claim], followUps: [], insufficientEvidence: false }, passages).sources.length);
+  for (const badClaim of [
+    { ...claim, passageIds: ['not-retrieved'] },
+    { ...claim, passageIds: [] },
+    { ...claim, text: 'Visit https://untrusted.invalid' },
+  ]) assert.throws(() => validateCitations({ claims: [badClaim], followUps: [], insufficientEvidence: false }, passages), ApiError);
+  assert.throws(() => validateCitations({}, passages), ApiError);
+});
+
+test('validates actual file bytes and size independently of declared MIME', () => {
+  const pdf = Buffer.from(syntheticPassportPdf('req-passport-nic', 'complete'));
+  assert.equal(validateDocumentBytes(pdf, 'application/pdf').mime, 'application/pdf');
+  assert.throws(() => validateDocumentBytes(pdf, 'image/jpeg'), ApiError);
+  assert.throws(() => validateDocumentBytes(pdf.subarray(0, 30), 'application/pdf'), ApiError);
+  assert.throws(() => validateDocumentBytes(Buffer.alloc(5 * 1024 * 1024), 'application/pdf'), ApiError);
+  assert.throws(() => validateDocumentBytes(pdf, 'application/zip'), ApiError);
+});
+
+test('accepts browser same-origin chat through a rewritten proxy Host and blocks cross-site chat', async (t) => {
+  const server = createApp(getConfig({}), async () => ({
+    claims: [{ text: 'Complete Form K35A.', passageIds: ['procedure-1'] }],
+    followUps: [],
+    insufficientEvidence: false,
+  })).listen(0, '127.0.0.1');
+  t.after(() => { server.close(); });
+  await once(server, 'listening');
+  const address = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+  const post = (headers: Record<string, string>) => fetch(address + '/api/chat', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', ...headers },
+    body: JSON.stringify({ message: question, language: 'en' }),
+  });
+  const publicOrigin = 'https://civicready.example';
+  const proxied = await post({ origin: publicOrigin, 'sec-fetch-site': 'same-origin' });
+  assert.equal(proxied.status, 200);
+  assert.equal((await proxied.json()).data.claims[0].sourceIds[0], 'passport-form');
+  assert.equal((await post({ origin: address })).status, 200);
+  assert.equal((await post({ origin: address, 'sec-fetch-site': 'cross-site' })).status, 403);
+  assert.equal((await post({ origin: 'null', 'sec-fetch-site': 'same-origin' })).status, 403);
+  assert.equal((await post({ origin: publicOrigin, 'x-forwarded-host': 'civicready.example' })).status, 403);
+});
+
+test('HTTP passport journey with test-only Gemini adapter', async (t) => {
+  let extractorMode: 'complete' | 'incomplete' | 'unreadable' | 'wrong-type' | 'mismatch' = 'complete';
+  let aiCalls = 0;
+  const generate: Generate = async ({ task, parts }) => {
+    aiCalls++;
+    if (task === 'chat') {
+      if (parts[0].text?.includes('provider failure')) throw new ApiError(429, 'AI_RATE_LIMIT', 'Gemini quota exhausted.');
+      return { claims: [{ text: 'Complete Form K35A.', passageIds: ['procedure-1'] }], followUps: [], insufficientEvidence: false };
+    }
+    const data = parts[1].inlineData;
+    assert.ok(data?.data?.length);
+    const contents = Buffer.from(data.data, 'base64').toString('utf8');
+    const expected = evidence.find((item) => contents.trimEnd() === syntheticPassportPdf(item.id, 'complete').trimEnd());
+    assert.ok(expected, 'The request sent the provided bytes to the model adapter.');
+    return {
+      documentType: extractorMode === 'wrong-type' ? 'other' : expected.type,
+      readability: extractorMode === 'unreadable' ? 'unreadable' : 'clear',
+      limitation: extractorMode === 'unreadable' ? 'blurred' : 'none',
+      fields: expected.keys.map((key, index) => ({
+        key, value: extractorMode === 'incomplete' && index === 0 ? null : extractorMode === 'mismatch' && key === 'dateOfBirth' ? '1993-04-17' : fields[key],
+        certainty: extractorMode === 'incomplete' && index === 0 ? 'missing' : 'visible',
+      })),
+    };
+  };
+  const config = getConfig({ ENABLE_SYNTHETIC_ANALYSIS: 'true' });
+  const server = createApp(config, generate).listen(0, '127.0.0.1');
+  t.after(() => { server.close(); });
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+  const json = (url: string, body: unknown) => fetch(base + url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const sessionId = randomUUID();
+  let uploadVersion = 0;
+  const upload = (requirementId: string) => fetch(base + '/documents/analyze?' + new URLSearchParams({ sessionId, requirementId, syntheticConsent: 'yes' }), {
+    method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: syntheticPassportPdf(requirementId, 'complete') + ' '.repeat(uploadVersion++),
+  });
+  const assess = (evidenceIds: string[], scenario: Record<string, string> = answers) =>
+    json('/readiness/assess', { sessionId, answers: scenario, evidenceIds });
+
+  assert.equal((await fetch(base + '/health')).status, 200);
+  const catalogue = await (await fetch(base + '/services')).json();
+  assert.deepEqual(catalogue.data.map((service: { id: string }) => service.id), ['passport-new', 'birth-certificate-copy', 'driving-licence-new']);
+  const checklist = await (await fetch(base + '/services/passport-new/checklist?' + new URLSearchParams(answers))).json();
+  assert.equal(checklist.data.requirements.length, 4);
+  assert.equal((await fetch(base + '/services/driving-licence')).status, 404);
+  assert.equal((await json('/chat', { message: '', language: 'en' })).status, 400);
+  assert.equal((await json('/chat', { message: 'Tell me a joke', language: 'en' })).status, 200);
+  assert.equal(aiCalls, 0);
+  const chat = await (await json('/chat', { message: question, language: 'en' })).json();
+  assert.equal(chat.data.claims[0].sourceIds[0], 'passport-form');
+  assert.equal((await json('/chat', { message: 'passport provider failure', language: 'en' })).status, 429);
+  assert.equal((await fetch(base + '/health', { headers: { origin: 'https://untrusted.invalid' } })).status, 403);
+  assert.equal((await assess([randomUUID()])).status, 409);
+  const empty = await (await assess([])).json();
+  assert.equal(empty.data.overallScore, 0);
+  assert.equal(empty.data.missingRequirements.length, 4);
+
+  const ids: string[] = [];
+  for (const item of evidence) {
+    const response = await upload(item.id);
+    assert.equal(response.status, 200);
+    const { data } = await response.json();
+    assert.equal(data.status, 'requirement_satisfied');
+    assert.equal(data.analysis.isSimulated, false);
+    assert.ok(!JSON.stringify(data).includes('Mira Example'));
+    ids.push(data.id);
+  }
+  const ready = await (await assess(ids)).json();
+  assert.equal(ready.data.overallScore, 100);
+  assert.equal(ready.data.status, 'ready_for_preparation');
+  assert.ok(!JSON.stringify(ready).includes('Mira Example'));
+  const unresolved = await (await assess(ids, { scopeConfirmed: 'yes' })).json();
+  assert.notEqual(unresolved.data.status, 'ready_for_preparation');
+  assert.deepEqual(unresolved.data.unresolvedConditions, ['marriedName', 'includeProfession']);
+  const optional = await (await assess(ids, { ...answers, marriedName: 'yes' })).json();
+  assert.equal(optional.data.overallScore, 80);
+
+  for (const [mode, expected] of [
+    ['incomplete', 'missing_information'], ['unreadable', 'unclear_document'],
+    ['wrong-type', 'requires_correction'],
+  ] as const) {
+    extractorMode = mode;
+    const { data } = await (await upload(evidence[1].id)).json();
+    assert.equal(data.status, expected);
+    assert.equal((await assess(ids)).status, 409);
+    ids[1] = data.id;
+    const result = await (await assess(ids)).json();
+    assert.equal(result.data.overallScore, 75);
+    assert.notEqual(result.data.status, 'ready_for_preparation');
+  }
+  extractorMode = 'mismatch';
+  const changed = await (await upload(evidence[1].id)).json();
+  ids[1] = changed.data.id;
+  const mismatch = await (await assess(ids)).json();
+  assert.equal(mismatch.data.overallScore, 100);
+  assert.notEqual(mismatch.data.status, 'ready_for_preparation');
+  assert.ok(mismatch.data.consistencyIssues.some((issue: { status: string }) => issue.status === 'potential_mismatch'));
+  assert.equal((await fetch(base + `/documents/${ids[1]}?sessionId=${sessionId}`, { method: 'DELETE' })).status, 200);
+  assert.equal((await assess(ids)).status, 409);
+});

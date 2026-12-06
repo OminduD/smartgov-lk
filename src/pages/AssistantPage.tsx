@@ -5,23 +5,23 @@ import {
   CheckCircle2,
   ExternalLink,
   MessageSquarePlus,
-  Paperclip,
   Send,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { Button } from '@/src/components/ui/button';
 import { Input } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
+import { CivicApiError } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
+import { findService, serviceRegistry } from '@/src/data/services/registry';
 import { cn } from '@/src/lib/utils';
 
 const SUGGESTED_PROMPTS = [
-  'I need to get a passport. How do I do that?',
-  'What documents are required to renew my driving licence?',
-  'What should I do if I lose my National Identity Card?',
-  'How can I obtain a birth certificate?',
-  'Check my document readiness.',
+  ...serviceRegistry.map((definition) => definition.suggestedQuestion),
+  'What documents do I need for a passport?',
+  'Can I apply for a passport online?',
+  'What should I do if a required passport document is missing?',
+  'Where can I find official passport application instructions?',
 ];
 
 export default function AssistantPage() {
@@ -36,16 +36,17 @@ export default function AssistantPage() {
   const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
   const [inputText, setInputText] = useState('');
   const [sending, setSending] = useState(false);
-  const attachInputRef = useRef<HTMLInputElement>(null);
+  const [autoReply, setAutoReply] = useState(false);
+  const [sendError, setSendError] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const activeConversation =
     conversations.find((c) => c.id === activeConvId) ?? conversations[0];
 
   useEffect(() => {
-    const srvParam = searchParams.get('service');
-    if (srvParam && activeConversation && activeConversation.messages.length === 0) {
-      setInputText(`Tell me the required documents and steps for ${srvParam.replace(/-/g, ' ')}.`);
+    const requested = findService(searchParams.get('service') ?? undefined);
+    if (requested && !activeConversation?.messages.length) {
+      setInputText(requested.suggestedQuestion);
     }
   }, [searchParams, activeConversation]);
 
@@ -56,6 +57,8 @@ export default function AssistantPage() {
   const handleNewConversation = () => {
     const created = createConversation(language);
     setActiveConvId(created.id);
+    setInputText('');
+    setSendError('');
   };
 
   const handleSend = async (promptOverride?: string) => {
@@ -69,20 +72,19 @@ export default function AssistantPage() {
       setActiveConvId(created.id);
     }
 
-    if (!promptOverride) {
-      setInputText('');
-    }
     setSending(true);
-    await sendChatMessage(targetId, text, language);
-    setSending(false);
-  };
-
-  const handleAttachment = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    toast.success(`Attached "${file.name}" for readiness check inquiry.`);
-    void handleSend(`Check my document readiness. I attached ${file.name}.`);
-    e.target.value = '';
+    setSendError('');
+    try {
+      await sendChatMessage(targetId, text, autoReply ? undefined : language);
+      setInputText('');
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'The assistant could not respond.';
+      setSendError(error instanceof CivicApiError && error.code === 'ORIGIN_DENIED'
+        ? message : `${message} Send the question again to retry.`);
+      setInputText(text);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -96,7 +98,7 @@ export default function AssistantPage() {
         </Button>
       }
     >
-      <div className="grid min-h-[640px] overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
+      <div className="grid min-h-[640px] grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
         {/* Conversation Sidebar */}
         <aside className="border-b border-slate-200 p-4 lg:col-span-3 lg:border-b-0 lg:border-r dark:border-slate-800">
           <div className="mb-3 flex items-center justify-between">
@@ -146,7 +148,7 @@ export default function AssistantPage() {
         </aside>
 
         {/* Active Chat Area */}
-        <section className="flex flex-col lg:col-span-9">
+        <section className="flex min-w-0 flex-col lg:col-span-9">
           <div className="border-b border-slate-200 bg-slate-50/60 px-5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
             Simulated RAG guidance in English, Sinhala, and Tamil · Reference data only (not official government advice)
           </div>
@@ -184,13 +186,26 @@ export default function AssistantPage() {
                 >
                   <div
                     className={cn(
-                      'max-w-2xl rounded-xl px-4 py-3 text-sm leading-relaxed',
+                      'w-fit max-w-full rounded-xl px-4 py-3 text-sm leading-relaxed [overflow-wrap:anywhere] sm:max-w-2xl',
                       msg.role === 'user'
                         ? 'bg-blue-700 text-white dark:bg-blue-600'
                         : 'border border-slate-200 bg-slate-50 text-slate-900 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100'
                     )}
                   >
-                    <p>{msg.content}</p>
+                    {msg.content && <p>{msg.content}</p>}
+                    {msg.claims?.map((claim, index) => (
+                      <div key={index} className="mb-2 last:mb-0">
+                        <p>{claim.text}</p>
+                        <div className="mt-1 flex flex-wrap gap-2 text-xs">
+                          {msg.sources?.filter((source) => claim.sourceIds.includes(source.id)).map((source) => (
+                            <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="underline">{source.title}</a>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                    {msg.role === 'assistant' && msg.claims && msg.language !== 'en' && (
+                      <p className="mt-2 text-xs opacity-70">{t('workflow.translatedReply')}</p>
+                    )}
                   </div>
 
                   {msg.role === 'assistant' && msg.structuredCard && (
@@ -235,6 +250,7 @@ export default function AssistantPage() {
                               size="sm"
                               variant="outline"
                               onClick={() => void handleSend(opt.prompt)}
+                              className="h-auto max-w-full whitespace-normal text-left [overflow-wrap:anywhere]"
                             >
                               {opt.label}
                             </Button>
@@ -293,29 +309,21 @@ export default function AssistantPage() {
             }}
             className="border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
           >
+            <p className="mb-2 text-xs text-slate-600 dark:text-slate-400">{t('workflow.chatPrivacy')}</p>
+            <label className="mb-2 flex items-center gap-2 text-xs">
+              <input type="checkbox" checked={autoReply} onChange={(event) => setAutoReply(event.target.checked)} />
+              {t('workflow.autoReply')}
+            </label>
+            {sendError && <p role="alert" className="mb-2 text-sm text-red-700 dark:text-red-300">{sendError}</p>}
             <div className="flex items-center gap-2">
-              <input
-                ref={attachInputRef}
-                type="file"
-                accept=".pdf,.jpg,.jpeg,.png"
-                className="hidden"
-                onChange={handleAttachment}
-              />
-              <Button
-                type="button"
-                variant="outline"
-                size="icon"
-                aria-label={t('assistant.attach')}
-                onClick={() => attachInputRef.current?.click()}
-              >
-                <Paperclip className="h-4 w-4" aria-hidden="true" />
-              </Button>
               <Input
                 aria-label="Ask AI Assistant"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                placeholder={t('assistant.placeholder')}
-                className="flex-1"
+                placeholder={t('workflow.askService')}
+                className="min-w-0 flex-1"
+                disabled={sending}
+                maxLength={1200}
               />
               <Button type="submit" disabled={sending || !inputText.trim()}>
                 <Send className="h-4 w-4" aria-hidden="true" />

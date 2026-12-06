@@ -1,25 +1,12 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import {
-  DEFAULT_DEMO_USER,
-  INITIAL_APPLICATION_SESSIONS,
-  INITIAL_CONVERSATIONS,
-  INITIAL_REPORTS,
-  SYNTHETIC_PASSPORT_DOCUMENTS,
-} from '@/src/data/mock/seedData';
-import { MOCK_SERVICES } from '@/src/data/mock/services';
-import { mockApiClient } from '@/src/lib/api/mockApiClient';
-import { calculateReadinessAssessment } from '@/src/lib/validation/readinessEngine';
-import type {
-  ApplicationSession,
-  ChatConversation,
-  ChatMessage,
-  ReadinessReport,
-  SupportedLanguage,
-  UploadedDocument,
-  User,
-} from '@/src/types';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
+import { findService } from '@/src/data/services/registry';
+import { civicApi } from '@/src/lib/api/civicApi';
+import type { ApplicationSession, ChatConversation, ChatMessage, ReadinessReport, SupportedLanguage, UploadedDocument, User } from '@/src/types';
 
-interface AppStateContextValue {
+const guest: User = { id: 'guest', name: 'Guest Citizen', email: '', preferredLanguage: 'en', authProvider: 'guest', consentGiven: false };
+const themeKey = 'civicready_state_v1_theme';
+
+interface AppState {
   user: User;
   theme: 'light' | 'dark';
   setTheme: (theme: 'light' | 'dark') => void;
@@ -33,320 +20,160 @@ interface AppStateContextValue {
   createOrGetSessionForService: (serviceId: string) => ApplicationSession;
   updateSession: (sessionId: string, patch: Partial<ApplicationSession>) => void;
   addDocument: (doc: UploadedDocument) => void;
-  replaceDocument: (docId: string, updated: UploadedDocument) => void;
   deleteDocument: (docId: string) => void;
   clearAllDocuments: () => void;
-  runSessionAssessment: (sessionId: string) => ReadinessReport | null;
-  sendChatMessage: (
-    conversationId: string,
-    content: string,
-    language: SupportedLanguage
-  ) => Promise<void>;
+  runSessionAssessment: (sessionId: string) => Promise<ReadinessReport | null>;
+  sendChatMessage: (conversationId: string, content: string, language?: SupportedLanguage) => Promise<void>;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetDemoData: () => void;
 }
 
-const AppStateContext = createContext<AppStateContextValue | undefined>(undefined);
-
-const STORAGE_PREFIX = 'civicready_state_v1_';
-
-function loadFromStorage<T>(key: string, fallback: T): T {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const raw = window.localStorage.getItem(`${STORAGE_PREFIX}${key}`);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
+const AppStateContext = createContext<AppState | undefined>(undefined);
 
 export function AppStateProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User>(() => loadFromStorage('user', DEFAULT_DEMO_USER));
-  const [theme, setThemeState] = useState<'light' | 'dark'>(() =>
-    loadFromStorage('theme', 'light')
-  );
-  const [sessions, setSessions] = useState<ApplicationSession[]>(() =>
-    loadFromStorage('sessions', INITIAL_APPLICATION_SESSIONS)
-  );
-  const [documents, setDocuments] = useState<UploadedDocument[]>(() =>
-    loadFromStorage('documents', SYNTHETIC_PASSPORT_DOCUMENTS)
-  );
-  const [reports, setReports] = useState<ReadinessReport[]>(() =>
-    loadFromStorage('reports', INITIAL_REPORTS)
-  );
-  const [conversations, setConversations] = useState<ChatConversation[]>(() =>
-    loadFromStorage('conversations', INITIAL_CONVERSATIONS)
-  );
+  const [user, setUser] = useState<User>(guest);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try { return localStorage.getItem(themeKey) === '"dark"' ? 'dark' : 'light'; }
+    catch { return 'light'; }
+  });
+  const [sessions, setSessions] = useState<ApplicationSession[]>([]);
+  const [documents, setDocuments] = useState<UploadedDocument[]>([]);
+  const [reports, setReports] = useState<ReadinessReport[]>([]);
+  const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const revisions = useRef(new Map<string, number>());
+  const generation = useRef(0);
 
   useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}user`, JSON.stringify(user));
-  }, [user]);
-
-  useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}theme`, JSON.stringify(theme));
-    if (theme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    try { localStorage.setItem(themeKey, JSON.stringify(theme)); } catch { /* Theme remains usable in memory. */ }
   }, [theme]);
 
-  useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}sessions`, JSON.stringify(sessions));
-  }, [sessions]);
-
-  useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}documents`, JSON.stringify(documents));
-  }, [documents]);
-
-  useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}reports`, JSON.stringify(reports));
-  }, [reports]);
-
-  useEffect(() => {
-    window.localStorage.setItem(`${STORAGE_PREFIX}conversations`, JSON.stringify(conversations));
-  }, [conversations]);
-
-  const setTheme = (next: 'light' | 'dark') => {
-    setThemeState(next);
-  };
-
-  const updateUser = (patch: Partial<User>) => {
-    setUser((prev) => ({ ...prev, ...patch }));
-  };
-
-  const signInMock = (params: {
-    name: string;
-    email: string;
-    provider: 'google' | 'email' | 'guest';
-  }) => {
-    setUser((prev) => ({
-      ...prev,
-      id: params.provider === 'guest' ? 'user-demo-citizen' : `user-${Date.now()}`,
-      name: params.name,
-      email: params.email,
-      authProvider: params.provider,
-    }));
-  };
-
-  const signOutMock = () => {
-    setUser({
-      ...DEFAULT_DEMO_USER,
-      name: 'Guest Citizen',
-      email: 'guest@civicready.local',
-      authProvider: 'guest',
-    });
-  };
-
-  const createOrGetSessionForService = (serviceId: string): ApplicationSession => {
-    const existing = sessions.find((s) => s.serviceId === serviceId);
+  function createOrGetSessionForService(serviceId: string): ApplicationSession {
+    const service = findService(serviceId)?.service;
+    if (!service) throw new Error('CivicReady does not cover this service yet.');
+    const existing = sessions.find((session) => session.serviceId === serviceId);
     if (existing) return existing;
-    const service = MOCK_SERVICES.find((s) => s.id === serviceId) ?? MOCK_SERVICES[0];
     const now = new Date().toISOString();
-    const created: ApplicationSession = {
-      id: `app-${service.id}-${Date.now()}`,
-      userId: user.id,
-      serviceId: service.id,
-      serviceName: service.name,
-      currentStep: 1,
-      completedSteps: [],
-      eligibilityAnswers: {},
-      documentIds: [],
-      status: 'in_progress',
-      createdAt: now,
-      updatedAt: now,
+    const session: ApplicationSession = {
+      id: crypto.randomUUID(), userId: 'guest', serviceId, serviceName: service.name,
+      currentStep: 1, completedSteps: [], eligibilityAnswers: {}, documentIds: [],
+      status: 'in_progress', createdAt: now, updatedAt: now,
     };
-    setSessions((prev) => [created, ...prev]);
-    return created;
-  };
+    setSessions((previous) => [...previous, session]);
+    return session;
+  }
 
-  const updateSession = (sessionId: string, patch: Partial<ApplicationSession>) => {
-    setSessions((prev) =>
-      prev.map((s) =>
-        s.id === sessionId ? { ...s, ...patch, updatedAt: new Date().toISOString() } : s
-      )
-    );
-  };
+  function invalidateReport(sessionId: string) {
+    revisions.current.set(sessionId, (revisions.current.get(sessionId) ?? 0) + 1);
+    setReports((previous) => previous.filter((report) => report.sessionId !== sessionId));
+    setSessions((previous) => previous.map((session) => session.id === sessionId
+      ? { ...session, latestReportId: undefined, status: 'in_progress' } : session));
+  }
 
-  const addDocument = (doc: UploadedDocument) => {
-    setDocuments((prev) => {
-      // If replacing same requirement in same session, swap cleanly
-      if (doc.sessionId && doc.requirementId) {
-        const filtered = prev.filter(
-          (d) => !(d.sessionId === doc.sessionId && d.requirementId === doc.requirementId)
-        );
-        return [doc, ...filtered];
-      }
-      return [doc, ...prev];
+  function updateSession(sessionId: string, patch: Partial<ApplicationSession>) {
+    if (patch.eligibilityAnswers) invalidateReport(sessionId);
+    setSessions((previous) => previous.map((session) => session.id === sessionId
+      ? { ...session, ...patch, updatedAt: new Date().toISOString() } : session));
+  }
+
+  function removeEvidence(document: UploadedDocument) {
+    if (document.sessionId) void civicApi.remove(document.sessionId, document.id).catch(() => {
+      // The server also expires orphaned demo evidence automatically.
     });
-    if (doc.sessionId) {
-      setSessions((prev) =>
-        prev.map((s) =>
-          s.id === doc.sessionId
-            ? {
-                ...s,
-                documentIds: Array.from(new Set([...s.documentIds, doc.id])),
-                updatedAt: new Date().toISOString(),
-              }
-            : s
-        )
-      );
+  }
+
+  function addDocument(doc: UploadedDocument) {
+    if (!doc.sessionId) return;
+    const replaced = documents.find((existing) => existing.sessionId === doc.sessionId && existing.requirementId === doc.requirementId);
+    if (replaced?.id === doc.id) return;
+    invalidateReport(doc.sessionId);
+    setDocuments((previous) => [doc, ...previous.filter((existing) =>
+      existing.sessionId !== doc.sessionId || existing.requirementId !== doc.requirementId)]);
+    setSessions((previous) => previous.map((session) => session.id === doc.sessionId
+      ? { ...session, documentIds: [...new Set([...session.documentIds.filter((id) => id !== replaced?.id), doc.id])] } : session));
+  }
+
+  function deleteDocument(id: string) {
+    const document = documents.find((item) => item.id === id);
+    if (document?.sessionId) {
+      removeEvidence(document);
+      invalidateReport(document.sessionId);
     }
-  };
+    setDocuments((previous) => previous.filter((item) => item.id !== id));
+    setSessions((previous) => previous.map((session) =>
+      ({ ...session, documentIds: session.documentIds.filter((documentId) => documentId !== id) })));
+  }
 
-  const replaceDocument = (docId: string, updated: UploadedDocument) => {
-    setDocuments((prev) => prev.map((d) => (d.id === docId ? updated : d)));
-  };
-
-  const deleteDocument = (docId: string) => {
-    setDocuments((prev) => prev.filter((d) => d.id !== docId));
-    setSessions((prev) =>
-      prev.map((s) => ({
-        ...s,
-        documentIds: s.documentIds.filter((id) => id !== docId),
-      }))
-    );
-  };
-
-  const clearAllDocuments = () => {
+  function clearAllDocuments() {
+    for (const document of documents) removeEvidence(document);
+    for (const session of sessions) invalidateReport(session.id);
     setDocuments([]);
-    setSessions((prev) => prev.map((s) => ({ ...s, documentIds: [] })));
-  };
+    setSessions((previous) => previous.map((session) => ({ ...session, documentIds: [] })));
+  }
 
-  const runSessionAssessment = (sessionId: string): ReadinessReport | null => {
-    const session = sessions.find((s) => s.id === sessionId);
+  async function runSessionAssessment(sessionId: string) {
+    const session = sessions.find((item) => item.id === sessionId);
     if (!session) return null;
-    const service = MOCK_SERVICES.find((s) => s.id === session.serviceId);
-    if (!service) return null;
-
-    const sessionDocs = documents.filter(
-      (d) => d.sessionId === session.id || session.documentIds.includes(d.id)
-    );
-    const reportId = session.latestReportId || `rep-${session.serviceId}-${Date.now()}`;
-    const report = calculateReadinessAssessment({
-      reportId,
-      session,
-      service,
-      documents: sessionDocs,
-    });
-
-    setReports((prev) => {
-      const exists = prev.some((r) => r.id === report.id);
-      return exists ? prev.map((r) => (r.id === report.id ? report : r)) : [report, ...prev];
-    });
-    updateSession(session.id, {
-      latestReportId: report.id,
-      status: 'assessed',
-    });
+    const revision = revisions.current.get(sessionId);
+    const currentGeneration = generation.current;
+    const ids = documents.filter((document) => document.sessionId === sessionId).map((document) => document.id);
+    const report = await civicApi.assess(sessionId, session.serviceId, session.eligibilityAnswers, ids);
+    if (revision !== revisions.current.get(sessionId) || currentGeneration !== generation.current) return null;
+    setReports((previous) => [report, ...previous.filter((item) => item.sessionId !== sessionId)]);
+    updateSession(sessionId, { latestReportId: report.id, status: 'assessed' });
     return report;
-  };
+  }
 
-  const createConversation = (
-    language: SupportedLanguage,
-    initialServiceId?: string
-  ): ChatConversation => {
-    const conv: ChatConversation = {
-      id: `conv-${Date.now()}`,
-      title: 'New Citizen Inquiry',
-      serviceId: initialServiceId,
-      language,
-      updatedAt: new Date().toISOString(),
-      messages: [],
-    };
-    setConversations((prev) => [conv, ...prev]);
-    return conv;
-  };
+  function createConversation(language: SupportedLanguage, serviceId?: string): ChatConversation {
+    const conversation: ChatConversation = { id: crypto.randomUUID(), title: 'New Citizen Inquiry', serviceId, language, updatedAt: new Date().toISOString(), messages: [] };
+    setConversations((previous) => [conversation, ...previous]);
+    return conversation;
+  }
 
-  const sendChatMessage = async (
-    conversationId: string,
-    content: string,
-    language: SupportedLanguage
-  ): Promise<void> => {
-    const userMsg: ChatMessage = {
-      id: `msg-u-${Date.now()}`,
-      role: 'user',
-      content,
-      timestamp: new Date().toISOString(),
-      language,
-    };
-
-    const currentConv = conversations.find((c) => c.id === conversationId);
-    const res = await mockApiClient.postChat({
-      message: content,
-      language,
-      activeServiceId: currentConv?.serviceId,
+  async function sendChatMessage(conversationId: string, content: string, language?: SupportedLanguage) {
+    const conversation = conversations.find((item) => item.id === conversationId);
+    const assistant = await civicApi.chat({
+      message: content, language,
+      serviceId: conversation?.serviceId,
+      history: (conversation?.messages ?? []).slice(-6).map((message) => ({
+        role: message.role, content: [message.content, ...(message.claims ?? []).map((claim) => claim.text)].join('\n').slice(0, 1200),
+      })),
     });
+    const userMessage: ChatMessage = { id: crypto.randomUUID(), role: 'user', content, timestamp: new Date().toISOString(), language: assistant.language };
+    setConversations((previous) => previous.map((item) => item.id === conversationId ? {
+      ...item,
+      title: item.messages.length ? item.title : content.slice(0, 42),
+      serviceId: assistant.detectedServiceId ?? item.serviceId,
+      language: assistant.language,
+      messages: [...item.messages, userMessage, assistant],
+      updatedAt: assistant.timestamp,
+    } : item));
+  }
 
-    const assistantMsg: ChatMessage = res.ok
-      ? res.data
-      : {
-          id: `msg-err-${Date.now()}`,
-          role: 'assistant',
-          content: res.error.message,
-          timestamp: new Date().toISOString(),
-          language,
-        };
+  function resetDemoData() {
+    generation.current++;
+    clearAllDocuments();
+    setSessions([]);
+    setReports([]);
+    setConversations([]);
+    setUser(guest);
+  }
 
-    setConversations((prev) =>
-      prev.map((c) => {
-        if (c.id !== conversationId) return c;
-        const nextTitle =
-          c.messages.length === 0 ? content.slice(0, 42) : c.title;
-        return {
-          ...c,
-          title: nextTitle,
-          serviceId: assistantMsg.detectedServiceId ?? c.serviceId,
-          language,
-          updatedAt: new Date().toISOString(),
-          messages: [...c.messages, userMsg, assistantMsg],
-        };
-      })
-    );
-  };
-
-  const resetDemoData = () => {
-    setUser(DEFAULT_DEMO_USER);
-    setSessions(INITIAL_APPLICATION_SESSIONS);
-    setDocuments(SYNTHETIC_PASSPORT_DOCUMENTS);
-    setReports(INITIAL_REPORTS);
-    setConversations(INITIAL_CONVERSATIONS);
-  };
-
-  return (
-    <AppStateContext.Provider
-      value={{
-        user,
-        theme,
-        setTheme,
-        sessions,
-        documents,
-        reports,
-        conversations,
-        updateUser,
-        signInMock,
-        signOutMock,
-        createOrGetSessionForService,
-        updateSession,
-        addDocument,
-        replaceDocument,
-        deleteDocument,
-        clearAllDocuments,
-        runSessionAssessment,
-        sendChatMessage,
-        createConversation,
-        resetDemoData,
-      }}
-    >
-      {children}
-    </AppStateContext.Provider>
-  );
+  return <AppStateContext.Provider value={{
+    user, theme, setTheme, sessions, documents, reports, conversations,
+    updateUser: (patch) => setUser((previous) => ({ ...previous, ...patch })),
+    signInMock: ({ name, email, provider }) => {
+      resetDemoData();
+      setUser({ ...guest, name, email, authProvider: provider });
+    },
+    signOutMock: resetDemoData,
+    createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
+    runSessionAssessment, sendChatMessage, createConversation, resetDemoData,
+  }}>{children}</AppStateContext.Provider>;
 }
 
-export function useAppState(): AppStateContextValue {
-  const ctx = useContext(AppStateContext);
-  if (!ctx) {
-    throw new Error('useAppState must be used within AppStateProvider');
-  }
-  return ctx;
+export function useAppState() {
+  const state = useContext(AppStateContext);
+  if (!state) throw new Error('AppStateProvider is required.');
+  return state;
 }

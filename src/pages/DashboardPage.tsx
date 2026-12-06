@@ -7,7 +7,7 @@ import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card';
 import { Progress } from '@/src/components/ui/primitives';
-import { MOCK_SERVICES } from '@/src/data/mock/services';
+import { supportedServices } from '@/src/data/services/registry';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { useI18n } from '@/src/lib/i18n';
 import { maskIdNumber } from '@/src/lib/security/masking';
@@ -61,7 +61,7 @@ export default function DashboardPage() {
             </h2>
           </div>
           <div className="flex flex-wrap gap-2.5 shrink-0">
-            <Link to="/applications/app-passport-demo">
+            <Link to="/services/passport-new">
               <Button variant="default" size="sm">
                 <FileCheck2 className="h-4 w-4" aria-hidden="true" />
                 {t('dashboard.continuePrep')}
@@ -238,7 +238,7 @@ export default function DashboardPage() {
             <CardTitle>{t('dashboard.recommendedServices')}</CardTitle>
           </CardHeader>
           <CardContent className="grid gap-4 sm:grid-cols-3">
-            {MOCK_SERVICES.slice(0, 3).map((srv) => (
+            {supportedServices.map((srv) => (
               <Link
                 key={srv.id}
                 to={`/services/${srv.id}`}

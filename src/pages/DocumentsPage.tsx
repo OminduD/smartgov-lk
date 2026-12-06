@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Eye, FileText, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
-import { DocumentUploader } from '@/src/components/documents/DocumentUploader';
+import { Link } from 'react-router-dom';
 import { StatusIndicator } from '@/src/components/shared/StatusIndicator';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
@@ -14,7 +14,7 @@ import type { UploadedDocument } from '@/src/types';
 
 export default function DocumentsPage() {
   const { t } = useI18n();
-  const { user, updateUser, documents, addDocument, deleteDocument } = useAppState();
+  const { documents, deleteDocument } = useAppState();
   const [previewDoc, setPreviewDoc] = useState<UploadedDocument | null>(null);
 
   return (
@@ -28,18 +28,13 @@ export default function DocumentsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-5">
             <CardHeader>
-              <CardTitle>Upload Citizen Document</CardTitle>
+              <CardTitle>Add synthetic evidence</CardTitle>
               <CardDescription>
-                Upload a synthetic test document or load a sample to preview simulated field extraction.
+                Choose a service checklist item before sending a sample to Gemini.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <DocumentUploader
-                defaultDocumentType="Birth Certificate"
-                consentGiven={user.consentGiven}
-                onConsentChange={(consent) => updateUser({ consentGiven: consent })}
-                onDocumentAnalyzed={(doc) => addDocument(doc)}
-              />
+              <Link to="/services" className="font-medium text-blue-700 underline dark:text-blue-300">Browse service checklists</Link>
             </CardContent>
           </Card>
 
@@ -53,7 +48,7 @@ export default function DocumentsPage() {
             <CardContent>
               {documents.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-500 dark:border-slate-800">
-                  No documents currently stored. Upload a document or load a synthetic sample on the left.
+                  No documents have been analyzed in this session.
                 </div>
               ) : (
                 <div className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -148,7 +143,7 @@ export default function DocumentsPage() {
                 {previewDoc.analysis && (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between text-xs text-slate-600 tabular-nums dark:text-slate-400">
-                      <span>Readability: {previewDoc.analysis.readabilityScore}/100</span>
+                      <span>Readability: {previewDoc.analysis.imageQuality}</span>
                       <span>Image quality: {previewDoc.analysis.imageQuality}</span>
                     </div>
 
