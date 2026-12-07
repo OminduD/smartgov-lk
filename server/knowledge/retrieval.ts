@@ -24,7 +24,7 @@ function passagesFor({ service, steps, facts }: ServiceDefinition): Passage[] {
 
 const passages = serviceRegistry.flatMap(passagesFor);
 export const passportPassages = passages.filter(({ serviceId }) => serviceId === 'passport-new');
-const unsupportedTopic = /\b(?:police clearance|identity card|nic|marriage certificate|death certificate|renewal)\b|හැඳුනුම්පත|அடையாள அட்டை/iu;
+const unsupportedTopic = /\b(?:marriage certificate|death certificate|renewal)\b/iu;
 const unsupportedIntent = /\b(?:lost|replace\w*|renew\w*)\b.{0,28}\b(?:identity card|nic)\b/iu;
 const localTopics: readonly [RegExp, string][] = [
   [/ලේඛන|ஆவண|தேவையான/iu, 'documents checklist'],
@@ -34,8 +34,10 @@ const localTopics: readonly [RegExp, string][] = [
   [/කාලය|காலம்/iu, 'time'],
   [/තැපැල්|தபால்/iu, 'postal delivery'],
   [/පරීක්ෂණ|தேர்வு/iu, 'test'],
+  [/බදු|வரி/iu, 'tax tin'],
+  [/පොලිස්|பொலிஸ்/iu, 'police clearance'],
 ];
-const followUp = /\b(?:documents?|checklist|required|apply|application|online|appointment|fees?|pay|cost|time|missing|studio|photo|instructions?|where|next|bring|original|cop(?:y|ies)|nic|birth certificate|how long|test|medical|postal|post|delivery|age|permit)\b/iu;
+const followUp = /\b(?:documents?|checklist|required|apply|application|online|appointment|fees?|pay|cost|time|missing|studio|photo|instructions?|where|next|bring|original|cop(?:y|ies)|nic|birth certificate|how long|test|medical|postal|post|delivery|age|permit|tin|tax|email|mobile|pdf|size|kb|affidavit|citizenship|grama niladhari|school)\b/iu;
 const isFollowUp = (question: string) => followUp.test(question) || localTopics.some(([pattern]) => pattern.test(question));
 const normalize = (value: string) => value.normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 const aliasesMatch = (definition: ServiceDefinition, question: string) => definition.aliases.some((alias) => alias.test(question));
@@ -49,6 +51,9 @@ export function identifyService(input: z.infer<typeof chatRequest>): string {
   const explicit = candidates[0];
   if (explicit?.excluded?.test(question)) return 'unsupported';
   if (explicit?.service.id === 'birth-certificate-copy' && active && active !== explicit && !/\b(?:copy|copies|b\s*63)\b/iu.test(question)) {
+    return active.service.id;
+  }
+  if (explicit?.service.id === 'nic-first-time' && active && active !== explicit && !/\b(?:first[- ]?time|new nic|d\.?r\.?p|apply|get)\b/iu.test(question)) {
     return active.service.id;
   }
   if (explicit) return explicit.service.id;

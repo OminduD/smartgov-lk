@@ -59,6 +59,10 @@ test('service identification handles ambiguity, unrelated queries, contextual qu
   assert.equal(identifyService({ ...input, message: 'I need a driving licence and a passport' }), 'clarify');
   assert.equal(identifyService({ ...input, message: 'රියදුරු බලපත්‍රය' }), 'driving-licence-new');
   assert.equal(identifyService({ ...input, message: 'பிறப்புச் சான்றிதழ் நகல்' }), 'birth-certificate-copy');
+  assert.equal(identifyService({ ...input, message: 'How do I register for a TIN number?' }), 'tin-registration');
+  assert.equal(identifyService({ ...input, message: 'I need a police clearance certificate' }), 'police-clearance');
+  assert.equal(identifyService({ ...input, message: 'How do I apply for a first-time NIC?' }), 'nic-first-time');
+  assert.equal(identifyService({ ...input, message: 'Do I need my NIC?', serviceId: 'passport-new' }), 'passport-new');
 });
 
 test('retrieval isolates services, returns query-relevant evidence, and rejects empty evidence', () => {
@@ -263,7 +267,14 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
 
   assert.equal((await fetch(base + '/health')).status, 200);
   const catalogue = await (await fetch(base + '/services')).json();
-  assert.deepEqual(catalogue.data.map((service: { id: string }) => service.id), ['passport-new', 'birth-certificate-copy', 'driving-licence-new']);
+  assert.deepEqual(catalogue.data.map((service: { id: string }) => service.id), [
+    'passport-new',
+    'birth-certificate-copy',
+    'driving-licence-new',
+    'tin-registration',
+    'police-clearance',
+    'nic-first-time',
+  ]);
   const checklist = await (await fetch(base + '/services/passport-new/checklist?' + new URLSearchParams(answers))).json();
   assert.equal(checklist.data.requirements.length, 4);
   assert.equal((await fetch(base + '/services/driving-licence')).status, 404);
@@ -409,4 +420,114 @@ test('HTTP readiness assessment is order-independent and enforces session isolat
     method: 'POST', headers: { 'content-type': 'application/pdf' }, body: syntheticPassportPdf('req-passport-form', 'complete'),
   });
   assert.equal(disabledRes.status, 403);
+
+  // Verify newly added services (TIN, Police Clearance, First-Time NIC) checklists & chat identification
+  const tinChecklist = await (await fetch(`${base}/services/tin-registration/checklist?scopeConfirmed=yes&hasEmploymentIncome=yes`)).json();
+  assert.equal(tinChecklist.data.requirements.length, 3);
+  const policeChecklist = await (await fetch(`${base}/services/police-clearance/checklist?scopeConfirmed=yes&nameDifference=yes`)).json();
+  assert.equal(policeChecklist.data.requirements.length, 4);
+  const nicChecklist = await (await fetch(`${base}/services/nic-first-time/checklist?scopeConfirmed=yes&bornAbroad=no`)).json();
+  assert.equal(nicChecklist.data.requirements.length, 3);
+});
+
+test('end-to-end HTTP workflows for TIN, Police Clearance, and First-Time NIC verify chat, upload, expiry, conflicts, and 100% readiness', async (t) => {
+  let stalePhoto = false;
+  let mismatchAffidavit = false;
+  const generate: Generate = async ({ task, parts }) => {
+    const prompt = JSON.parse((parts[0] as { text: string }).text);
+    if (task === 'chat') {
+      return {
+        claims: [{ text: 'Verified guidance from service passages.', passageIds: [prompt.passages[0].id] }],
+        followUps: ['What documents do I need?'],
+        insufficientEvidence: false,
+      };
+    }
+    return {
+      documentType: prompt.expectedKind,
+      readability: 'clear',
+      limitation: 'none',
+      fields: prompt.requestedFields.map(({ key, presenceOnly }: { key: string; presenceOnly: boolean }) => ({
+        key,
+        certainty: 'visible',
+        value: presenceOnly
+          ? 'present'
+          : key === 'issueDate'
+          ? (stalePhoto ? '2020-01-15' : new Date().toISOString().slice(0, 10))
+          : key === 'fullName' && mismatchAffidavit && prompt.expectedKind === 'affidavit'
+          ? 'Different Person Name'
+          : fields[key] ?? 'SYNTHETIC-VAL-01',
+      })),
+    };
+  };
+
+  const server = createApp(getConfig({ ENABLE_SYNTHETIC_ANALYSIS: 'true' }), generate).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+  const post = (path: string, body: unknown) => fetch(base + path, {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+  });
+  const upload = (sessionId: string, serviceId: string, requirementId: string) =>
+    fetch(base + '/documents/analyze?' + new URLSearchParams({ sessionId, serviceId, requirementId, syntheticConsent: 'yes' }), {
+      method: 'POST', headers: { 'content-type': 'application/pdf' }, body: syntheticPassportPdf(requirementId, 'complete'),
+    }).then((r) => r.json());
+
+  // 1. TIN Registration (chat -> upload NIC + Employment -> 100% ready)
+  const tinChat = await (await post('/chat', { message: 'How do I register for a TIN number in Sri Lanka?', language: 'en' })).json();
+  assert.equal(tinChat.data.detectedServiceId, 'tin-registration');
+  assert.ok(tinChat.data.sources.some((s: { url: string }) => s.url.includes('ird.gov.lk')));
+  const tinSession = randomUUID();
+  const tinNic = await upload(tinSession, 'tin-registration', 'req-tin-nic');
+  const tinEmp = await upload(tinSession, 'tin-registration', 'req-tin-employment');
+  const tinReady = await (await post('/readiness/assess', {
+    sessionId: tinSession,
+    serviceId: 'tin-registration',
+    answers: { scopeConfirmed: 'yes', hasEmploymentIncome: 'yes' },
+    evidenceIds: [tinNic.data.id, tinEmp.data.id],
+  })).json();
+  assert.equal(tinReady.data.overallScore, 100);
+  assert.equal(tinReady.data.status, 'ready_for_preparation');
+
+  // 2. Police Clearance (chat -> upload 4 docs -> ready, then mismatched affidavit blocks ready)
+  const polChat = await (await post('/chat', { message: 'What documents do I need for a Police Clearance Certificate?', language: 'si' })).json();
+  assert.equal(polChat.data.detectedServiceId, 'police-clearance');
+  assert.equal(polChat.data.language, 'si');
+  const polSession = randomUUID();
+  const polNic = await upload(polSession, 'police-clearance', 'req-police-nic');
+  const polPass = await upload(polSession, 'police-clearance', 'req-police-passport');
+  const polBirth = await upload(polSession, 'police-clearance', 'req-police-birth');
+  mismatchAffidavit = true;
+  const polAff = await upload(polSession, 'police-clearance', 'req-police-affidavit');
+  const polConflict = await (await post('/readiness/assess', {
+    sessionId: polSession,
+    serviceId: 'police-clearance',
+    answers: { scopeConfirmed: 'yes', nameDifference: 'yes' },
+    evidenceIds: [polNic.data.id, polPass.data.id, polBirth.data.id, polAff.data.id],
+  })).json();
+  assert.notEqual(polConflict.data.status, 'ready_for_preparation');
+  assert.ok(polConflict.data.consistencyIssues.some((i: { fieldKey: string; status: string }) => i.fieldKey === 'fullName' && i.status === 'potential_mismatch'));
+
+  // 3. First-Time NIC (stale >6 months photo slip rejected, fresh photo slip -> 100% ready)
+  const nicChat = await (await post('/chat', { message: 'How do I apply for a first-time National Identity Card (NIC)?', language: 'ta' })).json();
+  assert.equal(nicChat.data.detectedServiceId, 'nic-first-time');
+  assert.equal(nicChat.data.language, 'ta');
+  const nicSession = randomUUID();
+  const nicForm = await upload(nicSession, 'nic-first-time', 'req-nic-form');
+  const nicBirth = await upload(nicSession, 'nic-first-time', 'req-nic-birth');
+  stalePhoto = true;
+  const nicStalePhoto = await upload(nicSession, 'nic-first-time', 'req-nic-photo');
+  assert.equal(nicStalePhoto.data.status, 'requires_correction');
+  assert.equal(nicStalePhoto.data.analysis.expiryStatus, 'expired');
+
+  stalePhoto = false;
+  const nicFreshPhoto = await upload(nicSession, 'nic-first-time', 'req-nic-photo');
+  assert.equal(nicFreshPhoto.data.status, 'requirement_satisfied');
+  const nicReady = await (await post('/readiness/assess', {
+    sessionId: nicSession,
+    serviceId: 'nic-first-time',
+    answers: { scopeConfirmed: 'yes', bornAbroad: 'no' },
+    evidenceIds: [nicForm.data.id, nicBirth.data.id, nicFreshPhoto.data.id],
+  })).json();
+  assert.equal(nicReady.data.overallScore, 100);
+  assert.equal(nicReady.data.status, 'ready_for_preparation');
 });
