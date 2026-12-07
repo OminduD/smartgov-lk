@@ -29,7 +29,7 @@ export function PublicHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-950/95 no-print">
-      <div className="mx-auto flex h-(--public-header-bar-height) max-w-6xl items-center justify-between gap-4 px-4 max-[20rem]:gap-2 max-[20rem]:px-3 sm:px-6 lg:gap-8">
+      <div className="civic-container flex h-(--public-header-bar-height) items-center justify-between gap-4 max-[20rem]:gap-2 max-[20rem]:px-3 lg:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <Link
           to="/"
@@ -113,7 +113,7 @@ export function PublicFooter() {
   const { t } = useI18n();
   return (
     <footer className="border-t border-slate-200 bg-white py-10 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400 no-print">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <div className="civic-container flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <p className="font-display font-semibold text-slate-900 dark:text-slate-100">
             {t('brand.name')}
@@ -291,7 +291,7 @@ export function WorkspaceShell({
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          <div className="mx-auto max-w-6xl">{children}</div>
+          <div className="w-full">{children}</div>
         </main>
       </div>
     </div>

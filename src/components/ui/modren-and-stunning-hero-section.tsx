@@ -23,8 +23,8 @@ export function CitizenServicesHero() {
 
   return (
     <section aria-labelledby={titleId} className="civic-hero relative isolate flex flex-col overflow-clip border-b border-blue-100/80 dark:border-slate-800">
-      <div aria-hidden="true" className="civic-hero-glow pointer-events-none absolute inset-x-0 -top-56 -z-10 mx-auto h-[34rem] max-w-5xl" />
-      <div className="civic-hero-content relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-4 text-center sm:px-8">
+      <div aria-hidden="true" className="civic-hero-glow pointer-events-none absolute inset-x-0 -top-56 -z-10 h-[34rem]" />
+      <div className="civic-hero-content civic-container relative z-10 flex flex-1 flex-col items-center justify-center text-center">
         <div className="civic-hero-intro flex min-w-0 flex-col items-center">
           <p className="civic-hero-reveal inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-white/70 px-3.5 py-1.5 text-xs leading-snug font-semibold text-blue-800 sm:text-sm dark:border-blue-900 dark:bg-slate-900/75 dark:text-blue-200">
             <Landmark className="size-4 shrink-0" aria-hidden="true" />

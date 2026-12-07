@@ -7,6 +7,8 @@
     --font-body: "Public Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --public-header-bar-height: 4rem;
+    --page-max-width: 120rem;
+    --page-gutter: clamp(1rem, 5vw, 6.5rem);
 
     --color-primary: #1D4ED8;
     --color-primary-hover: #1E40AF;
@@ -29,6 +31,15 @@
 
   code, pre, .font-mono {
     font-family: var(--font-mono);
+  }
+}
+
+@layer components {
+  .civic-container {
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
   }
 }
 

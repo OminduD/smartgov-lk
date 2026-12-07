@@ -23,13 +23,13 @@ export default function LandingPage() {
       <main className="flex-1">
         <CitizenServicesHero />
 
-        <div className="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
+        <div className="civic-container mt-6">
           <UnofficialNotice />
         </div>
 
         {/* Popular Citizen Services */}
         <section className="py-14 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="civic-container">
             <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-1.5">
                 <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
@@ -88,7 +88,7 @@ export default function LandingPage() {
 
         {/* How It Works */}
         <section className="border-y border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-slate-900">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="civic-container grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3] dark:border-slate-800 dark:bg-slate-800">
                 {!prepImgError ? (
@@ -153,7 +153,7 @@ export default function LandingPage() {
 
         {/* Privacy & Trust */}
         <section className="py-14 sm:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="civic-container">
             <div className="mb-8 max-w-2xl space-y-1.5">
               <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
                 {t('landing.trustTitle')}

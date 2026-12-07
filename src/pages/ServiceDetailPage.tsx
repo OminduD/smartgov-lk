@@ -49,7 +49,7 @@ export default function ServiceDetailPage() {
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 py-10 sm:px-6">
+      <main className="civic-container flex-1 space-y-8 py-10">
         <Link
           to="/services"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
