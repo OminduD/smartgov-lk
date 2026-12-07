@@ -1,6 +1,7 @@
 import type { GovernmentService, ServiceRequirement, SourceReference, SupportedLanguage } from '@/src/types';
 import { passportService, passportSources, passportSteps } from '../passport';
 import { birthCopy, drivingLicence } from './civilServices';
+import { nicFirstTime, policeClearance, tinRegistration } from './citizenServices';
 
 export type SourcedText = { text: string; source: SourceReference };
 export type ServiceDefinition = {
@@ -34,7 +35,14 @@ const passport: ServiceDefinition = {
   suggestedQuestion: 'I need to get a passport. How do I do that?',
 };
 
-export const serviceRegistry: readonly ServiceDefinition[] = [passport, birthCopy, drivingLicence];
+export const serviceRegistry: readonly ServiceDefinition[] = [
+  passport,
+  birthCopy,
+  drivingLicence,
+  tinRegistration,
+  policeClearance,
+  nicFirstTime,
+];
 export const supportedServices = serviceRegistry.map(({ service }) => service);
 export function findService(id: string | undefined) {
   return serviceRegistry.find(({ service }) => service.id === id || service.slug === id);

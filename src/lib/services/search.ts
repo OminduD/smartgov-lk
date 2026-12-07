@@ -17,6 +17,21 @@ const SERVICE_KEYWORDS: Record<string, string[]> = {
     'රියදුරු', 'රියදුරු බලපත්‍රය',
     'ஓட்டுநர்', 'சாரதி', 'சாரதி அனுமதிப்பத்திரம்', 'ஓட்டுநர் உரிமம்',
   ],
+  'tin-registration': [
+    'tin', 'taxpayer identification', 'tax number', 'ird', 'inland revenue', 'ramis', 'tpr',
+    'බදු', 'බදු අංකය', 'ආදායම් බදු',
+    'வரி', 'வரி எண்', 'உள்நாட்டு இறைவரி',
+  ],
+  'police-clearance': [
+    'police clearance', 'clearance certificate', 'police report', 'sl police',
+    'පොලිස්', 'පොලිස් නිෂ්කාශන', 'පොලිස් වාර්තාව',
+    'பொலிஸ்', 'பொலிஸ் நற்சான்றிதழ்', 'காவல்துறை அனுமதி',
+  ],
+  'nic-first-time': [
+    'nic', 'national identity card', 'identity card', 'id card', 'drp', 'drp1', 'drp/1',
+    'හැඳුනුම්පත', 'ජාතික හැඳුනුම්පත',
+    'அடையாள அட்டை', 'தேசிய அடையாள அட்டை',
+  ],
 };
 
 function normalizeSearchText(value: string): string {
@@ -84,7 +99,7 @@ export function filterServices(
 
 export interface NaturalLanguageGuidance {
   matched: boolean;
-  topic: 'nic_replacement' | 'passport_renewal' | 'police_clearance' | 'none';
+  topic: 'nic_replacement' | 'passport_renewal' | 'none';
   message: string;
   officialUrl?: string;
   officialDepartment?: string;
@@ -99,15 +114,15 @@ export function detectOutOfScopeCitizenIntent(query: string): NaturalLanguageGui
   const q = normalizeSearchText(query);
   if (!q) return { matched: false, topic: 'none', message: '', relatedServiceIds: [] };
 
-  if (/\b(lost|replace|replacement|new|missing)\b.*\b(nic|identity card|id card)\b|\b(nic|identity card)\b.*\b(lost|replace|missing)\b|හැඳුනුම්පත|அடையாள அட்டை/iu.test(q)) {
+  if (/\b(lost|replace|replacement|missing|renew|damaged)\b.*\b(nic|identity card|id card)\b|\b(nic|identity card)\b.*\b(lost|replace|missing|renew|damaged)\b|නැති.*හැඳුනුම්පත|தொலைந்த.*அடையாள அட்டை/iu.test(q)) {
     return {
       matched: true,
       topic: 'nic_replacement',
       message:
-        'Lost or replacement National Identity Card (NIC) workflows are outside CivicReady’s active checklists. Consult the Department for Registration of Persons (DRP) directly. If you also need a certified copy of your birth certificate for identity preparation, you can use the Birth Certificate Copy guide below.',
+        'Lost, damaged, or replacement National Identity Card (NIC) workflows are outside CivicReady’s first-time NIC checklist. Consult the Department for Registration of Persons (DRP) directly. If you also need a certified copy of your birth certificate, you can prepare it below.',
       officialDepartment: 'Department for Registration of Persons (DRP)',
       officialUrl: 'https://drp.gov.lk/en/normal.php',
-      relatedServiceIds: ['birth-certificate-copy'],
+      relatedServiceIds: ['birth-certificate-copy', 'nic-first-time'],
     };
   }
 
@@ -120,18 +135,6 @@ export function detectOutOfScopeCitizenIntent(query: string): NaturalLanguageGui
       officialDepartment: 'Department of Immigration & Emigration',
       officialUrl: 'https://www.immigration.gov.lk/pages_e.php?id=65',
       relatedServiceIds: ['passport-new'],
-    };
-  }
-
-  if (/\bpolice clearance\b/iu.test(q)) {
-    return {
-      matched: true,
-      topic: 'police_clearance',
-      message:
-        'Police Clearance Certificate applications are handled through the official Sri Lanka Police e-Services portal and are outside CivicReady’s active checklists.',
-      officialDepartment: 'Sri Lanka Police',
-      officialUrl: 'https://eservices.police.lk/ClearanceCertificate/apply',
-      relatedServiceIds: [],
     };
   }
 

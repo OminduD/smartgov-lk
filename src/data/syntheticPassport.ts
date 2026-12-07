@@ -16,6 +16,17 @@ const samples: Record<string, string[]> = {
   'req-driving-nic': ['National Identity Card (NIC)', `Full Name: ${name}`, `National Identity Card Number: ${nic}`],
   'req-driving-birth': ['Certificate of Birth', `Full Name of Child: ${name}`, `Date of Birth: ${dob}`],
   'req-driving-medical': ['NTMI Aptitude Medical Certificate', `Applicant Full Name: ${name}`, `Issue Date: ${new Date(Date.now() + 19_800_000).toISOString().slice(0, 10)}`],
+  'req-tin-nic': ['National Identity Card (NIC)', `Full Name: ${name}`, `National Identity Card Number: ${nic}`],
+  'req-tin-birth': ['Certificate of Birth', `Full Name of Child: ${name}`, `Date of Birth: ${dob}`],
+  'req-tin-employment': ['Employment Confirmation', `Employee Full Name: ${name}`, 'Employment Confirmation: Fictional Studio confirms active employment.'],
+  'req-police-nic': ['National Identity Card (NIC)', `Full Name: ${name}`, `National Identity Card Number: ${nic}`],
+  'req-police-passport': ['Valid Passport Bio-Data Page', `Full Name: ${name}`, `Date of Birth: ${dob}`, 'Passport Number: SYNTHETIC-PASS-017'],
+  'req-police-birth': ['Certificate of Birth', `Full Name of Child: ${name}`, `Date of Birth: ${dob}`],
+  'req-police-affidavit': ['Legal Affidavit for Name Confirmation', `Declarant Full Name: ${name}`, 'Applicant Signature: /s/ Mira Example'],
+  'req-nic-form': ['Form D.R.P/1 - First-Time NIC Application', `Full Name: ${name}`, `Date of Birth: ${dob}`, 'Applicant Signature: /s/ Mira Example'],
+  'req-nic-birth': ['Certificate of Birth', `Full Name of Child: ${name}`, `Date of Birth: ${dob}`],
+  'req-nic-photo': ['Authorized Studio ICAO Photo Acknowledgment', 'Photo Reference Number: SYNTHETIC-ICAO-017', `Issue Date: ${new Date(Date.now() + 19_800_000).toISOString().slice(0, 10)}`],
+  'req-nic-citizenship': ['Sri Lankan Citizenship Certificate', `Full Name: ${name}`, 'Certificate Number: SYNTHETIC-CIT-017'],
 };
 
 function pdfString(value: string) {

@@ -5,7 +5,7 @@ import { buildServiceComparison } from './compare';
 
 test('buildServiceComparison builds localized rows and preserves official source references', () => {
   const enRows = buildServiceComparison(supportedServices, 'en');
-  assert.equal(enRows.length, 3);
+  assert.equal(enRows.length, 6);
   assert.ok(enRows.every((row) => row.officialSourcesCount >= 1 && row.requiredDocuments.length >= 1));
 
   const siRows = buildServiceComparison(supportedServices, 'si');

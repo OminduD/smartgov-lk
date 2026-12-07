@@ -89,6 +89,8 @@
     "catPassports": "Passports",
     "catCivil": "Civil records",
     "catDriving": "Driving licences",
+    "catPolice": "Police clearance",
+    "catTax": "Tax & certificates",
     "emptyTitle": "No matching government services found",
     "emptyDesc": "Try clearing your search filter or ask the AI Assistant directly.",
     "resetFilters": "Reset filters",

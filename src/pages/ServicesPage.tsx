@@ -13,13 +13,15 @@ import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/service
 import { cn } from '@/src/lib/utils';
 import type { GovernmentService, ServiceCategory } from '@/src/types';
 
-const SEARCH_SUGGESTIONS = ['Passport', 'Birth certificate B63', 'Driving licence DMT', 'විදේශ ගමන් බලපත්‍රය', 'சாரதி அனுமதிப்பத்திரம்'];
+const SEARCH_SUGGESTIONS = ['Passport', 'TIN Tax IRD', 'Police clearance', 'First-time NIC', 'Birth certificate B63', 'Driving licence DMT'];
 
 const VALID_CATEGORIES = new Set<'all' | ServiceCategory>([
   'all',
   'travel_passport',
   'identity_civil',
   'transport_licensing',
+  'police_clearance',
+  'other_certificates',
 ]);
 
 const CATEGORIES: Array<{ id: 'all' | ServiceCategory; labelKey: string }> = [
@@ -27,6 +29,8 @@ const CATEGORIES: Array<{ id: 'all' | ServiceCategory; labelKey: string }> = [
   { id: 'travel_passport', labelKey: 'services.catPassports' },
   { id: 'identity_civil', labelKey: 'services.catCivil' },
   { id: 'transport_licensing', labelKey: 'services.catDriving' },
+  { id: 'police_clearance', labelKey: 'services.catPolice' },
+  { id: 'other_certificates', labelKey: 'services.catTax' },
 ];
 
 function readCategoryParam(value: string | null): 'all' | ServiceCategory {
