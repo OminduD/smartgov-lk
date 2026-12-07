@@ -1,0 +1,10 @@
+{
+  "name": "CivicReady — Sri Lankan Citizen Document Readiness",
+  "short_name": "CivicReady",
+  "description": "Unofficial Sri Lankan government service document preparation and readiness assistant in English, Sinhala, and Tamil.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "lang": "en"
+}

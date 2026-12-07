@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { Download, ExternalLink, Printer } from 'lucide-react';
+import { Download, ExternalLink, FileText, Printer } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { StatusIndicator } from '@/src/components/shared/StatusIndicator';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
@@ -9,24 +9,42 @@ import { Progress } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { findService } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
+import { formatReportMarkdown, sanitizeReportForExport } from '@/src/lib/report/exportReport';
 import { formatDateShort } from '@/src/lib/utils';
 
 export default function ReportPage() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { reports } = useAppState();
   const report = reports.find((r) => r.id === id);
   const definition = findService(report?.serviceId);
 
-  const handleExportJson = () => {
-    if (!report) return;
-    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const downloadBlob = (content: string, filename: string, mimeType: string) => {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `${report.id}-readiness-report.json`;
+    link.download = filename;
     link.click();
     URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = () => {
+    if (!report) return;
+    downloadBlob(
+      JSON.stringify(sanitizeReportForExport(report), null, 2),
+      `${report.id}-readiness-report.json`,
+      'application/json'
+    );
+  };
+
+  const handleExportMarkdown = () => {
+    if (!report) return;
+    downloadBlob(
+      formatReportMarkdown(report, language),
+      `${report.id}-preparation-summary.md`,
+      'text/markdown;charset=utf-8'
+    );
   };
 
   if (!report) {
@@ -54,7 +72,11 @@ export default function ReportPage() {
         { label: 'Readiness Report' },
       ]}
       actions={
-        <div className="flex items-center gap-2 no-print">
+        <div className="flex flex-wrap items-center gap-2 no-print">
+          <Button size="sm" variant="outline" onClick={handleExportMarkdown}>
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            Download Summary (.md)
+          </Button>
           <Button size="sm" variant="outline" onClick={handleExportJson}>
             <Download className="h-4 w-4" aria-hidden="true" />
             Export JSON

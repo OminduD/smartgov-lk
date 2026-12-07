@@ -168,3 +168,73 @@ test('optional and non-applicable requirements do not reduce readiness', () => {
   assert.equal(report.status, 'ready_for_preparation');
   assert.equal(report.validationResults.length, 2);
 });
+
+test('compareCrossDocumentConsistency checks every pair of names so initials cannot hide a conflict', () => {
+  const mkDoc = (id: string, fullName: string) => ({
+    ...SYNTHETIC_PASSPORT_DOCUMENTS[0],
+    id,
+    analysis: {
+      ...SYNTHETIC_PASSPORT_DOCUMENTS[0].analysis!,
+      documentId: id,
+      extractedFields: [
+        { key: 'fullName', label: 'Full name', value: fullName, confidence: 1, isSensitive: false },
+      ],
+    },
+  });
+  const docs = [
+    mkDoc('d1', 'K. A. Perera'),
+    mkDoc('d2', 'Kamal Bandara Perera'),
+    mkDoc('d3', 'Kasun Anura Perera'),
+  ];
+  for (const ordered of [docs, [...docs].reverse(), [docs[1], docs[0], docs[2]]]) {
+    const issues = compareCrossDocumentConsistency(ordered);
+    const nameIssue = issues.find((i) => i.fieldKey === 'fullName');
+    assert.equal(nameIssue?.status, 'potential_mismatch');
+  }
+});
+
+test('readiness assessment is independent of document upload order', () => {
+  const passport = MOCK_SERVICES[0];
+  const session = {
+    ...INITIAL_APPLICATION_SESSIONS[0],
+    eligibilityAnswers: { scopeConfirmed: 'yes', marriedName: 'no', includeProfession: 'no' },
+  };
+  const forward = calculateReadinessAssessment({
+    reportId: 'order-1',
+    service: passport,
+    session,
+    documents: SYNTHETIC_PASSPORT_DOCUMENTS,
+  });
+  const reversed = calculateReadinessAssessment({
+    reportId: 'order-2',
+    service: passport,
+    session,
+    documents: [...SYNTHETIC_PASSPORT_DOCUMENTS].reverse(),
+  });
+  assert.equal(forward.overallScore, reversed.overallScore);
+  assert.equal(forward.status, reversed.status);
+  assert.deepEqual(
+    forward.consistencyIssues.map((i) => [i.fieldKey, i.status]),
+    reversed.consistencyIssues.map((i) => [i.fieldKey, i.status])
+  );
+});
+
+test('compareCrossDocumentConsistency does not treat an empty address as matching', () => {
+  const mkAddrDoc = (id: string, address: string) => ({
+    ...SYNTHETIC_PASSPORT_DOCUMENTS[0],
+    id,
+    analysis: {
+      ...SYNTHETIC_PASSPORT_DOCUMENTS[0].analysis!,
+      documentId: id,
+      extractedFields: [
+        { key: 'address', label: 'Address', value: address, confidence: 1, isSensitive: false },
+      ],
+    },
+  });
+  const issues = compareCrossDocumentConsistency([
+    mkAddrDoc('a1', '123 Galle Road, Colombo 03'),
+    mkAddrDoc('a2', '   '),
+  ]);
+  const addrIssue = issues.find((i) => i.fieldKey === 'address');
+  assert.equal(addrIssue?.status, 'manual_review_required');
+});

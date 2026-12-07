@@ -10,6 +10,7 @@ import {
 import { toast } from 'sonner';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { DocumentUploader } from '@/src/components/documents/DocumentUploader';
+import { ConflictResolutionCenter } from '@/src/components/workflow/ConflictResolutionCenter';
 import { StatusIndicator } from '@/src/components/shared/StatusIndicator';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
@@ -428,7 +429,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
               <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
                 {applicableRequirements.map((req) => {
                   const matched = sessionDocs.find(
-                    (d) => d.requirementId === req.id || d.documentType === req.documentType
+                    (d) => d.requirementId === req.id || (!d.requirementId && d.documentType === req.documentType)
                   );
                   return (
                     <div key={req.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
@@ -578,36 +579,16 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                      Cross-Document Consistency Check
-                    </h3>
-                    <div className="divide-y divide-slate-200 dark:divide-slate-800">
-                      {latestReport.consistencyIssues.map((issue) => (
-                        <div key={issue.id} className="space-y-1.5 py-3.5 first:pt-1 last:pb-0">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                              {issue.fieldLabel}
-                            </p>
-                            <StatusIndicator status={issue.status} />
-                          </div>
-                          <p className="text-xs text-slate-600 dark:text-slate-400">
-                            {issue.explanation}
-                          </p>
-                          <div className="flex flex-wrap gap-3 pt-1 text-xs text-slate-500 dark:text-slate-400">
-                            {issue.comparedDocuments.map((cmp) => (
-                              <span key={cmp.documentId}>
-                                {cmp.documentName}:{' '}
-                                <strong className="font-mono text-slate-800 dark:text-slate-200">
-                                  {cmp.extractedValue}
-                                </strong>
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
+                  <ConflictResolutionCenter
+                    report={latestReport}
+                    documents={sessionDocs}
+                    reassessing={assessing}
+                    onReassess={() => void handleRunAssessmentAndNext()}
+                    onReplaceRequirement={(requirementId) => {
+                      setSelectedReqIdForUpload(requirementId);
+                      goToStep(4);
+                    }}
+                  />
                 </>
               )}
 

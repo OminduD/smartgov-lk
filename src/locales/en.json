@@ -51,6 +51,7 @@
     "replace": "Replace",
     "delete": "Delete",
     "loading": "Loading...",
+    "retry": "Retry",
     "empty": "No items found",
     "english": "English",
     "sinhala": "සිංහල",
@@ -77,12 +78,20 @@
     "send": "Send",
     "attach": "Attach document",
     "sourcesLabel": "Reference sources",
-    "suggestedTitle": "Suggested citizen questions"
+    "suggestedTitle": "Suggested citizen questions",
+    "guidanceBanner": "AI-assisted guidance from reviewed English sources · Reference data only (not official government advice)"
   },
   "services": {
     "title": "Government Service Explorer",
     "subtitle": "Browse Sri Lankan citizen services, eligibility criteria, required documents, and reference sources.",
     "allCategories": "All Services",
+    "catAll": "All Services",
+    "catPassports": "Passports",
+    "catCivil": "Civil records",
+    "catDriving": "Driving licences",
+    "emptyTitle": "No matching government services found",
+    "emptyDesc": "Try clearing your search filter or ask the AI Assistant directly.",
+    "resetFilters": "Reset filters",
     "searchPlaceholder": "Filter by service name, department, or document...",
     "startReadinessCheck": "Start document readiness check",
     "askAssistant": "Ask AI assistant",
@@ -121,6 +130,9 @@
     "manual_review_required": "Manual review required",
     "ready_for_preparation": "Ready for application preparation",
     "partially_ready": "Partially ready",
-    "action_required": "Action required"
+    "action_required": "Action required",
+    "confirmed_match": "Confirmed match",
+    "potential_mismatch": "Potential mismatch",
+    "uncertain_extraction": "Uncertain extraction"
   }
 }

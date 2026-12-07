@@ -322,3 +322,91 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
   assert.equal((await fetch(base + `/documents/${ids[1]}?sessionId=${sessionId}`, { method: 'DELETE' })).status, 200);
   assert.equal((await assess(ids)).status, 409);
 });
+
+test('HTTP readiness assessment is order-independent and enforces session isolation and upload gates', async (t) => {
+  const generate: Generate = async ({ task, parts }) => {
+    if (task === 'chat') {
+      return { claims: [{ text: 'Passport step.', passageIds: ['procedure-1'] }], followUps: [], insufficientEvidence: false };
+    }
+    const { targetChecklistItem } = JSON.parse((parts[0] as { text: string }).text) as { targetChecklistItem: string };
+    const item = evidence.find((entry) => targetChecklistItem.toLowerCase().includes(entry.id.split('-')[2]))
+      ?? evidence.find((entry) => targetChecklistItem.toLowerCase().includes('birth'))
+      ?? evidence[0];
+    const nameMap: Record<string, string> = {
+      'req-passport-form': 'K. A. Perera',
+      'req-passport-birth-cert': 'Kamal Bandara Perera',
+      'req-passport-nic': 'Kasun Anura Perera',
+    };
+    return {
+      documentType: item.type,
+      readability: 'clear',
+      limitation: 'none',
+      fields: item.keys.map((key) => ({
+        key,
+        value: key === 'fullName' ? (nameMap[item.id] ?? fields.fullName) : fields[key],
+        certainty: 'visible',
+      })),
+    };
+  };
+
+  const server = createApp(getConfig({ ENABLE_SYNTHETIC_ANALYSIS: 'true' }), generate).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
+  const sessionA = randomUUID();
+  const sessionB = randomUUID();
+  const ids: string[] = [];
+  for (const [index, item] of evidence.entries()) {
+    const pdf = syntheticPassportPdf(item.id, 'complete').replace('SYNTHETIC', `ORDER-${index}`);
+    const res = await fetch(`${base}/documents/analyze?sessionId=${sessionA}&serviceId=passport-new&requirementId=${item.id}&syntheticConsent=yes`, {
+      method: 'POST', headers: { 'content-type': 'application/pdf' }, body: pdf,
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    ids.push(body.data.id);
+  }
+
+  // Forward vs reverse evidenceIds order must produce the exact same readiness score, status, and pairwise name mismatch
+  const forward = await (await fetch(`${base}/readiness/assess`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId: sessionA, serviceId: 'passport-new', answers, evidenceIds: ids }),
+  })).json();
+  const reversed = await (await fetch(`${base}/readiness/assess`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId: sessionA, serviceId: 'passport-new', answers, evidenceIds: [...ids].reverse() }),
+  })).json();
+  assert.equal(forward.data.overallScore, reversed.data.overallScore);
+  assert.equal(forward.data.status, reversed.data.status);
+  assert.equal(
+    forward.data.consistencyIssues.find((i: { fieldKey: string }) => i.fieldKey === 'fullName')?.status,
+    'potential_mismatch'
+  );
+  assert.equal(
+    reversed.data.consistencyIssues.find((i: { fieldKey: string }) => i.fieldKey === 'fullName')?.status,
+    'potential_mismatch'
+  );
+
+  // Cross-session evidence access must be rejected
+  const crossSession = await fetch(`${base}/readiness/assess`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId: sessionB, serviceId: 'passport-new', answers, evidenceIds: ids }),
+  });
+  assert.equal(crossSession.status, 409);
+
+  // Unknown service and missing consent must be rejected cleanly
+  assert.equal((await fetch(`${base}/services/does-not-exist`)).status, 404);
+  assert.equal((await fetch(`${base}/documents/analyze?sessionId=${sessionA}&serviceId=passport-new&requirementId=req-passport-form&syntheticConsent=no`, {
+    method: 'POST', headers: { 'content-type': 'application/pdf' }, body: syntheticPassportPdf('req-passport-form', 'complete'),
+  })).status, 400);
+
+  // Disabled synthetic analysis flag returns 403
+  const disabledServer = createApp(getConfig({ ENABLE_SYNTHETIC_ANALYSIS: 'false' }), generate).listen(0, '127.0.0.1');
+  t.after(() => disabledServer.close());
+  await once(disabledServer, 'listening');
+  const disabledBase = `http://127.0.0.1:${(disabledServer.address() as AddressInfo).port}/api`;
+  const disabledRes = await fetch(`${disabledBase}/documents/analyze?sessionId=${sessionA}&serviceId=passport-new&requirementId=req-passport-form&syntheticConsent=yes`, {
+    method: 'POST', headers: { 'content-type': 'application/pdf' }, body: syntheticPassportPdf('req-passport-form', 'complete'),
+  });
+  assert.equal(disabledRes.status, 403);
+});

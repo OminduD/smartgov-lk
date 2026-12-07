@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, ExternalLink, FileCheck2, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Bookmark, CheckCircle2, ExternalLink, FileCheck2, MessageSquare } from 'lucide-react';
 import { PublicFooter, PublicHeader } from '@/src/components/layout/AppShell';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
@@ -8,7 +8,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/src/components/ui/ca
 import { Skeleton } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { civicApi } from '@/src/lib/api/civicApi';
-import { findService } from '@/src/data/services/registry';
+import { findService, supportedServices } from '@/src/data/services/registry';
+import { getRelatedServices } from '@/src/lib/services/search';
 import { useI18n } from '@/src/lib/i18n';
 import type { GovernmentService } from '@/src/types';
 
@@ -16,7 +17,7 @@ export default function ServiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { t, language } = useI18n();
-  const { createOrGetSessionForService } = useAppState();
+  const { createOrGetSessionForService, savedServiceIds, toggleSaveService, recordServiceView } = useAppState();
   const [service, setService] = useState<GovernmentService | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -26,6 +27,7 @@ export default function ServiceDetailPage() {
     civicApi.service(id || '').then((result) => {
       if (!active) return;
       setService(result);
+      recordServiceView(result.id);
       setLoading(false);
     }).catch(() => {
       if (!active) return;
@@ -104,6 +106,18 @@ export default function ServiceDetailPage() {
                     {t('services.askAssistant')}
                   </Button>
                 </Link>
+                <Button
+                  variant="outline"
+                  onClick={() => toggleSaveService(service.id)}
+                  aria-pressed={savedServiceIds.includes(service.id)}
+                >
+                  <Bookmark
+                    className="h-4 w-4"
+                    fill={savedServiceIds.includes(service.id) ? 'currentColor' : 'none'}
+                    aria-hidden="true"
+                  />
+                  {savedServiceIds.includes(service.id) ? 'Saved' : 'Save'}
+                </Button>
               </div>
             </div>
 
@@ -245,6 +259,25 @@ export default function ServiceDetailPage() {
                         </a>
                       </div>
                     ))}
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="text-base">Related &amp; Comparable Guides</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2">
+                    {getRelatedServices(service.id, supportedServices).map((rel) => (
+                      <Link key={rel.id} to={`/services/${rel.id}`} className="block rounded-lg border border-slate-200 p-2.5 text-xs hover:border-blue-600 dark:border-slate-800">
+                        <p className="font-medium text-slate-900 dark:text-slate-100">
+                          {language === 'si' ? rel.nameSi : language === 'ta' ? rel.nameTa : rel.name}
+                        </p>
+                        <p className="text-slate-500 dark:text-slate-400">{rel.department}</p>
+                      </Link>
+                    ))}
+                    <Link to="/compare" className="block pt-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">
+                      Compare all services side-by-side →
+                    </Link>
                   </CardContent>
                 </Card>
               </div>
