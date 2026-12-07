@@ -27,11 +27,57 @@ function post<T>(path: string, value: unknown) {
   return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
 }
 
+export interface ApiHealth {
+  status: string;
+  aiConfigured: boolean;
+  aiFeatures?: {
+    chat: boolean;
+    document: boolean;
+    voiceInput: boolean;
+    tts: boolean;
+  };
+  syntheticAnalysisEnabled: boolean;
+}
+
 export const civicApi = {
+  health: () => request<ApiHealth>('/health'),
   services: () => request<GovernmentService[]>('/services'),
   service: (id: string) => request<GovernmentService>(`/services/${encodeURIComponent(id)}`),
   chat: (input: { message: string; language?: SupportedLanguage; serviceId?: string; history: { role: ChatMessage['role']; content: string }[] }) =>
     post<ChatMessage>('/chat', input),
+  transcribeAudio: (audio: Blob, language?: SupportedLanguage, signal?: AbortSignal) => {
+    const query = language ? `?${new URLSearchParams({ language })}` : '';
+    return request<{ transcript: string; language: SupportedLanguage }>(`/voice/transcribe${query}`, {
+      method: 'POST',
+      headers: { 'Content-Type': audio.type || 'audio/webm' },
+      body: audio,
+      signal,
+    });
+  },
+  speakText: async (text: string, language: SupportedLanguage, signal?: AbortSignal): Promise<Blob> => {
+    let response: Response;
+    try {
+      response = await fetch('/api/voice/speak', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, language }),
+        signal: signal ?? AbortSignal.timeout(35_000),
+      });
+    } catch (error) {
+      if (error instanceof Error && error.name === 'AbortError') {
+        throw error;
+      }
+      if (error instanceof Error && error.name === 'TimeoutError') {
+        throw new CivicApiError('The voice request timed out.', 'REQUEST_TIMEOUT');
+      }
+      throw new Error('CivicReady could not reach the voice service. Check your connection and retry.');
+    }
+    if (!response.ok) {
+      const result = await response.json().catch(() => null);
+      throw new CivicApiError(result?.error?.message ?? 'Voice playback is unavailable.', result?.error?.code);
+    }
+    return await response.blob();
+  },
   analyze: (sessionId: string, serviceId: string, requirementId: string, file: Blob) =>
     request<UploadedDocument>(`/documents/analyze?${new URLSearchParams({ sessionId, serviceId, requirementId, syntheticConsent: 'yes' })}`, {
       method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file,

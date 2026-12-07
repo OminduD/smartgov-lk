@@ -6,8 +6,6 @@ import {
   FileCheck2,
   MessageSquarePlus,
   RotateCcw,
-  Send,
-  Square,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import {
@@ -17,14 +15,15 @@ import {
   orbStateFor,
 } from '@/src/components/ui/ai-orb';
 import { Button } from '@/src/components/ui/button';
-import { Input } from '@/src/components/ui/primitives';
+import GlyphMoundVoiceInput from '@/src/components/ui/glyph-mound-voice-input';
 import { StreamingAssistantReply } from '@/src/components/ui/streaming-chat';
 import { useAppState } from '@/src/features/store/AppStateContext';
-import { CivicApiError } from '@/src/lib/api/civicApi';
+import { CivicApiError, civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
+import { useVoiceInput, useVoiceSpeaker } from '@/src/lib/voice/voiceClient';
 import { findService, serviceRegistry, supportedServices } from '@/src/data/services/registry';
 import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/services/search';
-import type { ChatMessage, GovernmentService } from '@/src/types';
+import type { ChatMessage, GovernmentService, SupportedLanguage } from '@/src/types';
 
 const SUGGESTED_PROMPTS = [
   ...serviceRegistry.map((definition) => definition.suggestedQuestion),
@@ -63,6 +62,12 @@ function buildMessageSegments(msg: ChatMessage) {
   return segments;
 }
 
+function buildSpokenText(msg: ChatMessage, segments: { text: string }[]): string {
+  const parts = segments.map((seg) => seg.text.trim()).filter(Boolean);
+  if (parts.length > 0) return parts.join('. ');
+  return msg.structuredCard?.title?.trim() ?? '';
+}
+
 export default function AssistantPage() {
   const { t, language } = useI18n();
   const navigate = useNavigate();
@@ -81,15 +86,100 @@ export default function AssistantPage() {
   const [activity, setActivity] = useState<AgentActivity | undefined>(undefined);
   const [hasAnswered, setHasAnswered] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<{ convId: string; text: string } | null>(null);
+  const [holdingMsgId, setHoldingMsgId] = useState<string | null>(null);
   const [streamingMsgId, setStreamingMsgId] = useState<string | null>(null);
   const [streamStopped, setStreamStopped] = useState(false);
   const [thoughtDurations, setThoughtDurations] = useState<Record<string, number>>({});
   const [autoReply, setAutoReply] = useState(false);
+  const [voiceInputAiConfigured, setVoiceInputAiConfigured] = useState<boolean | null>(null);
+  const [ttsAiConfigured, setTtsAiConfigured] = useState<boolean | null>(null);
+  const [recentVoiceBurst, setRecentVoiceBurst] = useState<{
+    text: string;
+    language: SupportedLanguage;
+  } | null>(null);
+  const [voiceBaseWordCount, setVoiceBaseWordCount] = useState(0);
   const [sendError, setSendError] = useState('');
   const [fallbackMatches, setFallbackMatches] = useState<GovernmentService[]>([]);
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const voiceBaseTextRef = useRef('');
+  const voiceBurstTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stepTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const turnSeqRef = useRef(0);
+
+  const clearVoiceBurst = () => {
+    if (voiceBurstTimerRef.current) {
+      clearTimeout(voiceBurstTimerRef.current);
+      voiceBurstTimerRef.current = null;
+    }
+    setRecentVoiceBurst(null);
+  };
+
+  useEffect(() => clearVoiceBurst, []);
+
+  useEffect(() => {
+    let active = true;
+    civicApi
+      .health()
+      .then((health) => {
+        if (!active) return;
+        setVoiceInputAiConfigured(health.aiFeatures?.voiceInput ?? health.aiConfigured);
+        setTtsAiConfigured(health.aiFeatures?.tts ?? health.aiConfigured);
+      })
+      .catch(() => {
+        if (!active) return;
+        setVoiceInputAiConfigured(null);
+        setTtsAiConfigured(null);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const voiceInput = useVoiceInput({
+    language,
+    autoDetectLanguage: autoReply,
+    aiConfigured: voiceInputAiConfigured,
+    onTranscript: (transcript, detectedLanguage) => {
+      const combined = [voiceBaseTextRef.current, transcript].filter(Boolean).join(' ');
+      setInputText(combined);
+      setSendError('');
+      clearVoiceBurst();
+      setRecentVoiceBurst({ text: combined, language: detectedLanguage ?? language });
+      const newWordCount = transcript.trim().split(/\s+/).filter(Boolean).length;
+      const holdMs = Math.min(2800, 1100 + newWordCount * 60);
+      voiceBurstTimerRef.current = setTimeout(() => {
+        setRecentVoiceBurst(null);
+        setVoiceBaseWordCount(0);
+        voiceBurstTimerRef.current = null;
+      }, holdMs);
+      window.requestAnimationFrame(() => inputRef.current?.focus());
+    },
+    messages: {
+      unsupported: t('assistant.voiceUnsupported'),
+      permissionDenied: t('assistant.voicePermissionDenied'),
+      noSpeech: t('assistant.voiceNoSpeech'),
+      failed: t('assistant.voiceFailed'),
+    },
+  });
+
+  const voiceSpeaker = useVoiceSpeaker({
+    aiConfigured: ttsAiConfigured,
+    messages: {
+      ttsUnavailable: t('assistant.ttsUnavailable'),
+      sinhalaVoiceMissing: t('assistant.sinhalaVoiceMissing'),
+      playbackFailed: t('assistant.playbackFailed'),
+    },
+  });
+
+  // Mirror real-time voice words directly into the single text box while recording.
+  useEffect(() => {
+    if (voiceInput.status !== 'recording') return;
+    if (!voiceInput.interimTranscript) return;
+    setInputText(
+      [voiceBaseTextRef.current, voiceInput.interimTranscript].filter(Boolean).join(' ')
+    );
+  }, [voiceInput.interimTranscript, voiceInput.status]);
 
   const sending = chatStatus === 'submitted' || chatStatus === 'streaming';
 
@@ -125,16 +215,27 @@ export default function AssistantPage() {
     scrollChatToBottom(true);
   }, [activeConversation?.messages.length, showPendingForActive]);
 
-  const orbState = orbStateFor({
-    status: chatStatus,
-    activity,
-    hasDraft: inputText.trim().length > 0,
-    hasAnswered,
-  });
+  const orbState =
+    voiceInput.status === 'recording'
+      ? 'listening'
+      : voiceInput.status === 'transcribing'
+      ? 'thinking'
+      : orbStateFor({
+          status: chatStatus,
+          activity,
+          hasDraft: inputText.trim().length > 0,
+          hasAnswered,
+        });
 
   const handleNewConversation = () => {
     turnSeqRef.current += 1;
     clearStepTimers();
+    clearVoiceBurst();
+    clearVoiceBurst();
+    voiceInput.cancel();
+    voiceInput.clearError();
+    voiceSpeaker.stop();
+    voiceSpeaker.clearError();
     const created = createConversation(language);
     setActiveConvId(created.id);
     setInputText('');
@@ -142,6 +243,7 @@ export default function AssistantPage() {
     setActivity(undefined);
     setHasAnswered(false);
     setPendingPrompt(null);
+    setHoldingMsgId(null);
     setStreamingMsgId(null);
     setStreamStopped(false);
     setSendError('');
@@ -157,6 +259,7 @@ export default function AssistantPage() {
     if (pendingPrompt) {
       turnSeqRef.current += 1;
       clearStepTimers();
+      setHoldingMsgId(null);
       setPendingPrompt(null);
       setChatStatus('ready');
       setActivity(undefined);
@@ -164,12 +267,21 @@ export default function AssistantPage() {
     }
     if (streamingMsgId) {
       setStreamStopped(true);
+      return;
     }
+    setChatStatus('ready');
+    setActivity(undefined);
   };
 
   const handleSend = async (promptOverride?: string) => {
     const text = (promptOverride ?? inputText).trim();
     if (!text || sending) return;
+
+    clearVoiceBurst();
+    voiceInput.cancel();
+    voiceInput.clearError();
+    voiceSpeaker.stop();
+    voiceSpeaker.clearError();
 
     let targetId = activeConversation?.id;
     if (!targetId) {
@@ -183,6 +295,7 @@ export default function AssistantPage() {
     setChatStatus('submitted');
     setActivity(undefined);
     setHasAnswered(false);
+    setHoldingMsgId(null);
     setStreamingMsgId(null);
     setStreamStopped(false);
     setPendingPrompt({ convId: targetId, text });
@@ -215,6 +328,7 @@ export default function AssistantPage() {
         ? 0
         : Math.max(0, MIN_PRE_STREAM_MS - (performance.now() - startedAt));
       if (remainingMs > 0) {
+        setHoldingMsgId(assistant.id);
         await new Promise<void>((resolve) => {
           const doneTimer = setTimeout(resolve, remainingMs);
           stepTimersRef.current.push(doneTimer);
@@ -225,6 +339,7 @@ export default function AssistantPage() {
       clearStepTimers();
       const elapsedSec = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
       setThoughtDurations((prev) => ({ ...prev, [assistant.id]: elapsedSec }));
+      setHoldingMsgId(null);
       setPendingPrompt(null);
 
       if (reducedMotion) {
@@ -240,6 +355,7 @@ export default function AssistantPage() {
     } catch (error) {
       if (turnSeqRef.current !== turnId) return;
       clearStepTimers();
+      setHoldingMsgId(null);
       setPendingPrompt(null);
       setStreamingMsgId(null);
       setChatStatus('error');
@@ -286,10 +402,16 @@ export default function AssistantPage() {
               onClick={() => {
                 turnSeqRef.current += 1;
                 clearStepTimers();
+                clearVoiceBurst();
+                voiceInput.cancel();
+                voiceInput.clearError();
+                voiceSpeaker.stop();
+                voiceSpeaker.clearError();
                 resetConversation(activeConversation.id);
                 setChatStatus('ready');
                 setActivity(undefined);
                 setHasAnswered(false);
+                setHoldingMsgId(null);
                 setPendingPrompt(null);
                 setStreamingMsgId(null);
                 setStreamStopped(false);
@@ -344,7 +466,9 @@ export default function AssistantPage() {
               </div>
             ) : (
               <>
-                {activeConversation?.messages.map((msg) => {
+                {activeConversation?.messages
+                  .filter((msg) => msg.id !== holdingMsgId)
+                  .map((msg) => {
                   if (msg.role === 'user') {
                     return (
                       <div key={msg.id} className="flex flex-col items-end gap-2">
@@ -461,6 +585,25 @@ export default function AssistantPage() {
                       }
                       sourcesTitle={t('assistant.sourcesLabel')}
                       extraContent={structuredNode}
+                      messageLanguage={msg.language}
+                      speakState={
+                        voiceSpeaker.activeMessageId === msg.id ? voiceSpeaker.state : 'idle'
+                      }
+                      onToggleSpeak={
+                        buildSpokenText(msg, segments)
+                          ? () =>
+                              void voiceSpeaker.toggleSpeak(
+                                msg.id,
+                                buildSpokenText(msg, segments),
+                                msg.language
+                              )
+                          : undefined
+                      }
+                      speakLabels={{
+                        listen: t('assistant.speakReply'),
+                        loading: t('assistant.speakLoading'),
+                        stop: t('assistant.speakStop'),
+                      }}
                     />
                   );
                 })}
@@ -534,33 +677,83 @@ export default function AssistantPage() {
                 )}
               </div>
             )}
-            <div className="flex items-center gap-2">
-              <Input
-                aria-label="Ask AI Assistant"
-                value={inputText}
-                onChange={(e) => {
-                  setInputText(e.target.value);
-                  if (chatStatus === 'error') {
-                    setChatStatus('ready');
-                  }
-                }}
-                placeholder={t('workflow.askService')}
-                className="min-w-0 flex-1 bg-white dark:bg-neutral-900"
-                disabled={sending}
-                maxLength={1200}
-              />
-              {sending ? (
-                <Button type="button" variant="secondary" onClick={handleStop}>
-                  <Square className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                  <span>Stop</span>
-                </Button>
-              ) : (
-                <Button type="submit" disabled={!inputText.trim()}>
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span className="hidden sm:inline">{t('assistant.send')}</span>
-                </Button>
-              )}
-            </div>
+            {(voiceInput.error || voiceSpeaker.error) && (
+              <div
+                role="alert"
+                className="mb-3 rounded-xl bg-red-50/80 p-3 text-xs text-red-800 dark:bg-red-950/40 dark:text-red-200"
+              >
+                <p>{voiceInput.error || voiceSpeaker.error}</p>
+              </div>
+            )}
+            <GlyphMoundVoiceInput
+              variant="glyph"
+              value={inputText}
+              onChange={(nextValue) => {
+                setInputText(nextValue);
+                if (voiceInput.status === 'recording') {
+                  voiceBaseTextRef.current = nextValue.trim();
+                  setVoiceBaseWordCount(
+                    nextValue.trim() ? nextValue.trim().split(/\s+/).filter(Boolean).length : 0
+                  );
+                }
+                if (recentVoiceBurst) {
+                  clearVoiceBurst();
+                  setVoiceBaseWordCount(0);
+                }
+                if (chatStatus === 'error') {
+                  setChatStatus('ready');
+                }
+              }}
+              onSubmit={() => void handleSend()}
+              inputRef={inputRef}
+              lockedWordCount={voiceBaseWordCount}
+              livePhase={
+                voiceInput.status === 'recording'
+                  ? 'listening'
+                  : voiceInput.status === 'transcribing'
+                  ? 'thinking'
+                  : recentVoiceBurst
+                  ? 'done'
+                  : 'idle'
+              }
+              liveText={
+                voiceInput.status !== 'idle'
+                  ? [voiceBaseTextRef.current, voiceInput.interimTranscript]
+                      .filter(Boolean)
+                      .join(' ')
+                  : recentVoiceBurst?.text ?? inputText
+              }
+              audioLevel={voiceInput.audioLevel}
+              elapsedSeconds={voiceInput.elapsedSec}
+              language={
+                voiceInput.status !== 'idle'
+                  ? language
+                  : recentVoiceBurst?.language ?? language
+              }
+              inputAriaLabel="Ask AI Assistant"
+              placeholder={t('workflow.askService')}
+              listeningLabel={t('assistant.voiceRecording')}
+              thinkingLabel={t('assistant.voiceTranscribing')}
+              startLabel={t('assistant.voiceInputStart')}
+              stopLabel={t('assistant.voiceInputStop')}
+              sendLabel={t('assistant.send')}
+              stopSendLabel="Stop"
+              disabled={sending}
+              sending={sending}
+              voiceSupported={voiceInput.supported}
+              maxLength={1200}
+              onStopSending={handleStop}
+              onVoiceToggle={() => {
+                voiceSpeaker.clearError();
+                clearVoiceBurst();
+                if (voiceInput.status === 'idle') {
+                  const base = inputText.trim();
+                  voiceBaseTextRef.current = base;
+                  setVoiceBaseWordCount(base ? base.split(/\s+/).filter(Boolean).length : 0);
+                }
+                voiceInput.toggle();
+              }}
+            />
             </div>
           </form>
         </section>

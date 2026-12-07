@@ -5,12 +5,18 @@ import { z } from 'zod';
 import { findService, supportedServices } from '../src/data/services/registry';
 import { filterApplicableRequirements } from '../src/lib/validation/readinessEngine';
 import { createGenerator, type Generate } from './ai/gemini';
-import type { getConfig } from './config';
+import {
+  createSpeechSynthesizer,
+  maxVoiceBytes,
+  transcribeAudio,
+  type SynthesizeSpeech,
+} from './ai/voice';
+import { resolveApiKeys, type ServerConfig } from './config';
 import { answerQuestion } from './controllers/chat';
 import { createEvidenceService } from './documents/evidence';
 import { maxDocumentBytes } from './documents/files';
 import { ApiError, handleError } from './errors';
-import { scenarioAnswers, validateScenario } from './validation';
+import { scenarioAnswers, speakRequest, validateScenario } from './validation';
 
 const asyncRoute = (handler: (req: Request) => Promise<unknown>): RequestHandler =>
   (req, res, next) => { void handler(req).then((data) => res.json({ ok: true, data }), next); };
@@ -33,22 +39,29 @@ function rateLimit(max: number): RequestHandler {
   };
 }
 
-export function createApp(config: ReturnType<typeof getConfig>, generate: Generate = createGenerator(config), staticDirectory?: string) {
+export function createApp(
+  config: ServerConfig,
+  generate: Generate = createGenerator(config),
+  staticDirectory?: string,
+  synthesizeSpeech: SynthesizeSpeech = createSpeechSynthesizer(config)
+) {
   const app = express();
   app.disable('x-powered-by');
   const api = express.Router();
   let activeModelRequests = 0;
-  const boundedGenerate: Generate = async (request) => {
+  const runBounded = async <T>(work: () => Promise<T>): Promise<T> => {
     if (activeModelRequests >= 4) throw new ApiError(503, 'AI_BUSY', 'All analysis slots are busy. Try again shortly.');
     activeModelRequests++;
     try {
-      return await generate(request);
+      return await work();
     } finally {
       activeModelRequests--;
     }
   };
+  const boundedGenerate: Generate = (request) => runBounded(() => generate(request));
   const evidence = createEvidenceService(boundedGenerate);
   const aiRateLimit = rateLimit(15);
+  const voiceTranscribeLimit = rateLimit(60);
   api.use((req, res, next) => {
     const requestId = randomUUID();
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Request-ID': requestId });
@@ -73,7 +86,22 @@ export function createApp(config: ReturnType<typeof getConfig>, generate: Genera
   api.use(rateLimit(100));
   api.use(express.json({ limit: '16kb' }));
   api.get('/health', (_req, res) => {
-    res.json({ ok: true, data: { status: 'ok', aiConfigured: Boolean(config.GEMINI_API_KEY), syntheticAnalysisEnabled: config.ENABLE_SYNTHETIC_ANALYSIS === 'true' } });
+    const keys = resolveApiKeys(config);
+    const aiFeatures = {
+      chat: Boolean(keys.core),
+      document: Boolean(keys.core),
+      voiceInput: Boolean(keys.voice),
+      tts: Boolean(keys.voice),
+    };
+    res.json({
+      ok: true,
+      data: {
+        status: 'ok',
+        aiConfigured: Boolean(keys.core || keys.voice),
+        aiFeatures,
+        syntheticAnalysisEnabled: config.ENABLE_SYNTHETIC_ANALYSIS === 'true',
+      },
+    });
   });
   api.get('/services', (_req, res) => res.json({ ok: true, data: supportedServices }));
   api.get('/services/:id', (req, res, next) => {
@@ -89,6 +117,20 @@ export function createApp(config: ReturnType<typeof getConfig>, generate: Genera
     res.json({ ok: true, data: { requirements: answers.scopeConfirmed === 'no' ? [] : filterApplicableRequirements(service.requirements, answers), unresolved } });
   });
   api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate)));
+  api.post(
+    '/voice/transcribe',
+    voiceTranscribeLimit,
+    express.raw({ type: () => true, limit: maxVoiceBytes, inflate: false }),
+    asyncRoute((req) => transcribeAudio(req.query, req.body, req.get('content-type'), boundedGenerate))
+  );
+  api.post('/voice/speak', aiRateLimit, (req, res, next) => {
+    void (async () => {
+      const payload = speakRequest.parse(req.body);
+      const { audio, mimeType } = await runBounded(() => synthesizeSpeech(payload));
+      res.set('Content-Type', mimeType);
+      res.send(audio);
+    })().catch(next);
+  });
   api.post('/documents/analyze', aiRateLimit, (_req, _res, next) => {
     if (config.ENABLE_SYNTHETIC_ANALYSIS !== 'true') return next(new ApiError(403, 'ANALYSIS_DISABLED', 'The operator has disabled synthetic document analysis.'));
     next();

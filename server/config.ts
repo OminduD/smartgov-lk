@@ -1,12 +1,28 @@
 import { z } from 'zod';
 
+const modelName = z.string().regex(/^gemini-[a-z0-9.-]+$/);
+const apiKey = z.string().trim().min(1).optional();
+
 const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
-  GEMINI_API_KEY: z.string().trim().min(1).optional(),
-  GEMINI_MODEL: z.string().regex(/^gemini-[a-z0-9.-]+$/).default('gemini-3.1-flash-lite'),
-  GEMINI_DOCUMENT_MODEL: z.string().regex(/^gemini-[a-z0-9.-]+$/).optional(),
+  GEMINI_API_KEY: apiKey,
+  GEMINI_VOICE_API_KEY: apiKey,
+  GEMINI_MODEL: modelName.default('gemini-3.1-flash-lite'),
+  GEMINI_DOCUMENT_MODEL: modelName.optional(),
+  GEMINI_VOICE_MODEL: modelName.optional(),
+  GEMINI_TTS_MODEL: modelName.default('gemini-3.8-flash-lite-tts'),
   ENABLE_SYNTHETIC_ANALYSIS: z.enum(['true', 'false']).default('false'),
 });
+
+export type ServerConfig = ReturnType<typeof getConfig>;
+
+/** Resolves the two Gemini API keys: core (chat + document) and voice (STT + TTS fallback to core). */
+export function resolveApiKeys(config: ServerConfig) {
+  return {
+    core: config.GEMINI_API_KEY,
+    voice: config.GEMINI_VOICE_API_KEY ?? config.GEMINI_API_KEY,
+  };
+}
 
 export function getConfig(env: NodeJS.ProcessEnv = process.env) {
   const parsed = environmentSchema.safeParse(env);

@@ -81,7 +81,21 @@
     "attach": "Attach document",
     "sourcesLabel": "Reference sources",
     "suggestedTitle": "Suggested citizen questions",
-    "guidanceBanner": "AI-assisted guidance from reviewed English sources · Reference data only (not official government advice)"
+    "guidanceBanner": "AI-assisted guidance from reviewed English sources · Reference data only (not official government advice)",
+    "voiceInputStart": "Voice type",
+    "voiceInputStop": "Stop recording",
+    "voiceRecording": "Listening...",
+    "voiceTranscribing": "Transcribing voice...",
+    "speakReply": "Listen",
+    "speakStop": "Stop",
+    "speakLoading": "Preparing audio...",
+    "voiceUnsupported": "Voice recording is not supported in this browser.",
+    "voicePermissionDenied": "Microphone access was denied. Allow microphone access in your browser settings.",
+    "voiceNoSpeech": "No clear speech was detected. Try speaking closer to the microphone.",
+    "voiceFailed": "Voice transcription failed. Try again or type your question.",
+    "ttsUnavailable": "Voice playback is unavailable in this browser.",
+    "sinhalaVoiceMissing": "Sinhala voice playback requires Gemini audio on the server or a Sinhala TTS voice installed on your device.",
+    "playbackFailed": "Could not play the audio reply. Try again."
   },
   "services": {
     "title": "Government Service Explorer",

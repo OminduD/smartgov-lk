@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ChevronRight, ExternalLink } from "lucide-react";
+import { ChevronRight, ExternalLink, Loader2, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/src/lib/utils";
-import type { SourceReference } from "@/src/types";
+import type { SourceReference, SupportedLanguage } from "@/src/types";
 
 type Phase = "thinking" | "streaming" | "done" | "stopped";
 
@@ -189,6 +189,14 @@ export interface StreamingAssistantReplyProps {
   translatedNotice?: string;
   sourcesTitle?: string;
   extraContent?: React.ReactNode;
+  messageLanguage?: SupportedLanguage;
+  speakState?: "idle" | "loading" | "playing";
+  onToggleSpeak?: () => void;
+  speakLabels?: {
+    listen: string;
+    loading: string;
+    stop: string;
+  };
 }
 
 export function StreamingAssistantReply({
@@ -203,6 +211,14 @@ export function StreamingAssistantReply({
   translatedNotice,
   sourcesTitle = "Reference sources",
   extraContent,
+  messageLanguage,
+  speakState = "idle",
+  onToggleSpeak,
+  speakLabels = {
+    listen: "Listen",
+    loading: "Preparing audio...",
+    stop: "Stop",
+  },
 }: StreamingAssistantReplyProps) {
   const prepared = useMemo(
     () =>
@@ -227,32 +243,36 @@ export function StreamingAssistantReply({
   const shouldAnimate = animate && !reducedMotion && totalWords > 0;
   const [count, setCount] = useState<number>(() => (shouldAnimate ? 0 : totalWords));
   const [open, setOpen] = useState(false);
-  const completedRef = useRef(!shouldAnimate);
+  const completedRef = useRef(false);
+  const prevAnimateRef = useRef(false);
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
   const onProgressRef = useRef(onProgress);
   onProgressRef.current = onProgress;
 
   useEffect(() => {
-    if (!shouldAnimate) {
+    if (!animate) {
+      prevAnimateRef.current = false;
+      completedRef.current = false;
+      setCount(totalWords);
+      return;
+    }
+
+    const justStartedAnimating = !prevAnimateRef.current;
+    prevAnimateRef.current = true;
+    if (justStartedAnimating) {
+      completedRef.current = false;
+      if (shouldAnimate && count !== 0) {
+        setCount(0);
+        return;
+      }
+    }
+
+    if (!shouldAnimate || stopped || count >= totalWords) {
       setCount(totalWords);
       if (!completedRef.current) {
         completedRef.current = true;
-        onCompleteRef.current?.();
-      }
-      return;
-    }
-    if (stopped) {
-      if (!completedRef.current) {
-        completedRef.current = true;
-        onCompleteRef.current?.();
-      }
-      return;
-    }
-    if (count >= totalWords) {
-      if (!completedRef.current) {
-        completedRef.current = true;
-        onCompleteRef.current?.();
+        window.setTimeout(() => onCompleteRef.current?.(), 0);
       }
       return;
     }
@@ -269,7 +289,7 @@ export function StreamingAssistantReply({
     }, 42);
 
     return () => window.clearInterval(timer);
-  }, [shouldAnimate, stopped, count, totalWords]);
+  }, [animate, shouldAnimate, stopped, count, totalWords]);
 
   useEffect(() => {
     if (shouldAnimate && count > 0) {
@@ -318,7 +338,10 @@ export function StreamingAssistantReply({
         </div>
       )}
 
-      <div className="w-fit max-w-full rounded-2xl bg-sand px-4 py-3 text-sm leading-relaxed text-neutral-900 [overflow-wrap:anywhere] sm:max-w-2xl dark:bg-neutral-800 dark:text-neutral-100">
+      <div
+        lang={messageLanguage}
+        className="w-fit max-w-full rounded-2xl bg-sand px-4 py-3 text-sm leading-relaxed text-neutral-900 [overflow-wrap:anywhere] sm:max-w-2xl dark:bg-neutral-800 dark:text-neutral-100"
+      >
         {prepared.map((seg, idx) => {
           const take = Math.max(0, Math.min(seg.words.length, remaining));
           remaining -= take;
@@ -364,6 +387,37 @@ export function StreamingAssistantReply({
           <p className="mt-2 text-xs opacity-70">{translatedNotice}</p>
         )}
       </div>
+
+      {isFinished && onToggleSpeak && (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onToggleSpeak}
+            aria-pressed={speakState === "playing" || speakState === "loading"}
+            className={cn(
+              "inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700",
+              speakState === "playing" || speakState === "loading"
+                ? "bg-brand-700 text-white hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500"
+                : "bg-neutral-100 text-neutral-700 hover:bg-brand-50 hover:text-brand-700 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
+            )}
+          >
+            {speakState === "loading" ? (
+              <Loader2 className="size-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            ) : speakState === "playing" ? (
+              <VolumeX className="size-3.5" aria-hidden="true" />
+            ) : (
+              <Volume2 className="size-3.5" aria-hidden="true" />
+            )}
+            <span>
+              {speakState === "loading"
+                ? speakLabels.loading
+                : speakState === "playing"
+                ? speakLabels.stop
+                : speakLabels.listen}
+            </span>
+          </button>
+        </div>
+      )}
 
       {sources.length > 0 && (
         <div
