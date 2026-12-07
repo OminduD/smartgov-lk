@@ -1,39 +1,71 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileCheck2, FolderOpen, MessageSquare } from 'lucide-react';
+import { ArrowRight, Bell, CalendarPlus, CheckCircle2, FileCheck2, FolderOpen, MessageSquare, Trash2, X } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { ReadinessBarChart } from '@/src/components/readiness/ReadinessChart';
 import { StatusIndicator } from '@/src/components/shared/StatusIndicator';
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { Button } from '@/src/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/src/components/ui/card';
-import { Progress } from '@/src/components/ui/primitives';
+import { Input, Progress } from '@/src/components/ui/primitives';
 import { supportedServices } from '@/src/data/services/registry';
 import { useAppState } from '@/src/features/store/AppStateContext';
+import { computeDashboardSummary } from '@/src/lib/dashboard/summary';
 import { useI18n } from '@/src/lib/i18n';
+import { buildSmartReminders } from '@/src/lib/notifications/reminders';
 import { maskIdNumber } from '@/src/lib/security/masking';
 import { formatDateShort } from '@/src/lib/utils';
 
-export default function DashboardPage() {
-  const { t } = useI18n();
-  const { user, sessions, documents, reports } = useAppState();
+const TRACK_LABELS: Record<string, string> = {
+  not_started: 'Not started',
+  in_progress: 'In progress',
+  documents_required: 'Documents required',
+  issues_detected: 'Issues detected',
+  ready_for_review: 'Ready for review',
+  preparation_completed: 'Preparation completed',
+};
 
-  const chartData = sessions.map((session) => {
-    const report = reports.find((r) => r.id === session.latestReportId);
-    const shortNameMap: Record<string, string> = {
-      'passport-new': 'Passport',
-      'passport-renewal': 'Passport Renewal',
-      'nic-application': 'NIC',
-      'birth-certificate': 'Birth Cert.',
-      'marriage-certificate': 'Marriage Cert.',
-      'driving-licence': 'Driving Licence',
-      'police-clearance': 'Police Clearance',
-      'grama-niladhari-residence': 'GN Residence',
-    };
-    return {
-      name: shortNameMap[session.serviceId] || session.serviceName.slice(0, 14),
-      score: report ? report.overallScore : Math.round((session.completedSteps.length / 7) * 100),
-    };
+export default function DashboardPage() {
+  const { t, language } = useI18n();
+  const {
+    user,
+    sessions,
+    documents,
+    reports,
+    savedServiceIds,
+    deadlines,
+    dismissedReminderIds,
+    reminderPreferences,
+    addDeadline,
+    toggleDeadlineComplete,
+    removeDeadline,
+    dismissReminder,
+  } = useAppState();
+  const [deadlineTitle, setDeadlineTitle] = useState('');
+  const [deadlineDate, setDeadlineDate] = useState('');
+
+  const summary = computeDashboardSummary({
+    sessions,
+    services: supportedServices,
+    documents,
+    reports,
   });
+
+  const reminders = buildSmartReminders({
+    sessions,
+    documents,
+    reports,
+    deadlines,
+    dismissedIds: dismissedReminderIds,
+    preferences: reminderPreferences,
+  });
+
+  const savedServices = supportedServices.filter((s) => savedServiceIds.includes(s.id));
+
+  const chartData = summary.trackedSessions.map((item) => ({
+    name: item.serviceName.slice(0, 16),
+    score: item.progressPercent,
+  }));
 
   const latestReport = reports[0];
 
@@ -78,6 +110,84 @@ export default function DashboardPage() {
 
         <UnofficialNotice />
 
+        {/* Real-state Summary Metrics */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <Card className="p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Active Preparations</p>
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              {summary.activeSessionCount}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {summary.completedSessionCount} completed
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Average Readiness</p>
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              {summary.averageReadinessScore}%
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              Across tracked sessions
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Missing Mandatory Items</p>
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-amber-700 dark:text-amber-400">
+              {summary.totalMissingMandatory}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {summary.totalIssuesDetected} issue(s) flagged
+            </p>
+          </Card>
+          <Card className="p-4">
+            <p className="text-xs text-slate-500 dark:text-slate-400">Saved Guides &amp; Docs</p>
+            <p className="mt-1 font-display text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
+              {savedServices.length} / {summary.analyzedDocumentCount}
+            </p>
+            <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+              Saved services / analyzed files
+            </p>
+          </Card>
+        </div>
+
+        {/* Smart In-App Reminders */}
+        {reminders.length > 0 && (
+          <Card>
+            <CardHeader className="pb-3">
+              <div className="flex items-center gap-2">
+                <Bell className="h-4 w-4 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                <CardTitle className="text-base">In-App Preparation Reminders ({reminders.length})</CardTitle>
+              </div>
+              <CardDescription>
+                Generated from your current preparation state and personal deadlines (in-app only).
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {reminders.map((rem) => (
+                <div
+                  key={rem.id}
+                  className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-xs dark:border-slate-800 dark:bg-slate-950/50"
+                >
+                  <div className="space-y-0.5">
+                    <Link to={rem.route} className="font-semibold text-slate-900 hover:underline dark:text-white">
+                      {rem.title}
+                    </Link>
+                    <p className="text-slate-600 dark:text-slate-400">{rem.description}</p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Dismiss ${rem.title}`}
+                    onClick={() => dismissReminder(rem.id)}
+                    className="rounded p-1 text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
         {/* Active Sessions & Readiness Overview */}
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-7">
@@ -95,9 +205,8 @@ export default function DashboardPage() {
               ) : (
                 sessions.map((session) => {
                   const report = reports.find((r) => r.id === session.latestReportId);
-                  const pct = report
-                    ? report.overallScore
-                    : Math.round((session.completedSteps.length / 7) * 100);
+                  const tracked = summary.trackedSessions.find((item) => item.sessionId === session.id);
+                  const pct = tracked?.progressPercent ?? 0;
                   return (
                     <div key={session.id} className="space-y-3 py-4 first:pt-0 last:pb-0">
                       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -112,8 +221,8 @@ export default function DashboardPage() {
                         {report ? (
                           <StatusIndicator status={report.status} />
                         ) : (
-                          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
-                            In progress
+                          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                            {TRACK_LABELS[tracked?.status ?? 'in_progress']} (Local)
                           </span>
                         )}
                       </div>
@@ -232,6 +341,116 @@ export default function DashboardPage() {
           </Card>
         </div>
 
+        {/* Personal Deadlines & Saved Services */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <Card className="lg:col-span-6">
+            <CardHeader>
+              <CardTitle className="text-base">Personal Preparation Deadlines</CardTitle>
+              <CardDescription>
+                Set target dates for your office visit or document collection.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!deadlineTitle.trim() || !deadlineDate) return;
+                  addDeadline({ title: deadlineTitle, dueDate: deadlineDate });
+                  setDeadlineTitle('');
+                  setDeadlineDate('');
+                }}
+                className="flex flex-wrap gap-2"
+              >
+                <Input
+                  aria-label="Deadline title"
+                  value={deadlineTitle}
+                  onChange={(e) => setDeadlineTitle(e.target.value)}
+                  placeholder="e.g. Collect Birth Certificate"
+                  className="min-w-[160px] flex-1"
+                />
+                <Input
+                  aria-label="Target date"
+                  type="date"
+                  value={deadlineDate}
+                  onChange={(e) => setDeadlineDate(e.target.value)}
+                  className="w-40"
+                />
+                <Button type="submit" size="sm" disabled={!deadlineTitle.trim() || !deadlineDate}>
+                  <CalendarPlus className="h-4 w-4" aria-hidden="true" />
+                  Add
+                </Button>
+              </form>
+
+              {deadlines.length === 0 ? (
+                <p className="text-xs text-slate-500">No personal deadlines set yet.</p>
+              ) : (
+                <div className="divide-y divide-slate-200 dark:divide-slate-800">
+                  {deadlines.map((d) => (
+                    <div key={d.id} className="flex items-center justify-between gap-2 py-2.5 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => toggleDeadlineComplete(d.id)}
+                        className="flex items-center gap-2 text-left cursor-pointer"
+                      >
+                        <CheckCircle2
+                          className={d.completed ? 'h-4 w-4 text-emerald-600' : 'h-4 w-4 text-slate-300'}
+                          aria-hidden="true"
+                        />
+                        <span className={d.completed ? 'line-through text-slate-400' : 'font-medium text-slate-900 dark:text-slate-100'}>
+                          {d.title}
+                        </span>
+                      </button>
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-slate-500">{d.dueDate}</span>
+                        <button
+                          type="button"
+                          aria-label={`Delete deadline ${d.title}`}
+                          onClick={() => removeDeadline(d.id)}
+                          className="rounded p-1 text-slate-400 hover:text-red-600 cursor-pointer"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card className="lg:col-span-6">
+            <CardHeader>
+              <CardTitle className="text-base">Saved Services ({savedServices.length})</CardTitle>
+              <CardDescription>
+                Quick access to guides you bookmarked in Service Explorer.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {savedServices.length === 0 ? (
+                <p className="text-xs text-slate-500">
+                  No saved services yet. Bookmark a guide from Services to see it here.
+                </p>
+              ) : (
+                savedServices.map((srv) => (
+                  <Link
+                    key={srv.id}
+                    to={`/services/${srv.id}`}
+                    className="flex items-center justify-between rounded-lg border border-slate-200 p-3 text-xs hover:border-blue-600 dark:border-slate-800"
+                  >
+                    <div>
+                      <p className="font-medium text-slate-900 dark:text-slate-100">
+                        {language === 'si' ? srv.nameSi : language === 'ta' ? srv.nameTa : srv.name}
+                      </p>
+                      <p className="text-slate-500 dark:text-slate-400">{srv.department}</p>
+                    </div>
+                    <ArrowRight className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                  </Link>
+                ))
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
         {/* Recommended Services */}
         <Card>
           <CardHeader>
@@ -245,7 +464,9 @@ export default function DashboardPage() {
                 className="rounded-xl border border-slate-200 p-4 transition-colors hover:border-blue-700 dark:border-slate-800 dark:hover:border-blue-500"
               >
                 <p className="text-xs text-slate-500 dark:text-slate-400">{srv.department}</p>
-                <p className="mt-1 font-medium text-slate-900 dark:text-slate-100">{srv.name}</p>
+                <p className="mt-1 font-medium text-slate-900 dark:text-slate-100">
+                  {language === 'si' ? srv.nameSi : language === 'ta' ? srv.nameTa : srv.name}
+                </p>
                 <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-700 dark:text-blue-400">
                   {t('common.viewDetails')}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

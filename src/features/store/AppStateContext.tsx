@@ -1,10 +1,39 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { findService } from '@/src/data/services/registry';
 import { civicApi } from '@/src/lib/api/civicApi';
+import {
+  DEFAULT_REMINDER_PREFERENCES,
+  type PreparationDeadline,
+  type ReminderPreferences,
+} from '@/src/lib/notifications/reminders';
 import type { ApplicationSession, ChatConversation, ChatMessage, ReadinessReport, SupportedLanguage, UploadedDocument, User } from '@/src/types';
 
 const guest: User = { id: 'guest', name: 'Guest Citizen', email: '', preferredLanguage: 'en', authProvider: 'guest', consentGiven: false };
 const themeKey = 'civicready_state_v1_theme';
+const prefsKey = 'civicready_state_v1_prefs';
+
+function readStoredPrefs(): {
+  savedServiceIds: string[];
+  recentServiceIds: string[];
+  deadlines: PreparationDeadline[];
+  reminderPreferences: ReminderPreferences;
+} {
+  try {
+    const raw = localStorage.getItem(prefsKey);
+    if (!raw) return { savedServiceIds: [], recentServiceIds: [], deadlines: [], reminderPreferences: DEFAULT_REMINDER_PREFERENCES };
+    const parsed = JSON.parse(raw) as Partial<ReturnType<typeof readStoredPrefs>>;
+    return {
+      savedServiceIds: Array.isArray(parsed.savedServiceIds) ? parsed.savedServiceIds.filter((x) => typeof x === 'string') : [],
+      recentServiceIds: Array.isArray(parsed.recentServiceIds) ? parsed.recentServiceIds.filter((x) => typeof x === 'string') : [],
+      deadlines: Array.isArray(parsed.deadlines) ? parsed.deadlines : [],
+      reminderPreferences: parsed.reminderPreferences
+        ? { ...DEFAULT_REMINDER_PREFERENCES, ...parsed.reminderPreferences }
+        : DEFAULT_REMINDER_PREFERENCES,
+    };
+  } catch {
+    return { savedServiceIds: [], recentServiceIds: [], deadlines: [], reminderPreferences: DEFAULT_REMINDER_PREFERENCES };
+  }
+}
 
 interface AppState {
   user: User;
@@ -14,6 +43,18 @@ interface AppState {
   documents: UploadedDocument[];
   reports: ReadinessReport[];
   conversations: ChatConversation[];
+  savedServiceIds: string[];
+  recentServiceIds: string[];
+  deadlines: PreparationDeadline[];
+  dismissedReminderIds: string[];
+  reminderPreferences: ReminderPreferences;
+  toggleSaveService: (serviceId: string) => void;
+  recordServiceView: (serviceId: string) => void;
+  addDeadline: (input: { title: string; dueDate: string; serviceId?: string }) => void;
+  toggleDeadlineComplete: (id: string) => void;
+  removeDeadline: (id: string) => void;
+  dismissReminder: (id: string) => void;
+  updateReminderPreferences: (patch: Partial<ReminderPreferences>) => void;
   updateUser: (patch: Partial<User>) => void;
   signInMock: (params: { name: string; email: string; provider: 'google' | 'email' | 'guest' }) => void;
   signOutMock: () => void;
@@ -25,6 +66,7 @@ interface AppState {
   runSessionAssessment: (sessionId: string) => Promise<ReadinessReport | null>;
   sendChatMessage: (conversationId: string, content: string, language?: SupportedLanguage) => Promise<void>;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
+  resetConversation: (conversationId: string) => void;
   resetDemoData: () => void;
 }
 
@@ -40,6 +82,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [documents, setDocuments] = useState<UploadedDocument[]>([]);
   const [reports, setReports] = useState<ReadinessReport[]>([]);
   const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const initialPrefs = useRef(readStoredPrefs());
+  const [savedServiceIds, setSavedServiceIds] = useState<string[]>(initialPrefs.current.savedServiceIds);
+  const [recentServiceIds, setRecentServiceIds] = useState<string[]>(initialPrefs.current.recentServiceIds);
+  const [deadlines, setDeadlines] = useState<PreparationDeadline[]>(initialPrefs.current.deadlines);
+  const [dismissedReminderIds, setDismissedReminderIds] = useState<string[]>([]);
+  const [reminderPreferences, setReminderPreferences] = useState<ReminderPreferences>(initialPrefs.current.reminderPreferences);
   const revisions = useRef(new Map<string, number>());
   const generation = useRef(0);
 
@@ -47,6 +95,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     try { localStorage.setItem(themeKey, JSON.stringify(theme)); } catch { /* Theme remains usable in memory. */ }
   }, [theme]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(prefsKey, JSON.stringify({ savedServiceIds, recentServiceIds, deadlines, reminderPreferences }));
+    } catch { /* Non-PII preferences remain usable in memory. */ }
+  }, [savedServiceIds, recentServiceIds, deadlines, reminderPreferences]);
 
   function createOrGetSessionForService(serviceId: string): ApplicationSession {
     const service = findService(serviceId)?.service;
@@ -150,17 +204,62 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     } : item));
   }
 
+  function resetConversation(conversationId: string) {
+    setConversations((previous) => previous.map((item) => item.id === conversationId ? {
+      ...item, title: 'New Citizen Inquiry', serviceId: undefined, messages: [], updatedAt: new Date().toISOString(),
+    } : item));
+  }
+
+  function toggleSaveService(serviceId: string) {
+    setSavedServiceIds((previous) => previous.includes(serviceId)
+      ? previous.filter((id) => id !== serviceId)
+      : [...previous, serviceId]);
+  }
+
+  function recordServiceView(serviceId: string) {
+    setRecentServiceIds((previous) => [serviceId, ...previous.filter((id) => id !== serviceId)].slice(0, 6));
+  }
+
+  function addDeadline(input: { title: string; dueDate: string; serviceId?: string }) {
+    const title = input.title.trim();
+    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(input.dueDate)) return;
+    setDeadlines((previous) => [
+      { id: crypto.randomUUID(), title, dueDate: input.dueDate, serviceId: input.serviceId, completed: false },
+      ...previous,
+    ]);
+  }
+
+  function toggleDeadlineComplete(id: string) {
+    setDeadlines((previous) => previous.map((d) => d.id === id ? { ...d, completed: !d.completed } : d));
+  }
+
+  function removeDeadline(id: string) {
+    setDeadlines((previous) => previous.filter((d) => d.id !== id));
+  }
+
+  function dismissReminder(id: string) {
+    setDismissedReminderIds((previous) => (previous.includes(id) ? previous : [...previous, id]));
+  }
+
+  function updateReminderPreferences(patch: Partial<ReminderPreferences>) {
+    setReminderPreferences((previous) => ({ ...previous, ...patch }));
+  }
+
   function resetDemoData() {
     generation.current++;
     clearAllDocuments();
     setSessions([]);
     setReports([]);
     setConversations([]);
+    setDismissedReminderIds([]);
     setUser(guest);
   }
 
   return <AppStateContext.Provider value={{
     user, theme, setTheme, sessions, documents, reports, conversations,
+    savedServiceIds, recentServiceIds, deadlines, dismissedReminderIds, reminderPreferences,
+    toggleSaveService, recordServiceView, addDeadline, toggleDeadlineComplete, removeDeadline,
+    dismissReminder, updateReminderPreferences,
     updateUser: (patch) => setUser((previous) => ({ ...previous, ...patch })),
     signInMock: ({ name, email, provider }) => {
       resetDemoData();
@@ -168,7 +267,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     },
     signOutMock: resetDemoData,
     createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
-    runSessionAssessment, sendChatMessage, createConversation, resetDemoData,
+    runSessionAssessment, sendChatMessage, createConversation, resetConversation, resetDemoData,
   }}>{children}</AppStateContext.Provider>;
 }
 

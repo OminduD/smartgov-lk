@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Eye, FileText, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
@@ -14,8 +14,22 @@ import type { UploadedDocument } from '@/src/types';
 
 export default function DocumentsPage() {
   const { t } = useI18n();
-  const { documents, deleteDocument } = useAppState();
+  const { documents, sessions, deleteDocument, clearAllDocuments } = useAppState();
   const [previewDoc, setPreviewDoc] = useState<UploadedDocument | null>(null);
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+
+  const filteredDocuments = statusFilter === 'all'
+    ? documents
+    : documents.filter((d) => d.status === statusFilter);
+
+  useEffect(() => {
+    if (!previewDoc) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPreviewDoc(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [previewDoc]);
 
   return (
     <WorkspaceShell
@@ -28,31 +42,70 @@ export default function DocumentsPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <Card className="lg:col-span-5">
             <CardHeader>
-              <CardTitle>Add synthetic evidence</CardTitle>
+              <CardTitle>Privacy-Focused Document Wallet</CardTitle>
               <CardDescription>
-                Choose a service checklist item before sending a sample to Gemini.
+                Documents are held only in memory for your active session and expire automatically on reload or after ~30 minutes on the server.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <Link to="/services" className="font-medium text-blue-700 underline dark:text-blue-300">Browse service checklists</Link>
+            <CardContent className="space-y-3 text-xs text-slate-600 dark:text-slate-400">
+              <p>
+                No raw identity files are stored in browser localStorage. Use the service checklists below to analyze synthetic samples.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link to="/services" className="font-medium text-blue-700 underline dark:text-blue-300">
+                  Browse service checklists
+                </Link>
+                {documents.length > 0 && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => {
+                      clearAllDocuments();
+                      setPreviewDoc(null);
+                      toast.success('Cleared all session documents.');
+                    }}
+                  >
+                    Clear all ({documents.length})
+                  </Button>
+                )}
+              </div>
             </CardContent>
           </Card>
 
           <Card className="lg:col-span-7">
-            <CardHeader>
-              <CardTitle>Uploaded Documents ({documents.length})</CardTitle>
-              <CardDescription>
-                Sensitive NIC and registration IDs remain masked in summaries.
-              </CardDescription>
+            <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <CardTitle>Uploaded Documents ({filteredDocuments.length})</CardTitle>
+                <CardDescription>
+                  Sensitive NIC and registration IDs remain masked in summaries.
+                </CardDescription>
+              </div>
+              <select
+                aria-label="Filter documents by status"
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="h-9 rounded-lg border border-slate-300 bg-white px-2.5 text-xs text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+              >
+                <option value="all">All statuses</option>
+                <option value="requirement_satisfied">Satisfied</option>
+                <option value="missing_information">Missing info</option>
+                <option value="unclear_document">Unclear</option>
+                <option value="requires_correction">Needs correction</option>
+                <option value="manual_review_required">Manual review</option>
+              </select>
             </CardHeader>
             <CardContent>
-              {documents.length === 0 ? (
+              {filteredDocuments.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-slate-200 p-10 text-center text-sm text-slate-500 dark:border-slate-800">
-                  No documents have been analyzed in this session.
+                  {documents.length === 0
+                    ? 'No documents have been analyzed in this session.'
+                    : 'No documents match the selected status filter.'}
                 </div>
               ) : (
                 <div className="divide-y divide-slate-200 dark:divide-slate-800">
-                  {documents.map((doc) => (
+                  {filteredDocuments.map((doc) => {
+                    const associatedSession = sessions.find((s) => s.id === doc.sessionId);
+                    return (
                     <div
                       key={doc.id}
                       className="flex flex-col justify-between gap-3 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-center"
@@ -66,6 +119,7 @@ export default function DocumentsPage() {
                           <p className="truncate text-xs text-slate-500 tabular-nums dark:text-slate-400">
                             {doc.fileName} · {formatBytes(doc.fileSizeBytes)} ·{' '}
                             {formatDateShort(doc.uploadedAt)}
+                            {associatedSession ? ` · ${associatedSession.serviceName}` : ''}
                           </p>
                           <div className="mt-1">
                             <StatusIndicator status={doc.status} />
@@ -97,7 +151,8 @@ export default function DocumentsPage() {
                         </Button>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </CardContent>
@@ -117,7 +172,7 @@ export default function DocumentsPage() {
                 <div>
                   <CardTitle>{previewDoc.documentType}</CardTitle>
                   <CardDescription>
-                    {previewDoc.fileName} · Simulated Extraction Preview
+                    {previewDoc.fileName} · {previewDoc.analysis?.isSimulated ? 'Simulated Extraction Preview' : 'Synthetic Document Extraction Preview'}
                   </CardDescription>
                 </div>
                 <button

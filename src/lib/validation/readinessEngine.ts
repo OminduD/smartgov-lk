@@ -149,24 +149,26 @@ export function compareCrossDocumentConsistency(
       })
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
-  // 1. Name comparison
+  // 1. Name comparison (pairwise across all documents so initials cannot hide a conflict)
   const nameEntries = getFieldEntries('fullName');
   if (nameEntries.length >= 2) {
-    const baseline = nameEntries[0];
     let worstStatus: ConsistencyIssue['status'] = 'confirmed_match';
     let explanation = 'Full name matches consistently across checked documents.';
 
-    for (let i = 1; i < nameEntries.length; i++) {
-      const check = evaluateNameMatch(baseline.rawValue, nameEntries[i].rawValue);
-      if (check.status === 'potential_mismatch') {
-        worstStatus = 'potential_mismatch';
-        explanation = check.explanation;
-        break;
+    for (let i = 0; i < nameEntries.length; i++) {
+      for (let j = i + 1; j < nameEntries.length; j++) {
+        const check = evaluateNameMatch(nameEntries[i].rawValue, nameEntries[j].rawValue);
+        if (check.status === 'potential_mismatch') {
+          worstStatus = 'potential_mismatch';
+          explanation = check.explanation;
+          break;
+        }
+        if (check.status === 'manual_review_required') {
+          worstStatus = 'manual_review_required';
+          explanation = check.explanation;
+        }
       }
-      if (check.status === 'manual_review_required') {
-        worstStatus = 'manual_review_required';
-        explanation = check.explanation;
-      }
+      if (worstStatus === 'potential_mismatch') break;
     }
 
     issues.push({
@@ -221,8 +223,15 @@ export function compareCrossDocumentConsistency(
   // 3. Identification Number (NIC) comparison
   const idEntries = getFieldEntries('identificationNumber');
   if (idEntries.length >= 2) {
-    const baseline = idEntries[0];
-    const allMatch = idEntries.every((e) => compareNicValues(baseline.rawValue, e.rawValue));
+    let allMatch = true;
+    for (let i = 0; i < idEntries.length && allMatch; i++) {
+      for (let j = i + 1; j < idEntries.length; j++) {
+        if (!compareNicValues(idEntries[i].rawValue, idEntries[j].rawValue)) {
+          allMatch = false;
+          break;
+        }
+      }
+    }
     issues.push({
       id: 'consistency-nic',
       fieldKey: 'identificationNumber',
@@ -247,11 +256,22 @@ export function compareCrossDocumentConsistency(
   const addressEntries = getFieldEntries('address');
   if (addressEntries.length >= 2) {
     const norm = (s: string) => s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]/gu, '');
-    const baseline = norm(addressEntries[0].rawValue);
-    const allClose = addressEntries.every((e) => {
-      const target = norm(e.rawValue);
-      return baseline === target || baseline.includes(target.slice(0, 10)) || target.includes(baseline.slice(0, 10));
-    });
+    let allClose = true;
+    for (let i = 0; i < addressEntries.length && allClose; i++) {
+      const a = norm(addressEntries[i].rawValue);
+      for (let j = i + 1; j < addressEntries.length; j++) {
+        const b = norm(addressEntries[j].rawValue);
+        if (!a || !b) {
+          allClose = false;
+          break;
+        }
+        const close = a === b || (b.length >= 6 && a.includes(b.slice(0, 10))) || (a.length >= 6 && b.includes(a.slice(0, 10)));
+        if (!close) {
+          allClose = false;
+          break;
+        }
+      }
+    }
     issues.push({
       id: 'consistency-address',
       fieldKey: 'address',

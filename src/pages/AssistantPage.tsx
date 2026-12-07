@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
+  FileCheck2,
   MessageSquarePlus,
+  RotateCcw,
   Send,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
@@ -13,8 +15,10 @@ import { Input } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { CivicApiError } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
-import { findService, serviceRegistry } from '@/src/data/services/registry';
+import { findService, serviceRegistry, supportedServices } from '@/src/data/services/registry';
+import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/services/search';
 import { cn } from '@/src/lib/utils';
+import type { GovernmentService } from '@/src/types';
 
 const SUGGESTED_PROMPTS = [
   ...serviceRegistry.map((definition) => definition.suggestedQuestion),
@@ -26,10 +30,13 @@ const SUGGESTED_PROMPTS = [
 
 export default function AssistantPage() {
   const { t, language } = useI18n();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const {
     conversations,
     createConversation,
+    resetConversation,
+    createOrGetSessionForService,
     sendChatMessage,
   } = useAppState();
 
@@ -38,6 +45,7 @@ export default function AssistantPage() {
   const [sending, setSending] = useState(false);
   const [autoReply, setAutoReply] = useState(false);
   const [sendError, setSendError] = useState('');
+  const [fallbackMatches, setFallbackMatches] = useState<GovernmentService[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const activeConversation =
@@ -59,6 +67,12 @@ export default function AssistantPage() {
     setActiveConvId(created.id);
     setInputText('');
     setSendError('');
+    setFallbackMatches([]);
+  };
+
+  const handleStartWorkflow = (serviceId: string) => {
+    const session = createOrGetSessionForService(serviceId);
+    navigate(`/applications/${session.id}`);
   };
 
   const handleSend = async (promptOverride?: string) => {
@@ -74,11 +88,26 @@ export default function AssistantPage() {
 
     setSending(true);
     setSendError('');
+    setFallbackMatches([]);
     try {
       await sendChatMessage(targetId, text, autoReply ? undefined : language);
       setInputText('');
     } catch (error) {
       const message = error instanceof Error ? error.message : 'The assistant could not respond.';
+      const canFallback = !(error instanceof CivicApiError && error.code === 'ORIGIN_DENIED');
+      if (canFallback) {
+        const matched = filterServices(supportedServices, text);
+        const outOfScope = detectOutOfScopeCitizenIntent(text);
+        if (matched.length > 0) {
+          setFallbackMatches(matched);
+        } else if (outOfScope.matched) {
+          setFallbackMatches(
+            outOfScope.relatedServiceIds
+              .map((id) => supportedServices.find((s) => s.id === id))
+              .filter((s): s is GovernmentService => Boolean(s))
+          );
+        }
+      }
       setSendError(error instanceof CivicApiError && error.code === 'ORIGIN_DENIED'
         ? message : `${message} Send the question again to retry.`);
       setInputText(text);
@@ -92,10 +121,26 @@ export default function AssistantPage() {
       title={t('assistant.title')}
       breadcrumbs={[{ label: t('nav.home'), to: '/' }, { label: t('nav.assistant') }]}
       actions={
-        <Button size="sm" variant="outline" onClick={handleNewConversation}>
-          <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
-          {t('assistant.newChat')}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          {activeConversation && activeConversation.messages.length > 0 && (
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                resetConversation(activeConversation.id);
+                setSendError('');
+                setFallbackMatches([]);
+              }}
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              Reset chat
+            </Button>
+          )}
+          <Button size="sm" variant="outline" onClick={handleNewConversation}>
+            <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
+            {t('assistant.newChat')}
+          </Button>
+        </div>
       }
     >
       <div className="grid min-h-[640px] grid-cols-1 overflow-hidden rounded-xl border border-slate-200 bg-white lg:grid-cols-12 dark:border-slate-800 dark:bg-slate-900">
@@ -150,7 +195,7 @@ export default function AssistantPage() {
         {/* Active Chat Area */}
         <section className="flex min-w-0 flex-col lg:col-span-9">
           <div className="border-b border-slate-200 bg-slate-50/60 px-5 py-2.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400">
-            Simulated RAG guidance in English, Sinhala, and Tamil · Reference data only (not official government advice)
+            {t('assistant.guidanceBanner')}
           </div>
 
           <div className="flex-1 space-y-5 overflow-y-auto p-5 max-h-[540px]">
@@ -259,13 +304,23 @@ export default function AssistantPage() {
                       )}
 
                       {msg.structuredCard.primaryAction && (
-                        <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
+                        <div className="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
                           <Link to={msg.structuredCard.primaryAction.route}>
                             <Button size="sm" variant="default">
                               {msg.structuredCard.primaryAction.label}
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Button>
                           </Link>
+                          {msg.structuredCard.serviceId && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={() => handleStartWorkflow(msg.structuredCard!.serviceId!)}
+                            >
+                              <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              Start preparation workflow
+                            </Button>
+                          )}
                         </div>
                       )}
                     </div>
@@ -303,6 +358,7 @@ export default function AssistantPage() {
           </div>
 
           <form
+            aria-busy={sending}
             onSubmit={(e) => {
               e.preventDefault();
               void handleSend();
@@ -314,7 +370,30 @@ export default function AssistantPage() {
               <input type="checkbox" checked={autoReply} onChange={(event) => setAutoReply(event.target.checked)} />
               {t('workflow.autoReply')}
             </label>
-            {sendError && <p role="alert" className="mb-2 text-sm text-red-700 dark:text-red-300">{sendError}</p>}
+            {sendError && (
+              <div role="alert" className="mb-3 space-y-2 rounded-lg border border-red-200 bg-red-50/70 p-3 text-xs text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200">
+                <p>{sendError}</p>
+                {fallbackMatches.length > 0 && (
+                  <div className="border-t border-red-200/70 pt-2 text-slate-800 dark:border-red-900/40 dark:text-slate-200">
+                    <p className="font-semibold">Offline verified guide fallback (AI unavailable):</p>
+                    <div className="mt-1.5 flex flex-wrap gap-2">
+                      {fallbackMatches.map((svc) => (
+                        <Button
+                          key={svc.id}
+                          type="button"
+                          size="sm"
+                          variant="outline"
+                          onClick={() => handleStartWorkflow(svc.id)}
+                        >
+                          <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Prepare: {language === 'si' ? svc.nameSi : language === 'ta' ? svc.nameTa : svc.name}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <Input
                 aria-label="Ask AI Assistant"

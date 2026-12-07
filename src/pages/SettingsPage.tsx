@@ -16,6 +16,8 @@ export default function SettingsPage() {
     setTheme,
     updateUser,
     documents,
+    reminderPreferences,
+    updateReminderPreferences,
     clearAllDocuments,
     resetDemoData,
   } = useAppState();
@@ -124,6 +126,33 @@ export default function SettingsPage() {
                 Save Profile
               </Button>
             </form>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>In-App Reminder Preferences</CardTitle>
+            <CardDescription>
+              Choose which preparation reminders appear on your Citizen Dashboard (in-app only).
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2.5 text-sm">
+            {([
+              ['missingDocuments', 'Missing mandatory document alerts'],
+              ['validationIssues', 'Validation and cross-document conflict alerts'],
+              ['incompletePreparation', 'Incomplete preparation reminders'],
+              ['deadlines', 'Personal preparation deadline reminders'],
+              ['documentExpiry', 'Document validity / expiration warnings'],
+            ] as const).map(([key, label]) => (
+              <label key={key} className="flex items-center gap-2.5 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={reminderPreferences[key]}
+                  onChange={(e) => updateReminderPreferences({ [key]: e.target.checked })}
+                />
+                <span>{label}</span>
+              </label>
+            ))}
           </CardContent>
         </Card>
 

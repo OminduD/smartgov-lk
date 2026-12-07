@@ -5,6 +5,7 @@ import { AppStateProvider } from '@/src/features/store/AppStateContext';
 import { I18nProvider } from '@/src/lib/i18n';
 import ApplicationWorkflowPage from '@/src/pages/ApplicationWorkflowPage';
 import AssistantPage from '@/src/pages/AssistantPage';
+import CompareServicesPage from '@/src/pages/CompareServicesPage';
 import DocumentsPage from '@/src/pages/DocumentsPage';
 import LandingPage from '@/src/pages/LandingPage';
 import ReportPage from '@/src/pages/ReportPage';
@@ -25,6 +26,7 @@ export default function App() {
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+            <Route path="/compare" element={<CompareServicesPage />} />
             <Route path="/applications/:id" element={<ApplicationWorkflowPage />} />
             <Route path="/documents" element={<DocumentsPage />} />
             <Route path="/reports/:id" element={<ReportPage />} />

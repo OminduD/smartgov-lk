@@ -25,9 +25,9 @@ export function StatusIndicator({
     ready_for_preparation: t('status.ready_for_preparation'),
     partially_ready: t('status.partially_ready'),
     action_required: t('status.action_required'),
-    confirmed_match: 'Confirmed match',
-    potential_mismatch: 'Potential mismatch',
-    uncertain_extraction: 'Uncertain extraction',
+    confirmed_match: t('status.confirmed_match'),
+    potential_mismatch: t('status.potential_mismatch'),
+    uncertain_extraction: t('status.uncertain_extraction'),
   };
 
   let colorClass = 'text-slate-600 dark:text-slate-400';
