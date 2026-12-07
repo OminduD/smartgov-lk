@@ -29,7 +29,7 @@ export function PublicHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xs dark:border-slate-800 dark:bg-slate-950/95 no-print">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
+      <div className="mx-auto flex h-(--public-header-bar-height) max-w-6xl items-center justify-between gap-4 px-4 max-[20rem]:gap-2 max-[20rem]:px-3 sm:px-6 lg:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <Link
           to="/"
@@ -39,7 +39,7 @@ export function PublicHeader() {
         </Link>
 
         {/* Zone 2: 4 concise single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {navLinks.map((item) => (
             <NavLink
               key={item.to}
@@ -59,7 +59,7 @@ export function PublicHeader() {
         </nav>
 
         {/* Zone 3: Language switcher + 1 primary action */}
-        <div className="hidden md:flex items-center gap-3 shrink-0">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <LanguageSelector />
           <Link to="/dashboard">
             <Button size="sm" variant="default">
@@ -69,8 +69,8 @@ export function PublicHeader() {
         </div>
 
         {/* Mobile menu trigger */}
-        <div className="flex items-center gap-2 md:hidden">
-          <LanguageSelector />
+        <div className="flex items-center gap-2 lg:hidden">
+          <LanguageSelector className="max-[20rem]:[&_select]:w-24 max-[20rem]:[&_select]:pr-4" />
           <button
             type="button"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -83,7 +83,7 @@ export function PublicHeader() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden dark:border-slate-800 dark:bg-slate-950">
+        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {navLinks.map((item) => (
               <Link
