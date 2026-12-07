@@ -26,6 +26,13 @@ export const uploadQuery = z.object({
   requirementId: z.string().max(64),
   syntheticConsent: z.literal('yes'),
 });
+export const transcribeQuery = z.object({
+  language: language.optional(),
+});
+export const speakRequest = z.strictObject({
+  text: z.string().trim().min(1).max(2000),
+  language,
+});
 
 export function validateScenario(service: GovernmentService, answers: z.infer<typeof scenarioAnswers>) {
   for (const [key, value] of Object.entries(answers)) {

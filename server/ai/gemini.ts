@@ -1,14 +1,26 @@
 import { GoogleGenAI, type Part } from '@google/genai';
 import { z } from 'zod';
-import type { getConfig } from '../config';
+import { resolveApiKeys, type ServerConfig } from '../config';
 import { ApiError } from '../errors';
 
+export type GenerateTask = 'chat' | 'document' | 'transcribe';
+
 export type Generate = (request: {
-  task: 'chat' | 'document';
+  task: GenerateTask;
   instructions: string;
   parts: Part[];
   schema: z.ZodType;
 }) => Promise<unknown>;
+
+/** Creates a configured GoogleGenAI client when an API key is provided. */
+export function createGenAiClient(apiKey: string | undefined): GoogleGenAI | undefined {
+  return apiKey
+    ? new GoogleGenAI({
+        apiKey,
+        httpOptions: { timeout: 25_000, retryOptions: { attempts: 1 } },
+      })
+    : undefined;
+}
 
 export function providerError(error: unknown): ApiError {
   if (error instanceof ApiError) return error;
@@ -25,17 +37,42 @@ export function providerError(error: unknown): ApiError {
   return new ApiError(503, 'AI_UNAVAILABLE', 'Gemini is temporarily unavailable. Try again.');
 }
 
-export function createGenerator(config: ReturnType<typeof getConfig>): Generate {
-  const client = config.GEMINI_API_KEY ? new GoogleGenAI({
-    apiKey: config.GEMINI_API_KEY,
-    httpOptions: { timeout: 25_000, retryOptions: { attempts: 1 } },
-  }) : undefined;
+export function createGenerator(config: ServerConfig): Generate {
+  const keys = resolveApiKeys(config);
+  const clientsByKey = new Map<string, GoogleGenAI>();
+  const getClient = (apiKey: string | undefined) => {
+    if (!apiKey) return undefined;
+    let client = clientsByKey.get(apiKey);
+    if (!client) {
+      client = createGenAiClient(apiKey);
+      if (client) clientsByKey.set(apiKey, client);
+    }
+    return client;
+  };
+
+  const taskTargets: Record<GenerateTask, { apiKey: string | undefined; model: string }> = {
+    chat: {
+      apiKey: keys.core,
+      model: config.GEMINI_MODEL,
+    },
+    document: {
+      apiKey: keys.core,
+      model: config.GEMINI_DOCUMENT_MODEL ?? config.GEMINI_MODEL,
+    },
+    transcribe: {
+      apiKey: keys.voice,
+      model: config.GEMINI_VOICE_MODEL ?? config.GEMINI_MODEL,
+    },
+  };
+
   return async ({ task, instructions, parts, schema }) => {
+    const target = taskTargets[task];
+    const client = getClient(target.apiKey);
     if (!client) throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
     const { $schema: _schema, ...jsonSchema } = z.toJSONSchema(schema);
     try {
       const result = await client.models.generateContent({
-        model: task === 'document' ? config.GEMINI_DOCUMENT_MODEL ?? config.GEMINI_MODEL : config.GEMINI_MODEL,
+        model: target.model,
         contents: [{ role: 'user', parts }],
         config: {
           systemInstruction: instructions,

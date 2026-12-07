@@ -5,9 +5,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { syntheticPassportPdf } from '../src/data/syntheticPassport';
 import { createApp } from './app';
-import { getConfig } from './config';
+import { getConfig, resolveApiKeys } from './config';
 import type { Generate } from './ai/gemini';
 import { providerError } from './ai/gemini';
+import { pcmToWavBuffer, validateAudioBytes } from './ai/voice';
 import { answerQuestion, detectReplyLanguage, validateCitations } from './controllers/chat';
 import { validateDocumentBytes } from './documents/files';
 import { isRecentIssueDate, readCalendarDate } from './documents/evidence';
@@ -530,4 +531,96 @@ test('end-to-end HTTP workflows for TIN, Police Clearance, and First-Time NIC ve
   })).json();
   assert.equal(nicReady.data.overallScore, 100);
   assert.equal(nicReady.data.status, 'ready_for_preparation');
+});
+
+test('voice validation, WAV header generation, and HTTP transcribe/speak routes support Sinhala, Tamil, and English', async (t) => {
+  assert.throws(() => validateAudioBytes(Buffer.alloc(128), 'text/plain'), /UNSUPPORTED_FILE|Record audio/);
+  assert.throws(() => validateAudioBytes(Buffer.alloc(16), 'audio/webm'), /recording is too short/);
+  assert.equal(validateAudioBytes(Buffer.alloc(128), 'audio/webm;codecs=opus').mime, 'audio/webm');
+
+  const pcm = Buffer.alloc(480);
+  const wav = pcmToWavBuffer(pcm, 24_000, 1, 16);
+  assert.equal(wav.length, 44 + pcm.length);
+  assert.equal(wav.subarray(0, 4).toString('ascii'), 'RIFF');
+  assert.equal(wav.subarray(8, 12).toString('ascii'), 'WAVE');
+
+  const generate: Generate = async ({ parts }) => {
+    const inline = parts.find((part) => 'inlineData' in part && part.inlineData);
+    assert.ok(inline && 'inlineData' in inline && inline.inlineData?.mimeType === 'audio/webm');
+    return { transcript: 'විදේශ ගමන් බලපත්‍රය සඳහා අවශ්‍ය ලේඛන මොනවාද?', detectedLanguage: 'si' };
+  };
+
+  const synthesizeSpeech = async ({ text, language }: { text: string; language: 'en' | 'si' | 'ta' }) => {
+    assert.equal(language, 'si');
+    assert.match(text, /විදේශ ගමන් බලපත්‍රය/);
+    return { audio: wav, mimeType: 'audio/wav' };
+  };
+
+  const server = createApp(getConfig(), generate, undefined, synthesizeSpeech).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
+  const transcribeRes = await fetch(`${base}/voice/transcribe?language=si`, {
+    method: 'POST',
+    headers: { 'content-type': 'audio/webm;codecs=opus' },
+    body: Buffer.alloc(256, 1),
+  });
+  assert.equal(transcribeRes.status, 200);
+  const transcribeJson = await transcribeRes.json();
+  assert.equal(transcribeJson.ok, true);
+  assert.equal(transcribeJson.data.language, 'si');
+  assert.equal(transcribeJson.data.transcript, 'විදේශ ගමන් බලපත්‍රය සඳහා අවශ්‍ය ලේඛන මොනවාද?');
+
+  const badAudioRes = await fetch(`${base}/voice/transcribe`, {
+    method: 'POST',
+    headers: { 'content-type': 'text/plain' },
+    body: Buffer.alloc(128, 1),
+  });
+  assert.equal(badAudioRes.status, 415);
+
+  const speakRes = await fetch(`${base}/voice/speak`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text: 'විදේශ ගමන් බලපත්‍රය සඳහා පෝරමය K35A අවශ්‍ය වේ.', language: 'si' }),
+  });
+  assert.equal(speakRes.status, 200);
+  assert.match(speakRes.headers.get('content-type') ?? '', /^audio\/wav/);
+  const spokenBytes = Buffer.from(await speakRes.arrayBuffer());
+  assert.equal(spokenBytes.subarray(0, 4).toString('ascii'), 'RIFF');
+
+  const badSpeakRes = await fetch(`${base}/voice/speak`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ text: '   ', language: 'si' }),
+  });
+  assert.equal(badSpeakRes.status, 400);
+});
+
+test('two-key Gemini config routes chat/document to GEMINI_API_KEY and voice to GEMINI_VOICE_API_KEY with fallback', async (t) => {
+  assert.deepEqual(
+    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-key', GEMINI_VOICE_API_KEY: 'voice-key' })),
+    { core: 'core-key', voice: 'voice-key' }
+  );
+  assert.deepEqual(
+    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-only' })),
+    { core: 'core-only', voice: 'core-only' }
+  );
+
+  const voiceOnlyConfig = getConfig({ GEMINI_VOICE_API_KEY: 'voice-only-key' });
+  const server = createApp(voiceOnlyConfig).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
+  const healthRes = await fetch(`${base}/health`);
+  assert.equal(healthRes.status, 200);
+  const healthJson = await healthRes.json();
+  assert.equal(healthJson.data.aiConfigured, true);
+  assert.deepEqual(healthJson.data.aiFeatures, {
+    chat: false,
+    document: false,
+    voiceInput: true,
+    tts: true,
+  });
 });
