@@ -27,23 +27,23 @@ export default function CompareServicesPage() {
   const rows = buildServiceComparison(selectedServices, language);
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 space-y-6 px-4 py-10 sm:px-6">
+      <main className="civic-page-container flex-1 space-y-6 py-10">
         <Link
           to="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Services
         </Link>
 
         <div className="space-y-2">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
             Compare Citizen Services
           </h1>
-          <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
             Side-by-side comparison using verified guide records. Unavailable fee or timing details are shown as not specified rather than estimated.
           </p>
         </div>
@@ -75,18 +75,18 @@ export default function CompareServicesPage() {
             <div className="overflow-x-auto">
               <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-slate-800">
-                    <th className="py-3 pr-4 font-semibold text-slate-500 dark:text-slate-400">Attribute</th>
+                  <tr>
+                    <th className="py-3 pr-4 font-semibold text-neutral-500 dark:text-neutral-400">Attribute</th>
                     {rows.map((row) => (
-                      <th key={row.serviceId} className="py-3 pr-4 font-semibold text-slate-900 dark:text-white">
-                        <Link to={`/services/${row.serviceId}`} className="hover:underline text-blue-700 dark:text-blue-400">
+                      <th key={row.serviceId} className="py-3 pr-4 font-semibold text-neutral-900 dark:text-white">
+                        <Link to={`/services/${row.serviceId}`} className="hover:underline text-brand-700 dark:text-brand-400">
                           {row.name}
                         </Link>
                       </th>
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                <tbody className="[&>tr:nth-child(odd)]:bg-white/65 dark:[&>tr:nth-child(odd)]:bg-neutral-800/45">
                   <tr>
                     <td className="py-3 pr-4 font-medium">Department</td>
                     {rows.map((r) => <td key={r.serviceId} className="py-3 pr-4">{r.department}</td>)}
@@ -137,7 +137,7 @@ export default function CompareServicesPage() {
                             href={src.url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center gap-1 text-xs text-blue-700 underline dark:text-blue-400"
+                            className="flex items-center gap-1 text-xs text-brand-700 underline dark:text-brand-400"
                           >
                             <span>{src.title}</span>
                             <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
