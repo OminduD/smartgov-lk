@@ -46,13 +46,13 @@ export default function ServiceDetailPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
 
-      <main className="civic-container flex-1 space-y-8 py-10">
+      <main className="civic-page-container flex-1 space-y-8 py-10">
         <Link
           to="/services"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to Services
@@ -67,7 +67,7 @@ export default function ServiceDetailPage() {
         ) : !service ? (
           <Card className="p-8 text-center">
             <h1 className="font-display text-xl font-semibold">Service not found</h1>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
               The requested citizen service could not be located.
             </p>
             <div className="mt-4">
@@ -78,19 +78,19 @@ export default function ServiceDetailPage() {
           </Card>
         ) : (
           <>
-            <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-start dark:border-slate-800">
+            <div className="flex flex-col justify-between gap-6 pb-2 md:flex-row md:items-start">
               <div className="space-y-2">
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                   {service.department} <span aria-hidden="true">·</span> Last reviewed {service.lastReviewed}
                 </p>
-                <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                <h1 className="font-display text-2xl font-bold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">
                   {language === 'si'
                     ? service.nameSi
                     : language === 'ta'
                     ? service.nameTa
                     : service.name}
                 </h1>
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                   {service.description}
                 </p>
               </div>
@@ -130,7 +130,7 @@ export default function ServiceDetailPage() {
                     <CardTitle>{t('services.eligibility')}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
+                    <ul className="space-y-2.5 text-sm text-neutral-700 dark:text-neutral-300">
                       {service.eligibilitySummary.map((item) => (
                         <li key={item} className="flex items-start gap-2.5">
                           <CheckCircle2
@@ -148,22 +148,22 @@ export default function ServiceDetailPage() {
                   <CardHeader>
                     <CardTitle>{t('services.requiredDocs')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
+                  <CardContent className="space-y-2.5">
                     {service.requirements.map((req) => (
-                      <div key={req.id} className="py-3.5 first:pt-0 last:pb-0">
+                      <div key={req.id} className="rounded-lg bg-white/80 p-3.5 dark:bg-neutral-800/75">
                         <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <p className="font-medium text-slate-900 dark:text-slate-100">
+                          <p className="font-medium text-neutral-900 dark:text-neutral-100">
                             {req.title}
                           </p>
-                          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                          <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
                             {req.appliesWhen ? 'Required when applicable' : req.mandatory ? 'Mandatory' : 'Optional'}
                           </span>
                         </div>
-                        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                        <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
                           {req.description}
                         </p>
                         {service.officialSources.filter((source) => req.sourceIds?.includes(source.id)).map((source) =>
-                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="mt-1 block text-xs text-blue-700 underline dark:text-blue-300">{source.title}</a>
+                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="mt-1 block text-xs text-brand-700 underline dark:text-brand-300">{source.title}</a>
                         )}
                       </div>
                     ))}
@@ -175,13 +175,13 @@ export default function ServiceDetailPage() {
                     <CardTitle>{t('services.procedure')}</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <ol className="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                    <ol className="space-y-3 text-sm text-neutral-700 dark:text-neutral-300">
                       {findService(service.id)?.steps.map((step, idx) => (
                         <li key={step.text} className="flex items-start gap-3">
-                          <span className="font-mono text-xs font-semibold text-blue-700 pt-0.5 dark:text-blue-400">
+                          <span className="font-mono text-xs font-semibold text-brand-700 pt-0.5 dark:text-brand-400">
                             0{idx + 1}.
                           </span>
-                          <div>{step.text}<br /><a href={step.source.url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 underline dark:text-blue-300">{step.source.title}</a></div>
+                          <div>{step.text}<br /><a href={step.source.url} target="_blank" rel="noreferrer" className="text-xs text-brand-700 underline dark:text-brand-300">{step.source.title}</a></div>
                         </li>
                       ))}
                     </ol>
@@ -193,13 +193,13 @@ export default function ServiceDetailPage() {
                     <CardHeader>
                       <CardTitle>{t('services.faqs')}</CardTitle>
                     </CardHeader>
-                    <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
+                    <CardContent className="space-y-2.5">
                       {service.faqs.map((faq) => (
-                        <details key={faq.question} className="group py-3 first:pt-0 last:pb-0">
-                          <summary className="cursor-pointer list-none font-medium text-slate-900 dark:text-slate-100">
+                        <details key={faq.question} className="group rounded-lg bg-white/80 p-3.5 dark:bg-neutral-800/75">
+                          <summary className="cursor-pointer list-none font-medium text-neutral-900 dark:text-neutral-100">
                             {faq.question}
                           </summary>
-                          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                          <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
                             {faq.answer}
                           </p>
                         </details>
@@ -216,16 +216,16 @@ export default function ServiceDetailPage() {
                   </CardHeader>
                   <CardContent className="space-y-4 text-sm">
                     <div>
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                         Fees
                       </p>
-                      <p className="mt-1 text-slate-700 dark:text-slate-300">{service.feesNote}</p>
+                      <p className="mt-1 text-neutral-700 dark:text-neutral-300">{service.feesNote}</p>
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                         Processing Time
                       </p>
-                      <p className="mt-1 text-slate-700 dark:text-slate-300">
+                      <p className="mt-1 text-neutral-700 dark:text-neutral-300">
                         {service.processingTimeNote}
                       </p>
                     </div>
@@ -240,19 +240,19 @@ export default function ServiceDetailPage() {
                     {service.officialSources.map((src) => (
                       <div
                         key={src.id}
-                        className="rounded-lg border border-slate-200 p-3 text-xs dark:border-slate-800"
+                        className="rounded-lg bg-white/85 p-3 text-xs dark:bg-neutral-800/80"
                       >
-                        <p className="font-medium text-slate-900 dark:text-slate-100">
+                        <p className="font-medium text-neutral-900 dark:text-neutral-100">
                           {src.title}
                         </p>
-                        <p className="mt-0.5 text-slate-500 dark:text-slate-400">
+                        <p className="mt-0.5 text-neutral-500 dark:text-neutral-400">
                           {src.department} · Retrieved {src.retrievedAt}
                         </p>
                         <a
                           href={src.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-2 inline-flex items-center gap-1 font-medium text-blue-700 hover:underline dark:text-blue-400"
+                          className="mt-2 inline-flex items-center gap-1 font-medium text-brand-700 hover:underline dark:text-brand-400"
                         >
                           Open official source
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -268,14 +268,14 @@ export default function ServiceDetailPage() {
                   </CardHeader>
                   <CardContent className="space-y-2">
                     {getRelatedServices(service.id, supportedServices).map((rel) => (
-                      <Link key={rel.id} to={`/services/${rel.id}`} className="block rounded-lg border border-slate-200 p-2.5 text-xs hover:border-blue-600 dark:border-slate-800">
-                        <p className="font-medium text-slate-900 dark:text-slate-100">
+                      <Link key={rel.id} to={`/services/${rel.id}`} className="block rounded-lg bg-white/85 p-2.5 text-xs transition-colors hover:bg-white dark:bg-neutral-800/80 dark:hover:bg-neutral-800">
+                        <p className="font-medium text-neutral-900 dark:text-neutral-100">
                           {language === 'si' ? rel.nameSi : language === 'ta' ? rel.nameTa : rel.name}
                         </p>
-                        <p className="text-slate-500 dark:text-slate-400">{rel.department}</p>
+                        <p className="text-neutral-500 dark:text-neutral-400">{rel.department}</p>
                       </Link>
                     ))}
-                    <Link to="/compare" className="block pt-1 text-xs font-medium text-blue-700 hover:underline dark:text-blue-400">
+                    <Link to="/compare" className="block pt-1 text-xs font-medium text-brand-700 hover:underline dark:text-brand-400">
                       Compare all services side-by-side →
                     </Link>
                   </CardContent>

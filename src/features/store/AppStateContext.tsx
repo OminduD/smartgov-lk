@@ -64,7 +64,7 @@ interface AppState {
   deleteDocument: (docId: string) => void;
   clearAllDocuments: () => void;
   runSessionAssessment: (sessionId: string) => Promise<ReadinessReport | null>;
-  sendChatMessage: (conversationId: string, content: string, language?: SupportedLanguage) => Promise<void>;
+  sendChatMessage: (conversationId: string, content: string, language?: SupportedLanguage) => Promise<ChatMessage>;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetConversation: (conversationId: string) => void;
   resetDemoData: () => void;
@@ -202,6 +202,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       messages: [...item.messages, userMessage, assistant],
       updatedAt: assistant.timestamp,
     } : item));
+    return assistant;
   }
 
   function resetConversation(conversationId: string) {

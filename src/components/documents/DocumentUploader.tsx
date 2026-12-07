@@ -50,11 +50,11 @@ export function DocumentUploader({ sessionId, serviceId, requirementId, onDocume
   }
 
   return <div className="space-y-4">
-    <label className="flex items-start gap-3 rounded-lg bg-slate-50 p-3 text-sm dark:bg-slate-900">
+    <label className="flex items-start gap-3 rounded-lg bg-white/85 p-3 text-sm dark:bg-neutral-800/80">
       <input type="checkbox" checked={consent} disabled={uploading} onChange={(event) => setConsent(event.target.checked)} className="mt-1" />
       <span>I confirm this file contains fictional information only and agree to its processing by Google Gemini. Use a built-in sample or a synthetic file. Keep real identity documents out of this demo.</span>
     </label>
-    <div className={cn('rounded-xl border border-dashed p-5 text-center', dragging ? 'border-blue-600 bg-blue-50 dark:bg-blue-950' : 'border-slate-300 dark:border-slate-700')}
+    <div className={cn('rounded-xl p-5 text-center transition-colors', dragging ? 'bg-brand-100 dark:bg-brand-950' : 'bg-white/85 dark:bg-neutral-800/80')}
       onDragOver={(event) => { event.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}
       onDrop={(event) => {
@@ -63,9 +63,9 @@ export function DocumentUploader({ sessionId, serviceId, requirementId, onDocume
         const file = event.dataTransfer.files[0];
         if (file) void analyze(file);
       }}>
-      <Upload className="mx-auto mb-2 h-6 w-6 text-slate-500" aria-hidden="true" />
+      <Upload className="mx-auto mb-2 h-6 w-6 text-neutral-500" aria-hidden="true" />
       <p className="text-sm font-medium">Drop a synthetic PDF, JPEG or PNG here</p>
-      <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">Up to 4 MiB per file</p>
+      <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">Up to 4 MiB per file</p>
       <input ref={input} type="file" aria-label="Choose synthetic document" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" className="hidden"
         onChange={(event) => {
           const file = event.target.files?.[0];

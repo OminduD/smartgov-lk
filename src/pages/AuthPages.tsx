@@ -64,7 +64,7 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-12">
         <Card className="w-full max-w-md">
@@ -81,14 +81,14 @@ export function LoginPage() {
 
             <div className="relative flex items-center justify-center">
               <Separator className="w-full" />
-              <span className="bg-white px-2 text-xs text-slate-500 dark:bg-slate-900 dark:text-slate-400">
+              <span className="bg-white px-2 text-xs text-neutral-500 dark:bg-neutral-900 dark:text-neutral-400">
                 or email
               </span>
             </div>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="login-email" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="login-email" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                   Email address
                 </label>
                 <Input id="login-email" type="email" placeholder="citizen@example.lk" {...register('email')} />
@@ -98,7 +98,7 @@ export function LoginPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="login-password" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="login-password" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                   Password
                 </label>
                 <Input id="login-password" type="password" placeholder="••••••" {...register('password')} />
@@ -116,9 +116,9 @@ export function LoginPage() {
               Continue as Guest for Public Service Exploration
             </Button>
 
-            <p className="text-center text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-center text-xs text-neutral-600 dark:text-neutral-400">
               Need an account?{' '}
-              <Link to="/register" className="font-medium text-blue-700 hover:underline dark:text-blue-400">
+              <Link to="/register" className="font-medium text-brand-700 hover:underline dark:text-brand-400">
                 Create account
               </Link>
             </p>
@@ -152,7 +152,7 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-12">
         <Card className="w-full max-w-md">
@@ -165,7 +165,7 @@ export function RegisterPage() {
           <CardContent className="space-y-4">
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="reg-name" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="reg-name" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                   Display name
                 </label>
                 <Input id="reg-name" placeholder="Nimal Perera" {...register('name')} />
@@ -175,7 +175,7 @@ export function RegisterPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="reg-email" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="reg-email" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                   Email address
                 </label>
                 <Input id="reg-email" type="email" placeholder="citizen@example.lk" {...register('email')} />
@@ -185,7 +185,7 @@ export function RegisterPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="reg-password" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                <label htmlFor="reg-password" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                   Password
                 </label>
                 <Input id="reg-password" type="password" placeholder="••••••" {...register('password')} />
@@ -199,9 +199,9 @@ export function RegisterPage() {
               </Button>
             </form>
 
-            <p className="text-center text-xs text-slate-600 dark:text-slate-400">
+            <p className="text-center text-xs text-neutral-600 dark:text-neutral-400">
               Already registered?{' '}
-              <Link to="/login" className="font-medium text-blue-700 hover:underline dark:text-blue-400">
+              <Link to="/login" className="font-medium text-brand-700 hover:underline dark:text-brand-400">
                 Sign in
               </Link>
             </p>

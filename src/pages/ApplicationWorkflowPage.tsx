@@ -83,7 +83,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
     return (
       <WorkspaceShell title="Application Not Found">
         <Card className="p-8 text-center">
-          <p className="text-sm text-slate-600 dark:text-slate-400">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400">
             This preparation session does not exist.
           </p>
           <div className="mt-4">
@@ -166,8 +166,8 @@ function ApplicationWorkflow({ id }: { id?: string }) {
 
         {/* Step Progress Bar */}
         <Card className="p-4 sm:p-5">
-          <div className="mb-3 flex items-center justify-between text-xs text-slate-600 tabular-nums dark:text-slate-400">
-            <span className="font-medium text-slate-900 dark:text-slate-100">
+          <div className="mb-3 flex items-center justify-between text-xs text-neutral-600 tabular-nums dark:text-neutral-400">
+            <span className="font-medium text-neutral-900 dark:text-neutral-100">
               Step {activeStep} of 7: {WORKFLOW_STEPS[activeStep - 1]?.title}
             </span>
             <span>{Math.round((activeStep / 7) * 100)}% workflow progress</span>
@@ -187,12 +187,12 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                   disabled={uploading || assessing}
                   onClick={() => goToStep(item.step)}
                   className={cn(
-                    'flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs transition-colors cursor-pointer',
+                    'flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-left text-xs transition-colors cursor-pointer',
                     isCurrent
-                      ? 'border-blue-700 bg-blue-50 font-semibold text-blue-700 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                      ? 'bg-brand-700 font-semibold text-white dark:bg-brand-600'
                       : isDone
-                      ? 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
-                      : 'border-slate-200 bg-slate-50 text-slate-500 hover:bg-white dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400'
+                      ? 'bg-white/90 text-neutral-800 hover:bg-white dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700'
+                      : 'bg-neutral-200/70 text-neutral-600 hover:bg-neutral-200 dark:bg-neutral-950/60 dark:text-neutral-400 dark:hover:bg-neutral-800'
                   )}
                 >
                   <span className="font-mono text-[11px]">{item.step}.</span>
@@ -213,14 +213,14 @@ function ApplicationWorkflow({ id }: { id?: string }) {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4 text-sm">
-              <p className="leading-relaxed text-slate-700 dark:text-slate-300">
+              <p className="leading-relaxed text-neutral-700 dark:text-neutral-300">
                 {service.description}
               </p>
-              <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-                <p className="font-medium text-slate-900 dark:text-slate-100">
+              <div className="rounded-xl bg-white/85 p-4 dark:bg-neutral-800/80">
+                <p className="font-medium text-neutral-900 dark:text-neutral-100">
                   General eligibility criteria
                 </p>
-                <ul className="mt-2 space-y-1.5 text-slate-600 dark:text-slate-400">
+                <ul className="mt-2 space-y-1.5 text-neutral-600 dark:text-neutral-400">
                   {service.eligibilitySummary.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
@@ -250,13 +250,13 @@ function ApplicationWorkflow({ id }: { id?: string }) {
             </CardHeader>
             <CardContent className="space-y-6">
               {service.eligibilityQuestions.length === 0 ? (
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">
                   No conditional eligibility questions are needed for this service.
                 </p>
               ) : (
                 service.eligibilityQuestions.map((q) => (
                   <fieldset key={q.id} className="space-y-2.5">
-                    <legend className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                    <legend className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                       {q.prompt}
                     </legend>
                     <div className="grid gap-2.5 sm:grid-cols-2">
@@ -266,10 +266,10 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                           <label
                             key={opt.value}
                             className={cn(
-                              'flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 text-sm transition-colors',
+                              'flex cursor-pointer items-center gap-3 rounded-xl p-3.5 text-sm transition-colors',
                               selected
-                                ? 'border-blue-700 bg-blue-50/60 text-blue-900 dark:border-blue-500 dark:bg-blue-950/40 dark:text-blue-100'
-                                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300'
+                                ? 'bg-brand-100/85 text-brand-950 dark:bg-brand-950/60 dark:text-brand-100'
+                                : 'bg-white/85 text-neutral-800 hover:bg-white dark:bg-neutral-800/80 dark:text-neutral-200 dark:hover:bg-neutral-800'
                             )}
                           >
                             <input
@@ -278,7 +278,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                               value={opt.value}
                               checked={selected}
                               onChange={() => handleAnswerChange(q.id, opt.value)}
-                              className="h-4 w-4 text-blue-700"
+                              className="h-4 w-4 text-brand-700"
                             />
                             <span>{opt.label}</span>
                           </label>
@@ -313,7 +313,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+              <div className="space-y-2.5">
                 {applicableRequirements.map((req) => {
                   const matched = sessionDocs.find(
                     (d) => d.requirementId === req.id
@@ -321,17 +321,17 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                   return (
                     <div
                       key={req.id}
-                      className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
+                      className="flex flex-col justify-between gap-3 rounded-xl bg-white/85 p-4 sm:flex-row sm:items-center dark:bg-neutral-800/80"
                     >
                       <div className="space-y-1">
-                        <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                        <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                           {req.title}
                         </p>
-                        <p className="text-xs text-slate-600 dark:text-slate-400">
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400">
                           {req.description} · Accepted: {req.acceptedFormats.join(', ')}
                         </p>
                         {service.officialSources.filter((source) => req.sourceIds?.includes(source.id)).map((source) =>
-                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="text-xs text-blue-700 underline dark:text-blue-300">{source.title}</a>
+                          <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="text-xs text-brand-700 underline dark:text-brand-300">{source.title}</a>
                         )}
                       </div>
                       <div className="flex items-center gap-3 shrink-0">
@@ -380,7 +380,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                 <div className="space-y-1.5">
                   <label
                     htmlFor="target-requirement-select"
-                    className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                    className="block text-xs font-medium text-neutral-700 dark:text-neutral-300"
                   >
                     Target checklist item
                   </label>
@@ -389,7 +389,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                     value={selectedRequirement?.id || ''}
                     disabled={uploading}
                     onChange={(e) => setSelectedReqIdForUpload(e.target.value)}
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="h-10 w-full rounded-lg bg-white px-3 text-sm text-neutral-900 focus-visible:outline-2 focus-visible:outline-brand-700 dark:bg-neutral-800 dark:text-neutral-100"
                   >
                     {applicableRequirements.map((req) => (
                       <option key={req.id} value={req.id}>
@@ -426,19 +426,19 @@ function ApplicationWorkflow({ id }: { id?: string }) {
               <CardHeader>
                 <CardTitle className="text-base">Checklist Status ({sessionDocs.length} uploaded)</CardTitle>
               </CardHeader>
-              <CardContent className="divide-y divide-slate-200 dark:divide-slate-800">
+              <CardContent className="space-y-2">
                 {applicableRequirements.map((req) => {
                   const matched = sessionDocs.find(
                     (d) => d.requirementId === req.id || (!d.requirementId && d.documentType === req.documentType)
                   );
                   return (
-                    <div key={req.id} className="flex items-center justify-between gap-2 py-3 first:pt-0 last:pb-0">
+                    <div key={req.id} className="flex items-center justify-between gap-2 rounded-lg bg-white/80 px-3 py-2.5 dark:bg-neutral-800/75">
                       <div className="min-w-0">
-                        <p className="truncate text-xs font-medium text-slate-900 dark:text-slate-100">
+                        <p className="truncate text-xs font-medium text-neutral-900 dark:text-neutral-100">
                           {req.title}
                         </p>
                         {matched && (
-                          <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
+                          <p className="truncate text-[11px] text-neutral-500 dark:text-neutral-400">
                             {matched.fileName}
                           </p>
                         )}
@@ -450,7 +450,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                             type="button"
                             aria-label={`Delete ${matched.fileName}`}
                             onClick={() => deleteDocument(matched.id)}
-                            className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-red-600 dark:hover:bg-slate-800"
+                            className="rounded p-1 text-neutral-400 hover:bg-neutral-100 hover:text-red-600 dark:hover:bg-neutral-800"
                           >
                             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
@@ -475,7 +475,7 @@ function ApplicationWorkflow({ id }: { id?: string }) {
             </CardHeader>
             <CardContent className="space-y-4">
               {sessionDocs.length === 0 ? (
-                <div className="rounded-lg border border-dashed border-slate-200 p-8 text-center text-sm text-slate-500">
+                <div className="rounded-lg bg-white/80 p-8 text-center text-sm text-neutral-500 dark:bg-neutral-800/60">
                   No documents analyzed yet. Return to Step 4 to analyze a synthetic document.
                 </div>
               ) : (
@@ -483,14 +483,14 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                   {sessionDocs.map((doc) => (
                     <div
                       key={doc.id}
-                      className="space-y-3 rounded-xl border border-slate-200 p-4 dark:border-slate-800"
+                      className="space-y-3 rounded-xl bg-white/85 p-4 dark:bg-neutral-800/80"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
+                          <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
                             {doc.documentType}
                           </p>
-                          <p className="text-xs text-slate-500 dark:text-slate-400">
+                          <p className="text-xs text-neutral-500 dark:text-neutral-400">
                             {doc.fileName} · Synthetic evidence
                           </p>
                         </div>
@@ -499,15 +499,15 @@ function ApplicationWorkflow({ id }: { id?: string }) {
 
                       {doc.analysis && (
                         <>
-                          <div className="flex items-center gap-4 text-xs text-slate-600 tabular-nums dark:text-slate-400">
+                          <div className="flex items-center gap-4 text-xs text-neutral-600 tabular-nums dark:text-neutral-400">
                             <span>Readability: {doc.analysis.imageQuality}</span>
                             <span>Quality: {doc.analysis.imageQuality}</span>
                           </div>
-                          <dl className="grid grid-cols-1 gap-1.5 border-t border-slate-100 pt-2.5 text-xs dark:border-slate-800">
+                          <dl className="grid grid-cols-1 gap-1.5 pt-2 text-xs">
                             {doc.analysis.extractedFields.map((field) => (
                               <div key={field.key} className="flex justify-between gap-2">
-                                <dt className="text-slate-500 dark:text-slate-400">{field.label}</dt>
-                                <dd className="font-mono font-medium text-slate-900 dark:text-slate-100">
+                                <dt className="text-neutral-500 dark:text-neutral-400">{field.label}</dt>
+                                <dd className="font-mono font-medium text-neutral-900 dark:text-neutral-100">
                                   {field.maskedValue || field.value}
                                 </dd>
                               </div>
@@ -551,28 +551,28 @@ function ApplicationWorkflow({ id }: { id?: string }) {
             <CardContent className="space-y-6">
               {!latestReport ? (
                 <div className="space-y-3 text-center py-6">
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
+                  <p className="text-sm text-neutral-600 dark:text-neutral-400">
                     Assessment has not been calculated yet.
                   </p>
                   <Button onClick={handleRunAssessmentAndNext}>Run Readiness Assessment</Button>
                 </div>
               ) : (
                 <>
-                  <div className="grid gap-4 border-b border-slate-200 pb-6 sm:grid-cols-3 dark:border-slate-800">
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Readiness Score</p>
-                      <p className="mt-1 font-display text-3xl font-bold tabular-nums text-slate-900 dark:text-white">
+                  <div className="grid gap-4 pb-2 sm:grid-cols-3">
+                    <div className="rounded-xl bg-white/80 p-4 dark:bg-neutral-800/80">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">Readiness Score</p>
+                      <p className="mt-1 font-display text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">
                         {latestReport.overallScore}%
                       </p>
                     </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Mandatory Satisfied</p>
-                      <p className="mt-1 font-display text-3xl font-bold tabular-nums text-slate-900 dark:text-white">
+                    <div className="rounded-xl bg-white/80 p-4 dark:bg-neutral-800/80">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">Mandatory Satisfied</p>
+                      <p className="mt-1 font-display text-3xl font-bold tabular-nums text-neutral-900 dark:text-white">
                         {latestReport.mandatorySatisfied} / {latestReport.mandatoryTotal}
                       </p>
                     </div>
-                    <div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Missing Mandatory</p>
+                    <div className="rounded-xl bg-white/80 p-4 dark:bg-neutral-800/80">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">Missing Mandatory</p>
                       <p className="mt-1 font-display text-3xl font-bold tabular-nums text-red-700 dark:text-red-400">
                         {latestReport.missingRequirements.length}
                       </p>
@@ -620,17 +620,17 @@ function ApplicationWorkflow({ id }: { id?: string }) {
                 <Button onClick={handleRunAssessmentAndNext}>Generate Action Plan</Button>
               ) : (
                 <>
-                  <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+                  <div className="space-y-2.5">
                     {latestReport.actionPlan.map((act, idx) => (
-                      <div key={act.id} className="flex items-start gap-3 p-4">
-                        <span className="font-mono text-xs font-semibold text-blue-700 pt-0.5 dark:text-blue-400">
+                      <div key={act.id} className="flex items-start gap-3 rounded-xl bg-white/85 p-4 dark:bg-neutral-800/80">
+                        <span className="font-mono text-xs font-semibold text-brand-700 pt-0.5 dark:text-brand-400">
                           0{idx + 1}.
                         </span>
                         <div className="space-y-1">
-                          <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                          <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                             {act.title}
                           </p>
-                          <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                          <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
                             {act.description}
                           </p>
                         </div>

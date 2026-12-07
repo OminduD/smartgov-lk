@@ -30,7 +30,7 @@ export function StatusIndicator({
     uncertain_extraction: t('status.uncertain_extraction'),
   };
 
-  let colorClass = 'text-slate-600 dark:text-slate-400';
+  let colorClass = 'text-neutral-600 dark:text-neutral-400';
   let Icon = Clock;
 
   if (status === 'requirement_satisfied' || status === 'ready_for_preparation' || status === 'confirmed_match') {
@@ -53,7 +53,7 @@ export function StatusIndicator({
     colorClass = 'text-red-700 dark:text-red-400';
     Icon = XCircle;
   } else if (status === 'not_uploaded') {
-    colorClass = 'text-slate-500 dark:text-slate-400';
+    colorClass = 'text-neutral-500 dark:text-neutral-400';
     Icon = FileQuestion;
   }
 

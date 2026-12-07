@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { Pause, Play } from 'lucide-react';
 
 const portraits = Object.values(import.meta.glob<string>('@/src/assets/images/hero-civic-portraits/*.webp', {
   eager: true,
@@ -18,10 +17,9 @@ const edgePortraits = [
   { side: 'right', image: portraits[7] },
 ];
 
-export function HeroCrowd({ pauseLabel, resumeLabel }: { pauseLabel: string; resumeLabel: string }) {
+export function HeroCrowd() {
   const scene = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
-  const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(true);
 
   useEffect(() => {
@@ -44,11 +42,9 @@ export function HeroCrowd({ pauseLabel, resumeLabel }: { pauseLabel: string; res
 
   const { width, height } = size;
   const speedScale = Math.min(1, 0.55 + width / 2200);
-  const toggleLabel = paused ? resumeLabel : pauseLabel;
-  const ToggleIcon = paused ? Play : Pause;
 
   return (
-    <div ref={scene} className="civic-hero-scene relative shrink-0 overflow-clip" data-paused={paused || !inView}>
+    <div ref={scene} className="civic-hero-scene relative shrink-0 overflow-clip" data-paused={!inView}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         {height > 0 && layers.map((layer, layerIndex) => {
           const count = Math.min(layer.maxPeople, Math.ceil(width / (height * layer.spacing)) + 1);
@@ -91,16 +87,6 @@ export function HeroCrowd({ pauseLabel, resumeLabel }: { pauseLabel: string; res
           );
         })}
       </div>
-
-      <button
-        type="button"
-        aria-label={toggleLabel}
-        title={toggleLabel}
-        onClick={() => setPaused(value => !value)}
-        className="absolute right-3 bottom-3 z-10 inline-flex size-11 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-slate-800 shadow-sm hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 motion-reduce:hidden dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-      >
-        <ToggleIcon aria-hidden="true" className="size-4" />
-      </button>
     </div>
   );
 }

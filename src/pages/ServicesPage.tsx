@@ -84,12 +84,12 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
 
-      <main className="civic-container flex-1 space-y-8 py-10">
+      <main className="civic-page-container flex-1 space-y-8 py-10">
         {error && (
-          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200">
+          <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-red-100/80 px-4 py-3 text-sm text-red-900 dark:bg-red-950/50 dark:text-red-200">
             <span>{error}</span>
             <Button size="sm" variant="outline" onClick={() => setReloadNonce((n) => n + 1)}>
               {t('common.retry')}
@@ -97,10 +97,10 @@ export default function ServicesPage() {
           </div>
         )}
         <div className="space-y-2">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-neutral-900 dark:text-white">
             {t('services.title')}
           </h1>
-          <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          <p className="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
             {t('services.subtitle')}
           </p>
         </div>
@@ -111,7 +111,7 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="relative flex-1 min-w-[240px] max-w-xl">
               <Search
-                className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-neutral-400"
                 aria-hidden="true"
               />
               <Input
@@ -119,7 +119,7 @@ export default function ServicesPage() {
                 value={query}
                 onChange={(e) => updateFilters(e.target.value, category)}
                 placeholder={t('services.searchPlaceholder')}
-                className="pl-10"
+                className="bg-sand/70 pl-10 dark:bg-neutral-900"
               />
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -141,13 +141,13 @@ export default function ServicesPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5 text-xs">
-            <span className="text-slate-500 dark:text-slate-400">Suggestions:</span>
+            <span className="text-neutral-500 dark:text-neutral-400">Suggestions:</span>
             {SEARCH_SUGGESTIONS.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
                 onClick={() => updateFilters(suggestion, category)}
-                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-slate-700 hover:border-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 cursor-pointer"
+                className="rounded-full bg-sand/65 px-2.5 py-1 text-neutral-800 transition-colors hover:bg-sand dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-neutral-800 cursor-pointer"
               >
                 {suggestion}
               </button>
@@ -155,7 +155,7 @@ export default function ServicesPage() {
           </div>
 
           {outOfScope.matched && (
-            <Card className="border-amber-200 bg-amber-50/70 p-4 text-sm dark:border-amber-900/60 dark:bg-amber-950/30">
+            <Card className="bg-amber-100/75 p-4 text-sm dark:bg-amber-950/40">
               <p className="font-semibold text-amber-950 dark:text-amber-200">
                 Guidance for your query ({outOfScope.officialDepartment})
               </p>
@@ -180,7 +180,7 @@ export default function ServicesPage() {
           <div
             role="tablist"
             aria-label="Service categories"
-            className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-slate-800 dark:bg-slate-900"
+            className="flex flex-wrap items-center gap-1.5 rounded-xl bg-sand/65 p-1.5 dark:bg-neutral-900"
           >
             {CATEGORIES.map((cat) => (
               <button
@@ -192,8 +192,8 @@ export default function ServicesPage() {
                 className={cn(
                   'rounded-lg px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer',
                   category === cat.id
-                    ? 'bg-blue-700 text-white dark:bg-blue-600'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800'
+                    ? 'bg-brand-700 text-white dark:bg-brand-600'
+                    : 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800'
                 )}
               >
                 {t(cat.labelKey)}
@@ -214,10 +214,10 @@ export default function ServicesPage() {
           </div>
         ) : services.length === 0 ? (
           <Card className="p-10 text-center">
-            <p className="text-base font-medium text-slate-900 dark:text-white">
+            <p className="text-base font-medium text-neutral-900 dark:text-white">
               {t('services.emptyTitle')}
             </p>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
               {t('services.emptyDesc')}
             </p>
             <div className="mt-4 flex flex-wrap justify-center gap-3">
@@ -243,7 +243,7 @@ export default function ServicesPage() {
                 <Card key={service.id} className="flex flex-col justify-between">
                   <CardHeader>
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
                         {service.department} <span aria-hidden="true">·</span> {t('common.demoBadge')}
                       </p>
                       <button
@@ -253,7 +253,7 @@ export default function ServicesPage() {
                         onClick={() => toggleSaveService(service.id)}
                         className={cn(
                           'rounded-md p-1 transition-colors cursor-pointer',
-                          isSaved ? 'text-blue-700 dark:text-blue-400' : 'text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                          isSaved ? 'text-brand-700 dark:text-brand-400' : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
                         )}
                       >
                         <Bookmark className="h-4 w-4" fill={isSaved ? 'currentColor' : 'none'} aria-hidden="true" />
@@ -263,7 +263,7 @@ export default function ServicesPage() {
                     <CardDescription className="pt-1">{service.shortDescription}</CardDescription>
                   </CardHeader>
                   <CardFooter>
-                    <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                    <span className="text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
                       {service.requirements.length} required items
                     </span>
                     <Link to={`/services/${service.id}`}>
@@ -280,8 +280,8 @@ export default function ServicesPage() {
         )}
 
         {recentServices.length > 0 && (
-          <div className="space-y-3 border-t border-slate-200 pt-6 dark:border-slate-800">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">Recently viewed services</h2>
+          <div className="space-y-3 pt-4">
+            <h2 className="text-sm font-semibold text-neutral-900 dark:text-white">Recently viewed services</h2>
             <div className="flex flex-wrap gap-2">
               {recentServices.map((s) => (
                 <Link key={s.id} to={`/services/${s.id}`}>

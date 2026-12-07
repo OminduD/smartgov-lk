@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Lock, Shield } from 'lucide-react';
 import { PublicFooter, PublicHeader } from '@/src/components/layout/AppShell';
@@ -8,19 +8,48 @@ import { CitizenServicesHero } from '@/src/components/ui/modren-and-stunning-her
 import { UnofficialNotice } from '@/src/components/shared/UnofficialNotice';
 import { supportedServices } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
-import preparationImage from '@/src/assets/images/civic_document_prep_1796442608176.jpg';
+import preparationImage from '@/src/assets/images/civic-document-preparation.webp';
 
 export default function LandingPage() {
   const { t, language } = useI18n();
   const [prepImgError, setPrepImgError] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const main = mainRef.current;
+    if (!main || !('IntersectionObserver' in window)) return;
+
+    const items = main.querySelectorAll<HTMLElement>('[data-landing-reveal]');
+    const headerHeight = main.previousElementSibling?.getBoundingClientRect().height ?? 0;
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting, boundingClientRect, rootBounds } of entries) {
+        if (!(target instanceof HTMLElement)) continue;
+
+        const reveal = target.dataset.landingReveal;
+        if (!isIntersecting) {
+          const top = rootBounds?.top ?? headerHeight;
+          target.dataset.landingReveal = boundingClientRect.bottom <= top ? 'above' : 'below';
+        } else if (reveal === 'above' || reveal === 'below') {
+          target.dataset.landingReveal = reveal === 'above' ? 'from-top' : 'from-bottom';
+        }
+      }
+    }, { rootMargin: `-${headerHeight}px 0px 16px` });
+
+    for (const item of items) observer.observe(item);
+
+    return () => {
+      observer.disconnect();
+      for (const item of items) item.dataset.landingReveal = '';
+    };
+  }, []);
 
   const popularServices = supportedServices;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
       <PublicHeader />
 
-      <main className="flex-1">
+      <main ref={mainRef} className="flex-1">
         <CitizenServicesHero />
 
         <div className="civic-container mt-6">
@@ -30,25 +59,25 @@ export default function LandingPage() {
         {/* Popular Citizen Services */}
         <section className="py-14 sm:py-16">
           <div className="civic-container">
-            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div data-landing-reveal="" className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="space-y-1.5">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">
                   {t('landing.popularTitle')}
                 </h2>
-                <p className="max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+                <p className="max-w-2xl text-sm text-neutral-600 dark:text-neutral-400">
                   {t('landing.popularSubtitle')}
                 </p>
               </div>
               <Link
                 to="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline whitespace-nowrap shrink-0 dark:text-blue-400"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:underline whitespace-nowrap shrink-0 dark:text-brand-400"
               >
                 {t('landing.ctaExplore')}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="civic-landing-reveal-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {popularServices.map((service) => {
                 const displayName =
                   language === 'si'
@@ -57,9 +86,9 @@ export default function LandingPage() {
                     ? service.nameTa
                     : service.name;
                 return (
-                  <Card key={service.id} className="flex flex-col justify-between transition-colors hover:border-slate-300 dark:hover:border-slate-700">
+                  <Card key={service.id} data-landing-reveal="" className="flex flex-col justify-between transition-colors hover:bg-sand dark:hover:bg-neutral-800">
                     <CardHeader className="pb-3">
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
                         {service.department}
                       </p>
                       <CardTitle className="text-base">{displayName}</CardTitle>
@@ -68,12 +97,12 @@ export default function LandingPage() {
                       </CardDescription>
                     </CardHeader>
                     <CardFooter className="pt-3">
-                      <span className="text-xs text-slate-500 tabular-nums dark:text-slate-400">
+                      <span className="text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
                         {service.requirements.length} checklist items
                       </span>
                       <Link
                         to={`/services/${service.id}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-700 hover:underline dark:text-blue-400"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline dark:text-brand-400"
                       >
                         {t('common.viewDetails')}
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -87,20 +116,20 @@ export default function LandingPage() {
         </section>
 
         {/* How It Works */}
-        <section className="border-y border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-slate-900">
+        <section className="bg-neutral-100 py-14 sm:py-16 dark:bg-neutral-900/60">
           <div className="civic-container grid items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3] dark:border-slate-800 dark:bg-slate-800">
+            <div data-landing-reveal="" className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl bg-sand/70 aspect-[4/3] dark:bg-neutral-800">
                 {!prepImgError ? (
                   <img
                     src={preparationImage}
-                    alt="Minimalist document checklist folder and binder ready for citizen submission"
+                    alt="Application checklist with a gold clip and a maroon binder"
                     referrerPolicy="no-referrer"
                     onError={() => setPrepImgError(true)}
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center p-6 text-center text-sm text-slate-600 dark:text-slate-400">
+                  <div className="flex h-full w-full items-center justify-center p-6 text-center text-sm text-neutral-600 dark:text-neutral-400">
                     Checklist & Consistency Verification
                   </div>
                 )}
@@ -108,30 +137,30 @@ export default function LandingPage() {
             </div>
 
             <div className="space-y-6 lg:col-span-7">
-              <div className="space-y-2">
-                <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+              <div data-landing-reveal="" className="space-y-2">
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">
                   {t('landing.howItWorksTitle')}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">
+                <p className="text-sm text-neutral-600 dark:text-neutral-400">
                   {t('landing.howItWorksSubtitle')}
                 </p>
               </div>
 
-              <div className="divide-y divide-slate-200 border-y border-slate-200 dark:divide-slate-800 dark:border-slate-800">
+              <div className="space-y-2.5">
                 {[
                   { num: '01.', title: t('landing.step1Title'), desc: t('landing.step1Desc') },
                   { num: '02.', title: t('landing.step2Title'), desc: t('landing.step2Desc') },
                   { num: '03.', title: t('landing.step3Title'), desc: t('landing.step3Desc') },
                 ].map((step) => (
-                  <div key={step.num} className="grid gap-2 py-4 sm:grid-cols-12 sm:gap-4">
-                    <span className="font-mono text-sm font-medium text-blue-700 sm:col-span-1 dark:text-blue-400">
+                  <div key={step.num} data-landing-reveal="" className="grid gap-2 rounded-xl bg-white/80 px-4 py-4 sm:grid-cols-12 sm:gap-4 dark:bg-neutral-900/90">
+                    <span className="font-mono text-sm font-medium text-brand-700 sm:col-span-1 dark:text-brand-400">
                       {step.num}
                     </span>
                     <div className="space-y-1 sm:col-span-11">
-                      <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+                      <h3 className="font-display text-base font-semibold text-neutral-900 dark:text-white">
                         {step.title}
                       </h3>
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                         {step.desc}
                       </p>
                     </div>
@@ -139,7 +168,7 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <div className="pt-1">
+              <div data-landing-reveal="" className="pt-1">
                 <Link to="/services/passport-new">
                   <Button variant="default">
                     Try Passport Readiness Demo
@@ -154,16 +183,16 @@ export default function LandingPage() {
         {/* Privacy & Trust */}
         <section className="py-14 sm:py-16">
           <div className="civic-container">
-            <div className="mb-8 max-w-2xl space-y-1.5">
-              <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+            <div data-landing-reveal="" className="mb-8 max-w-2xl space-y-1.5">
+              <h2 className="font-display text-2xl font-semibold tracking-tight text-neutral-900 sm:text-3xl dark:text-white">
                 {t('landing.trustTitle')}
               </h2>
-              <p className="text-sm text-slate-600 dark:text-slate-400">
+              <p className="text-sm text-neutral-600 dark:text-neutral-400">
                 {t('landing.trustSubtitle')}
               </p>
             </div>
 
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="civic-landing-reveal-grid grid gap-5 md:grid-cols-3">
               {[
                 {
                   icon: Shield,
@@ -183,13 +212,13 @@ export default function LandingPage() {
               ].map((item) => {
                 const Icon = item.icon;
                 return (
-                  <Card key={item.title}>
+                  <Card key={item.title} data-landing-reveal="">
                     <CardHeader>
-                      <Icon className="mb-2 h-5 w-5 text-blue-700 dark:text-blue-400" aria-hidden="true" />
+                      <Icon className="mb-2 h-5 w-5 text-brand-700 dark:text-brand-400" aria-hidden="true" />
                       <CardTitle className="text-base">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                         {item.desc}
                       </p>
                     </CardContent>

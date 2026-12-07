@@ -35,8 +35,9 @@ export default function SettingsPage() {
     <WorkspaceShell
       title={t('nav.settings')}
       breadcrumbs={[{ label: t('nav.dashboard'), to: '/dashboard' }, { label: t('nav.settings') }]}
+      contentWidthClass="max-w-3xl mx-auto"
     >
-      <div className="space-y-6 max-w-3xl">
+      <div className="space-y-6">
         <Card>
           <CardHeader>
             <CardTitle>Language & Appearance</CardTitle>
@@ -47,33 +48,33 @@ export default function SettingsPage() {
           <CardContent className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                   Preferred Language
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400">
                   Applies to navigation, labels, and assistant responses.
                 </p>
               </div>
               <LanguageSelector />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
               <div>
-                <p className="text-sm font-medium text-slate-900 dark:text-slate-100">
+                <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
                   Theme Preference
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Switch between light civic slate and dark mode.
+                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                  Choose an ivory or charcoal background.
                 </p>
               </div>
-              <div className="flex items-center gap-1 rounded-lg border border-slate-200 p-1 dark:border-slate-700">
+              <div className="flex items-center gap-1 rounded-lg bg-white/90 p-1 dark:bg-neutral-800">
                 <button
                   type="button"
                   onClick={() => setTheme('light')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
                     theme === 'light'
-                      ? 'bg-blue-700 text-white'
-                      : 'text-slate-600 dark:text-slate-300'
+                      ? 'bg-brand-700 text-white'
+                      : 'text-neutral-600 dark:text-neutral-300'
                   }`}
                 >
                   Light
@@ -83,8 +84,8 @@ export default function SettingsPage() {
                   onClick={() => setTheme('dark')}
                   className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${
                     theme === 'dark'
-                      ? 'bg-blue-600 text-white'
-                      : 'text-slate-600 dark:text-slate-300'
+                      ? 'bg-brand-600 text-white'
+                      : 'text-neutral-600 dark:text-neutral-300'
                   }`}
                 >
                   Dark
@@ -102,7 +103,7 @@ export default function SettingsPage() {
             <form onSubmit={handleSaveProfile} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label htmlFor="settings-name" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="settings-name" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                     Display Name
                   </label>
                   <Input
@@ -112,7 +113,7 @@ export default function SettingsPage() {
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label htmlFor="settings-district" className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  <label htmlFor="settings-district" className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
                     District
                   </label>
                   <Input
@@ -164,7 +165,7 @@ export default function SettingsPage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <div className="flex flex-wrap gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Button
                 variant="destructive"
                 size="sm"

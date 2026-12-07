@@ -90,10 +90,10 @@ export function ConflictResolutionCenter({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h3 className="text-sm font-semibold text-neutral-900 dark:text-white">
             Document Conflict Resolution Center
           </h3>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">
             Review extracted conflicts, uncertain fields, and replace affected documents without altering original files.
           </p>
         </div>
@@ -106,7 +106,7 @@ export function ConflictResolutionCenter({
       </div>
 
       {items.length === 0 ? (
-        <div className="flex items-center gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-xs text-emerald-900 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+        <div className="flex items-center gap-2.5 rounded-xl bg-emerald-100/75 p-4 text-xs text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
           <span>No document validation or cross-document consistency conflicts detected for the analyzed files.</span>
         </div>
@@ -117,7 +117,7 @@ export function ConflictResolutionCenter({
             return (
               <div
                 key={item.id}
-                className="rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl bg-white p-4 space-y-2.5 dark:bg-neutral-800"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -125,7 +125,7 @@ export function ConflictResolutionCenter({
                       className={item.severity === 'error' ? 'h-4 w-4 text-red-600' : 'h-4 w-4 text-amber-600'}
                       aria-hidden="true"
                     />
-                    <p className="text-sm font-semibold text-slate-900 dark:text-white">{item.title}</p>
+                    <p className="text-sm font-semibold text-neutral-900 dark:text-white">{item.title}</p>
                   </div>
                   <StatusIndicator
                     status={item.resolutionStatus === 'unresolved' ? 'requires_correction' : 'manual_review_required'}
@@ -133,14 +133,14 @@ export function ConflictResolutionCenter({
                 </div>
 
                 {item.conflictingField && (
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
-                    <span className="font-medium text-slate-800 dark:text-slate-200">Affected field(s):</span>{' '}
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400">
+                    <span className="font-medium text-neutral-800 dark:text-neutral-200">Affected field(s):</span>{' '}
                     {item.conflictingField}
                   </p>
                 )}
 
-                <p className="text-xs text-slate-700 dark:text-slate-300">{item.explanation}</p>
-                <p className="text-xs font-medium text-blue-800 dark:text-blue-300">
+                <p className="text-xs text-neutral-700 dark:text-neutral-300">{item.explanation}</p>
+                <p className="text-xs font-medium text-brand-800 dark:text-brand-300">
                   Next action: {item.suggestedAction}
                 </p>
 
@@ -148,11 +148,11 @@ export function ConflictResolutionCenter({
                   {item.affectedDocuments.map((doc) => (
                     <div
                       key={`${item.id}-${doc.id}`}
-                      className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs dark:border-slate-800 dark:bg-slate-950"
+                      className="flex items-center gap-2 rounded-lg bg-sand/55 px-2.5 py-1.5 text-xs dark:bg-neutral-900"
                     >
-                      <span className="font-medium text-slate-800 dark:text-slate-200">{doc.label}</span>
+                      <span className="font-medium text-neutral-800 dark:text-neutral-200">{doc.label}</span>
                       {doc.value && (
-                        <span className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                        <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
                           ({doc.value})
                         </span>
                       )}
