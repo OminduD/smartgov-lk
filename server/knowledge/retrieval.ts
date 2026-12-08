@@ -1,4 +1,4 @@
-import { findService, serviceRegistry, type ServiceDefinition } from '../../src/data/services/registry';
+import { findService, matchServiceDefinitions, serviceRegistry, type ServiceDefinition } from '../../src/data/services/registry';
 import type { SourceReference } from '../../src/types';
 import type { z } from 'zod';
 import type { chatRequest } from '../validation';
@@ -24,8 +24,6 @@ function passagesFor({ service, steps, facts }: ServiceDefinition): Passage[] {
 
 const passages = serviceRegistry.flatMap(passagesFor);
 export const passportPassages = passages.filter(({ serviceId }) => serviceId === 'passport-new');
-const unsupportedTopic = /\b(?:marriage certificate|death certificate|renewal)\b/iu;
-const unsupportedIntent = /\b(?:lost|replace\w*|renew\w*)\b.{0,28}\b(?:identity card|nic)\b/iu;
 const localTopics: readonly [RegExp, string][] = [
   [/ලේඛන|ஆவண|தேவையான/iu, 'documents checklist'],
   [/අයදුම්|விண்ணப்ப/iu, 'apply application'],
@@ -35,31 +33,39 @@ const localTopics: readonly [RegExp, string][] = [
   [/තැපැල්|தபால்/iu, 'postal delivery'],
   [/පරීක්ෂණ|தேர்வு/iu, 'test'],
   [/බදු|வரி/iu, 'tax tin'],
-  [/පොලිස්|பொலிஸ்/iu, 'police clearance'],
+  [/පොලිස්|பொலிஸ்|காவல்/iu, 'police complaint clearance'],
+  [/නැති|සොරකම්|தொலைந்த|இழந்த|திருட/iu, 'lost stolen police complaint replacement'],
+  [/හානි|சேதம|கிழிந்த/iu, 'damaged defaced replacement'],
+  [/අලුත්|කල් ඉකුත්|புதுப்பி|காலாவதி/iu, 'renewal expire validity'],
+  [/ලියාපදිංචි|பதிவு/iu, 'register registration'],
+  [/පිටපත|நகல்/iu, 'copy certified'],
 ];
-const followUp = /\b(?:documents?|checklist|required|apply|application|online|appointment|fees?|pay|cost|time|missing|studio|photo|instructions?|where|next|bring|original|cop(?:y|ies)|nic|birth certificate|how long|test|medical|postal|post|delivery|age|permit|tin|tax|email|mobile|pdf|size|kb|affidavit|citizenship|grama niladhari|school)\b/iu;
+const followUp = /\b(?:documents?|checklist|required|apply|application|online|appointment|fees?|pay|cost|time|missing|studio|photo|instructions?|where|next|bring|original|cop(?:y|ies)|nic|birth certificate|how long|test|medical|postal|post|delivery|age|permit|tin|tax|email|mobile|pdf|size|kb|affidavit|citizenship|grama niladhari|school|police report|police complaint|form|abroad|overseas|embassy|mission|surname|stamps?|visa|witness(?:es)?|record|search|translation|fine|penalty|counter|found|certificate|payment|urgent|registration|registered|expire[ds]?|validity|residence|height|licen[cs]e|passport|gn)\b/iu;
 const isFollowUp = (question: string) => followUp.test(question) || localTopics.some(([pattern]) => pattern.test(question));
 const normalize = (value: string) => value.normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 const aliasesMatch = (definition: ServiceDefinition, question: string) => definition.aliases.some((alias) => alias.test(question));
+const asksAboutEvidence = /\b(?:do i need|should i (?:bring|show|submit|take)|can i use|is (?:an? |my |the )?.{1,40} required)\b/iu;
+const namesAnotherRoute = /\b(?:first[- ]?time|first passport|first nic|first driving licen[cs]e|new light.vehicle|certified cop(?:y|ies)|cop(?:y|ies) of)\b|සහතික කළ පිටපත|சான்றளிக்கப்பட்ட நகல்/iu;
 
 export function identifyService(input: z.infer<typeof chatRequest>): string {
   const question = normalize(input.message);
-  if (unsupportedIntent.test(question)) return 'unsupported';
   const active = findService(input.serviceId);
-  const candidates = serviceRegistry.filter((definition) => aliasesMatch(definition, question));
+  const candidates = matchServiceDefinitions(question);
+  if (active && asksAboutEvidence.test(question) && !namesAnotherRoute.test(question)
+    && (candidates.includes(active) || candidates.length === 1 && !candidates[0].supersedes)) return active.service.id;
   if (candidates.length > 1) return 'clarify';
   const explicit = candidates[0];
-  if (explicit?.excluded?.test(question)) return 'unsupported';
+  if (active && explicit && explicit.service.id === active.supersedes && !namesAnotherRoute.test(question)) return active.service.id;
   if (explicit?.service.id === 'birth-certificate-copy' && active && active !== explicit && !/\b(?:copy|copies|b\s*63)\b/iu.test(question)) {
     return active.service.id;
   }
   if (explicit?.service.id === 'nic-first-time' && active && active !== explicit && !/\b(?:first[- ]?time|new nic|d\.?r\.?p|apply|get)\b/iu.test(question)) {
     return active.service.id;
   }
+  if (explicit?.excluded?.test(question)) return 'unsupported';
   if (explicit) return explicit.service.id;
   if (active?.excluded?.test(question)) return 'unsupported';
-  if (active && isFollowUp(question) && !/\b(?:police clearance|marriage certificate|death certificate)\b/iu.test(question)) return active.service.id;
-  if (unsupportedTopic.test(question)) return 'unsupported';
+  if (active && isFollowUp(question)) return active.service.id;
   const imageService = findService(input.imageContext?.detectedServiceId)?.service.id;
   if (imageService) return imageService;
   return 'clarify';
@@ -73,8 +79,9 @@ export function retrievePassages(serviceId: string, rawQuestion: string, corpus 
   if (!service) return [];
   const question = normalize(rawQuestion);
   const extra = extraQueryText ? normalize(extraQueryText) : '';
-  const explicit = aliasesMatch(service, question);
-  if (!explicit && !isFollowUp(question) && !extra) return [];
+  const baseService = findService(service.supersedes);
+  const explicit = aliasesMatch(service, question) || Boolean(baseService && aliasesMatch(baseService, question));
+  if (!explicit && !isFollowUp(question) && !asksAboutEvidence.test(question) && !extra) return [];
   const expanded = localTopics.filter(([pattern]) => pattern.test(question)).map(([, terms]) => terms);
   const terms = [...tokens([question, extra, ...expanded].filter(Boolean).join(' '))].filter((term) => !common.has(term));
   const index = corpus.filter((entry) => entry.serviceId === serviceId)

@@ -258,7 +258,11 @@ export async function answerQuestion(value: unknown, generate: Generate): Promis
     structuredCard: {
       type: 'service_overview', serviceId: service.id, title: localizedServiceName,
       followUpOptions: response.followUps.map((prompt) => ({ label: prompt, prompt })),
-      primaryAction: { label: service.id === 'passport-new' ? 'Open the passport checklist' : 'Open the service checklist', route: `/services/${service.slug}` },
+      primaryAction: {
+        label: service.readinessAvailable === false ? 'Open the service guide'
+          : service.id === 'passport-new' ? 'Open the passport checklist' : 'Open the service checklist',
+        route: `/services/${service.slug}`,
+      },
     },
   };
 }

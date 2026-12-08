@@ -96,6 +96,8 @@
     "cameraUploadFallback": "Use device camera / file",
     "sourcesLabel": "Reference sources",
     "suggestedTitle": "Suggested citizen questions",
+    "moreTopics": "Show more topics",
+    "fewerTopics": "Show fewer topics",
     "guidanceBanner": "AI-assisted guidance from reviewed English sources · Reference data only (not official government advice)",
     "voiceInputStart": "Voice type",
     "voiceInputStop": "Stop recording",

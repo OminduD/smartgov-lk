@@ -96,10 +96,12 @@ export default function ServiceDetailPage() {
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
-                <Button onClick={handleStartCheck}>
-                  <FileCheck2 className="h-4 w-4" aria-hidden="true" />
-                  {t('services.startReadinessCheck')}
-                </Button>
+                {service.readinessAvailable !== false && (
+                  <Button onClick={handleStartCheck}>
+                    <FileCheck2 className="h-4 w-4" aria-hidden="true" />
+                    {t('services.startReadinessCheck')}
+                  </Button>
+                )}
                 <Link to={`/assistant?service=${service.id}`}>
                   <Button variant="outline">
                     <MessageSquare className="h-4 w-4" aria-hidden="true" />
@@ -202,6 +204,9 @@ export default function ServiceDetailPage() {
                           <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400">
                             {faq.answer}
                           </p>
+                          {service.officialSources.filter(({ id }) => id === faq.sourceId).map((source) => (
+                            <a key={source.id} href={source.url} target="_blank" rel="noreferrer" className="mt-1 block text-xs text-brand-700 underline dark:text-brand-300">{source.title}</a>
+                          ))}
                         </details>
                       ))}
                     </CardContent>

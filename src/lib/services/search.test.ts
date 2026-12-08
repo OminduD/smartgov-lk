@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { supportedServices } from '@/src/data/services/registry';
-import { detectOutOfScopeCitizenIntent, filterServices, getRelatedServices } from './search';
+import { filterServices, getRelatedServices } from './search';
 
 test('filterServices finds services across English, Sinhala, and Tamil queries', () => {
   assert.equal(filterServices(supportedServices, 'passport')[0]?.id, 'passport-new');
@@ -25,23 +25,33 @@ test('filterServices supports spelling variations, form codes, and department ab
 
 test('filterServices filters by category and returns empty array for unmatched queries', () => {
   const onlyCivil = filterServices(supportedServices, '', 'identity_civil');
-  assert.equal(onlyCivil.length, 2);
-  assert.deepEqual(onlyCivil.map((s) => s.id), ['birth-certificate-copy', 'nic-first-time']);
+  assert.deepEqual(onlyCivil.map((s) => s.id), supportedServices
+    .filter((s) => s.category === 'identity_civil').map((s) => s.id));
 
   assert.deepEqual(filterServices(supportedServices, 'B63', 'transport_licensing'), []);
   assert.deepEqual(filterServices(supportedServices, 'nonexistent-service-xyz'), []);
 });
 
-test('detectOutOfScopeCitizenIntent provides honest department guidance without inventing procedures', () => {
-  const nic = detectOutOfScopeCitizenIntent('I lost my identity card. What should I do?');
-  assert.equal(nic.matched, true);
-  assert.equal(nic.topic, 'nic_replacement');
-  assert.ok(nic.officialUrl?.includes('drp.gov.lk'));
-  assert.deepEqual(nic.relatedServiceIds, ['birth-certificate-copy', 'nic-first-time']);
-
-  const renewal = detectOutOfScopeCitizenIntent('How do I renew my passport?');
-  assert.equal(renewal.matched, true);
-  assert.equal(renewal.topic, 'passport_renewal');
-
-  assert.equal(getRelatedServices('passport-new', supportedServices).length, 5);
+test('citizen questions find the relevant guide in the catalogue', () => {
+  const cases = [
+    ['I lost my identity card. What should I do?', 'nic-replacement'],
+    ['Can I replace my damaged NIC?', 'nic-amendment'],
+    ['How do I renew my passport?', 'passport-renewal'],
+    ['My passport was stolen', 'passport-lost'],
+    ['My passport got wet', 'passport-damaged'],
+    ['Need a marriage certificate copy', 'marriage-certificate'],
+    ['How can I register our marriage?', 'marriage-registration'],
+    ['மரணச் சான்றிதழ் நகல்', 'death-certificate-copy'],
+    ['මරණය ලියාපදිංචි කරන්නේ කොහොමද?', 'death-registration'],
+    ['How do I renew a driving license?', 'driving-licence-renewal'],
+    ['I lost my driver’s license', 'driving-licence-duplicate'],
+    ['How do I apply for a heavy vehicle driving licence?', 'driving-licence-heavy'],
+    ['Convert my Australian driving licence to a Sri Lankan one', 'driving-licence-foreign-conversion'],
+    ['How can I get a Grama Niladhari character certificate?', 'grama-niladhari-residence'],
+  ];
+  for (const [query, serviceId] of cases) {
+    assert.equal(filterServices(supportedServices, query)[0]?.id, serviceId, query);
+  }
+  assert.ok(getRelatedServices('passport-new', supportedServices).some((s) => s.id === 'passport-renewal'));
+  assert.ok(getRelatedServices('passport-new', supportedServices).every((s) => s.id !== 'passport-new'));
 });
