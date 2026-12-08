@@ -50,6 +50,28 @@ export const serviceRegistry: readonly ServiceDefinition[] = [
   ...civilRecordGuides,
   ...drivingGuides,
 ];
+
+/** Requirements whose title names an official form, linked to their form map id (§5.1). */
+const formIds: Record<string, string> = {
+  'req-passport-form': 'k35a',
+  'req-passport-renewal-2': 'k35a',
+  'req-passport-lost-1': 'k35a',
+  'req-passport-damaged-2': 'k35a',
+  'req-birth-b63': 'b63',
+  'req-nic-form': 'drp1',
+  'req-nic-replacement-1': 'drp1',
+  'req-nic-amendment-1': 'drp1',
+  'req-death-certificate-copy-1': 'b63a',
+  'req-death-registration-2': 'b24',
+  'req-grama-niladhari-residence-2': 'ds4',
+};
+for (const { service } of serviceRegistry) {
+  for (const requirement of service.requirements) {
+    const formId = formIds[requirement.id];
+    if (formId) requirement.formId ??= formId;
+  }
+}
+
 export const supportedServices = serviceRegistry.map(({ service }) => service);
 export function matchServiceDefinitions(question: string) {
   const matches = serviceRegistry.filter(({ aliases }) => aliases.some((alias) => alias.test(question)));

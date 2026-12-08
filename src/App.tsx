@@ -15,6 +15,8 @@ import ServicesPage from '@/src/pages/ServicesPage';
 import SettingsPage from '@/src/pages/SettingsPage';
 
 import { Shell } from '@/src/components/layout/Shell';
+import { PacksProvider } from '@/src/features/packs/PacksContext';
+import HelperPage from '@/src/pages/HelperPage';
 
 const DashboardPage = lazy(() => import('@/src/pages/DashboardPage'));
 const StyleguidePage = lazy(() => import('@/src/pages/StyleguidePage'));
@@ -23,6 +25,7 @@ export default function App() {
   return (
     <I18nProvider>
       <AppStateProvider>
+        <PacksProvider>
         <BrowserRouter>
           <Routes>
             <Route path="/dashboard" element={<Suspense fallback={<main role="status" className="p-6">Loading dashboard…</main>}><DashboardPage /></Suspense>} />
@@ -39,6 +42,7 @@ export default function App() {
             <Route element={<Shell />}>
               <Route path="/" element={<HomePage />} />
               <Route path="/browse" element={<BrowsePage />} />
+              <Route path="/helper/:serviceId" element={<HelperPage />} />
               {import.meta.env.DEV && (
                 <Route path="/styleguide" element={<Suspense fallback={null}><StyleguidePage /></Suspense>} />
               )}
@@ -47,6 +51,7 @@ export default function App() {
           </Routes>
         </BrowserRouter>
         <Toaster richColors position="bottom-right" />
+        </PacksProvider>
       </AppStateProvider>
     </I18nProvider>
   );

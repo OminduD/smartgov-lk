@@ -82,6 +82,10 @@ export interface ServiceRequirement {
   notes?: string;
   sourceIds?: string[];
   verificationStatus: VerificationStatus;
+  /** Links to a reviewed form map in `src/data/forms/`, e.g. 'k35a'. */
+  formId?: string;
+  /** Short "where to get it"; falls back to `description`. */
+  howToGet?: string;
 }
 
 export interface ServiceFAQ {
@@ -320,4 +324,30 @@ export interface KnowledgeChunk {
   verificationStatus: VerificationStatus;
   content: string;
   keywords: string[];
+}
+
+/** [ymin, xmin, ymax, xmax] on a 0–1000 scale relative to the (normalised) image — Gemini's convention. */
+export type Box = [ymin: number, xmin: number, ymax: number, xmax: number];
+
+export type ProblemKind =
+  | 'missing_document' | 'wrong_type' | 'unreadable' | 'missing_field'
+  | 'mismatch' | 'form_rule' | 'expired' | 'letter';
+
+export interface Problem {
+  /** Stable: `${kind}:${requirementId}:${fieldKey ?? ''}` */
+  id: string;
+  kind: ProblemKind;
+  severity: 'wrong' | 'warn';
+  /** In the user's language. */
+  title: string;
+  explanation: string;
+  fixSteps: string[];
+  /** Documents involved. */
+  requirementIds: string[];
+  fieldKey?: string;
+  /** For form_rule: the field id in the form map. */
+  formFieldId?: string;
+  /** Where to crop; may be empty. `documentId` is the pack document's requirement id. */
+  boxes: Array<{ documentId: string; box: Box }>;
+  status: 'open' | 'fixed' | 'acknowledged';
 }

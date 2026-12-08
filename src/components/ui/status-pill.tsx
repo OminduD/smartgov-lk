@@ -1,10 +1,11 @@
-import { AlertTriangle, Check, Circle, Loader2, Minus } from 'lucide-react';
+import { AlertTriangle, Check, Circle, Loader2, Minus, Paperclip } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 
-export type PillStatus = 'todo' | 'checking' | 'ok' | 'wrong' | 'warn' | 'optional';
+export type PillStatus = 'todo' | 'added' | 'checking' | 'ok' | 'wrong' | 'warn' | 'optional';
 
 const styles: Record<PillStatus, { cls: string; Icon: typeof Check }> = {
   todo: { cls: 'bg-surface-2 text-ink-soft', Icon: Circle },
+  added: { cls: 'bg-primary-tint text-primary', Icon: Paperclip },
   checking: { cls: 'bg-primary-tint text-primary', Icon: Loader2 },
   ok: { cls: 'bg-ok-tint text-ok', Icon: Check },
   wrong: { cls: 'bg-wrong-tint text-wrong', Icon: AlertTriangle },

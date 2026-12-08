@@ -244,5 +244,36 @@
   "browse": {
     "title": "All helpers",
     "subtitle": "Pick the task you want to get done. Each helper shows exactly what you need."
+  },
+  "helper": {
+    "kicker": "Helper",
+    "ready": "ready",
+    "notYou": "Not you?",
+    "whatYouNeed": "What you need",
+    "whyNotShown": "Why are some items not shown?",
+    "hideWhyNotShown": "Hide items that don't apply",
+    "hiddenBecause": "Only needed if you answer \"{answer}\" to: {question}",
+    "checkEverything": "Check everything",
+    "checkHint": "Add every required item to check them together.",
+    "stepsAtOffice": "Steps at the office",
+    "source": "Source",
+    "form": "Form",
+    "howToFill": "How to fill",
+    "add": "Add",
+    "optional": "Optional",
+    "status": {
+      "todo": "To add",
+      "added": "Added",
+      "ok": "Looks right",
+      "wrong": "{count} to fix",
+      "warn": "{count} to check",
+      "checking": "Checking"
+    },
+    "notFound": "We couldn't find that helper.",
+    "backHome": "Back to home",
+    "basicCheck": "Basic check",
+    "fullCheck": "Full check",
+    "basicCheckHint": "We check that each document looks like the right one and is readable.",
+    "officialNotice": "Not an official government website. Always confirm with the official source before you go."
   }
 }

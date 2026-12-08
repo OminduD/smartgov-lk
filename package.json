@@ -8,7 +8,7 @@
     "build": "vite build && npm run build:server",
     "build:server": "esbuild server/index.ts --bundle --platform=node --packages=external --format=esm --outfile=build/server.mjs",
     "start": "node scripts/start.mjs",
-    "test": "tsx --test server/app.test.ts server/ai/gemini.test.ts server/controllers/intent.test.ts src/lib/validation/readinessEngine.test.ts src/lib/services/search.test.ts src/lib/services/compare.test.ts src/lib/workflow/tracker.test.ts src/lib/notifications/reminders.test.ts src/lib/dashboard/summary.test.ts src/lib/report/exportReport.test.ts src/lib/voice/voiceClient.test.ts src/lib/voice/liveSentenceSplit.test.ts src/lib/voice/timeStretchAudio.test.ts src/lib/markdown/parseMarkdown.test.ts src/lib/media/liveFrameScanner.test.ts src/locales/locales.test.ts",
+    "test": "tsx --test server/app.test.ts server/ai/gemini.test.ts server/controllers/intent.test.ts src/lib/validation/readinessEngine.test.ts src/features/packs/status.test.ts src/lib/services/search.test.ts src/lib/services/compare.test.ts src/lib/workflow/tracker.test.ts src/lib/notifications/reminders.test.ts src/lib/dashboard/summary.test.ts src/lib/report/exportReport.test.ts src/lib/voice/voiceClient.test.ts src/lib/voice/liveSentenceSplit.test.ts src/lib/voice/timeStretchAudio.test.ts src/lib/markdown/parseMarkdown.test.ts src/lib/media/liveFrameScanner.test.ts src/locales/locales.test.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
