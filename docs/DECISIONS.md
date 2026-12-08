@@ -39,3 +39,11 @@ Decisions taken while building `docs/REDESIGN_PLAN.md` that the plan did not cov
 - **Home = original animated landing hero** with the smart search: obvious → helper, otherwise → Civic AI with the question sent. Live mode and All services on Home; Civic AI button in the top bar; floating button opens Civic AI. `/services` is the new catalogue page (`/browse` redirects).
 - **Original maroon/cream palette and Plus Jakarta Sans / Public Sans restored** (user request); redesign tokens mapped onto it.
 - **Camera auto-capture** only fires on a bright frame with a detected document (it captured a black frame before); the page tray uses manual capture.
+
+## Dynamic helpers and in-place Civic AI (2026-12-08)
+
+- **Services not in the catalogue** are built on demand at `/helper/new?q=…` (ids start `ai-`). Gemini uses Google Search grounding when the key allows it; otherwise it names official pages, the server reads them, and Gemini drafts only from that text. Code keeps only public `.lk` citations whose pages answer; a slow but existing site is kept as "to confirm". Built helpers are labelled unreviewed, stored on the server (`server/.data/`, gitignored) and on the device.
+- **Researched guides added** by sub-agents from official sources: Aswesuma (apply, appeal/update), university admission (UGC), Mahapola (the bursary is covered there). No amounts or dates that weren't officially published. New categories: welfare, education.
+- **How to prepare** tab for every non-form item (Gemini, grounded on the service's reviewed facts).
+- **Civic AI inside helpers opens as a side panel** (bottom sheet on phones) so the person keeps their place; elsewhere it opens the full page.
+- **Gemini fallback model** gemini-3.5-flash-lite added; a search-quota 429 no longer rests the key for normal calls.

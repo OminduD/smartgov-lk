@@ -568,5 +568,21 @@
     "mistakes": "Mistakes that get it rejected",
     "from": "Based on:",
     "ready": "It's ready — add it"
+  },
+  "askPanel": {
+    "title": "Civic AI",
+    "about": "Helping with: {topic}",
+    "intro": "Ask anything about this step. You'll stay right where you are.",
+    "starter1": "What do I need to bring for this?",
+    "starter2": "Where do I get this document?",
+    "starter3": "How long does it take and what does it cost?",
+    "starterForm1": "Which boxes can I leave blank?",
+    "starterForm2": "What happens if I make a mistake?",
+    "starterForm3": "Can I use a pen of any colour?",
+    "openFull": "Open full Civic AI",
+    "close": "Close",
+    "thinking": "Thinking…",
+    "placeholder": "Ask about this step…",
+    "send": "Send"
   }
 }
