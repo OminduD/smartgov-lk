@@ -1,0 +1,1410 @@
+{
+  "id": "aswesuma-form-b",
+  "title": "Aswesuma claim Form B: household members and household details",
+  "titleSi": "හිමිකම්පෑම B පෝරමය: පවුලේ සාමාජිකයන් සහ ගෘහ තොරතුරු",
+  "titleTa": "அஸ்வெசும உரிமைகோரல் படிவம் B: குடும்ப உறுப்பினர்கள் மற்றும் வீட்டு விவரங்கள்",
+  "reviewed": false,
+  "serviceIds": [
+    "aswesuma-appeal"
+  ],
+  "file": "/forms/aswesuma-form-b.pdf",
+  "source": {
+    "url": "https://www.wbb.gov.lk/backend/assets/publications/web/20261030/B%20form%20sinhala%202.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 841.68,
+      "heightPt": 595.2
+    },
+    {
+      "index": 1,
+      "widthPt": 841.68,
+      "heightPt": 595.2
+    }
+  ],
+  "sections": [
+    {
+      "id": "members",
+      "title": "Household members (one row each)",
+      "titleSi": "පවුලේ සාමාජිකයන් (එක් අයෙකුට එක් පේළියක්)",
+      "page": 0,
+      "box": [
+        84.9,
+        44,
+        582.7,
+        956
+      ]
+    },
+    {
+      "id": "household",
+      "title": "Land, assets, spending, income and housing",
+      "titleSi": "ඉඩම්, වත්කම්, වියදම්, ආදායම සහ නිවාස",
+      "page": 1,
+      "box": [
+        26.5,
+        22.5,
+        963.7,
+        975.0
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "hh-number",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        97.6,
+        660,
+        127.3,
+        952
+      ],
+      "officialLabel": "HH අංකය",
+      "label": "Your HH number",
+      "labelSi": "ඔබේ HH අංකය",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write your household's HH number (the same as in 1.1 of the main application), one character per box after the printed \"HH\".",
+      "whatToWriteSi": "ඔබේ පවුලේ HH අංකය (ප්‍රධාන අයදුම්පතේ 1.1 හි ඇති අංකයම) මුද්‍රිත \"HH\" ට පසු එක් කොටුවකට එක් අක්ෂරයක් බැගින් ලියන්න.",
+      "example": "0000012345",
+      "rules": [
+        "One letter in each box",
+        "Same HH number as the main application"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "ප්‍රධාන අයදුම්පතේ HH අංකයම"
+      ],
+      "commonMistakes": [
+        "Writing \"HH\" again",
+        "A different number from the main application"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            97.6,
+            702,
+            127.3,
+            952
+          ],
+          "text": "0000012345"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "member-name",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        68,
+        577.1,
+        227
+      ],
+      "officialLabel": "අභියාචනාකරු හා පවුලේ සාමාජිකයන්ගේ නම (අභියාචනාකරුගේ නම මුලින් ද, සෙසු සාමාජිකයන්ගේ නම් අභියාචනාකරුට ඇති නෑදෑ සබඳතාවය අනුව ද)",
+      "label": "Names of you and each household member",
+      "labelSi": "ඔබගේ සහ පවුලේ සාමාජිකයන්ගේ නම්",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your own name in row 01, then every other household member, one per row, ordered by their relationship to you.",
+      "whatToWriteSi": "01 පේළියේ ඔබේ නම ද, ඉන්පසු ඔබට ඇති නෑදෑකම අනුව අනෙකුත් සාමාජිකයන් එක් පේළියකට එක් අයෙකු බැගින් ද ලියන්න.",
+      "example": "A.B. PERERA",
+      "rules": [
+        "Your own name first",
+        "Use the name on the NIC or birth certificate",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "ඔබේ නම මුලින්ම",
+        "හැඳුනුම්පතේ හෝ උප්පැන්න සහතිකයේ නම",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Leaving out a child or an elderly parent who lives with you",
+        "More rows than the total in Form A 1.4"
+      ],
+      "number": "2",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            68,
+            473.8,
+            227
+          ],
+          "text": "A.B. PERERA"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "relationship",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        227,
+        577.1,
+        251
+      ],
+      "officialLabel": "අභියාචනාකරුට ඇති සබඳතාවය",
+      "label": "Relationship to you (code)",
+      "labelSi": "ඔබට ඇති සබඳතාවය (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code for each person's relationship to you from box 3: 1 for yourself, 2 wife, 3 husband, 4 son, 5 daughter, 6 son-in-law; the second list covers daughter-in-law, mother, father, mother-in-law, father-in-law, other relative and other.",
+      "whatToWriteSi": "3 කොටුවේ ඇති අංකය ලියන්න: ඔබට 1, භාර්යාව 2, ස්වාමිපුරුෂයා 3, පුතා 4, දුව 5, බෑනා 6; දෙවන ලැයිස්තුවේ ලේලි, මව, පියා, නැන්දම්මා, මාමණ්ඩි, වෙනත් නෑදෑයෙක් සහ වෙනත්.",
+      "example": "1",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Writing 1 for anyone other than yourself"
+      ],
+      "number": "3",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            227,
+            473.8,
+            251
+          ],
+          "text": "1"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "sex",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        251,
+        577.1,
+        276
+      ],
+      "officialLabel": "ස්ත්‍රී / පුරුෂ භාවය",
+      "label": "Sex (code)",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write 1 for male or 2 for female.",
+      "whatToWriteSi": "පුරුෂ නම් 1, ස්ත්‍රී නම් 2 ලියන්න.",
+      "example": "1",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "4",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            251,
+            473.8,
+            276
+          ],
+          "text": "1"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "marital-status",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        276,
+        577.1,
+        301
+      ],
+      "officialLabel": "විවාහක / අවිවාහක තත්වය",
+      "label": "Marital status (code)",
+      "labelSi": "විවාහක/අවිවාහක තත්ත්වය (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code from box 5: 1 never married, 2 married, 3 widowed, 4 divorced, 5 legally separated, 6 separated but not legally.",
+      "whatToWriteSi": "5 කොටුවේ අංකය ලියන්න: 1 කිසිදා විවාහ වී නැති, 2 විවාහක, 3 වැන්දඹු, 4 දික්කසාද, 5 නීත්‍යානුකූලව වෙන් වූ, 6 නීත්‍යානුකූල නොවන ලෙස වෙන් වූ.",
+      "example": "2",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "5",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            276,
+            473.8,
+            301
+          ],
+          "text": "2"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "date-of-birth",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        301,
+        577.1,
+        477
+      ],
+      "officialLabel": "උපන් දිනය (අවුරුද්ද / මාසය / දිනය)",
+      "label": "Date of birth",
+      "labelSi": "උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write each person's date of birth: year in the wide boxes, then month, then day.",
+      "whatToWriteSi": "එක් එක් අයගේ උපන් දිනය ලියන්න: පළමුව වර්ෂය, පසුව මාසය, පසුව දිනය.",
+      "example": "1996 04 12",
+      "rules": [
+        "Year, month, day (this form puts the year first)",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය (මෙම පෝරමයේ වර්ෂය මුලින්)",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Writing the day first as on other forms"
+      ],
+      "number": "6",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            301,
+            473.8,
+            477
+          ],
+          "text": "1996 04 12"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "age",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        477,
+        577.1,
+        542
+      ],
+      "officialLabel": "පසුගිය උපන්දිනයට සම්පූර්ණ කළ වයස (අවු)",
+      "label": "Age in years at last birthday",
+      "labelSi": "පසුගිය උපන්දිනයට වයස (අවු)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write each person's age in completed years at their last birthday.",
+      "whatToWriteSi": "එක් එක් අයගේ පසුගිය උපන්දිනයට සම්පූර්ණ වූ වයස අවුරුදුවලින් ලියන්න.",
+      "example": "30",
+      "rules": [
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Rounding up to the next birthday"
+      ],
+      "number": "7",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            477,
+            473.8,
+            542
+          ],
+          "text": "30"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "nic",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        542,
+        577.1,
+        689
+      ],
+      "officialLabel": "ජාතික හැඳුනුම්පත් අංකය / මැතිවරණ හැඳුනුම්පත් අංකය (වයස අවු. 16 ට වැඩි)",
+      "label": "NIC number (over 16)",
+      "labelSi": "හැඳුනුම්පත් අංකය (16ට වැඩි)",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Write the NIC number of every member over 16. Leave it blank for younger children.",
+      "whatToWriteSi": "වයස 16ට වැඩි සෑම සාමාජිකයෙකුගේම හැඳුනුම්පත් අංකය ලියන්න. කුඩා ළමුන් සඳහා හිස්ව තබන්න.",
+      "example": "199610312345",
+      "rules": [
+        "Required for everyone over 16",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "16ට වැඩි සැමට අනිවාර්යයි",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Leaving out an adult's NIC number"
+      ],
+      "number": "8",
+      "condition": "Only for members over 16",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            542,
+            473.8,
+            689
+          ],
+          "text": "199610312345"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "studying",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        689,
+        577.1,
+        724
+      ],
+      "officialLabel": "දැනට පාසලක හෝ වෙනත් අධ්‍යාපන ආයතනයක ඉගෙනීම (වයස අවු. 3 ට වැඩි)",
+      "label": "Studying now (code, age over 3)",
+      "labelSi": "දැනට ඉගෙනීම (අංකය, 3ට වැඩි)",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "For everyone over 3, write the code from box 9: 1 pre-school, 2 school, 3 university, 4 other education institute, 5 vocational or technical institute, 6 special-needs institute, 7 not studying.",
+      "whatToWriteSi": "3ට වැඩි සැම සඳහා 9 කොටුවේ අංකය ලියන්න: 1 පෙර පාසල, 2 පාසල, 3 විශ්වවිද්‍යාලය, 4 වෙනත් අධ්‍යාපන ආයතන, 5 වෘත්තීය/කාර්මික, 6 විශේෂ අවශ්‍යතා, 7 ඉගෙනුම නොලබයි.",
+      "example": "7",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "9",
+      "condition": "Only for members over 3",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            689,
+            473.8,
+            724
+          ],
+          "text": "7"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "education",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        724,
+        577.1,
+        757
+      ],
+      "officialLabel": "ලබා ඇති ඉහළම අධ්‍යාපනික තත්වය (වයස අවු. 5 ට වැඩි)",
+      "label": "Highest education (code, age over 5)",
+      "labelSi": "ඉහළම අධ්‍යාපන තත්ත්වය (අංකය, 5ට වැඩි)",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "For everyone over 5, write the code from box 10: 1 never went to school, 2 passed grade 1, 3 grade 5, 4 grade 8, 5 grade 10, 6 GCE O/L, 7 GCE A/L, 8 diploma, 9 degree, 10 special education.",
+      "whatToWriteSi": "5ට වැඩි සැම සඳහා 10 කොටුවේ අංකය ලියන්න: 1 පාසල් නොගිය, 2 1 ශ්‍රේණිය, 3 5 ශ්‍රේණිය, 4 8 ශ්‍රේණිය, 5 10 ශ්‍රේණිය, 6 අ.පො.ස (සා.පෙ.), 7 අ.පො.ස (උ.පෙ.), 8 උපාධිය සමත්, 9 පශ්චාත් උපාධි, 10 විශේෂ අධ්‍යාපනය.",
+      "example": "7",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "10",
+      "condition": "Only for members over 5",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            724,
+            473.8,
+            757
+          ],
+          "text": "7"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "economic-activity",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        757,
+        577.1,
+        786
+      ],
+      "officialLabel": "ප්‍රධාන ආර්ථික කටයුත්ත",
+      "label": "Main work (code)",
+      "labelSi": "ප්‍රධාන ආර්ථික කටයුත්ත (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code from box 11 for each person's main work, for example 1 farming, 2 fishing, 3 livestock, 13 private job, 15 government job, 16 student, 17 other.",
+      "whatToWriteSi": "11 කොටුවෙන් එක් එක් අයගේ ප්‍රධාන ආර්ථික කටයුත්තේ අංකය ලියන්න, උදා: 1 ගොවිතැන, 2 ධීවර, 3 සත්ව පාලනය, 15 රජයේ රැකියා, 16 ශිෂ්‍ය, 17 වෙනත්.",
+      "example": "17",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Leaving children blank: write 16 for students"
+      ],
+      "number": "11",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            757,
+            473.8,
+            786
+          ],
+          "text": "17"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "benefits",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        786,
+        577.1,
+        838
+      ],
+      "officialLabel": "දැනට ලබන රජයේ සහනාධාර (බහු තේරීම්)",
+      "label": "Government benefits received now (codes)",
+      "labelSi": "දැනට ලබන රජයේ සහනාධාර (අංක)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code of every government benefit the person receives now, from box 12 (for example 1 Aswesuma, 2 elders' allowance, 3 disability allowance, 10 none). You may write more than one.",
+      "whatToWriteSi": "12 කොටුවෙන් එම පුද්ගලයා දැනට ලබන සියලු රජයේ සහනාධාරවල අංක ලියන්න (උදා: 1 අස්වැසුම, 2 වැඩිහිටි දීමනා, 3 ආබාධිත දීමනා). අංක කිහිපයක් ලිවිය හැක.",
+      "example": "10",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "More than one code is allowed",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "අංක කිහිපයක් ලිවිය හැක",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Hiding a benefit already received"
+      ],
+      "number": "12",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            786,
+            473.8,
+            838
+          ],
+          "text": "10"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "has-difficulty",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        838,
+        577.1,
+        872
+      ],
+      "officialLabel": "ඔබ යම්කිසි අපහසුතාවයකින් පෙළේ ද? (ඔව් / නැත)",
+      "label": "Has a difficulty in daily life? (yes/no)",
+      "labelSi": "අපහසුතාවයකින් පෙළේද? (ඔව්/නැත)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write ඔව් (yes) or නැත (no) for whether the person has difficulty with daily activities.",
+      "whatToWriteSi": "දෛනික කටයුතුවල අපහසුතාවයක් ඇත්නම් ඔව්, නැතිනම් නැත ලියන්න.",
+      "example": "නැත",
+      "rules": [
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "13",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            838,
+            473.8,
+            872
+          ],
+          "text": "නැත"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "difficulty-type",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        872,
+        577.1,
+        898
+      ],
+      "officialLabel": "අපහසුතාවයේ ස්වභාවය",
+      "label": "Kind of difficulty (code)",
+      "labelSi": "අපහසුතාවයේ ස්වභාවය (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code from box 14: 1 no difficulty, 2 seeing, 3 hearing, 4 walking or climbing steps, 5 remembering or concentrating, 6 self-care, 7 communicating.",
+      "whatToWriteSi": "14 කොටුවේ අංකය ලියන්න: 1 අපහසුතාවයක් නැත, 2 පෙනීම, 3 ඇසීම, 4 ඇවිදීම/පඩි නැගීම, 5 මතක තබා ගැනීම, 6 ස්වයං රැකවරණය, 7 සන්නිවේදනය.",
+      "example": "1",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "14",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            872,
+            473.8,
+            898
+          ],
+          "text": "1"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "disability",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        898,
+        577.1,
+        926
+      ],
+      "officialLabel": "හදුනාගත් ආබාධිත තත්වය",
+      "label": "Diagnosed disability (code)",
+      "labelSi": "හඳුනාගත් ආබාධිත තත්ත්වය (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code from box 15 for a diagnosed disability, or 12 for no disability. Bring the medical report for any disability you list.",
+      "whatToWriteSi": "15 කොටුවෙන් හඳුනාගත් ආබාධයේ අංකය ලියන්න; ආබාධයක් නැත්නම් 12. ලියන ආබාධ සඳහා වෛද්‍ය වාර්තා රැගෙන එන්න.",
+      "example": "12",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [
+        "Listing a disability without a medical report"
+      ],
+      "number": "15",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            898,
+            473.8,
+            926
+          ],
+          "text": "12"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "chronic-illness",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        454.0,
+        926,
+        577.1,
+        952
+      ],
+      "officialLabel": "දීර්ඝ කාලීන රෝග",
+      "label": "Long-term illness (code)",
+      "labelSi": "දීර්ඝ කාලීන රෝග (අංකය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the code from box 16: 1 heart disease, 2 diabetes, 3 cancer, 4 high blood pressure, 5 kidney disease, 6 mental illness, 7 other, 8 no long-term illness.",
+      "whatToWriteSi": "16 කොටුවේ අංකය ලියන්න: 1 හෘද රෝග, 2 දියවැඩියාව, 3 පිළිකා, 4 අධි රුධිර පීඩනය, 5 වකුගඩු රෝග, 6 මානසික රෝග, 7 වෙනත්, 8 නිදන්ගත රෝග නැත.",
+      "example": "8",
+      "rules": [
+        "Write the code number from the box under this column, not words",
+        "One row per person, in the same order as column 2"
+      ],
+      "rulesSi": [
+        "වචන නොව, මෙම තීරුවට අදාළ පහළ කොටුවේ අංකය ලියන්න",
+        "2 තීරුවේ පිළිවෙළටම, එක් අයෙකුට එක් පේළියක්"
+      ],
+      "commonMistakes": [],
+      "number": "16",
+      "exampleParts": [
+        {
+          "box": [
+            454.0,
+            926,
+            473.8,
+            952
+          ],
+          "text": "8"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "highland",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        88.4,
+        26.2,
+        196.3,
+        248.1
+      ],
+      "officialLabel": "ඔබට/ ඔබගේ පවුලේ සාමාජිකයන්ට අයත් ගොඩ ඉඩම් ආදී වත්කම් තිබේද? ඔව් නම්, අක්කර 0.5 ට අඩු / අක්කර 0.5 හෝ ඊට වැඩි",
+      "label": "Do you own highland (non-paddy land)?",
+      "labelSi": "ගොඩ ඉඩම් තිබේද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick ඔව් (yes) or නැත (no). If yes, also tick whether it is under half an acre or half an acre or more.",
+      "whatToWriteSi": "ඔව් හෝ නැත ලකුණු කරන්න. ඔව් නම් අක්කර 0.5ට අඩුද, අක්කර 0.5 හෝ ඊට වැඩිද යන්නද ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out land owned by another household member"
+      ],
+      "number": "2.1",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            129.1,
+            127.5,
+            146.8,
+            153.8
+          ],
+          "text": "✓"
+        }
+      ]
+    },
+    {
+      "id": "paddy-land",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        201.6,
+        26.2,
+        313.9,
+        248.1
+      ],
+      "officialLabel": "ඔබට/ ඔබගේ පවුලේ සාමාජිකයන්ට අයත් මඩ ඉඩම් ආදී වත්කම් තිබේද? ඔව් නම්, අක්කර 1 ට අඩු / අක්කර 1 හෝ ඊට වැඩි",
+      "label": "Do you own paddy land?",
+      "labelSi": "මඩ ඉඩම් තිබේද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick ඔව් (yes) or නැත (no). If yes, also tick whether it is under one acre or one acre or more.",
+      "whatToWriteSi": "ඔව් හෝ නැත ලකුණු කරන්න. ඔව් නම් අක්කර 1ට අඩුද, අක්කර 1 හෝ ඊට වැඩිද යන්නද ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "2.2",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            241.4,
+            127.5,
+            259.1,
+            153.8
+          ],
+          "text": "✓"
+        }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        360.7,
+        26.2,
+        601.2,
+        248.1
+      ],
+      "officialLabel": "වාහන (ඇත 1 / නැත 2)",
+      "label": "Vehicles your household owns",
+      "labelSi": "පවුලට අයත් වාහන",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "For each vehicle type, write 1 if someone in the household owns one, or 2 if not, in the right-hand column.",
+      "whatToWriteSi": "එක් එක් වාහන වර්ගය සඳහා පවුලේ කෙනෙකුට අයත් නම් 1, නැත්නම් 2 දකුණු තීරුවේ ලියන්න.",
+      "example": "2",
+      "rules": [
+        "1 = have, 2 = do not have"
+      ],
+      "rulesSi": [
+        "1 = ඇත, 2 = නැත"
+      ],
+      "commonMistakes": [
+        "Leaving rows blank instead of writing 2"
+      ],
+      "number": "3.1",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            409.4,
+            191.9,
+            433.2,
+            248.1
+          ],
+          "text": "2"
+        }
+      ]
+    },
+    {
+      "id": "machinery",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        610.1,
+        26.2,
+        785.1,
+        248.1
+      ],
+      "officialLabel": "යන්ත්‍ර හා උපකරණ - ආර්ථික කටයුතු සඳහා (ඇත 1 / නැත 2)",
+      "label": "Machinery used for work",
+      "labelSi": "ආර්ථික කටයුතු සඳහා යන්ත්‍ර හා උපකරණ",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "For each item (fishing boats, harvesters, sewing machines and so on), write 1 if the household owns one or 2 if not.",
+      "whatToWriteSi": "එක් එක් අයිතමය සඳහා (ධීවර යාත්‍රා, අස්වනු යන්ත්‍ර, මැසීම් යන්ත්‍ර ආදිය) පවුලට ඇත්නම් 1, නැත්නම් 2 ලියන්න.",
+      "example": "2",
+      "rules": [
+        "1 = have, 2 = do not have"
+      ],
+      "rulesSi": [
+        "1 = ඇත, 2 = නැත"
+      ],
+      "commonMistakes": [],
+      "number": "3.2",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            664.9,
+            191.9,
+            682.6,
+            248.1
+          ],
+          "text": "2"
+        }
+      ]
+    },
+    {
+      "id": "livestock",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        798.4,
+        26.2,
+        970.8,
+        248.1
+      ],
+      "officialLabel": "සත්ව පාලන/ ජල ජීවී වගාව (ගණන)",
+      "label": "Animals and fish farming (number)",
+      "labelSi": "සත්ව පාලනය / ජලජීවී වගාව (ගණන)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write how many of each animal the household keeps (cattle, goats, pigs, poultry and so on) in the count column.",
+      "whatToWriteSi": "පවුල ඇති කරන එක් එක් සත්ව වර්ගයේ ගණන (ගවයන්, එළුවන්, ඌරන්, කුකුළන් ආදිය) ගණන තීරුවේ ලියන්න.",
+      "example": "0",
+      "rules": [
+        "Write the number of animals"
+      ],
+      "rulesSi": [
+        "සතුන් ගණන ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "3.3",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            850.6,
+            203.1,
+            868.3,
+            248.1
+          ],
+          "text": "0"
+        }
+      ]
+    },
+    {
+      "id": "monthly-expenses",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        54.8,
+        264.4,
+        349.2,
+        486.2
+      ],
+      "officialLabel": "පසුගිය මාසයේ පවුලේ මාසික වියදම (රු.)",
+      "label": "Household spending last month (LKR)",
+      "labelSi": "පසුගිය මාසයේ පවුලේ වියදම (රු.)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "For each kind of spending (food, water, clothes, medicine, rent, transport, electricity, gas, phone, education and so on), write what the household spent last month in rupees, then the total on the last row.",
+      "whatToWriteSi": "එක් එක් වියදම් වර්ගය (ආහාර, ජලය, ඇඳුම්, බෙහෙත්, කුලිය, ප්‍රවාහන, විදුලිය, ගෑස්, දුරකථන, අධ්‍යාපනය ආදිය) සඳහා පසුගිය මාසයේ වියදම රුපියල්වලින් ලියා අවසාන පේළියේ එකතුව ලියන්න.",
+      "example": "25000",
+      "rules": [
+        "Rupees for last month only",
+        "Add up the total"
+      ],
+      "rulesSi": [
+        "පසුගිය මාසය සඳහා පමණක් රුපියල්වලින්",
+        "එකතුව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing a yearly figure",
+        "Forgetting the total"
+      ],
+      "number": "04",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            333.3,
+            409.4,
+            349.2,
+            486.2
+          ],
+          "text": "25000"
+        }
+      ]
+    },
+    {
+      "id": "monthly-income",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        369.6,
+        264.4,
+        610.1,
+        486.2
+      ],
+      "officialLabel": "පසුගිය මාසයේ පවුලේ ආදායම (රු.)",
+      "label": "Household income last month (LKR)",
+      "labelSi": "පසුගිය මාසයේ පවුලේ ආදායම (රු.)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "For each source (daily wages, salary, trade, farming, remittances, pension, rent and so on), write what the whole household received last month in rupees, then the total.",
+      "whatToWriteSi": "එක් එක් ආදායම් මාර්ගය (දෛනික කුලිය, වැටුප, වෙළඳාම, කෘෂිකර්මය, විදේශ ප්‍රේෂණ, විශ්‍රාම වැටුප, කුලී ආදායම ආදිය) සඳහා පසුගිය මාසයේ මුළු පවුලේ ආදායම රුපියල්වලින් ලියා එකතුව ලියන්න.",
+      "example": "20000",
+      "rules": [
+        "Include every member's income",
+        "Add up the total"
+      ],
+      "rulesSi": [
+        "සියලු සාමාජිකයන්ගේ ආදායම ඇතුළත් කරන්න",
+        "එකතුව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out money sent from abroad"
+      ],
+      "number": "05",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            595.0,
+            409.4,
+            610.1,
+            486.2
+          ],
+          "text": "20000"
+        }
+      ]
+    },
+    {
+      "id": "electricity-units",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        631.3,
+        264.4,
+        676.4,
+        486.2
+      ],
+      "officialLabel": "පසුගිය මාසයේ විදුලි පරිභෝජන ඒකක ගණන (කිලෝ වොට් පැය)",
+      "label": "Electricity used last month (units)",
+      "labelSi": "පසුගිය මාසයේ විදුලි ඒකක",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Copy the number of units (kWh) from last month's electricity bill. Write 0 if you have no electricity.",
+      "whatToWriteSi": "පසුගිය මාසයේ විදුලි බිලේ ඇති ඒකක ගණන (kWh) පිටපත් කරන්න. විදුලිය නැත්නම් 0 ලියන්න.",
+      "example": "85",
+      "rules": [
+        "From the electricity bill"
+      ],
+      "rulesSi": [
+        "විදුලි බිලෙන්"
+      ],
+      "commonMistakes": [
+        "Writing the bill amount in rupees instead of units"
+      ],
+      "number": "06",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            634.8,
+            412.5,
+            673.7,
+            484.4
+          ],
+          "text": "85"
+        }
+      ]
+    },
+    {
+      "id": "house-type",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        698.5,
+        264.4,
+        942.5,
+        486.2
+      ],
+      "officialLabel": "නිවාස ඒකකයේ ස්වභාවය",
+      "label": "Type of house",
+      "labelSi": "නිවාස ඒකකයේ ස්වභාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number that describes your home (single-storey house, two-storey house, flat, line room, shanty and so on).",
+      "whatToWriteSi": "ඔබේ නිවසට ගැළපෙන අංකය රවුම් කරන්න (තනි මහල් නිවස, මහල් දෙකේ නිවස, මහල් නිවාස, ලයින් කාමර, පැල්පත් ආදිය).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7.1",
+      "freeText": true
+    },
+    {
+      "id": "floor-material",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        54.8,
+        503.8,
+        190.1,
+        726.9
+      ],
+      "officialLabel": "ගෙබිම ප්‍රධාන ද්‍රව්‍ය",
+      "label": "Main floor material",
+      "labelSi": "ගෙබිමේ ප්‍රධාන ද්‍රව්‍ය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number of the main floor material (cement, tiles, concrete, earth, sand, other).",
+      "whatToWriteSi": "ගෙබිමේ ප්‍රධාන ද්‍රව්‍යයේ අංකය රවුම් කරන්න (සිමෙන්ති, ටයිල්, කොන්ක්‍රීට්, මැටි, වැලි, වෙනත්).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7.2",
+      "freeText": true
+    },
+    {
+      "id": "roof-material",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        212.2,
+        503.8,
+        358.1,
+        726.9
+      ],
+      "officialLabel": "වහල (ප්‍රධාන ද්‍රව්‍ය)",
+      "label": "Main roof material",
+      "labelSi": "වහලේ ප්‍රධාන ද්‍රව්‍ය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number of the main roof material (tiles, asbestos, concrete, aluminium sheets, tin sheets, cadjan or straw, other).",
+      "whatToWriteSi": "වහලේ ප්‍රධාන ද්‍රව්‍යයේ අංකය රවුම් කරන්න (උළු, ඇස්බැස්ටෝස්, කොන්ක්‍රීට්, ඇලුමිනියම්, ටකරන්, පොල් අතු/පිදුරු, වෙනත්).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7.3",
+      "freeText": true
+    },
+    {
+      "id": "wall-material",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        380.2,
+        503.8,
+        542.0,
+        726.9
+      ],
+      "officialLabel": "බිත්ති (ප්‍රධාන ද්‍රව්‍ය)",
+      "label": "Main wall material",
+      "labelSi": "බිත්තියේ ප්‍රධාන ද්‍රව්‍ය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number of the main wall material (brick, cabook, cement blocks, mud bricks, mud, planks, cadjan, other).",
+      "whatToWriteSi": "බිත්තියේ ප්‍රධාන ද්‍රව්‍යයේ අංකය රවුම් කරන්න (ගඩොල්, කබොක්, සිමෙන්ති ගල්, මැටි ගල්, මැටි, ලෑලි, පොල් අතු, වෙනත්).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7.4",
+      "freeText": true
+    },
+    {
+      "id": "floor-area",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        565.9,
+        503.8,
+        630.4,
+        726.9
+      ],
+      "officialLabel": "ගෙබිම වර්ගඵලය",
+      "label": "Floor area of the house",
+      "labelSi": "ගෙබිම වර්ගඵලය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle 01 if the floor area is under 500 square feet, or 02 if it is 500 square feet or more.",
+      "whatToWriteSi": "ගෙබිම වර්ගඵලය වර්ග අඩි 500ට අඩු නම් 01, වර්ග අඩි 500 හෝ වැඩි නම් 02 රවුම් කරන්න.",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7.5",
+      "freeText": true
+    },
+    {
+      "id": "house-ownership",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        656.9,
+        503.8,
+        791.3,
+        726.9
+      ],
+      "officialLabel": "ඔබ පදිංචි නිවස සහ ඉඩම ඔබට / ඔබගේ පවුලේ සාමාජිකයෙකුට / සාමාජිකයන්ට අයත් ද? / 8.2 ඔබට/ ඔබගේ පවුලේ සාමාජිකයන්ට අයත් වෙනත් නිවාස/ගොඩනැගිලි තිබේද?",
+      "label": "Do you own your home, or other buildings?",
+      "labelSi": "නිවස සහ වෙනත් ගොඩනැගිලි ඔබට අයත්ද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "For 8.1 tick ඔව් (yes) if the house and land you live in belong to you or a household member. For 8.2 tick ඔව් if the household owns any other house or building.",
+      "whatToWriteSi": "8.1: ඔබ පදිංචි නිවස සහ ඉඩම ඔබට හෝ පවුලේ සාමාජිකයෙකුට අයත් නම් ඔව් ලකුණු කරන්න. 8.2: පවුලට වෙනත් නිවසක් හෝ ගොඩනැගිල්ලක් ඇත්නම් ඔව් ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage for 8.1 and one for 8.2"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking yes for a rented house"
+      ],
+      "number": "8.1",
+      "freeText": true,
+      "exampleParts": [
+        {
+          "box": [
+            701.1,
+            512.5,
+            717.9,
+            538.8
+          ],
+          "text": "✓"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        813.4,
+        503.8,
+        942.5,
+        726.9
+      ],
+      "officialLabel": "ආලෝකය ලබා ගන්නා ප්‍රධාන මාර්ගය",
+      "label": "Main source of lighting",
+      "labelSi": "ආලෝකය ලබා ගන්නා ප්‍රධාන මාර්ගය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number of your main light source (kerosene, electricity, solar, generator or battery, biogas, other).",
+      "whatToWriteSi": "ප්‍රධාන ආලෝක මාර්ගයේ අංකය රවුම් කරන්න (භූමිතෙල්, විදුලිය, සූර්ය බලය, ජෙනරේටර්/බැටරි, ජීව වායුව, වෙනත්).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "9",
+      "freeText": true
+    },
+    {
+      "id": "drinking-water",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        54.8,
+        743.8,
+        353.7,
+        968.8
+      ],
+      "officialLabel": "බීමට ජලය ලබා ගන්නා ප්‍රධාන මාර්ගය",
+      "label": "Main source of drinking water",
+      "labelSi": "පානීය ජලය ලබා ගන්නා ප්‍රධාන මාර්ගය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle one number for your main drinking water source: a protected or unprotected well, a tap (water board, community or private scheme), a river or tank, rainwater, bottled or filtered water, and so on.",
+      "whatToWriteSi": "ප්‍රධාන පානීය ජල මාර්ගයේ එක් අංකයක් රවුම් කරන්න: ආරක්ෂිත/අනාරක්ෂිත ළිඳ, නල ජලය, ගඟ/වැව, වැසි ජලය, බෝතල් හෝ පෙරූ ජලය ආදිය.",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "10",
+      "freeText": true
+    },
+    {
+      "id": "toilet-access",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        367.8,
+        743.8,
+        545.5,
+        968.8
+      ],
+      "officialLabel": "වැසිකිළි පහසුකම්",
+      "label": "Toilet facilities",
+      "labelSi": "වැසිකිළි පහසුකම්",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle whether the toilet is inside or attached to the house (only for your household, or shared), or outside (shared with another house, public, or none).",
+      "whatToWriteSi": "වැසිකිළිය නිවස තුළ/ගෙවත්ත තුළ (පවුලට පමණක් හෝ හවුලේ) ද, නැතහොත් පිටත (වෙනත් ගෘහයක් සමඟ, පොදු, හෝ නැත) ද රවුම් කරන්න.",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "11",
+      "freeText": true
+    },
+    {
+      "id": "toilet-type",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        562.3,
+        743.8,
+        714.4,
+        968.8
+      ],
+      "officialLabel": "වැසිකිළියේ ස්වභාවය",
+      "label": "Type of toilet",
+      "labelSi": "වැසිකිළියේ ස්වභාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle the number for the kind of toilet (water-seal to a septic tank or pit, to a sewer, pit latrine, none and so on).",
+      "whatToWriteSi": "වැසිකිළි වර්ගයේ අංකය රවුම් කරන්න (සෙප්ටික් ටැංකියට/වළකට සම්බන්ධ ජල මුද්‍රිත, මළාපවහනයට, වළ වැසිකිළි, නැත ආදිය).",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "12",
+      "freeText": true
+    },
+    {
+      "id": "single-parent",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        730.3,
+        743.8,
+        822.3,
+        968.8
+      ],
+      "officialLabel": "මෙම පවුල මව හෝ පියා පමණක් සිටින පවුලක් ද?",
+      "label": "Is this a single-parent household?",
+      "labelSi": "මව හෝ පියා පමණක් සිටින පවුලක්ද?",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Circle 01 for no, 02 mother only, 03 father only, or 04 guardian only.",
+      "whatToWriteSi": "01 නැත, 02 මව පමණක්, 03 පියා පමණක්, 04 භාරකරු පමණක් ලෙස රවුම් කරන්න.",
+      "example": "",
+      "rules": [
+        "Circle the number of the answer that fits (page 2 says: circle the relevant answer)"
+      ],
+      "rulesSi": [
+        "අදාළ පිළිතුරේ අංකය රවුම් කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "13",
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "household",
+      "page": 1,
+      "box": [
+        893.0,
+        746.9,
+        926.6,
+        965.6
+      ],
+      "officialLabel": "අභියාචනාකරුගේ අත්සන",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line to certify that the information is true and correct.",
+      "whatToWriteSi": "ඉහත තොරතුරු සත්‍ය හා නිවැරදි බව සහතික කිරීමට තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign only after checking both pages"
+      ],
+      "rulesSi": [
+        "පිටු දෙකම පරීක්ෂා කිරීමෙන් පසු අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign page 2"
+      ],
+      "freeText": true
+    }
+  ]
+}

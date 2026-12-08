@@ -1,0 +1,676 @@
+{
+  "id": "passport-lost-complaint",
+  "title": "Stolen or lost Sri Lankan passport: complaint form (for Sri Lankans abroad)",
+  "titleSi": "සොරකම් කළ හෝ නැතිවූ ශ්‍රී ලංකා ගමන් බලපත්‍රය: පැමිණිලි ආකෘතිය (විදේශගත ශ්‍රී ලාංකිකයන් සඳහා)",
+  "titleTa": "திருடப்பட்ட அல்லது தொலைந்த இலங்கைக் கடவுச்சீட்டு: முறைப்பாட்டுப் படிவம் (வெளிநாட்டிலுள்ள இலங்கையர்களுக்கு)",
+  "reviewed": false,
+  "serviceIds": [
+    "passport-lost"
+  ],
+  "file": "/forms/passport-lost-complaint.pdf",
+  "cellPitch": 25.1,
+  "source": {
+    "url": "https://www.immigration.gov.lk/content/files/applications/complaint_form%20_stolen_and_lost_sri%20lankan_passport.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 612,
+      "heightPt": 792
+    },
+    {
+      "index": 1,
+      "widthPt": 612,
+      "heightPt": 792
+    }
+  ],
+  "sections": [
+    {
+      "id": "applicant",
+      "title": "About you",
+      "titleSi": "ඔබ ගැන",
+      "page": 0,
+      "box": [
+        386.4,
+        52,
+        947.4,
+        932
+      ]
+    },
+    {
+      "id": "document",
+      "title": "The lost or stolen passport",
+      "titleSi": "නැතිවූ හෝ සොරකම් කළ ගමන් බලපත්‍රය",
+      "page": 1,
+      "box": [
+        51.0,
+        52,
+        265.1,
+        932
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Signature and date",
+      "titleSi": "අත්සන සහ දිනය",
+      "page": 1,
+      "box": [
+        293.7,
+        52,
+        378.7,
+        932
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "surname",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        441.3,
+        76,
+        459.8,
+        932
+      ],
+      "officialLabel": "Surname * (as appeared in the passport)",
+      "label": "Surname",
+      "labelSi": "වාසගම",
+      "kind": "surname",
+      "required": "always",
+      "whatToWrite": "Write your surname exactly as printed in the lost passport.",
+      "whatToWriteSi": "නැතිවූ ගමන් බලපත්‍රයේ මුද්‍රණය කර ඇති පරිදිම වාසගම ලියන්න.",
+      "example": "PERERA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Same spelling as in the passport"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "ගමන් බලපත්‍රයේ අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing all your names here"
+      ],
+      "number": "1",
+      "officialInstruction": "1"
+    },
+    {
+      "id": "first-name",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        503.9,
+        76,
+        521.6,
+        932
+      ],
+      "officialLabel": "First name:*",
+      "label": "Other names",
+      "labelSi": "මුල් නම්",
+      "kind": "other_names",
+      "required": "always",
+      "whatToWrite": "Write your other names exactly as printed in the passport.",
+      "whatToWriteSi": "ගමන් බලපත්‍රයේ ඇති පරිදිම ඔබේ අනෙකුත් නම් ලියන්න.",
+      "example": "ASHAN BANDARA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Using initials when the passport has full names"
+      ],
+      "number": "2",
+      "officialInstruction": "2"
+    },
+    {
+      "id": "maiden-name",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        566.5,
+        76,
+        585.0,
+        932
+      ],
+      "officialLabel": "Maiden Name:",
+      "label": "Surname before marriage",
+      "labelSi": "විවාහයට පෙර වාසගම",
+      "kind": "surname",
+      "required": "conditional",
+      "whatToWrite": "Only if your surname changed when you married: write your surname before marriage.",
+      "whatToWriteSi": "විවාහයෙන් පසු වාසගම වෙනස් වූයේ නම් පමණක් විවාහයට පෙර වාසගම ලියන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "3",
+      "condition": "Only if your surname changed at marriage",
+      "officialInstruction": "3",
+      "ask": {
+        "id": "maiden",
+        "question": "Did your surname change when you married?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if your surname changed when you married: write your surname before marriage."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "address-abroad",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        629.1,
+        76,
+        671.6,
+        932
+      ],
+      "officialLabel": "Address in the country of residence",
+      "label": "Your address abroad",
+      "labelSi": "විදේශයේ ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your address in the country where you live now. It fills two rows.",
+      "whatToWriteSi": "ඔබ දැන් ජීවත් වන රටේ ලිපිනය ලියන්න. පේළි දෙකක් භාවිත කළ හැක.",
+      "example": "12 HIGH STREET DUBAI",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Writing your Sri Lankan address here"
+      ],
+      "number": "4",
+      "rows": 2,
+      "officialInstruction": "4"
+    },
+    {
+      "id": "phone-abroad",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        714.8,
+        202,
+        733.4,
+        504
+      ],
+      "officialLabel": "Contact details in the country of residence: Tel",
+      "label": "Phone abroad",
+      "labelSi": "විදේශයේ දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a landline number abroad, with the country code, if you have one.",
+      "whatToWriteSi": "විදේශයේ ස්ථාවර දුරකථන අංකයක් ඇත්නම් රටේ කේතය සමඟ ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "5",
+      "officialInstruction": "5"
+    },
+    {
+      "id": "mobile-abroad",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        714.8,
+        654,
+        733.4,
+        932
+      ],
+      "officialLabel": "Contact details in the country of residence: Mobile",
+      "label": "Mobile abroad",
+      "labelSi": "විදේශයේ ජංගම දුරකථන අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write your mobile number abroad, with the country code, so the mission can reach you.",
+      "whatToWriteSi": "දූත මණ්ඩලයට ඔබව සම්බන්ධ කරගත හැකි වන පරිදි රටේ කේතය සමඟ විදේශයේ ජංගම අංකය ලියන්න.",
+      "example": "97150123456",
+      "rules": [
+        "One letter in each box",
+        "Include the country code"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "රටේ කේතය ඇතුළත් කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out the country code"
+      ],
+      "number": "5",
+      "officialInstruction": "5"
+    },
+    {
+      "id": "email-abroad",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        741.1,
+        227,
+        758.9,
+        806
+      ],
+      "officialLabel": "Contact details in the country of residence: E mail",
+      "label": "Email",
+      "labelSi": "විද්‍යුත් තැපෑල",
+      "kind": "email",
+      "required": "optional",
+      "whatToWrite": "Write your email address, one character per box.",
+      "whatToWriteSi": "විද්‍යුත් තැපැල් ලිපිනය එක් කොටුවකට එක් අක්ෂරයක් ලෙස ලියන්න.",
+      "example": "AB.PERERA@EXAMPLE.COM",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Missing the @ sign"
+      ],
+      "number": "5",
+      "officialInstruction": "5"
+    },
+    {
+      "id": "address-sri-lanka",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        802.9,
+        76,
+        847.0,
+        932
+      ],
+      "officialLabel": "Address in Sri Lanka",
+      "label": "Your address in Sri Lanka",
+      "labelSi": "ශ්‍රී ලංකාවේ ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your home address in Sri Lanka.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවේ ඔබේ නිවසේ ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [],
+      "number": "6",
+      "rows": 2,
+      "officialInstruction": "6"
+    },
+    {
+      "id": "phone-sri-lanka",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        891.0,
+        202,
+        909.6,
+        505
+      ],
+      "officialLabel": "Contact details in Sri Lanka: Tel",
+      "label": "Phone in Sri Lanka",
+      "labelSi": "ශ්‍රී ලංකාවේ දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a phone number in Sri Lanka (for example a family member), if you have one.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවේ දුරකථන අංකයක් (උදා: පවුලේ සාමාජිකයෙකුගේ) ඇත්නම් ලියන්න.",
+      "example": "0112345678",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "7",
+      "officialInstruction": "7"
+    },
+    {
+      "id": "mobile-sri-lanka",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        891.0,
+        654,
+        909.6,
+        932
+      ],
+      "officialLabel": "Contact details in Sri Lanka: Mobile",
+      "label": "Mobile in Sri Lanka",
+      "labelSi": "ශ්‍රී ලංකාවේ ජංගම අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a Sri Lankan mobile number, if you have one.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවේ ජංගම අංකයක් ඇත්නම් ලියන්න.",
+      "example": "0771234567",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "7",
+      "officialInstruction": "7"
+    },
+    {
+      "id": "email-sri-lanka",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        916.5,
+        227,
+        934.3,
+        806
+      ],
+      "officialLabel": "Contact details in Sri Lanka: E mail",
+      "label": "Email (Sri Lanka contact)",
+      "labelSi": "විද්‍යුත් තැපෑල (ශ්‍රී ලංකා)",
+      "kind": "email",
+      "required": "optional",
+      "whatToWrite": "Leave blank if it is the same as above.",
+      "whatToWriteSi": "ඉහත ලිපිනයම නම් හිස්ව තබන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "7",
+      "officialInstruction": "7"
+    },
+    {
+      "id": "passport-number",
+      "sectionId": "document",
+      "page": 1,
+      "box": [
+        89.6,
+        227,
+        107.4,
+        480
+      ],
+      "officialLabel": "passport No",
+      "label": "Lost passport number",
+      "labelSi": "නැතිවූ ගමන් බලපත්‍ර අංකය",
+      "kind": "passport_number",
+      "required": "always",
+      "whatToWrite": "Write the number of the lost or stolen passport, one character per box. It is in the police report and on any photocopy you kept.",
+      "whatToWriteSi": "නැතිවූ හෝ සොරකම් කළ ගමන් බලපත්‍රයේ අංකය ලියන්න. එය පොලිස් වාර්තාවේ සහ ඔබ තබාගත් ඡායා පිටපතක ඇත.",
+      "example": "N1234567",
+      "rules": [
+        "One letter in each box",
+        "Same number as in the police report"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "පොලිස් වාර්තාවේ ඇති අංකයම"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here",
+        "Mixing up the letter O and zero"
+      ],
+      "number": "8",
+      "officialInstruction": "8"
+    },
+    {
+      "id": "nic-number",
+      "sectionId": "document",
+      "page": 1,
+      "box": [
+        89.6,
+        603,
+        107.4,
+        856
+      ],
+      "officialLabel": "NIC No",
+      "label": "Your NIC number",
+      "labelSi": "ජාතික හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "always",
+      "whatToWrite": "Write your NIC number. The row has only 10 boxes, made for the old 9 digits + V number. A new 12-digit number will not fit one per box: write it clearly along the row instead.",
+      "whatToWriteSi": "ඔබේ හැඳුනුම්පත් අංකය ලියන්න. මෙම පේළියේ ඇත්තේ පැරණි (ඉලක්කම් 9 + V) අංකය සඳහා කොටු 10ක් පමණි. නව ඉලක්කම් 12 අංකය එක් කොටුවකට එකක් ලෙස නොගැළපේ; එය පේළිය දිගේ පැහැදිලිව ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "Same number as on your NIC"
+      ],
+      "rulesSi": [
+        "හැඳුනුම්පතේ ඇති අංකයම"
+      ],
+      "commonMistakes": [
+        "Mixing up the old (9 digits + V) and new (12 digits) number",
+        "Dropping the last two digits of a 12-digit number to fit the boxes"
+      ],
+      "number": "8",
+      "freeText": true,
+      "officialInstruction": "8"
+    },
+    {
+      "id": "date-lost",
+      "sectionId": "document",
+      "page": 1,
+      "box": [
+        136.0,
+        252,
+        154.6,
+        455
+      ],
+      "officialLabel": "Date Stolen / Lost",
+      "label": "Date it was lost or stolen",
+      "labelSi": "නැතිවූ / සොරකම් කළ දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write the date you lost the passport or it was stolen, as in the police report. Use day, month, year, one digit per box.",
+      "whatToWriteSi": "ගමන් බලපත්‍රය නැතිවූ හෝ සොරකම් කළ දිනය පොලිස් වාර්තාවේ ඇති පරිදි ලියන්න.",
+      "example": "01122026",
+      "rules": [
+        "Day, month, year: one digit per box (DDMMYYYY)",
+        "Same date as the police report"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය, වර්ෂය: එක් කොටුවකට එක් ඉලක්කමක් (DDMMYYYY)",
+        "පොලිස් වාර්තාවේ දිනයම"
+      ],
+      "commonMistakes": [
+        "Writing the date you went to the police instead"
+      ],
+      "number": "9",
+      "officialInstruction": "9"
+    },
+    {
+      "id": "place-lost",
+      "sectionId": "document",
+      "page": 1,
+      "box": [
+        187.0,
+        252,
+        205.6,
+        881
+      ],
+      "officialLabel": "Place stolen / Lost",
+      "label": "Where it was lost or stolen",
+      "labelSi": "නැතිවූ / සොරකම් කළ ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the city or place where it happened.",
+      "whatToWriteSi": "සිදුවීම සිදු වූ නගරය හෝ ස්ථානය ලියන්න.",
+      "example": "DUBAI MALL",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "10",
+      "officialInstruction": "10"
+    },
+    {
+      "id": "lost-before",
+      "sectionId": "document",
+      "page": 1,
+      "box": [
+        235.7,
+        450,
+        261.2,
+        662
+      ],
+      "officialLabel": "Have you ever lost a passport previously ?",
+      "label": "Lost a passport before?",
+      "labelSi": "මීට පෙර ගමන් බලපත්‍රයක් නැති වී තිබේද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick Yes or No.",
+      "whatToWriteSi": "ඔව් හෝ නැත ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving both empty"
+      ],
+      "number": "11",
+      "exampleParts": [
+        {
+          "box": [
+            239.6,
+            629,
+            258.1,
+            655
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "11",
+      "options": [
+        {
+          "label": "Yes",
+          "box": [
+            239.6,
+            503,
+            258.1,
+            529
+          ],
+          "explain": "You have lost a Sri Lankan passport before this one. Tell the mission the details; it may ask for more documents."
+        },
+        {
+          "label": "No",
+          "box": [
+            239.6,
+            629,
+            258.1,
+            655
+          ],
+          "explain": "This is the first passport you have lost."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        293.7,
+        378,
+        326.1,
+        856
+      ],
+      "officialLabel": "Signature of the applicant",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the line.",
+      "whatToWriteSi": "රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign as in your passport"
+      ],
+      "rulesSi": [
+        "ගමන් බලපත්‍රයේ ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "number": "12",
+      "freeText": true,
+      "officialInstruction": "12"
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        352.4,
+        177,
+        370.2,
+        379
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date, day, month, year.",
+      "whatToWriteSi": "අද දිනය දිනය, මාසය, වර්ෂය ලෙස ලියන්න.",
+      "example": "08122026",
+      "rules": [
+        "Day, month, year: one digit per box (DDMMYYYY)"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය, වර්ෂය: එක් කොටුවකට එක් ඉලක්කමක් (DDMMYYYY)"
+      ],
+      "commonMistakes": [],
+      "number": "13",
+      "officialInstruction": "13"
+    }
+  ]
+}

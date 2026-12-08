@@ -6,6 +6,15 @@ import type { FormMap } from './schema';
  */
 const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   k35a: () => import('./k35a.json'),
+  // AI-drafted from the official PDFs and developer-checked against overlays (`reviewed: false`).
+  b63: () => import('./b63.json'),
+  b63a: () => import('./b63a.json'),
+  cr02: () => import('./cr02.json'),
+  drp1: () => import('./drp1.json'),
+  'passport-lost-complaint': () => import('./passport-lost-complaint.json'),
+  'aswesuma-application': () => import('./aswesuma-application.json'),
+  'aswesuma-claim': () => import('./aswesuma-claim.json'),
+  'aswesuma-form-b': () => import('./aswesuma-form-b.json'),
 };
 
 const cache = new Map<string, Promise<FormMap | undefined>>();

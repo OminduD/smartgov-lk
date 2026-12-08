@@ -1,0 +1,1340 @@
+{
+  "id": "aswesuma-claim",
+  "title": "Aswesuma: main application for claims and objections (with Forms A and C)",
+  "titleSi": "හිමිකම්පෑම් / විරෝධතා ඉදිරිපත් කිරීමේ ප්‍රධාන අයදුම්පත (A සහ C පෝරම සමඟ)",
+  "titleTa": "அஸ்வெசும: உரிமைகோரல்கள் / ஆட்சேபனைகளைச் சமர்ப்பிப்பதற்கான பிரதான விண்ணப்பம் (A, C படிவங்களுடன்)",
+  "reviewed": false,
+  "serviceIds": [
+    "aswesuma-appeal"
+  ],
+  "file": "/forms/aswesuma-claim.pdf",
+  "cellPitch": 29.5,
+  "source": {
+    "url": "https://www.wbb.gov.lk/backend/assets/publications/web/20261030/01%20%E0%B7%84%E0%B7%92%E0%B6%B8%E0%B7%92%E0%B6%9A%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B7%91%E0%B6%B8%E0%B7%8A,%20%E0%B7%80%E0%B7%92%E0%B6%BB%E0%B7%9D%E0%B6%B0%E0%B6%AD%E0%B7%8F%20%E0%B6%89%E0%B6%AF%E0%B7%92%E0%B6%BB%E0%B7%92%E0%B6%B4%E0%B6%AD%E0%B7%8A%20%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8%E0%B7%9A%20%E0%B6%85%E0%B6%BA%E0%B6%AF%E0%B7%94%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%8A_%E0%B6%BB%E0%B6%BA%20Final.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 595.276,
+      "heightPt": 841.89
+    },
+    {
+      "index": 1,
+      "widthPt": 595.276,
+      "heightPt": 841.89
+    },
+    {
+      "index": 2,
+      "widthPt": 595.276,
+      "heightPt": 841.89
+    }
+  ],
+  "sections": [
+    {
+      "id": "about",
+      "title": "01: About your claim or objection, and you",
+      "titleSi": "01: පැමිණිල්ල සහ ඔබ ගැන",
+      "page": 0,
+      "box": [
+        290.0,
+        40,
+        806.2,
+        910
+      ]
+    },
+    {
+      "id": "about-2",
+      "title": "01 (continued): where you live",
+      "titleSi": "01 (ඉතිරිය): පදිංචි ප්‍රදේශය",
+      "page": 1,
+      "box": [
+        56.6,
+        40,
+        176.8,
+        910
+      ]
+    },
+    {
+      "id": "objection",
+      "title": "02: Only for an objection: the household you object to",
+      "titleSi": "02: විරෝධතා සඳහා පමණි: විරෝධතාවයට ලක්වන පවුල",
+      "page": 1,
+      "box": [
+        180.3,
+        40,
+        495.0,
+        910
+      ]
+    },
+    {
+      "id": "description",
+      "title": "03: Explain briefly",
+      "titleSi": "03: කෙටියෙන් පැහැදිලි කරන්න",
+      "page": 1,
+      "box": [
+        516.3,
+        40,
+        947.7,
+        910
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "04: How to contact you",
+      "titleSi": "04: ඔබව සම්බන්ධ කරගන්නා ආකාරය",
+      "page": 2,
+      "box": [
+        60.1,
+        40,
+        137.9,
+        910
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Signature and date",
+      "titleSi": "අත්සන සහ දිනය",
+      "page": 2,
+      "box": [
+        254.6,
+        40,
+        364.2,
+        910
+      ]
+    },
+    {
+      "id": "form-a",
+      "title": "Form A: only for a claim",
+      "titleSi": "A පෝරමය: හිමිකම්පෑම් සඳහා පමණි",
+      "page": 2,
+      "box": [
+        418.0,
+        54,
+        652.1,
+        970
+      ]
+    },
+    {
+      "id": "form-c",
+      "title": "Form C: only for an objection",
+      "titleSi": "C පෝරමය: විරෝධතා සඳහා පමණි",
+      "page": 2,
+      "box": [
+        688.8,
+        53,
+        913.7,
+        970
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "submission-type",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        299.9,
+        454,
+        346.5,
+        896
+      ],
+      "officialLabel": "ඉදිරිපත් කරන පැමිණිල්ලේ ස්වභාවය (අදාළ පිළිතුර ඉදිරියේ ✓ ලකුණ යොදන්න)",
+      "label": "Claim or objection",
+      "labelSi": "හිමිකම්පෑමක්ද විරෝධතාවක්ද",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick one row: a claim for benefits for your own household, or an objection to benefits given to another household.",
+      "whatToWriteSi": "එක් පේළියක් ලකුණු කරන්න: ඔබේ පවුලට ප්‍රතිලාභ ඉල්ලා හිමිකම්පෑමක්, නැතහොත් වෙනත් පවුලකට ප්‍රතිලාභ දීමට විරෝධතාවක්.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking both rows",
+        "Using one form for both a claim and an objection"
+      ],
+      "number": "01",
+      "exampleParts": [
+        {
+          "box": [
+            299.9,
+            792,
+            323.2,
+            894
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "ප්‍රතිලාභ සඳහා හිමිකම්පෑමක් (claim)",
+          "box": [
+            299.9,
+            792,
+            323.2,
+            894
+          ],
+          "explain": "You think your household should get Aswesuma benefits (or a higher category) but was left out. Also fill Forms A and B."
+        },
+        {
+          "label": "විරෝධතා ඉදිරිපත් කිරීමක් (objection)",
+          "box": [
+            323.2,
+            792,
+            346.5,
+            894
+          ],
+          "explain": "You think another household is getting benefits it should not. Also fill part 02 and Form C."
+        }
+      ]
+    },
+    {
+      "id": "hh-number",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        366.3,
+        483,
+        387.6,
+        896
+      ],
+      "officialLabel": "ගෘහ ඒකක අනුක්‍රමික අංකය (හිමිකම්පාන්නාගේ HH - QR අංකය) (විරෝධතාවයට ලක්වන්නාගේ HH - QR අංකය)",
+      "label": "HH number",
+      "labelSi": "HH අංකය",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "For a claim, write your own household's HH number. For an objection, write the HH number of the household you are objecting to, if you know it. One character per box after the printed \"HH\".",
+      "whatToWriteSi": "හිමිකම්පෑමක් නම් ඔබේ පවුලේ HH අංකය ද, විරෝධතාවක් නම් විරෝධතාවයට ලක්වන පවුලේ HH අංකය (දන්නේ නම්) ද ලියන්න. මුද්‍රිත \"HH\" ට පසු එක් කොටුවකට එක් අක්ෂරයක් බැගින්.",
+      "example": "0000012345",
+      "rules": [
+        "One letter in each box",
+        "Do not write \"HH\" again: it is printed"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "\"HH\" නැවත ලියන්න එපා; එය මුද්‍රණය කර ඇත"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here"
+      ],
+      "number": "1.1",
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Write your own household's HH number from your Aswesuma survey slip or SMS."
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Write the HH number of the household you object to, if you know it. Otherwise leave it blank."
+          }
+        ]
+      }
+    },
+    {
+      "id": "full-name",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        417.3,
+        454,
+        480.2,
+        896
+      ],
+      "officialLabel": "සම්පූර්ණ නම (හිමිකම්පාන්නාගේ/විරෝධතා ඉදිරිපත්කරන්නාගේ)",
+      "label": "Your full name",
+      "labelSi": "ඔබේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your own full name (you are the person claiming or objecting), one letter per box, leaving a box between words.",
+      "whatToWriteSi": "ඔබේ (හිමිකම්පාන්නාගේ හෝ විරෝධතා ඉදිරිපත් කරන්නාගේ) සම්පූර්ණ නම එක් කොටුවකට එක් අකුරක් බැගින් ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "One letter in each box",
+        "Leave one box empty between words",
+        "Write in Sinhala, Tamil or English"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "සිංහලෙන්, දෙමළෙන් හෝ ඉංග්‍රීසියෙන් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the name of the household you object to"
+      ],
+      "number": "1.2",
+      "rows": 3
+    },
+    {
+      "id": "nic",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        501.4,
+        454,
+        521.9,
+        808
+      ],
+      "officialLabel": "ජාතික හැඳුනුම්පත් අංකය (හිමිකම්පාන්නාගේ/විරෝධතා ඉදිරිපත්කරන්නාගේ)",
+      "label": "Your NIC number",
+      "labelSi": "ඔබේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "always",
+      "whatToWrite": "Write your NIC number, one character per box.",
+      "whatToWriteSi": "ඔබේ හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් ලෙස ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Skipping a digit"
+      ],
+      "number": "1.3"
+    },
+    {
+      "id": "date-of-birth",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        554.5,
+        454,
+        575.0,
+        691
+      ],
+      "officialLabel": "උපන් දිනය (හිමිකම්පාන්නාගේ)",
+      "label": "Your date of birth (claims only)",
+      "labelSi": "ඔබේ උපන් දිනය (හිමිකම්පෑම් සඳහා පමණි)",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "For a claim: write your date of birth, one digit per box (day, month, year).",
+      "whatToWriteSi": "හිමිකම්පෑමක් නම්: ඔබේ උපන් දිනය එක් කොටුවකට එක් ඉලක්කමක් බැගින් (දිනය, මාසය, වර්ෂය) ලියන්න.",
+      "example": "12041996",
+      "rules": [
+        "One letter in each box",
+        "Day, month, year"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "දිනය, මාසය, වර්ෂය"
+      ],
+      "commonMistakes": [],
+      "number": "1.4",
+      "condition": "Only for a claim",
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "For a claim: write your date of birth, one digit per box (day, month, year)."
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "address",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        601.8,
+        454,
+        664.1,
+        896
+      ],
+      "officialLabel": "ලිපිනය (හිමිකම්පාන්නාගේ / විරෝධතා ඉදිරිපත්කරන්නාගේ)",
+      "label": "Your address",
+      "labelSi": "ඔබේ ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your own address, one letter per box, using up to three rows.",
+      "whatToWriteSi": "ඔබේ ලිපිනය එක් කොටුවකට එක් අකුරක් බැගින් පේළි තුනක් දක්වා ලියන්න.",
+      "example": "12 TEMPLE ROAD MAHARAGAMA",
+      "rules": [
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [],
+      "number": "1.5",
+      "rows": 3
+    },
+    {
+      "id": "phone-home",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        724.9,
+        94,
+        746.1,
+        447
+      ],
+      "officialLabel": "දුරකථන අංකය: ගෘහස්ථ",
+      "label": "Home phone",
+      "labelSi": "නිවසේ දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a landline number, if you have one.",
+      "whatToWriteSi": "නිවසේ දුරකථනයක් ඇත්නම් එහි අංකය ලියන්න.",
+      "example": "0112345678",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "1.6"
+    },
+    {
+      "id": "phone-mobile",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        724.9,
+        541,
+        746.1,
+        895
+      ],
+      "officialLabel": "දුරකථන අංකය: ජංගම",
+      "label": "Mobile number",
+      "labelSi": "ජංගම දුරකථන අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write a mobile number WBB can call or text about your claim or objection.",
+      "whatToWriteSi": "ඔබේ හිමිකම්පෑම හෝ විරෝධතාව ගැන අමතන්න හෝ SMS කිරීමට හැකි ජංගම අංකයක් ලියන්න.",
+      "example": "0771234567",
+      "rules": [
+        "One letter in each box",
+        "10 digits starting with 0"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "0 න් ආරම්භ වන ඉලක්කම් 10"
+      ],
+      "commonMistakes": [
+        "Leaving out a digit"
+      ],
+      "number": "1.6"
+    },
+    {
+      "id": "province",
+      "sectionId": "about",
+      "page": 0,
+      "box": [
+        780.1,
+        455,
+        801.3,
+        897
+      ],
+      "officialLabel": "පළාත",
+      "label": "Province",
+      "labelSi": "පළාත",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the province you live in.",
+      "whatToWriteSi": "ඔබ පදිංචි පළාත ලියන්න.",
+      "example": "බස්නාහිර",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "1.7",
+      "freeText": true
+    },
+    {
+      "id": "district",
+      "sectionId": "about-2",
+      "page": 1,
+      "box": [
+        64.4,
+        462,
+        85.6,
+        904
+      ],
+      "officialLabel": "දිස්ත්‍රික්කය",
+      "label": "District",
+      "labelSi": "දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write your district.",
+      "whatToWriteSi": "ඔබේ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "කොළඹ",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "1.8",
+      "freeText": true
+    },
+    {
+      "id": "ds-division",
+      "sectionId": "about-2",
+      "page": 1,
+      "box": [
+        105.4,
+        462,
+        125.9,
+        904
+      ],
+      "officialLabel": "ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "label": "Divisional Secretariat division",
+      "labelSi": "ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write your Divisional Secretariat division.",
+      "whatToWriteSi": "ඔබේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "මහරගම",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "1.9",
+      "freeText": true
+    },
+    {
+      "id": "gn-division",
+      "sectionId": "about-2",
+      "page": 1,
+      "box": [
+        152.1,
+        462,
+        173.3,
+        904
+      ],
+      "officialLabel": "ග්‍රාම නිලධාරී කොට්ඨාසය",
+      "label": "Grama Niladhari division",
+      "labelSi": "ග්‍රාම නිලධාරී කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write your Grama Niladhari division.",
+      "whatToWriteSi": "ඔබේ ග්‍රාම නිලධාරී කොට්ඨාසය ලියන්න.",
+      "example": "මහරගම බටහිර",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "1.10",
+      "freeText": true
+    },
+    {
+      "id": "objection-type",
+      "sectionId": "objection",
+      "page": 1,
+      "box": [
+        183.9,
+        462,
+        230.6,
+        904
+      ],
+      "officialLabel": "විරෝධතාවයේ ස්වභාවය (අදාළ පිළිතුර ඉදිරියේ ✓ ලකුණ යොදන්න)",
+      "label": "What your objection is about",
+      "labelSi": "විරෝධතාවයේ ස්වභාවය",
+      "kind": "checkbox",
+      "required": "conditional",
+      "whatToWrite": "For an objection only: tick the reason.",
+      "whatToWriteSi": "විරෝධතාවක් නම් පමණක් හේතුව ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Filling this for a claim"
+      ],
+      "number": "02",
+      "condition": "Only for an objection",
+      "exampleParts": [
+        {
+          "box": [
+            183.9,
+            859,
+            207.2,
+            903
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "නුසුදුසු අයට ප්‍රතිලාභ ලැබීම",
+          "box": [
+            183.9,
+            859,
+            207.2,
+            903
+          ],
+          "explain": "Someone who is not eligible is receiving benefits."
+        },
+        {
+          "label": "පවුල් ඒකකය පිළිබඳ වැරදි තොරතුරු ලබාදීම",
+          "box": [
+            207.2,
+            859,
+            230.6,
+            903
+          ],
+          "explain": "A household gave wrong information about itself (members, income, assets…)."
+        }
+      ],
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "For an objection only: tick the reason."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objected-name",
+      "sectionId": "objection",
+      "page": 1,
+      "box": [
+        254.6,
+        462,
+        317.5,
+        904
+      ],
+      "officialLabel": "සම්පූර්ණ නම (විරෝධතාවයට ලක්වන්නාගේ)",
+      "label": "Name of the person you object to",
+      "labelSi": "විරෝධතාවයට ලක්වන්නාගේ නම",
+      "kind": "full_name",
+      "required": "conditional",
+      "whatToWrite": "For an objection: write the full name of the head of the household you object to, one letter per box.",
+      "whatToWriteSi": "විරෝධතාවක් නම්: විරෝධතාවයට ලක්වන පවුලේ ප්‍රධානියාගේ සම්පූර්ණ නම එක් කොටුවකට එක් අකුරක් බැගින් ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Writing your own name here"
+      ],
+      "number": "2.1",
+      "condition": "Only for an objection",
+      "rows": 3,
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "For an objection: write the full name of the head of the household you object to, one letter per box."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objected-address",
+      "sectionId": "objection",
+      "page": 1,
+      "box": [
+        340.9,
+        462,
+        403.8,
+        904
+      ],
+      "officialLabel": "පදිංචි ලිපිනය (විරෝධතාවයට ලක්වන්නාගේ)",
+      "label": "Their address",
+      "labelSi": "ඔවුන්ගේ පදිංචි ලිපිනය",
+      "kind": "address",
+      "required": "conditional",
+      "whatToWrite": "For an objection: write that household's address.",
+      "whatToWriteSi": "විරෝධතාවක් නම්: එම පවුලේ ලිපිනය ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [],
+      "number": "2.2",
+      "condition": "Only for an objection",
+      "rows": 3,
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "For an objection: write that household's address."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objected-ds",
+      "sectionId": "objection",
+      "page": 1,
+      "box": [
+        425.7,
+        462,
+        447.0,
+        904
+      ],
+      "officialLabel": "ප්‍රදේශීය ලේකම් කොට්ඨාසය (විරෝධතාවයට ලක්වන්නාගේ)",
+      "label": "Their Divisional Secretariat division",
+      "labelSi": "ඔවුන්ගේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "For an objection: write their Divisional Secretariat division.",
+      "whatToWriteSi": "විරෝධතාවක් නම්: ඔවුන්ගේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "2.3",
+      "condition": "Only for an objection",
+      "freeText": true,
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "For an objection: write their Divisional Secretariat division."
+          }
+        ]
+      }
+    },
+    {
+      "id": "objected-gn",
+      "sectionId": "objection",
+      "page": 1,
+      "box": [
+        467.5,
+        462,
+        488.7,
+        904
+      ],
+      "officialLabel": "ග්‍රාම නිලධාරී කොට්ඨාසය (විරෝධතාවයට ලක්වන්නාගේ)",
+      "label": "Their Grama Niladhari division",
+      "labelSi": "ඔවුන්ගේ ග්‍රාම නිලධාරී කොට්ඨාසය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "For an objection: write their Grama Niladhari division.",
+      "whatToWriteSi": "විරෝධතාවක් නම්: ඔවුන්ගේ ග්‍රාම නිලධාරී කොට්ඨාසය ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "2.4",
+      "condition": "Only for an objection",
+      "freeText": true,
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "For an objection: write their Grama Niladhari division."
+          }
+        ]
+      }
+    },
+    {
+      "id": "description",
+      "sectionId": "description",
+      "page": 1,
+      "box": [
+        538.9,
+        116,
+        929.3,
+        898
+      ],
+      "officialLabel": "හිමිකම්පෑම් / විරෝධතාවය පිළිබඳ කෙටියෙන් සඳහන් කරන්න (වචන 200 ට අඩුවෙන්)",
+      "label": "Explain your claim or objection",
+      "labelSi": "හිමිකම්පෑම හෝ විරෝධතාව කෙටියෙන් පැහැදිලි කරන්න",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "In under 200 words, say why: for a claim, what about your household was missed or is wrong (income, illness, disability, members); for an objection, why that household should not get benefits. Give facts, not opinions.",
+      "whatToWriteSi": "වචන 200කට අඩුවෙන් හේතුව ලියන්න: හිමිකම්පෑමක් නම් ඔබේ පවුල ගැන මගහැරුණු හෝ වැරදි දේ (ආදායම, රෝග, ආබාධ, සාමාජිකයින්); විරෝධතාවක් නම් එම පවුලට ප්‍රතිලාභ නොලැබිය යුතු හේතුව. මතයන් නොව කරුණු දක්වන්න.",
+      "example": "Our household income fell after my father became ill in 2025. We have 4 members and no regular income.",
+      "rules": [
+        "Under 200 words",
+        "Facts you can support with documents"
+      ],
+      "rulesSi": [
+        "වචන 200ට අඩුවෙන්",
+        "ලියකියවිලි මගින් සනාථ කළ හැකි කරුණු"
+      ],
+      "commonMistakes": [
+        "Writing more than 200 words",
+        "Personal complaints about officers instead of facts"
+      ],
+      "number": "03",
+      "freeText": true
+    },
+    {
+      "id": "contact-method",
+      "sectionId": "contact",
+      "page": 2,
+      "box": [
+        106.8,
+        154,
+        132.2,
+        867
+      ],
+      "officialLabel": "වැඩි විස්තර/ නැවත දැනුම්දීම කළ යුතු ආකාරය (අදාළ පිළිතුර ඉදිරියේ ✓ ලකුණ යොදන්න)",
+      "label": "How WBB should contact you",
+      "labelSi": "ඔබව සම්බන්ධ කරගත යුතු ආකාරය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick how you want to be told about the result: by phone call, SMS or post.",
+      "whatToWriteSi": "ප්‍රතිඵලය ඔබට දැනුම් දිය යුතු ආකාරය ලකුණු කරන්න: දුරකථන ඇමතුම, කෙටි පණිවිඩ හෝ තැපෑල.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking SMS without giving a mobile number in 1.6"
+      ],
+      "number": "04",
+      "exampleParts": [
+        {
+          "box": [
+            109.6,
+            547,
+            129.4,
+            624
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "දුරකථනයෙන් (phone)",
+          "box": [
+            109.6,
+            309,
+            129.4,
+            386
+          ],
+          "explain": "WBB calls you on the number in 1.6."
+        },
+        {
+          "label": "කෙටි පණිවිඩ (SMS)",
+          "box": [
+            109.6,
+            547,
+            129.4,
+            624
+          ],
+          "explain": "WBB sends a text message to your mobile number in 1.6."
+        },
+        {
+          "label": "තැපෑලෙන් (post)",
+          "box": [
+            109.6,
+            788,
+            129.4,
+            865
+          ],
+          "explain": "WBB writes to your address in 1.5."
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 2,
+      "box": [
+        314.7,
+        125,
+        336.6,
+        450
+      ],
+      "officialLabel": "අත්සන (හිමිකම්පාන්නාගේ / විරෝධතා ඉදිරිපත්කරන්නා)",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line to certify that the information is true and correct.",
+      "whatToWriteSi": "ඉහත තොරතුරු සත්‍ය හා නිවැරදි බව සහතික කිරීමට තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign only after checking every answer"
+      ],
+      "rulesSi": [
+        "සියලු පිළිතුරු පරීක්ෂා කිරීමෙන් පසු පමණක් අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 2,
+      "box": [
+        321.8,
+        675,
+        340.9,
+        900
+      ],
+      "officialLabel": "දිනය",
+      "label": "Date",
+      "labelSi": "දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date.",
+      "whatToWriteSi": "අද දිනය ලියන්න.",
+      "example": "08/12/2026",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "form-a-address-changed",
+      "sectionId": "form-a",
+      "page": 2,
+      "box": [
+        490.1,
+        602,
+        511.3,
+        765
+      ],
+      "officialLabel": "ලිපිනයේ වෙනසක් තිබේද? (සංගණන අවස්ථාවේදී පදිංචිව සිටි)",
+      "label": "Form A: has your address changed since the survey?",
+      "labelSi": "A පෝරමය: සංගණනයෙන් පසු ලිපිනය වෙනස් වූවාද?",
+      "kind": "checkbox",
+      "required": "conditional",
+      "whatToWrite": "Claims only: tick ඔව් (Yes) if you have moved since your house was surveyed, otherwise නැත (No).",
+      "whatToWriteSi": "හිමිකම්පෑම් සඳහා පමණි: සංගණනයෙන් පසු පදිංචිය මාරු කළේ නම් ඔව්, නැතිනම් නැත ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "A 1.1",
+      "condition": "Only for a claim",
+      "exampleParts": [
+        {
+          "box": [
+            491.5,
+            732,
+            509.9,
+            764
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "ඔව් (Yes)",
+          "box": [
+            491.5,
+            640,
+            509.9,
+            671
+          ],
+          "explain": "You moved after the survey. Write the new address in 1.2."
+        },
+        {
+          "label": "නැත (No)",
+          "box": [
+            491.5,
+            732,
+            509.9,
+            764
+          ],
+          "explain": "You still live at the address where you were surveyed."
+        }
+      ],
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Claims only: tick ඔව් (Yes) if you have moved since your house was surveyed, otherwise නැත (No)."
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-a-new-address",
+      "sectionId": "form-a",
+      "page": 2,
+      "box": [
+        519.8,
+        200,
+        553.0,
+        960
+      ],
+      "officialLabel": "නව ලිපිනය",
+      "label": "Form A: your new address",
+      "labelSi": "A පෝරමය: නව ලිපිනය",
+      "kind": "address",
+      "required": "conditional",
+      "whatToWrite": "Only if your address changed: write the new address on the dotted lines.",
+      "whatToWriteSi": "ලිපිනය වෙනස් වූයේ නම් පමණක් තිත් රේඛා මත නව ලිපිනය ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "A 1.2",
+      "condition": "Only for a claim, if your address changed",
+      "freeText": true,
+      "ask": {
+        "id": "address-changed",
+        "question": "Has your address changed since your house was surveyed?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if your address changed: write the new address on the dotted lines."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-a-members-changed",
+      "sectionId": "form-a",
+      "page": 2,
+      "box": [
+        570.0,
+        491,
+        590.5,
+        653
+      ],
+      "officialLabel": "පවුලේ සාමාජිකයන් සංඛ්‍යාවේ වෙනසක් තිබේද? (සංගණන අවස්ථාවේදී ලබාදුන් තොරතුරු අනුව)",
+      "label": "Form A: has the number of household members changed?",
+      "labelSi": "A පෝරමය: සාමාජික සංඛ්‍යාව වෙනස් වූවාද?",
+      "kind": "checkbox",
+      "required": "conditional",
+      "whatToWrite": "Claims only: tick ඔව් (Yes) if someone joined or left the household since the survey (birth, death, marriage, moving), otherwise නැත (No).",
+      "whatToWriteSi": "හිමිකම්පෑම් සඳහා පමණි: සංගණනයෙන් පසු කෙනෙකු පවුලට එක් වූයේ හෝ ඉවත් වූයේ නම් (උපත, මරණය, විවාහය, පදිංචිය මාරු වීම) ඔව්, නැතිනම් නැත ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [],
+      "number": "A 1.3",
+      "condition": "Only for a claim",
+      "exampleParts": [
+        {
+          "box": [
+            571.4,
+            621,
+            589.1,
+            653
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "ඔව් (Yes)",
+          "box": [
+            571.4,
+            529,
+            589.1,
+            560
+          ],
+          "explain": "The number of people in your household is different from the survey."
+        },
+        {
+          "label": "නැත (No)",
+          "box": [
+            571.4,
+            621,
+            589.1,
+            653
+          ],
+          "explain": "The household has the same members as at the survey."
+        }
+      ],
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Claims only: tick ඔව් (Yes) if someone joined or left the household since the survey (birth, death, marriage, moving), otherwise නැත (No)."
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-a-total-members",
+      "sectionId": "form-a",
+      "page": 2,
+      "box": [
+        601.1,
+        370,
+        621.6,
+        440
+      ],
+      "officialLabel": "පවුලේ මුළු සාමාජිකයන් ගණන",
+      "label": "Form A: total household members now",
+      "labelSi": "A පෝරමය: දැන් පවුලේ මුළු සාමාජික ගණන",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Claims only: write how many people are in your household now, including you. It must match the rows you fill in Form B.",
+      "whatToWriteSi": "හිමිකම්පෑම් සඳහා පමණි: ඔබ ඇතුළුව දැන් පවුලේ සිටින මුළු සාමාජික ගණන ලියන්න. එය B පෝරමයේ පේළි ගණනට ගැළපිය යුතුය.",
+      "example": "4",
+      "rules": [
+        "Must match Form B"
+      ],
+      "rulesSi": [
+        "B පෝරමයට ගැළපිය යුතුය"
+      ],
+      "commonMistakes": [
+        "A number that differs from Form B"
+      ],
+      "number": "A 1.4",
+      "condition": "Only for a claim",
+      "freeText": true,
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Claims only: write how many people are in your household now, including you. It must match the rows you fill in Form B."
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "form-c-grounds",
+      "sectionId": "form-c",
+      "page": 2,
+      "box": [
+        790.7,
+        94,
+        896.0,
+        833
+      ],
+      "officialLabel": "විරෝධතාවය ඉදිරිපත් කරන්නේ කුමන කරුණුවලටද යන්න ඇතුලත් කරන්න (අදාළ පිළිතුර ඉදිරියෙන් ✓ ලකුණ යොදන්න)",
+      "label": "Form C: grounds for your objection",
+      "labelSi": "C පෝරමය: විරෝධතාවයේ කරුණු",
+      "kind": "checkbox",
+      "required": "conditional",
+      "whatToWrite": "Objections only: tick every ground that applies to the household you object to. For 07 (other), write the reason on the dotted line.",
+      "whatToWriteSi": "විරෝධතා සඳහා පමණි: විරෝධතාවයට ලක්වන පවුලට අදාළ සියලු කරුණු ලකුණු කරන්න. 07 (වෙනත්) නම් හේතුව තිත් රේඛාව මත ලියන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick every ground that applies"
+      ],
+      "rulesSi": [
+        "අදාළ සියලු කරුණු ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking a ground you cannot explain in part 03"
+      ],
+      "number": "C 1.1",
+      "condition": "Only for an objection",
+      "exampleParts": [
+        {
+          "box": [
+            790.7,
+            394,
+            818.2,
+            449
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "01 පවුලේ ආදායම වියදම (income and spending)",
+          "box": [
+            790.7,
+            394,
+            818.2,
+            449
+          ],
+          "explain": "The household earns or spends more than it reported."
+        },
+        {
+          "label": "02 පවුලේ සෞඛ්‍ය (health)",
+          "box": [
+            818.2,
+            394,
+            844.4,
+            449
+          ],
+          "explain": "Health or disability details were reported wrongly."
+        },
+        {
+          "label": "03 ජීවත්වන නිවස (house)",
+          "box": [
+            844.4,
+            394,
+            869.9,
+            449
+          ],
+          "explain": "Their house is better than reported (size, materials, facilities)."
+        },
+        {
+          "label": "04 අයදුම්කරු හෝ පවුල (applicant or household)",
+          "box": [
+            869.9,
+            394,
+            896.0,
+            449
+          ],
+          "explain": "The applicant or the household members are not as reported."
+        },
+        {
+          "label": "05 පවුලේ වත්කම් (assets: land, vehicles, livestock)",
+          "box": [
+            790.7,
+            776,
+            835.2,
+            831
+          ],
+          "explain": "They own paddy or other land, vehicles or animals they did not report."
+        },
+        {
+          "label": "06 අධ්‍යාපන තත්ත්වය (education)",
+          "box": [
+            835.2,
+            776,
+            864.2,
+            831
+          ],
+          "explain": "Members' education was reported wrongly."
+        },
+        {
+          "label": "07 වෙනත් කරුණක් (other)",
+          "box": [
+            864.2,
+            776,
+            896.0,
+            831
+          ],
+          "explain": "Another reason: write it on the dotted line under 07."
+        }
+      ],
+      "ask": {
+        "id": "claim-or-objection",
+        "question": "Are you making a claim (asking for benefits for your own household) or an objection (saying another household should not get benefits)?",
+        "options": [
+          {
+            "value": "claim",
+            "label": "A claim for my household",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "objection",
+            "label": "An objection about another household",
+            "whatToWrite": "Objections only: tick every ground that applies to the household you object to. For 07 (other), write the reason on the dotted line."
+          }
+        ]
+      }
+    }
+  ]
+}

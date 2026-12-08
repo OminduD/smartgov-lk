@@ -1,0 +1,2288 @@
+{
+  "id": "drp1",
+  "title": "Form D.R.P/1,7,8 (Form \"B\"): Application for a National Identity Card",
+  "titleSi": "ජා.හැ.ප. 1,7,8 (\"ආ\" ආකෘතිය): ජාතික හැඳුනුම්පතක් සඳහා ඉල්ලුම් පත්‍රය",
+  "titleTa": "ஆ.ப.தி. 1,7,8 (\"ஆ\" படிவம்): தேசிய அடையாள அட்டைக்கான விண்ணப்பம்",
+  "reviewed": false,
+  "serviceIds": [
+    "nic-first-time",
+    "nic-replacement",
+    "nic-amendment"
+  ],
+  "file": "/forms/drp1.pdf",
+  "cellPitch": 28.6,
+  "source": {
+    "url": "https://drp.gov.lk/en/assets/formats/application.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 595.2756,
+      "heightPt": 841.8898
+    },
+    {
+      "index": 1,
+      "widthPt": 595.2756,
+      "heightPt": 841.8898
+    },
+    {
+      "index": 2,
+      "widthPt": 595.2756,
+      "heightPt": 841.8898
+    },
+    {
+      "index": 3,
+      "widthPt": 595.2756,
+      "heightPt": 841.8898
+    },
+    {
+      "index": 4,
+      "widthPt": 595.2756,
+      "heightPt": 841.8898
+    }
+  ],
+  "sections": [
+    {
+      "id": "location",
+      "title": "Where you live, and your photo",
+      "titleSi": "පදිංචිය සහ ඡායාරූපය",
+      "page": 0,
+      "box": [
+        231.3,
+        70,
+        353.6,
+        952
+      ]
+    },
+    {
+      "id": "name-local",
+      "title": "Cage 1: name in Sinhala or Tamil",
+      "titleSi": "1 කොටුව: සිංහලෙන් හෝ දෙමළෙන් නම",
+      "page": 0,
+      "box": [
+        498.6,
+        70,
+        629.4,
+        968
+      ]
+    },
+    {
+      "id": "name-english",
+      "title": "Cage 2: name in English",
+      "titleSi": "2 කොටුව: ඉංග්‍රීසියෙන් නම",
+      "page": 0,
+      "box": [
+        660.5,
+        70,
+        791.4,
+        968
+      ]
+    },
+    {
+      "id": "name-card",
+      "title": "Cage 3: a different name for the card",
+      "titleSi": "3 කොටුව: කාඩ්පතට වෙනත් නමක්",
+      "page": 0,
+      "box": [
+        838.8,
+        70,
+        969.6,
+        968
+      ]
+    },
+    {
+      "id": "personal",
+      "title": "Sex, civil status and job",
+      "titleSi": "ස්ත්‍රී/පුරුෂ භාවය, සිවිල් තත්ත්වය සහ රැකියාව",
+      "page": 1,
+      "box": [
+        21.2,
+        70,
+        141.4,
+        960
+      ]
+    },
+    {
+      "id": "birth",
+      "title": "Birth details",
+      "titleSi": "උපත් විස්තර",
+      "page": 1,
+      "box": [
+        175.4,
+        70,
+        321.8,
+        962
+      ]
+    },
+    {
+      "id": "abroad",
+      "title": "Only if born outside Sri Lanka",
+      "titleSi": "විදේශයක උපන්නේ නම් පමණි",
+      "page": 1,
+      "box": [
+        321.8,
+        70,
+        479.5,
+        962
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Permanent address",
+      "titleSi": "ස්ථිර ලිපිනය",
+      "page": 1,
+      "box": [
+        491.5,
+        70,
+        732.0,
+        962
+      ]
+    },
+    {
+      "id": "postal",
+      "title": "Postal address, if different",
+      "titleSi": "තැපැල් ලිපිනය (වෙනස් නම්)",
+      "page": 1,
+      "box": [
+        742.6,
+        70,
+        970.3,
+        962
+      ]
+    },
+    {
+      "id": "citizenship",
+      "title": "Only for dual citizens / citizens by registration",
+      "titleSi": "ද්විත්ව / ලියාපදිංචි පුරවැසියන්ට පමණි",
+      "page": 2,
+      "box": [
+        14.1,
+        70,
+        103.3,
+        962
+      ]
+    },
+    {
+      "id": "duplicate",
+      "title": "Only for a lost, damaged, changed or renewed NIC",
+      "titleSi": "නැතිවූ, හානිවූ, වෙනස් කළ හෝ අලුත් කරන හැඳුනුම්පත සඳහා පමණි",
+      "page": 2,
+      "box": [
+        120.2,
+        70,
+        491.5,
+        962
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Contact details",
+      "titleSi": "සම්බන්ධතා විස්තර",
+      "page": 2,
+      "box": [
+        505.7,
+        70,
+        618.8,
+        962
+      ]
+    },
+    {
+      "id": "photos",
+      "title": "Photographs",
+      "titleSi": "ඡායාරූප",
+      "page": 2,
+      "box": [
+        636.5,
+        200,
+        785.0,
+        860
+      ]
+    },
+    {
+      "id": "declaration",
+      "title": "Declaration and signature",
+      "titleSi": "ප්‍රකාශය සහ අත්සන",
+      "page": 3,
+      "box": [
+        240.5,
+        70,
+        541.0,
+        968
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Fee receipt",
+      "titleSi": "ගාස්තු කුවිතාන්සිය",
+      "page": 4,
+      "box": [
+        17.7,
+        75,
+        434.9,
+        968
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "district",
+      "sectionId": "location",
+      "page": 0,
+      "box": [
+        275.8,
+        73,
+        306.2,
+        308
+      ],
+      "officialLabel": "District",
+      "label": "District",
+      "labelSi": "දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where you live.",
+      "whatToWriteSi": "ඔබ පදිංචි දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing your district of birth instead"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "ds-division",
+      "sectionId": "location",
+      "page": 0,
+      "box": [
+        275.8,
+        312,
+        306.2,
+        546
+      ],
+      "officialLabel": "D.S. Division",
+      "label": "Divisional Secretariat division",
+      "labelSi": "ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the Divisional Secretariat division for your home.",
+      "whatToWriteSi": "ඔබේ නිවසට අදාළ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the district again"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "gn-division",
+      "sectionId": "location",
+      "page": 0,
+      "box": [
+        275.8,
+        550,
+        306.2,
+        797
+      ],
+      "officialLabel": "G.N. Number and Division",
+      "label": "Grama Niladhari division and number",
+      "labelSi": "ග්‍රාම නිලධාරී අංකය සහ කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the number and name of your Grama Niladhari division. Your Grama Niladhari can tell you.",
+      "whatToWriteSi": "ඔබේ ග්‍රාම නිලධාරී කොට්ඨාසයේ අංකය සහ නම ලියන්න. ඔබේ ග්‍රාම නිලධාරීගෙන් විමසිය හැක.",
+      "example": "123 MAHARAGAMA WEST",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing only the number without the name"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "photo",
+      "sectionId": "location",
+      "page": 0,
+      "box": [
+        234.1,
+        807,
+        351.5,
+        948
+      ],
+      "officialLabel": "Affix Photograph Here",
+      "label": "Your photograph",
+      "labelSi": "ඔබේ ඡායාරූපය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Paste one colour photo from an authorised photo studio (35 mm wide × 45 mm high). Do not write on it.",
+      "whatToWriteSi": "අනුමත ඡායාරූප ආයතනයකින් ගත් වර්ණ ඡායාරූපයක් (පළල මි.මී. 35 × උස මි.මී. 45) අලවන්න. එය මත ලියන්න එපා.",
+      "example": "",
+      "rules": [
+        "Colour, 35 mm × 45 mm",
+        "Nothing written on the photo"
+      ],
+      "rulesSi": [
+        "වර්ණ, මි.මී. 35 × 45",
+        "ඡායාරූපය මත කිසිවක් ලියන්න එපා"
+      ],
+      "commonMistakes": [
+        "Using an old or black-and-white photo",
+        "Stapling through the face"
+      ],
+      "freeText": true,
+      "officialInstruction": "(1)"
+    },
+    {
+      "id": "family-name",
+      "sectionId": "name-local",
+      "page": 0,
+      "box": [
+        500.0,
+        336,
+        560.8,
+        966
+      ],
+      "officialLabel": "Family Name",
+      "label": "Family name (Sinhala or Tamil)",
+      "labelSi": "පෙළපත් නාමය",
+      "kind": "other_names",
+      "required": "conditional",
+      "whatToWrite": "Write your family name (pelapath nama) exactly as on your birth certificate. Leave it empty if your birth certificate has no family name.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම පෙළපත් නාමය ලියන්න. පෙළපත් නාමයක් නොමැති නම් හිස්ව තබන්න.",
+      "example": "",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing your surname here",
+        "Mixing the order of the names"
+      ],
+      "number": "1",
+      "condition": "Only if your birth certificate shows a family name",
+      "rows": 3,
+      "freeText": true,
+      "officialInstruction": "(9 i)",
+      "ask": {
+        "id": "family-name",
+        "question": "Does your birth certificate show a family name (for example \"Hewa Gamage\") before your given names?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write your family name (pelapath nama) exactly as on your birth certificate. Leave it empty if your birth certificate has no family name."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. The instructions say to leave it empty if you have no family name.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "name",
+      "sectionId": "name-local",
+      "page": 0,
+      "box": [
+        563.6,
+        336,
+        604.7,
+        966
+      ],
+      "officialLabel": "Name",
+      "label": "Given names (Sinhala or Tamil)",
+      "labelSi": "නම",
+      "kind": "other_names",
+      "required": "always",
+      "whatToWrite": "Write your given names in full, exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම ඔබේ නම් සම්පූර්ණයෙන් ලියන්න.",
+      "example": "අශාන් බණ්ඩාර",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Using initials instead of full names",
+        "Spelling that differs from the birth certificate"
+      ],
+      "number": "1",
+      "rows": 2,
+      "freeText": true,
+      "officialInstruction": "(9 i)"
+    },
+    {
+      "id": "surname",
+      "sectionId": "name-local",
+      "page": 0,
+      "box": [
+        607.5,
+        336,
+        628.0,
+        966
+      ],
+      "officialLabel": "Surname",
+      "label": "Surname (Sinhala or Tamil)",
+      "labelSi": "වාසගම",
+      "kind": "surname",
+      "required": "always",
+      "whatToWrite": "Write your surname (usually your father's name) exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම වාසගම (සාමාන්‍යයෙන් පියාගේ නම) ලියන්න.",
+      "example": "පෙරේරා",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Putting your given names here"
+      ],
+      "number": "1",
+      "freeText": true,
+      "officialInstruction": "(9 i)"
+    },
+    {
+      "id": "english-family-name",
+      "sectionId": "name-english",
+      "page": 0,
+      "box": [
+        662.0,
+        336,
+        722.1,
+        966
+      ],
+      "officialLabel": "Family Name",
+      "label": "Family name (English)",
+      "labelSi": "පෙළපත් නාමය",
+      "kind": "other_names",
+      "required": "conditional",
+      "whatToWrite": "Write your family name (pelapath nama) exactly as on your birth certificate. Leave it empty if your birth certificate has no family name.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම පෙළපත් නාමය ලියන්න. පෙළපත් නාමයක් නොමැති නම් හිස්ව තබන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්"
+      ],
+      "commonMistakes": [
+        "Writing your surname here",
+        "Mixing the order of the names"
+      ],
+      "number": "2",
+      "condition": "Only if your birth certificate shows a family name",
+      "rows": 3,
+      "officialInstruction": "(9 ii)",
+      "mustMatch": [
+        {
+          "requirementId": "req-nic-birth",
+          "fieldKey": "fullName"
+        }
+      ],
+      "ask": {
+        "id": "family-name",
+        "question": "Does your birth certificate show a family name (for example \"Hewa Gamage\") before your given names?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write your family name (pelapath nama) exactly as on your birth certificate. Leave it empty if your birth certificate has no family name."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. The instructions say to leave it empty if you have no family name.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "english-name",
+      "sectionId": "name-english",
+      "page": 0,
+      "box": [
+        725.6,
+        336,
+        765.9,
+        966
+      ],
+      "officialLabel": "Name",
+      "label": "Given names (English)",
+      "labelSi": "නම",
+      "kind": "other_names",
+      "required": "always",
+      "whatToWrite": "Write your given names in full, exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම ඔබේ නම් සම්පූර්ණයෙන් ලියන්න.",
+      "example": "ASHAN BANDARA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්"
+      ],
+      "commonMistakes": [
+        "Using initials instead of full names",
+        "Spelling that differs from the birth certificate"
+      ],
+      "number": "2",
+      "rows": 2,
+      "officialInstruction": "(9 ii)",
+      "mustMatch": [
+        {
+          "requirementId": "req-nic-birth",
+          "fieldKey": "fullName"
+        }
+      ]
+    },
+    {
+      "id": "english-surname",
+      "sectionId": "name-english",
+      "page": 0,
+      "box": [
+        769.4,
+        336,
+        790.0,
+        966
+      ],
+      "officialLabel": "Surname",
+      "label": "Surname (English)",
+      "labelSi": "වාසගම",
+      "kind": "surname",
+      "required": "always",
+      "whatToWrite": "Write your surname (usually your father's name) exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම වාසගම (සාමාන්‍යයෙන් පියාගේ නම) ලියන්න.",
+      "example": "PERERA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English",
+        "Same name as cage 1, in English"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්",
+        "1 කොටුවේ නමම ඉංග්‍රීසියෙන්"
+      ],
+      "commonMistakes": [
+        "Putting your given names here"
+      ],
+      "number": "2",
+      "officialInstruction": "(9 ii)",
+      "mustMatch": [
+        {
+          "requirementId": "req-nic-birth",
+          "fieldKey": "fullName"
+        }
+      ]
+    },
+    {
+      "id": "card-family-name",
+      "sectionId": "name-card",
+      "page": 0,
+      "box": [
+        840.2,
+        336,
+        901.0,
+        966
+      ],
+      "officialLabel": "Family Name",
+      "label": "Family name (name for the card)",
+      "labelSi": "පෙළපත් නාමය",
+      "kind": "other_names",
+      "required": "conditional",
+      "whatToWrite": "Only if the name on your NIC should differ from cage 1: write the family name you want on the card. Bring documents that prove the name.",
+      "whatToWriteSi": "හැඳුනුම්පතේ නම 1 කොටුවේ නමට වඩා වෙනස් විය යුතු නම් පමණක්, කාඩ්පතේ අවශ්‍ය පෙළපත් නාමය ලියන්න. එය සනාථ කරන ලියකියවිලි රැගෙන එන්න.",
+      "example": "",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing your surname here",
+        "Mixing the order of the names"
+      ],
+      "number": "3",
+      "condition": "Only if you want a different name on the NIC (bring documents that prove it)",
+      "rows": 3,
+      "freeText": true,
+      "officialInstruction": "(9 iii)",
+      "ask": {
+        "id": "card-name-different",
+        "question": "Do you want a different name on your NIC from the name on your birth certificate?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write your family name (pelapath nama) exactly as on your birth certificate. Leave it empty if your birth certificate has no family name."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-name",
+      "sectionId": "name-card",
+      "page": 0,
+      "box": [
+        903.8,
+        336,
+        944.8,
+        966
+      ],
+      "officialLabel": "Name",
+      "label": "Given names (name for the card)",
+      "labelSi": "නම",
+      "kind": "other_names",
+      "required": "conditional",
+      "whatToWrite": "Write your given names in full, exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම ඔබේ නම් සම්පූර්ණයෙන් ලියන්න.",
+      "example": "",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Using initials instead of full names",
+        "Spelling that differs from the birth certificate"
+      ],
+      "number": "3",
+      "condition": "Only if you want a different name on the NIC (bring documents that prove it)",
+      "rows": 2,
+      "freeText": true,
+      "officialInstruction": "(9 iii)",
+      "ask": {
+        "id": "card-name-different",
+        "question": "Do you want a different name on your NIC from the name on your birth certificate?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write your given names in full, exactly as on your birth certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-surname",
+      "sectionId": "name-card",
+      "page": 0,
+      "box": [
+        947.7,
+        336,
+        968.2,
+        966
+      ],
+      "officialLabel": "Surname",
+      "label": "Surname (name for the card)",
+      "labelSi": "වාසගම",
+      "kind": "surname",
+      "required": "conditional",
+      "whatToWrite": "Write your surname (usually your father's name) exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදිම වාසගම (සාමාන්‍යයෙන් පියාගේ නම) ලියන්න.",
+      "example": "",
+      "rules": [
+        "Write in Sinhala or Tamil letters",
+        "Leave one box empty between words",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ අකුරෙන් ලියන්න",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Putting your given names here"
+      ],
+      "number": "3",
+      "condition": "Only if you want a different name on the NIC (bring documents that prove it)",
+      "freeText": true,
+      "officialInstruction": "(9 iii)",
+      "ask": {
+        "id": "card-name-different",
+        "question": "Do you want a different name on your NIC from the name on your birth certificate?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write your surname (usually your father's name) exactly as on your birth certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "sex",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        25.5,
+        400,
+        50.2,
+        630
+      ],
+      "officialLabel": "Sex: Female / Male",
+      "label": "Sex",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick Female or Male.",
+      "whatToWriteSi": "ස්ත්‍රී හෝ පුරුෂ ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking both"
+      ],
+      "number": "4",
+      "exampleParts": [
+        {
+          "box": [
+            27.6,
+            597,
+            48.1,
+            625
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "Female",
+          "box": [
+            27.6,
+            404,
+            48.1,
+            432
+          ],
+          "explain": "Tick if you are female, as on your birth certificate."
+        },
+        {
+          "label": "Male",
+          "box": [
+            27.6,
+            597,
+            48.1,
+            625
+          ],
+          "explain": "Tick if you are male, as on your birth certificate."
+        }
+      ]
+    },
+    {
+      "id": "civil-status",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        67.2,
+        388,
+        91.9,
+        942
+      ],
+      "officialLabel": "Civil Status",
+      "label": "Civil status",
+      "labelSi": "සිවිල් තත්ත්වය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick the box that describes you today.",
+      "whatToWriteSi": "ඔබේ වත්මන් තත්ත්වයට ගැළපෙන කොටුව ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking more than one box"
+      ],
+      "number": "5",
+      "exampleParts": [
+        {
+          "box": [
+            69.3,
+            585,
+            89.8,
+            614
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "options": [
+        {
+          "label": "Married",
+          "box": [
+            69.3,
+            392,
+            89.8,
+            421
+          ],
+          "explain": "You are legally married now. A married woman who wants her husband's name on the card brings the marriage certificate."
+        },
+        {
+          "label": "Single",
+          "box": [
+            69.3,
+            585,
+            89.8,
+            614
+          ],
+          "explain": "You have never been married. Most first-time applicants (age 15-16) tick this."
+        },
+        {
+          "label": "Widowed",
+          "box": [
+            69.3,
+            719,
+            89.8,
+            747
+          ],
+          "explain": "Your husband or wife has died and you have not remarried."
+        },
+        {
+          "label": "Divorced",
+          "box": [
+            69.3,
+            909,
+            89.8,
+            938
+          ],
+          "explain": "Your marriage was legally dissolved."
+        }
+      ]
+    },
+    {
+      "id": "profession",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        116.0,
+        348,
+        136.5,
+        957
+      ],
+      "officialLabel": "Profession/Occupation/Designation",
+      "label": "Job or profession",
+      "labelSi": "වෘත්තිය හෝ රැකියාව",
+      "kind": "occupation",
+      "required": "optional",
+      "whatToWrite": "Write your job. Students write STUDENT. If you want a profession shown, attach a certificate that proves it (not older than 6 months).",
+      "whatToWriteSi": "ඔබේ රැකියාව ලියන්න. සිසුන් STUDENT ලෙස ලියන්න. වෘත්තියක් සඳහන් කිරීමට අවශ්‍ය නම් එය සනාථ කරන සහතිකයක් (මාස 6කට වඩා පැරණි නොවූ) අමුණන්න.",
+      "example": "STUDENT",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Claiming a profession without a recent certificate"
+      ],
+      "number": "6",
+      "freeText": true,
+      "officialInstruction": "(9 iv)"
+    },
+    {
+      "id": "date-of-birth",
+      "sectionId": "birth",
+      "page": 1,
+      "box": [
+        197.3,
+        101,
+        217.8,
+        329
+      ],
+      "officialLabel": "Date of Birth",
+      "label": "Date of birth",
+      "labelSi": "උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write your date of birth as year, month, day, one digit per box, exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදි උපන් දිනය වර්ෂය, මාසය, දිනය ලෙස එක් කොටුවකට එක් ඉලක්කමක් බැගින් ලියන්න.",
+      "example": "19960412",
+      "rules": [
+        "Year, month, day: one digit per box (YYYYMMDD)",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය: එක් කොටුවකට එක් ඉලක්කමක් (YYYYMMDD)",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing day first, as on other forms",
+        "Writing a two-digit year"
+      ],
+      "number": "7.1",
+      "officialInstruction": "(9 v)",
+      "mustMatch": [
+        {
+          "requirementId": "req-nic-birth",
+          "fieldKey": "dateOfBirth"
+        }
+      ]
+    },
+    {
+      "id": "birth-certificate-number",
+      "sectionId": "birth",
+      "page": 1,
+      "box": [
+        198.0,
+        415,
+        216.4,
+        958
+      ],
+      "officialLabel": "Birth Certificate No",
+      "label": "Birth certificate number",
+      "labelSi": "උප්පැන්න සහතික අංකය",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Copy the number of your birth certificate (the entry number printed at the top).",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ අංකය (ඉහළ මුද්‍රිත ඇතුළත් කිරීමේ අංකය) පිටපත් කරන්න.",
+      "example": "1234",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing your NIC or school index number"
+      ],
+      "number": "7.2",
+      "officialInstruction": "(9 v)"
+    },
+    {
+      "id": "place-of-birth",
+      "sectionId": "birth",
+      "page": 1,
+      "box": [
+        231.3,
+        358,
+        251.8,
+        959
+      ],
+      "officialLabel": "Place of Birth",
+      "label": "Place of birth",
+      "labelSi": "උපන් ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the place of birth exactly as on your birth certificate.",
+      "whatToWriteSi": "උප්පැන්න සහතිකයේ ඇති පරිදි උපන් ස්ථානය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing your current town instead"
+      ],
+      "number": "7.3",
+      "officialInstruction": "(9 v)"
+    },
+    {
+      "id": "birth-division",
+      "sectionId": "birth",
+      "page": 1,
+      "box": [
+        265.2,
+        358,
+        285.0,
+        959
+      ],
+      "officialLabel": "Division",
+      "label": "Registration division of your birth",
+      "labelSi": "උපත ලියාපදිංචි කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the registrar's division shown on your birth certificate.",
+      "whatToWriteSi": "උප්පැන්න සහතිකයේ ඇති රෙජිස්ට්‍රාර් කොට්ඨාසය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing your current DS division"
+      ],
+      "number": "7.4",
+      "officialInstruction": "(9 v)"
+    },
+    {
+      "id": "birth-district",
+      "sectionId": "birth",
+      "page": 1,
+      "box": [
+        298.4,
+        358,
+        319.0,
+        959
+      ],
+      "officialLabel": "District",
+      "label": "District of birth",
+      "labelSi": "උපන් දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district shown on your birth certificate.",
+      "whatToWriteSi": "උප්පැන්න සහතිකයේ ඇති දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Exactly as on your birth certificate"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "උප්පැන්න සහතිකයේ ඇති පරිදිම"
+      ],
+      "commonMistakes": [
+        "Writing the district where you live now"
+      ],
+      "number": "7.5",
+      "officialInstruction": "(9 v)"
+    },
+    {
+      "id": "country-of-birth",
+      "sectionId": "abroad",
+      "page": 1,
+      "box": [
+        389.7,
+        358,
+        409.5,
+        959
+      ],
+      "officialLabel": "Country of Birth",
+      "label": "Country of birth",
+      "labelSi": "උපන් රට",
+      "kind": "country",
+      "required": "conditional",
+      "whatToWrite": "Only if you were born outside Sri Lanka: write the country.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවෙන් පිටත උපන්නේ නම් පමණක් රට ලියන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "7.6",
+      "condition": "Only if you were born outside Sri Lanka",
+      "officialInstruction": "(9 v)",
+      "ask": {
+        "id": "born-abroad",
+        "question": "Were you born outside Sri Lanka?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you were born outside Sri Lanka: write the country."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "city-of-birth",
+      "sectionId": "abroad",
+      "page": 1,
+      "box": [
+        422.9,
+        358,
+        443.4,
+        959
+      ],
+      "officialLabel": "City",
+      "label": "City of birth",
+      "labelSi": "උපන් නගරය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "Only if you were born outside Sri Lanka: write the city.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවෙන් පිටත උපන්නේ නම් පමණක් නගරය ලියන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "7.7",
+      "condition": "Only if you were born outside Sri Lanka",
+      "officialInstruction": "(9 v)",
+      "ask": {
+        "id": "born-abroad",
+        "question": "Were you born outside Sri Lanka?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you were born outside Sri Lanka: write the city."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "citizenship-certificate-number",
+      "sectionId": "abroad",
+      "page": 1,
+      "box": [
+        456.9,
+        358,
+        477.4,
+        959
+      ],
+      "officialLabel": "Certificate No.",
+      "label": "Citizenship certificate number (born abroad)",
+      "labelSi": "පුරවැසි සහතික අංකය",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Only if you were born abroad: write the number of the citizenship registration certificate issued under section 5(2) of the Citizenship Act.",
+      "whatToWriteSi": "විදේශයක උපන්නේ නම් පමණක්: පුරවැසි පනතේ 5(2) වගන්තිය යටතේ නිකුත් කළ පුරවැසි සහතිකයේ අංකය ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing a passport number instead"
+      ],
+      "number": "7.8",
+      "condition": "Only if you were born outside Sri Lanka",
+      "officialInstruction": "(9 v)",
+      "ask": {
+        "id": "born-abroad",
+        "question": "Were you born outside Sri Lanka?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you were born abroad: write the number of the citizenship registration certificate issued under section 5(2) of the Citizenship Act."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "house",
+      "sectionId": "address",
+      "page": 1,
+      "box": [
+        527.6,
+        358,
+        548.1,
+        959
+      ],
+      "officialLabel": "Name or number of the House",
+      "label": "House number or name",
+      "labelSi": "නිවසේ නම හෝ අංකය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your permanent home number or name.",
+      "whatToWriteSi": "ඔබේ ස්ථිර නිවසේ අංකය හෝ නම ලියන්න.",
+      "example": "12",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing the whole address in this row"
+      ],
+      "number": "8.1",
+      "officialInstruction": "(9 vi)"
+    },
+    {
+      "id": "building",
+      "sectionId": "address",
+      "page": 1,
+      "box": [
+        561.5,
+        358,
+        601.8,
+        959
+      ],
+      "officialLabel": "Name of Condominium, flat, scheme, quarters, estate or any other buildings",
+      "label": "Building, flat, scheme or estate",
+      "labelSi": "නිවාස සංකීර්ණය, නිවාස යෝජනා ක්‍රමය හෝ වත්ත",
+      "kind": "address",
+      "required": "optional",
+      "whatToWrite": "Only if you live in a flat, housing scheme, quarters or estate: write its name. Otherwise leave it blank.",
+      "whatToWriteSi": "මහල් නිවාස, නිවාස යෝජනා ක්‍රමය, නිල නිවාස හෝ වත්තක පදිංචි නම් පමණක් එහි නම ලියන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "8.1",
+      "rows": 2,
+      "officialInstruction": "(9 vi)"
+    },
+    {
+      "id": "road",
+      "sectionId": "address",
+      "page": 1,
+      "box": [
+        635.1,
+        358,
+        655.6,
+        959
+      ],
+      "officialLabel": "Road/Street/Lane/Place/Garden",
+      "label": "Road or street",
+      "labelSi": "පාර හෝ වීදිය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the road, street or lane.",
+      "whatToWriteSi": "පාර, වීදිය හෝ පටුමග ලියන්න.",
+      "example": "TEMPLE ROAD",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [],
+      "number": "8.1",
+      "officialInstruction": "(9 vi)"
+    },
+    {
+      "id": "village",
+      "sectionId": "address",
+      "page": 1,
+      "box": [
+        686.0,
+        358,
+        705.8,
+        959
+      ],
+      "officialLabel": "Village/City",
+      "label": "Village or town",
+      "labelSi": "ගම හෝ නගරය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your village or town.",
+      "whatToWriteSi": "ඔබේ ගම හෝ නගරය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "8.1",
+      "officialInstruction": "(9 vi)"
+    },
+    {
+      "id": "postal-code",
+      "sectionId": "address",
+      "page": 1,
+      "box": [
+        709.3,
+        358,
+        729.8,
+        959
+      ],
+      "officialLabel": "Postal Code",
+      "label": "Postal code",
+      "labelSi": "තැපැල් කේතය",
+      "kind": "postal_code",
+      "required": "optional",
+      "whatToWrite": "Write the postal code of your area if you know it.",
+      "whatToWriteSi": "දන්නේ නම් ඔබේ ප්‍රදේශයේ තැපැල් කේතය ලියන්න.",
+      "example": "10280",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "8.1",
+      "officialInstruction": "(9 vi)"
+    },
+    {
+      "id": "postal-address",
+      "sectionId": "postal",
+      "page": 1,
+      "box": [
+        766.6,
+        358,
+        968.9,
+        959
+      ],
+      "officialLabel": "Postal Address",
+      "label": "Postal address (if different)",
+      "labelSi": "තැපැල් ලිපිනය (වෙනස් නම්)",
+      "kind": "address",
+      "required": "conditional",
+      "whatToWrite": "Only if you get post at another address: fill the same rows as 8.1 (house, building, road, village, postal code) for that address.",
+      "whatToWriteSi": "වෙනත් ලිපිනයකට තැපැල් ලැබෙන්නේ නම් පමණක්: එම ලිපිනය සඳහා 8.1 හි පේළි (නිවස, ගොඩනැගිල්ල, පාර, ගම, තැපැල් කේතය) පුරවන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Copying the permanent address again"
+      ],
+      "number": "8.2",
+      "condition": "Only if your postal address differs from 8.1",
+      "freeText": true,
+      "officialInstruction": "(9 vi)",
+      "ask": {
+        "id": "postal-different",
+        "question": "Do you receive post at a different address from your permanent address?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you get post at another address: fill the same rows as 8.1 (house, building, road, village, postal code) for that address."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. Only fill 8.2 if your postal address is different.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "citizenship-cert-number",
+      "sectionId": "citizenship",
+      "page": 2,
+      "box": [
+        58.0,
+        501,
+        78.5,
+        958
+      ],
+      "officialLabel": "Certificate Number",
+      "label": "Citizenship / dual citizenship certificate number",
+      "labelSi": "පුරවැසි / ද්විත්ව පුරවැසි සහතික අංකය",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Only for dual citizens or citizens by registration: write the certificate number, and strike off \"Citizenship\" or \"Dual Citizenship\" in the heading, whichever does not apply.",
+      "whatToWriteSi": "ද්විත්ව පුරවැසියන් හෝ ලියාපදිංචියෙන් පුරවැසිභාවය ලැබූවන් පමණි: සහතික අංකය ලියා, ශීර්ෂයේ අදාළ නොවන කොටස කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Filling this when you are a citizen by descent"
+      ],
+      "number": "9.1",
+      "condition": "Only if you hold dual citizenship or citizenship by registration",
+      "officialInstruction": "(9 vii)",
+      "ask": {
+        "id": "citizenship-cert",
+        "question": "Do you hold dual citizenship or citizenship by registration?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for dual citizens or citizens by registration: write the certificate number, and strike off \"Citizenship\" or \"Dual Citizenship\" in the heading, whichever does not apply."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "citizenship-cert-date",
+      "sectionId": "citizenship",
+      "page": 2,
+      "box": [
+        82.0,
+        686,
+        101.1,
+        915
+      ],
+      "officialLabel": "Date of issue of Certificate",
+      "label": "Date the certificate was issued",
+      "labelSi": "සහතිකය නිකුත් කළ දිනය",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "Write the issue date of that certificate, year-month-day, one digit per box.",
+      "whatToWriteSi": "එම සහතිකය නිකුත් කළ දිනය වර්ෂය-මාසය-දිනය ලෙස ලියන්න.",
+      "example": "",
+      "rules": [
+        "Year, month, day: one digit per box (YYYYMMDD)"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය: එක් කොටුවකට එක් ඉලක්කමක් (YYYYMMDD)"
+      ],
+      "commonMistakes": [],
+      "number": "9.2",
+      "condition": "Only if you hold dual citizenship or citizenship by registration",
+      "officialInstruction": "(9 vii)",
+      "ask": {
+        "id": "citizenship-cert",
+        "question": "Do you hold dual citizenship or citizenship by registration?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the issue date of that certificate, year-month-day, one digit per box."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "purpose",
+      "sectionId": "duplicate",
+      "page": 2,
+      "box": [
+        198.0,
+        445,
+        277.2,
+        950
+      ],
+      "officialLabel": "Purpose of application (Mark ✓ in the relevant cage)",
+      "label": "Why you need a new card",
+      "labelSi": "නව කාඩ්පතක් අවශ්‍ය හේතුව",
+      "kind": "checkbox",
+      "required": "conditional",
+      "whatToWrite": "Only if this is not your first NIC: tick the reason.",
+      "whatToWriteSi": "මෙය ඔබේ පළමු හැඳුනුම්පත නොවේ නම් පමණක් හේතුව ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking a box on a first-time application"
+      ],
+      "number": "10",
+      "condition": "Only for a duplicate, changed or renewed NIC",
+      "exampleParts": [
+        {
+          "box": [
+            202.3,
+            454,
+            223.5,
+            482
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(9 viii)",
+      "options": [
+        {
+          "label": "10.1 Lost",
+          "box": [
+            202.3,
+            454,
+            223.5,
+            482
+          ],
+          "explain": "Your NIC was lost. Attach the police report, which must show your NIC number (or say \"cannot remember the number\"). Fill 10.5 to 10.7."
+        },
+        {
+          "label": "10.2 Changes",
+          "box": [
+            203.0,
+            915,
+            223.5,
+            944
+          ],
+          "explain": "You need a detail on the card changed, for example your name after marriage. Bring the proof, such as a marriage certificate."
+        },
+        {
+          "label": "10.3 Renew validity",
+          "box": [
+            253.2,
+            454,
+            273.7,
+            482
+          ],
+          "explain": "Your card's validity period is ending and you need it renewed."
+        },
+        {
+          "label": "10.4 Damaged",
+          "box": [
+            253.2,
+            915,
+            273.7,
+            944
+          ],
+          "explain": "Your card is damaged, defaced or hard to read. Hand over the old card."
+        }
+      ],
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if this is not your first NIC: tick the reason."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "previous-nic-number",
+      "sectionId": "duplicate",
+      "page": 2,
+      "box": [
+        299.2,
+        611,
+        319.7,
+        954
+      ],
+      "officialLabel": "Lost or last obtained Identity Card Number",
+      "label": "Your old NIC number",
+      "labelSi": "පැරණි හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Write the number of your lost or last NIC, one character per box.",
+      "whatToWriteSi": "නැතිවූ හෝ අවසන් වරට ලබාගත් හැඳුනුම්පතේ අංකය ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box",
+        "Same number as in the police report"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "පොලිස් වාර්තාවේ ඇති අංකයම"
+      ],
+      "commonMistakes": [
+        "Mixing up the old (9 digits + V) and new (12 digits) number"
+      ],
+      "number": "10.5",
+      "condition": "Only for a duplicate, changed or renewed NIC",
+      "officialInstruction": "(9 viii)",
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the number of your lost or last NIC, one character per box."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "previous-nic-date",
+      "sectionId": "duplicate",
+      "page": 2,
+      "box": [
+        333.1,
+        625,
+        353.6,
+        854
+      ],
+      "officialLabel": "Date of the issue of the Identity Card",
+      "label": "Date your old NIC was issued",
+      "labelSi": "පැරණි හැඳුනුම්පත නිකුත් කළ දිනය",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "Write the issue date printed on your old card, year-month-day.",
+      "whatToWriteSi": "පැරණි කාඩ්පතේ ඇති නිකුත් කළ දිනය වර්ෂය-මාසය-දිනය ලෙස ලියන්න.",
+      "example": "20120615",
+      "rules": [
+        "Year, month, day: one digit per box (YYYYMMDD)"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය: එක් කොටුවකට එක් ඉලක්කමක් (YYYYMMDD)"
+      ],
+      "commonMistakes": [],
+      "number": "10.6",
+      "condition": "Only for a duplicate, changed or renewed NIC",
+      "officialInstruction": "(9 viii)",
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the issue date printed on your old card, year-month-day."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "police-station",
+      "sectionId": "duplicate",
+      "page": 2,
+      "box": [
+        411.6,
+        353,
+        451.9,
+        954
+      ],
+      "officialLabel": "Name of the Police Station",
+      "label": "Police station of the report",
+      "labelSi": "පොලිස් ස්ථානයේ නම",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "Only if your NIC was lost: write the police station that gave you the report.",
+      "whatToWriteSi": "හැඳුනුම්පත නැතිවූයේ නම් පමණක්: වාර්තාව ලබාදුන් පොලිස් ස්ථානය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "10.7",
+      "condition": "Only if your NIC was lost",
+      "rows": 2,
+      "officialInstruction": "(9 viii)",
+      "ask": {
+        "id": "nic-lost",
+        "question": "Was your NIC lost?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if your NIC was lost: write the police station that gave you the report."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "police-report-date",
+      "sectionId": "duplicate",
+      "page": 2,
+      "box": [
+        458.3,
+        605,
+        478.1,
+        834
+      ],
+      "officialLabel": "Date of the issue of the Police report",
+      "label": "Date of the police report",
+      "labelSi": "පොලිස් වාර්තාව නිකුත් කළ දිනය",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "Write the date on the police report, year-month-day.",
+      "whatToWriteSi": "පොලිස් වාර්තාවේ දිනය වර්ෂය-මාසය-දිනය ලෙස ලියන්න.",
+      "example": "20261201",
+      "rules": [
+        "Year, month, day: one digit per box (YYYYMMDD)"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය: එක් කොටුවකට එක් ඉලක්කමක් (YYYYMMDD)"
+      ],
+      "commonMistakes": [],
+      "number": "10.7",
+      "condition": "Only if your NIC was lost",
+      "officialInstruction": "(9 viii)",
+      "ask": {
+        "id": "nic-lost",
+        "question": "Was your NIC lost?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the date on the police report, year-month-day."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "phone-residence",
+      "sectionId": "contact",
+      "page": 2,
+      "box": [
+        546.7,
+        265,
+        567.2,
+        552
+      ],
+      "officialLabel": "Telephone No: Residence",
+      "label": "Home phone",
+      "labelSi": "නිවසේ දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a landline number, if you have one.",
+      "whatToWriteSi": "නිවසේ දුරකථනයක් ඇත්නම් එහි අංකය ලියන්න.",
+      "example": "0112345678",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "11.1",
+      "officialInstruction": "(9 ix)"
+    },
+    {
+      "id": "phone-mobile",
+      "sectionId": "contact",
+      "page": 2,
+      "box": [
+        546.7,
+        613,
+        567.2,
+        899
+      ],
+      "officialLabel": "Telephone No: Mobile",
+      "label": "Mobile number",
+      "labelSi": "ජංගම දුරකථන අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write a mobile number where the department can reach you about your application.",
+      "whatToWriteSi": "ඔබේ අයදුම්පත ගැන දෙපාර්තමේන්තුවට ඔබව සම්බන්ධ කරගත හැකි ජංගම දුරකථන අංකයක් ලියන්න.",
+      "example": "0771234567",
+      "rules": [
+        "One letter in each box",
+        "10 digits starting with 0"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "0 න් ආරම්භ වන ඉලක්කම් 10"
+      ],
+      "commonMistakes": [
+        "Leaving out a digit"
+      ],
+      "number": "11.1",
+      "officialInstruction": "(9 ix)"
+    },
+    {
+      "id": "email",
+      "sectionId": "contact",
+      "page": 2,
+      "box": [
+        594.1,
+        203,
+        613.9,
+        951
+      ],
+      "officialLabel": "E-mail",
+      "label": "Email address",
+      "labelSi": "විද්‍යුත් තැපැල් ලිපිනය",
+      "kind": "email",
+      "required": "optional",
+      "whatToWrite": "Write your email address, if you have one.",
+      "whatToWriteSi": "විද්‍යුත් තැපැල් ලිපිනයක් ඇත්නම් එය ලියන්න.",
+      "example": "ab.perera@example.com",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Missing the @ sign"
+      ],
+      "number": "11.2",
+      "freeText": true,
+      "officialInstruction": "(9 ix)"
+    },
+    {
+      "id": "photo-scan",
+      "sectionId": "photos",
+      "page": 2,
+      "box": [
+        643.6,
+        211,
+        761.7,
+        354
+      ],
+      "officialLabel": "Affix the Photograph for scanning here",
+      "label": "Photo for scanning",
+      "labelSi": "පරිලෝකනය සඳහා ඡායාරූපය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Paste the second copy of your photo here. Do not write or stamp on it: it is scanned for the card.",
+      "whatToWriteSi": "ඔබේ ඡායාරූපයේ දෙවන පිටපත මෙහි අලවන්න. එය කාඩ්පත සඳහා පරිලෝකනය කරන නිසා එය මත ලියන්න හෝ මුද්‍රා තබන්න එපා.",
+      "example": "",
+      "rules": [
+        "Nothing written or stamped on it"
+      ],
+      "rulesSi": [
+        "ඒ මත කිසිවක් ලියන්න හෝ මුද්‍රා තබන්න එපා"
+      ],
+      "commonMistakes": [
+        "Letting the officer stamp this photo"
+      ],
+      "freeText": true,
+      "officialInstruction": "(1)"
+    },
+    {
+      "id": "photo-certified",
+      "sectionId": "photos",
+      "page": 2,
+      "box": [
+        643.6,
+        611,
+        761.7,
+        754
+      ],
+      "officialLabel": "Affix the Photograph Here",
+      "label": "Photo the certifying officer signs",
+      "labelSi": "සහතික කරන නිලධාරියා අත්සන් කරන ඡායාරූපය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Paste the other copy of your photo here. The certifying officer (usually your Grama Niladhari) signs and stamps across it.",
+      "whatToWriteSi": "ඡායාරූපයේ අනෙක් පිටපත මෙහි අලවන්න. සහතික කරන නිලධාරියා (සාමාන්‍යයෙන් ග්‍රාම නිලධාරී) ඒ හරහා අත්සන් කර මුද්‍රා තබයි.",
+      "example": "",
+      "rules": [
+        "Same photo as the other one"
+      ],
+      "rulesSi": [
+        "අනෙක් ඡායාරූපයම"
+      ],
+      "commonMistakes": [
+        "Signing across the photo yourself"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "declaration-nic-handover",
+      "sectionId": "declaration",
+      "page": 3,
+      "box": [
+        311.2,
+        118,
+        338.0,
+        960
+      ],
+      "officialLabel": "I hereby hand over the Identity Card bearing number…/Police report obtained in lieu of the lost Identity Card bearing number… [Strike off whichever is inapplicable]",
+      "label": "Old NIC or police report you hand over",
+      "labelSi": "භාර දෙන පැරණි හැඳුනුම්පත හෝ පොලිස් වාර්තාව",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Only if this is not your first NIC: write your old NIC number in the right place and strike off the part that does not apply (card or police report).",
+      "whatToWriteSi": "පළමු හැඳුනුම්පත නොවේ නම් පමණක්: පැරණි හැඳුනුම්පත් අංකය අදාළ තැන ලියා අදාළ නොවන කොටස කපා හරින්න.",
+      "example": "199610312345",
+      "rules": [
+        "Strike off the part that does not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන කොටස කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both parts in place"
+      ],
+      "condition": "Only for a duplicate, changed or renewed NIC",
+      "freeText": true,
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if this is not your first NIC: write your old NIC number in the right place and strike off the part that does not apply (card or police report)."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "declaration-previous-application",
+      "sectionId": "declaration",
+      "page": 3,
+      "box": [
+        340.9,
+        118,
+        357.1,
+        830
+      ],
+      "officialLabel": "I declare that I have/have not made any other application previous to this application (strike off whichever is inapplicable)",
+      "label": "Have you applied before?",
+      "labelSi": "පෙර අයදුම් කළාද?",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike off \"have\" or \"have not\", so the sentence is true for you.",
+      "whatToWriteSi": "\"කළ\" හෝ \"නොකළ\" යන්නෙන් අදාළ නොවන එක කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike off one word only"
+      ],
+      "rulesSi": [
+        "එක් වචනයක් පමණක් කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both words"
+      ],
+      "freeText": true,
+      "ask": {
+        "id": "applied-before",
+        "question": "Have you applied for an NIC before?",
+        "options": [
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Strike off the word \"have\" so it reads \"have not made any other application\"."
+          },
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Strike off the words \"have not\" so it reads \"have made any other application\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "declaration-date",
+      "sectionId": "declaration",
+      "page": 3,
+      "box": [
+        461.1,
+        120,
+        480.9,
+        350
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date, year-month-day, one digit per box.",
+      "whatToWriteSi": "අද දිනය වර්ෂය-මාසය-දිනය ලෙස ලියන්න.",
+      "example": "20261208",
+      "rules": [
+        "Year, month, day: one digit per box (YYYYMMDD)"
+      ],
+      "rulesSi": [
+        "වර්ෂය, මාසය, දිනය: එක් කොටුවකට එක් ඉලක්කමක් (YYYYMMDD)"
+      ],
+      "commonMistakes": [
+        "Writing day first"
+      ]
+    },
+    {
+      "id": "signature",
+      "sectionId": "declaration",
+      "page": 3,
+      "box": [
+        430.7,
+        710,
+        536.1,
+        963
+      ],
+      "officialLabel": "Signature or left thumb impression of the applicant",
+      "label": "Your signature or left thumbprint",
+      "labelSi": "ඔබේ අත්සන හෝ වම් මාපටැඟිලි සලකුණ",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign (or put your left thumbprint) inside the cage, in front of the certifying officer. Do not touch the border.",
+      "whatToWriteSi": "සහතික කරන නිලධාරියා ඉදිරියේ කොටුව තුළ අත්සන් කරන්න (හෝ වම් මාපටැඟිලි සලකුණ තබන්න). මායිම ස්පර්ශ නොකරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Signature must not touch the border",
+        "Sign in front of the certifying officer"
+      ],
+      "rulesSi": [
+        "අත්සන මායිම ස්පර්ශ නොකළ යුතුය",
+        "සහතික කරන නිලධාරියා ඉදිරියේ අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signing at home before meeting the officer",
+        "Signature crossing the border"
+      ],
+      "freeText": true,
+      "officialInstruction": "(7)",
+      "mustMatch": [
+        {
+          "requirementId": "req-nic-form",
+          "fieldKey": "applicantSignature"
+        }
+      ]
+    },
+    {
+      "id": "receipt-number",
+      "sectionId": "payment",
+      "page": 4,
+      "box": [
+        39.6,
+        478,
+        60.1,
+        963
+      ],
+      "officialLabel": "Number of the receipt or the certificate",
+      "label": "Fee receipt number",
+      "labelSi": "ගාස්තු කුවිතාන්සි අංකය",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "If you paid a fee (for a duplicate or changed card), copy the receipt number, one character per box. First-time applicants usually pay nothing.",
+      "whatToWriteSi": "ගාස්තුවක් ගෙව්වේ නම් (අනු පිටපත හෝ වෙනස් කළ කාඩ්පතක් සඳහා) කුවිතාන්සි අංකය ලියන්න. පළමු වරට අයදුම් කරන්නන් සාමාන්‍යයෙන් ගෙවන්නේ නැත.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing the amount instead of the receipt number"
+      ],
+      "condition": "Only if you paid a fee",
+      "officialInstruction": "(5)",
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "If you paid a fee (for a duplicate or changed card), copy the receipt number, one character per box. First-time applicants usually pay nothing."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "receipt",
+      "sectionId": "payment",
+      "page": 4,
+      "box": [
+        105.4,
+        81,
+        432.1,
+        963
+      ],
+      "officialLabel": "Affix stamps/Certificate/Receipt here",
+      "label": "Paste the receipt or stamps",
+      "labelSi": "කුවිතාන්සිය හෝ මුද්දර අලවන්න",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Paste the fee receipt (or the stamps, if you paid in stamps) inside this box.",
+      "whatToWriteSi": "ගාස්තු කුවිතාන්සිය (මුද්දරවලින් ගෙව්වේ නම් මුද්දර) මෙම කොටුව තුළ අලවන්න.",
+      "example": "",
+      "rules": [
+        "Paste inside the box"
+      ],
+      "rulesSi": [
+        "කොටුව තුළ අලවන්න"
+      ],
+      "commonMistakes": [
+        "Stapling the receipt to another page"
+      ],
+      "condition": "Only if you paid a fee",
+      "freeText": true,
+      "officialInstruction": "(5)",
+      "ask": {
+        "id": "duplicate",
+        "question": "Are you applying because your NIC was lost, damaged, or needs changes or renewal (not your first NIC)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Paste the fee receipt (or the stamps, if you paid in stamps) inside this box."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first NIC",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -29,6 +29,45 @@ test('every committed form map passes the schema and points at real files, servi
   }
 });
 
+const draftedMaps = ['b63', 'b63a', 'cr02', 'drp1', 'passport-lost-complaint', 'aswesuma-application', 'aswesuma-claim', 'aswesuma-form-b'];
+
+test('every official form we know has a registered map', () => {
+  for (const id of draftedMaps) assert.ok(formMapIds.includes(id), `${id} has a loader`);
+});
+
+test('every map keeps its boxes on the page, inside known sections and pages, with guidance in both languages', async () => {
+  const inPage = (box: number[]) => box.every((v) => v >= 0 && v <= 1000) && box[2] > box[0] && box[3] > box[1];
+  for (const id of formMapIds) {
+    const map = formMapSchema.parse(await getFormMap(id));
+    const sections = new Map(map.sections.map((s) => [s.id, s]));
+    map.pages.forEach((p, i) => assert.equal(p.index, i, `${id} pages are 0..n in order`));
+    for (const section of map.sections) assert.ok(inPage(section.box), `${id} section ${section.id} box inside 0-1000`);
+    for (const field of map.fields) {
+      const where = `${id}.${field.id}`;
+      assert.ok(inPage(field.box), `${where} box inside 0-1000`);
+      const section = sections.get(field.sectionId);
+      assert.ok(section, `${where} section ${field.sectionId} exists`);
+      assert.equal(section.page, field.page, `${where} is on its section's page`);
+      assert.ok(field.labelSi.trim() && field.whatToWriteSi.trim(), `${where} has Sinhala guidance`);
+      for (const option of field.options ?? []) assert.ok(inPage(option.box), `${where} option ${option.label} box inside 0-1000`);
+    }
+  }
+});
+
+test('AI-drafted maps are flagged as not expert-reviewed and use only the fictional applicant', async () => {
+  for (const id of draftedMaps) {
+    const map = formMapSchema.parse(await getFormMap(id));
+    assert.equal(map.reviewed, false, `${id} reviewed: false`);
+    assert.ok(map.titleSi && map.titleTa && map.titleSi !== map.title && map.titleTa !== map.title, `${id} has Sinhala and Tamil titles`);
+    for (const field of map.fields) {
+      // Any NIC-shaped example must be the fictional A.B. Perera's (or the fictional deceased's in CR02).
+      for (const nic of field.example.match(/\b\d{12}\b|\b\d{9}[VvXx]\b/g) ?? []) {
+        assert.ok(['199610312345', '195803151234'].includes(nic), `${id}.${field.id} example NIC ${nic} is fictional`);
+      }
+    }
+  }
+});
+
 test('K35A covers all 21 official instructions', async () => {
   const map = formMapSchema.parse(await getFormMap('k35a'));
   const numbers = new Set(map.fields.map((f) => f.officialInstruction?.replace(/[()]/g, '').split('.')[0]));

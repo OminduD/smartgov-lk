@@ -15,3 +15,4 @@ coverage/
 
 # Translation work files (inputs/outputs for translators)
 /i18n-work/
+__pycache__/

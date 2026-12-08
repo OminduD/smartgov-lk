@@ -61,13 +61,20 @@ const formIds: Record<string, string> = {
   'req-passport-renewal-2': 'k35a',
   'req-passport-lost-1': 'k35a',
   'req-passport-damaged-2': 'k35a',
+  'req-passport-lost-6': 'passport-lost-complaint',
   'req-birth-b63': 'b63',
   'req-nic-form': 'drp1',
   'req-nic-replacement-1': 'drp1',
   'req-nic-amendment-1': 'drp1',
   'req-death-certificate-copy-1': 'b63a',
+  'req-death-registration-1': 'cr02',
   'req-death-registration-2': 'b24',
   'req-grama-niladhari-residence-2': 'ds4',
+  'req-aswesuma-apply-1': 'aswesuma-application',
+  'req-aswesuma-appeal-1': 'aswesuma-claim',
+  'req-aswesuma-appeal-2': 'aswesuma-claim',
+  'req-aswesuma-appeal-3': 'aswesuma-form-b',
+  'req-aswesuma-appeal-4': 'aswesuma-claim',
 };
 for (const { service } of serviceRegistry) {
   for (const requirement of service.requirements) {

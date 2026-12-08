@@ -1,0 +1,1887 @@
+{
+  "id": "cr02",
+  "title": "Form CR02: Declaration of death (normal and sudden death)",
+  "titleSi": "CR02 ආකෘතිය: මරණ ප්‍රකාශය - සාමාන්‍ය හා හදිසි මරණ",
+  "titleTa": "CR02 படிவம்: இறப்புப் பிரகடனம் - சாதாரண மற்றும் திடீர் மரணம்",
+  "reviewed": false,
+  "serviceIds": [
+    "death-registration"
+  ],
+  "file": "/forms/cr02.pdf",
+  "source": {
+    "url": "https://www.rgd.gov.lk/web/images/application/civil/deathCR2.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 595,
+      "heightPt": 842
+    },
+    {
+      "index": 1,
+      "widthPt": 595,
+      "heightPt": 842
+    },
+    {
+      "index": 2,
+      "widthPt": 595,
+      "heightPt": 842
+    }
+  ],
+  "sections": [
+    {
+      "id": "death",
+      "title": "(1)-(2) Nature, date and time of death",
+      "titleSi": "(1)-(2) මරණයේ ස්වභාවය, දිනය සහ වේලාව",
+      "page": 0,
+      "box": [
+        370.3,
+        88,
+        437.5,
+        862
+      ]
+    },
+    {
+      "id": "place",
+      "title": "(3) Where the death happened",
+      "titleSi": "(3) මරණය සිදු වූ ස්ථානය",
+      "page": 0,
+      "box": [
+        437.5,
+        88,
+        643.1,
+        862
+      ]
+    },
+    {
+      "id": "cause",
+      "title": "(4)-(7) Cause of death and burial",
+      "titleSi": "(4)-(7) මරණයට හේතුව සහ අවසන් කටයුතු",
+      "page": 0,
+      "box": [
+        643.1,
+        88,
+        852.3,
+        862
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "(8)-(10) Identity of the person who died",
+      "titleSi": "(8)-(10) මියගිය අයගේ හැඳුනුම",
+      "page": 1,
+      "box": [
+        141.3,
+        138,
+        243.1,
+        916
+      ]
+    },
+    {
+      "id": "personal",
+      "title": "(11)-(19) Details of the person who died",
+      "titleSi": "(11)-(19) මියගිය අයගේ විස්තර",
+      "page": 1,
+      "box": [
+        241.7,
+        138,
+        595.1,
+        916
+      ]
+    },
+    {
+      "id": "parents",
+      "title": "(20)-(23) Their parents",
+      "titleSi": "(20)-(23) ඔවුන්ගේ දෙමාපියන්",
+      "page": 1,
+      "box": [
+        595.1,
+        138,
+        737.8,
+        916
+      ]
+    },
+    {
+      "id": "maternal",
+      "title": "(24) Only for a woman under 49",
+      "titleSi": "(24) වයස 49ට අඩු කාන්තාවන්ට පමණි",
+      "page": 1,
+      "box": [
+        737.8,
+        138,
+        905.3,
+        916
+      ]
+    },
+    {
+      "id": "informant",
+      "title": "(25)-(29) You, the informant",
+      "titleSi": "(25)-(29) ඔබ, දැනුම් දෙන්නා",
+      "page": 2,
+      "box": [
+        137.8,
+        108,
+        406.4,
+        884
+      ]
+    },
+    {
+      "id": "coroner",
+      "title": "(30)-(33) Only for a sudden death: the coroner",
+      "titleSi": "(30)-(33) හදිසි මරණ සඳහා පමණි: මරණ පරීක්ෂක",
+      "page": 2,
+      "box": [
+        452.3,
+        108,
+        670.0,
+        872
+      ]
+    },
+    {
+      "id": "declaration",
+      "title": "Declaration, date and signature",
+      "titleSi": "ප්‍රකාශය, දිනය සහ අත්සන",
+      "page": 2,
+      "box": [
+        678.4,
+        85,
+        763.3,
+        900
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "nature-of-death",
+      "sectionId": "death",
+      "page": 0,
+      "box": [
+        372.4,
+        226,
+        402.8,
+        410
+      ],
+      "officialLabel": "Nature of death: Normal Death* / Sudden Death*",
+      "label": "Normal or sudden death",
+      "labelSi": "සාමාන්‍ය හෝ හදිසි මරණය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike out the word that does not apply, leaving \"Normal Death\" or \"Sudden Death\".",
+      "whatToWriteSi": "අදාළ නොවන වචනය කපා හැර \"සාමාන්‍ය මරණය\" හෝ \"හදිසි මරණය\" ඉතිරි කරන්න.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both words",
+        "Writing \"normal\" instead of striking out"
+      ],
+      "number": "1",
+      "freeText": true,
+      "officialInstruction": "(1)",
+      "ask": {
+        "id": "sudden-death",
+        "question": "Was it a sudden death (accident, violence or unexplained), examined by a coroner or Judicial Medical Officer?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes, sudden death",
+            "whatToWrite": "Strike out \"Normal Death\", leaving \"Sudden Death\". Attach the coroner's certificate (B18) and fill (30)-(33)."
+          },
+          {
+            "value": "no",
+            "label": "No, normal death",
+            "whatToWrite": "Strike out \"Sudden Death\", leaving \"Normal Death\"."
+          }
+        ]
+      }
+    },
+    {
+      "id": "date-of-death",
+      "sectionId": "death",
+      "page": 0,
+      "box": [
+        406.4,
+        288,
+        436.0,
+        660
+      ],
+      "officialLabel": "Date of death: Year / Month / Date",
+      "label": "Date of death",
+      "labelSi": "මරණය සිදු වූ දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write the year, month and day of the death, one digit per box.",
+      "whatToWriteSi": "මරණය සිදු වූ වර්ෂය, මාසය සහ දිනය එක් කොටුවකට එක් ඉලක්කමක් බැගින් ලියන්න.",
+      "example": "2026 12 05",
+      "rules": [
+        "One digit per box",
+        "Year, then month, then day"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්",
+        "වර්ෂය, මාසය, පසුව දිනය"
+      ],
+      "commonMistakes": [
+        "Writing the date of the funeral",
+        "Swapping month and day"
+      ],
+      "number": "2",
+      "exampleParts": [
+        {
+          "box": [
+            407.8,
+            288,
+            434.6,
+            415
+          ],
+          "text": "2026"
+        },
+        {
+          "box": [
+            407.8,
+            462,
+            434.6,
+            535
+          ],
+          "text": "12"
+        },
+        {
+          "box": [
+            407.8,
+            585,
+            434.6,
+            655
+          ],
+          "text": "05"
+        }
+      ],
+      "officialInstruction": "(2)"
+    },
+    {
+      "id": "time-of-death",
+      "sectionId": "death",
+      "page": 0,
+      "box": [
+        406.4,
+        718,
+        436.0,
+        860
+      ],
+      "officialLabel": "Time: a.m./p.m.",
+      "label": "Time of death",
+      "labelSi": "මරණය සිදු වූ වේලාව",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write the time of death and strike out a.m. or p.m. (use the time on the hospital or medical report if there is one).",
+      "whatToWriteSi": "මරණය සිදු වූ වේලාව ලියා පෙ.ව. හෝ ප.ව. වලින් අදාළ නොවන එක කපා හරින්න.",
+      "example": "10 30",
+      "rules": [
+        "One digit per box",
+        "Strike out a.m. or p.m."
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්",
+        "පෙ.ව./ප.ව. අදාළ නොවන එක කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both a.m. and p.m."
+      ],
+      "number": "2",
+      "freeText": true,
+      "officialInstruction": "(2)"
+    },
+    {
+      "id": "death-district",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        438.9,
+        415,
+        464.3,
+        860
+      ],
+      "officialLabel": "Particulars of Place of Death: District",
+      "label": "District where the death happened",
+      "labelSi": "මරණය සිදු වූ දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where the person died (not where they lived, if different).",
+      "whatToWriteSi": "පුද්ගලයා මියගිය දිස්ත්‍රික්කය ලියන්න (පදිංචි ස්ථානය වෙනස් නම් එය නොවේ).",
+      "example": "COLOMBO",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the home district when the death happened elsewhere"
+      ],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)"
+    },
+    {
+      "id": "death-ds",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        467.1,
+        415,
+        497.5,
+        860
+      ],
+      "officialLabel": "Divisional Secretariat",
+      "label": "Divisional Secretariat division of the death",
+      "labelSi": "මරණය සිදු වූ ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the Divisional Secretariat division where the death happened.",
+      "whatToWriteSi": "මරණය සිදු වූ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)"
+    },
+    {
+      "id": "death-registration-division",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        500.4,
+        415,
+        530.0,
+        860
+      ],
+      "officialLabel": "Registration Division",
+      "label": "Registration division",
+      "labelSi": "ලියාපදිංචි කිරීමේ කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the registrar's division for the place of death. The registrar or Grama Niladhari can tell you.",
+      "whatToWriteSi": "මරණය සිදු වූ ස්ථානයට අදාළ රෙජිස්ට්‍රාර් කොට්ඨාසය ලියන්න. රෙජිස්ට්‍රාර් හෝ ග්‍රාම නිලධාරී ඔබට පැවසිය හැක.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)"
+    },
+    {
+      "id": "death-place-local",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        532.9,
+        415,
+        568.2,
+        860
+      ],
+      "officialLabel": "Place: In Sinhala or Tamil",
+      "label": "Place of death in Sinhala or Tamil",
+      "labelSi": "මරණය සිදු වූ ස්ථානය (සිංහලෙන් හෝ දෙමළෙන්)",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the exact place (hospital name, or house number and street) in Sinhala or Tamil.",
+      "whatToWriteSi": "නිශ්චිත ස්ථානය (රෝහලේ නම හෝ නිවසේ අංකය සහ වීදිය) සිංහලෙන් හෝ දෙමළෙන් ලියන්න.",
+      "example": "අංක 12, පන්සල පාර, මහරගම",
+      "rules": [
+        "Sinhala or Tamil"
+      ],
+      "rulesSi": [
+        "සිංහල හෝ දෙමළ"
+      ],
+      "commonMistakes": [],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)"
+    },
+    {
+      "id": "death-place-english",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        571.0,
+        415,
+        602.8,
+        860
+      ],
+      "officialLabel": "Place: In English",
+      "label": "Place of death in English",
+      "labelSi": "මරණය සිදු වූ ස්ථානය (ඉංග්‍රීසියෙන්)",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the same place in English.",
+      "whatToWriteSi": "එම ස්ථානයම ඉංග්‍රීසියෙන් ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)"
+    },
+    {
+      "id": "death-in-hospital",
+      "sectionId": "place",
+      "page": 0,
+      "box": [
+        605.7,
+        415,
+        641.7,
+        860
+      ],
+      "officialLabel": "Did the death take place in a hospital? Yes* / No*",
+      "label": "Did the death happen in a hospital?",
+      "labelSi": "මරණය රෝහලක සිදු වූවාද?",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike out Yes or No. For a hospital death, attach the hospital's death report; for a death at home, the Grama Niladhari sends a report (Form B24).",
+      "whatToWriteSi": "ඔව් හෝ නැත කපා හරින්න. රෝහල් මරණයකට රෝහල් වාර්තාව අමුණන්න; නිවසේ මරණයකට ග්‍රාම නිලධාරී B24 වාර්තාව එවයි.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both Yes and No"
+      ],
+      "number": "3",
+      "freeText": true,
+      "officialInstruction": "(3)",
+      "ask": {
+        "id": "hospital-death",
+        "question": "Did the death happen in a hospital?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Strike out \"No\". Attach the hospital death report."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Strike out \"Yes\". The Grama Niladhari reports a home death on Form B24."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-confirmed",
+      "sectionId": "cause",
+      "page": 0,
+      "box": [
+        644.5,
+        95,
+        682.7,
+        860
+      ],
+      "officialLabel": "The cause of death has been confirmed. / The cause of death has not been confirmed. (Delete inapplicable words)",
+      "label": "Has a doctor confirmed the cause of death?",
+      "labelSi": "මරණයට හේතුව තහවුරු කර තිබේද?",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike out the sentence that does not apply.",
+      "whatToWriteSi": "අදාළ නොවන වාක්‍යය කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both sentences"
+      ],
+      "number": "4",
+      "freeText": true,
+      "officialInstruction": "(4)",
+      "ask": {
+        "id": "cause-confirmed",
+        "question": "Has a doctor or coroner confirmed the cause of death?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Strike out \"has not been confirmed\", then write the cause in (5)."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Strike out \"has been confirmed\". Leave (5) and (6) blank."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-of-death",
+      "sectionId": "cause",
+      "page": 0,
+      "box": [
+        685.5,
+        406,
+        822.6,
+        704
+      ],
+      "officialLabel": "Cause of death (only if known)",
+      "label": "Cause of death (if known)",
+      "labelSi": "මරණයට හේතුව (දන්නේ නම්)",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Copy the cause of death from the medical certificate or coroner's report. Do not guess.",
+      "whatToWriteSi": "වෛද්‍ය සහතිකයේ හෝ මරණ පරීක්ෂක වාර්තාවේ ඇති මරණයට හේතුව පිටපත් කරන්න. අනුමාන නොකරන්න.",
+      "example": "ACUTE MYOCARDIAL INFARCTION",
+      "rules": [
+        "Copy it from the medical document"
+      ],
+      "rulesSi": [
+        "වෛද්‍ය ලේඛනයෙන් පිටපත් කරන්න"
+      ],
+      "commonMistakes": [
+        "Writing a guessed cause"
+      ],
+      "number": "5",
+      "condition": "Only if the cause is known",
+      "freeText": true,
+      "officialInstruction": "(5)"
+    },
+    {
+      "id": "icd-code",
+      "sectionId": "cause",
+      "page": 0,
+      "box": [
+        685.5,
+        834,
+        822.6,
+        860
+      ],
+      "officialLabel": "ICD Code of cause (only if known)",
+      "label": "ICD code (if known)",
+      "labelSi": "ICD කේතය (දන්නේ නම්)",
+      "kind": "text",
+      "required": "optional",
+      "whatToWrite": "Only if the medical certificate gives an ICD code, copy it here. Most families leave this blank.",
+      "whatToWriteSi": "වෛද්‍ය සහතිකයේ ICD කේතයක් ඇත්නම් පමණක් එය මෙහි පිටපත් කරන්න. බොහෝ දෙනා මෙය හිස්ව තබයි.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "6",
+      "freeText": true,
+      "officialInstruction": "(6)"
+    },
+    {
+      "id": "cremation-burial-place",
+      "sectionId": "cause",
+      "page": 0,
+      "box": [
+        825.4,
+        406,
+        849.5,
+        860
+      ],
+      "officialLabel": "Place of cremation or burial",
+      "label": "Place of cremation or burial",
+      "labelSi": "ආදාහනය හෝ භූමදානය කරන ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the cemetery or crematorium and its town.",
+      "whatToWriteSi": "සුසාන භූමිය හෝ ආදාහනාගාරය සහ එහි නගරය ලියන්න.",
+      "example": "MAHARAGAMA PUBLIC CEMETERY",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "7",
+      "freeText": true,
+      "officialInstruction": "(7)"
+    },
+    {
+      "id": "identified",
+      "sectionId": "identity",
+      "page": 1,
+      "box": [
+        144.9,
+        140,
+        180.2,
+        915
+      ],
+      "officialLabel": "The deceased has been identified* / The deceased has not been identified*",
+      "label": "Has the person been identified?",
+      "labelSi": "මියගිය පුද්ගලයා හඳුනාගෙන තිබේද?",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike out the sentence that does not apply. A family member registering a death normally keeps \"has been identified\".",
+      "whatToWriteSi": "අදාළ නොවන වාක්‍යය කපා හරින්න. පවුලේ සාමාජිකයෙකු ලියාපදිංචි කරන විට සාමාන්‍යයෙන් \"හඳුනාගෙන ඇත\" ඉතිරි වේ.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Leaving both sentences"
+      ],
+      "number": "8",
+      "freeText": true,
+      "officialInstruction": "(8)"
+    },
+    {
+      "id": "deceased-nic",
+      "sectionId": "identity",
+      "page": 1,
+      "box": [
+        183.0,
+        610,
+        212.7,
+        915
+      ],
+      "officialLabel": "If a Sri Lankan: National Identity Card Number",
+      "label": "The deceased's NIC number",
+      "labelSi": "මියගිය අයගේ ජාතික හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "For a Sri Lankan: copy the NIC number of the person who died, one character per box. Bring their NIC.",
+      "whatToWriteSi": "ශ්‍රී ලාංකිකයෙකු නම්: මියගිය අයගේ හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් බැගින් පිටපත් කරන්න.",
+      "example": "195803151234",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing your own NIC number here"
+      ],
+      "number": "9",
+      "condition": "Only if the deceased was Sri Lankan",
+      "officialInstruction": "(9)",
+      "ask": {
+        "id": "deceased-citizen",
+        "question": "Was the person who died a Sri Lankan citizen?",
+        "options": [
+          {
+            "value": "sri-lankan",
+            "label": "Sri Lankan",
+            "whatToWrite": "Copy the deceased's NIC number, one character per box."
+          },
+          {
+            "value": "foreigner",
+            "label": "A foreigner",
+            "whatToWrite": "Leave this box blank. Fill (10) instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "deceased-country",
+      "sectionId": "identity",
+      "page": 1,
+      "box": [
+        214.8,
+        365,
+        227.6,
+        915
+      ],
+      "officialLabel": "If a foreigner: Country",
+      "label": "The deceased's country",
+      "labelSi": "මියගිය අයගේ රට",
+      "kind": "country",
+      "required": "conditional",
+      "whatToWrite": "For a foreigner: write their country of citizenship.",
+      "whatToWriteSi": "විදේශිකයෙකු නම්: ඔවුන්ගේ පුරවැසි රට ලියන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "10",
+      "condition": "Only if the deceased was a foreigner",
+      "freeText": true,
+      "officialInstruction": "(10)",
+      "ask": {
+        "id": "deceased-citizen",
+        "question": "Was the person who died a Sri Lankan citizen?",
+        "options": [
+          {
+            "value": "sri-lankan",
+            "label": "Sri Lankan",
+            "whatToWrite": "Leave this box blank. Fill (9) instead.",
+            "skip": true
+          },
+          {
+            "value": "foreigner",
+            "label": "A foreigner",
+            "whatToWrite": "Write their country of citizenship."
+          }
+        ]
+      }
+    },
+    {
+      "id": "deceased-passport",
+      "sectionId": "identity",
+      "page": 1,
+      "box": [
+        228.3,
+        610,
+        241.7,
+        915
+      ],
+      "officialLabel": "If a foreigner: Passport Number",
+      "label": "The deceased's passport number",
+      "labelSi": "මියගිය අයගේ ගමන් බලපත්‍ර අංකය",
+      "kind": "passport_number",
+      "required": "conditional",
+      "whatToWrite": "For a foreigner: copy their passport number, one character per box.",
+      "whatToWriteSi": "විදේශිකයෙකු නම්: ඔවුන්ගේ ගමන් බලපත්‍ර අංකය පිටපත් කරන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "10",
+      "condition": "Only if the deceased was a foreigner",
+      "officialInstruction": "(10)",
+      "ask": {
+        "id": "deceased-citizen",
+        "question": "Was the person who died a Sri Lankan citizen?",
+        "options": [
+          {
+            "value": "sri-lankan",
+            "label": "Sri Lankan",
+            "whatToWrite": "Leave this box blank. Fill (9) instead.",
+            "skip": true
+          },
+          {
+            "value": "foreigner",
+            "label": "A foreigner",
+            "whatToWrite": "Copy their passport number, one character per box."
+          }
+        ]
+      }
+    },
+    {
+      "id": "deceased-dob",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        271.4,
+        293,
+        299.6,
+        547
+      ],
+      "officialLabel": "Date of Birth: Year / Month / Date",
+      "label": "The deceased's date of birth",
+      "labelSi": "මියගිය අයගේ උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write their date of birth, year then month then day, as on their NIC or birth certificate.",
+      "whatToWriteSi": "හැඳුනුම්පතේ හෝ උප්පැන්න සහතිකයේ ඇති පරිදි උපන් දිනය වර්ෂය, මාසය, දිනය ලෙස ලියන්න.",
+      "example": "1958 03 15",
+      "rules": [
+        "One digit per box",
+        "Year, then month, then day"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්",
+        "වර්ෂය, මාසය, පසුව දිනය"
+      ],
+      "commonMistakes": [
+        "Day first"
+      ],
+      "number": "11",
+      "freeText": true,
+      "officialInstruction": "(11)"
+    },
+    {
+      "id": "deceased-age",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        243.1,
+        650,
+        271.4,
+        915
+      ],
+      "officialLabel": "Age: Years / Months / Days",
+      "label": "Age at death",
+      "labelSi": "මරණයේදී වයස",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write their age at death in completed years. For a baby under one year, write the months and days instead.",
+      "whatToWriteSi": "මරණයේදී සම්පූර්ණ කළ වයස අවුරුදුවලින් ලියන්න. අවුරුද්දකට අඩු ළදරුවෙකු නම් මාස සහ දින ලියන්න.",
+      "example": "68",
+      "rules": [
+        "One digit per box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්"
+      ],
+      "commonMistakes": [
+        "An age that does not match the dates of birth and death"
+      ],
+      "number": "12",
+      "freeText": true,
+      "officialInstruction": "(12)"
+    },
+    {
+      "id": "deceased-nationality",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        272.8,
+        650,
+        299.6,
+        915
+      ],
+      "officialLabel": "Nationality",
+      "label": "Nationality",
+      "labelSi": "ජාතිකත්වය",
+      "kind": "country",
+      "required": "always",
+      "whatToWrite": "Write their nationality, for example Sri Lankan.",
+      "whatToWriteSi": "ජාතිකත්වය ලියන්න, උදා: ශ්‍රී ලාංකික.",
+      "example": "SRI LANKAN",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "13",
+      "freeText": true,
+      "officialInstruction": "(13)"
+    },
+    {
+      "id": "deceased-gender",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        301.1,
+        293,
+        338.5,
+        547
+      ],
+      "officialLabel": "Gender",
+      "label": "Sex",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write Male or Female.",
+      "whatToWriteSi": "පුරුෂ හෝ ස්ත්‍රී ලියන්න.",
+      "example": "MALE",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "14",
+      "freeText": true,
+      "officialInstruction": "(14)"
+    },
+    {
+      "id": "deceased-race",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        301.1,
+        650,
+        338.5,
+        915
+      ],
+      "officialLabel": "Race",
+      "label": "Ethnicity",
+      "labelSi": "ජාතිය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write their ethnicity, as on their birth certificate (for example Sinhala, Sri Lankan Tamil, Moor).",
+      "whatToWriteSi": "උප්පැන්න සහතිකයේ ඇති පරිදි ජාතිය ලියන්න (උදා: සිංහල, ශ්‍රී ලාංකික දෙමළ, මුස්ලිම්).",
+      "example": "SINHALA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "15",
+      "freeText": true,
+      "officialInstruction": "(15)"
+    },
+    {
+      "id": "deceased-name-local",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        341.3,
+        293,
+        398.6,
+        915
+      ],
+      "officialLabel": "Full Name (in Sinhala or Tamil)",
+      "label": "Full name in Sinhala or Tamil",
+      "labelSi": "සම්පූර්ණ නම (සිංහලෙන් හෝ දෙමළෙන්)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write their full name in Sinhala or Tamil, exactly as on their NIC or birth certificate.",
+      "whatToWriteSi": "හැඳුනුම්පතේ හෝ උප්පැන්න සහතිකයේ ඇති පරිදිම සම්පූර්ණ නම සිංහලෙන් හෝ දෙමළෙන් ලියන්න.",
+      "example": "සුනිල් පෙරේරා",
+      "rules": [
+        "Same spelling as the NIC or birth certificate"
+      ],
+      "rulesSi": [
+        "හැඳුනුම්පතේ/උප්පැන්න සහතිකයේ අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Using a nickname"
+      ],
+      "number": "16",
+      "freeText": true,
+      "officialInstruction": "(16)"
+    },
+    {
+      "id": "deceased-name-english",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        401.4,
+        293,
+        453.7,
+        915
+      ],
+      "officialLabel": "Full Name in English",
+      "label": "Full name in English",
+      "labelSi": "සම්පූර්ණ නම (ඉංග්‍රීසියෙන්)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the same full name in English BLOCK CAPITALS.",
+      "whatToWriteSi": "එම සම්පූර්ණ නම ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න.",
+      "example": "SUNIL PERERA",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Using only initials"
+      ],
+      "number": "17",
+      "freeText": true,
+      "officialInstruction": "(17)"
+    },
+    {
+      "id": "deceased-address",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        456.5,
+        293,
+        477.7,
+        915
+      ],
+      "officialLabel": "Permanent Address",
+      "label": "Permanent address",
+      "labelSi": "ස්ථිර ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the address where the person lived.",
+      "whatToWriteSi": "පුද්ගලයා පදිංචිව සිටි ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "18",
+      "freeText": true,
+      "officialInstruction": "(18)"
+    },
+    {
+      "id": "deceased-district",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        479.9,
+        390,
+        508.8,
+        547
+      ],
+      "officialLabel": "District",
+      "label": "District of their address",
+      "labelSi": "ලිපිනයේ දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district of that address.",
+      "whatToWriteSi": "එම ලිපිනයේ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "18",
+      "freeText": true,
+      "officialInstruction": "(18)"
+    },
+    {
+      "id": "deceased-ds",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        479.9,
+        693,
+        508.8,
+        915
+      ],
+      "officialLabel": "Divisional Secretariat",
+      "label": "Divisional Secretariat of their address",
+      "labelSi": "ලිපිනයේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the Divisional Secretariat division of that address.",
+      "whatToWriteSi": "එම ලිපිනයේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "18",
+      "freeText": true,
+      "officialInstruction": "(18)"
+    },
+    {
+      "id": "deceased-gn",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        511.0,
+        547,
+        544.2,
+        915
+      ],
+      "officialLabel": "Grama Niladhari's Division and Number",
+      "label": "Grama Niladhari division and number",
+      "labelSi": "ග්‍රාම නිලධාරී කොට්ඨාසය සහ අංකය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the Grama Niladhari division name and number for that address.",
+      "whatToWriteSi": "එම ලිපිනයේ ග්‍රාම නිලධාරී කොට්ඨාසයේ නම සහ අංකය ලියන්න.",
+      "example": "123 MAHARAGAMA WEST",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "18",
+      "freeText": true,
+      "officialInstruction": "(18)"
+    },
+    {
+      "id": "deceased-profession",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        547.0,
+        293,
+        580.2,
+        490
+      ],
+      "officialLabel": "Rank or Profession",
+      "label": "Job or profession",
+      "labelSi": "තනතුර හෝ වෘත්තිය",
+      "kind": "occupation",
+      "required": "always",
+      "whatToWrite": "Write their last job or profession. Write RETIRED or NONE if that applies.",
+      "whatToWriteSi": "ඔවුන්ගේ අවසන් රැකියාව හෝ වෘත්තිය ලියන්න. විශ්‍රාමික නම් RETIRED ලියන්න.",
+      "example": "RETIRED TEACHER",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "19",
+      "freeText": true,
+      "officialInstruction": "(19)"
+    },
+    {
+      "id": "pensioner",
+      "sectionId": "personal",
+      "page": 1,
+      "box": [
+        547.0,
+        490,
+        595.1,
+        915
+      ],
+      "officialLabel": "Pensioner* / Not a pensioner*; Pension number if a pensioner",
+      "label": "Pensioner, and pension number",
+      "labelSi": "විශ්‍රාම වැටුප් ලාභියෙක්ද, සහ විශ්‍රාම වැටුප් අංකය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Strike out \"Pensioner\" or \"Not a pensioner\". If they received a pension, write the pension number on the line below.",
+      "whatToWriteSi": "\"විශ්‍රාම වැටුප් ලාභියෙකි\" හෝ \"නොවේ\" කපා හරින්න. විශ්‍රාම වැටුප ලැබුවේ නම් පහත පේළියේ විශ්‍රාම වැටුප් අංකය ලියන්න.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Forgetting the pension number"
+      ],
+      "number": "19",
+      "freeText": true,
+      "officialInstruction": "(19)",
+      "ask": {
+        "id": "pensioner",
+        "question": "Did the person who died receive a government pension?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Strike out \"Not a pensioner\" and write the pension number. Tell the Divisional Secretariat pension unit about the death."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Strike out \"Pensioner\". Leave the pension number blank."
+          }
+        ]
+      }
+    },
+    {
+      "id": "father-nic",
+      "sectionId": "parents",
+      "page": 1,
+      "box": [
+        596.5,
+        607,
+        615.5,
+        915
+      ],
+      "officialLabel": "Father's National Identity Card Number",
+      "label": "Father's NIC number",
+      "labelSi": "පියාගේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "optional",
+      "whatToWrite": "If known, copy the father's NIC number, one character per box. Often unknown for older people: leave it blank.",
+      "whatToWriteSi": "දන්නේ නම් පියාගේ හැඳුනුම්පත් අංකය පිටපත් කරන්න. නොදන්නේ නම් හිස්ව තබන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "20",
+      "officialInstruction": "(20)"
+    },
+    {
+      "id": "father-name",
+      "sectionId": "parents",
+      "page": 1,
+      "box": [
+        617.7,
+        293,
+        667.8,
+        915
+      ],
+      "officialLabel": "Father's name in full",
+      "label": "Father's full name",
+      "labelSi": "පියාගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the father's full name.",
+      "whatToWriteSi": "පියාගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "PIYADASA PERERA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "21",
+      "freeText": true,
+      "officialInstruction": "(21)"
+    },
+    {
+      "id": "mother-nic",
+      "sectionId": "parents",
+      "page": 1,
+      "box": [
+        670.7,
+        607,
+        694.7,
+        915
+      ],
+      "officialLabel": "Mother's National Identity Card Number",
+      "label": "Mother's NIC number",
+      "labelSi": "මවගේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "optional",
+      "whatToWrite": "If known, copy the mother's NIC number. Otherwise leave it blank.",
+      "whatToWriteSi": "දන්නේ නම් මවගේ හැඳුනුම්පත් අංකය පිටපත් කරන්න. නැතිනම් හිස්ව තබන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "22",
+      "officialInstruction": "(22)"
+    },
+    {
+      "id": "mother-name",
+      "sectionId": "parents",
+      "page": 1,
+      "box": [
+        697.5,
+        293,
+        736.4,
+        915
+      ],
+      "officialLabel": "Mother's name in full",
+      "label": "Mother's full name",
+      "labelSi": "මවගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the mother's full name.",
+      "whatToWriteSi": "මවගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "KUSUMA SILVA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "23",
+      "freeText": true,
+      "officialInstruction": "(23)"
+    },
+    {
+      "id": "maternal-questions",
+      "sectionId": "maternal",
+      "page": 1,
+      "box": [
+        779.5,
+        140,
+        874.9,
+        915
+      ],
+      "officialLabel": "Fill this section only if the departed is a woman below 49 years: Was she expecting a baby when she died? Yes*/No*; She gave birth to a baby within 6 weeks (42 days) before death Yes*/No*; Or an abortion has occurred*/has not occurred*",
+      "label": "Pregnancy questions (woman under 49 only)",
+      "labelSi": "ගර්භණී ප්‍රශ්න (වයස 49ට අඩු කාන්තාවන්ට පමණි)",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Only for a woman under 49: for each of the three questions, strike out the answer that does not apply.",
+      "whatToWriteSi": "වයස 49ට අඩු කාන්තාවක් නම් පමණක්: ප්‍රශ්න තුනෙන් එක් එක් සඳහා අදාළ නොවන පිළිතුර කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike out (draw a line through) the words that do not apply"
+      ],
+      "rulesSi": [
+        "අදාළ නොවන වචන කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Skipping this section for a woman under 49"
+      ],
+      "number": "24",
+      "condition": "Only if the person who died was a woman under 49",
+      "freeText": true,
+      "officialInstruction": "(24)",
+      "ask": {
+        "id": "woman-under-49",
+        "question": "Was the person who died a woman under 49?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for a woman under 49: for each of the three questions, strike out the answer that does not apply."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. Section (24) is only for a woman under 49.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "maternal-days",
+      "sectionId": "maternal",
+      "page": 1,
+      "box": [
+        876.3,
+        858,
+        903.9,
+        915
+      ],
+      "officialLabel": "If a birth or abortion took place, how many days prior to the death has it occurred?",
+      "label": "Days between the birth or abortion and the death",
+      "labelSi": "උපතේ හෝ ගබ්සාවේ සිට මරණයට දින ගණන",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Only if a birth or abortion happened: write how many days before the death it was.",
+      "whatToWriteSi": "උපතක් හෝ ගබ්සාවක් සිදු වූයේ නම් පමණක්: මරණයට දින කීයකට පෙරද යන්න ලියන්න.",
+      "example": "",
+      "rules": [
+        "One digit per box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්"
+      ],
+      "commonMistakes": [],
+      "number": "24",
+      "condition": "Only if the person who died was a woman under 49 and a birth or abortion occurred",
+      "freeText": true,
+      "officialInstruction": "(24)",
+      "ask": {
+        "id": "woman-under-49",
+        "question": "Was the person who died a woman under 49?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if a birth or abortion happened: write how many days before the death it was."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. Section (24) is only for a woman under 49.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "informant-capacity",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        139.9,
+        262,
+        208.5,
+        882
+      ],
+      "officialLabel": "Capacity for giving information (mark with a 'X' sign)",
+      "label": "Your relationship to the person who died",
+      "labelSi": "මියගිය අයට ඔබේ සම්බන්ධය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Mark X in the one cage that describes you.",
+      "whatToWriteSi": "ඔබට ගැළපෙන එක් කොටුවක X ලකුණ යොදන්න.",
+      "example": "X",
+      "rules": [
+        "Mark one cage with X"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක X ලකුණ යොදන්න"
+      ],
+      "commonMistakes": [
+        "Ticking instead of an X is fine, but mark only one"
+      ],
+      "number": "25",
+      "exampleParts": [
+        {
+          "box": [
+            175.3,
+            405,
+            192.9,
+            430
+          ],
+          "text": "X"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(25)",
+      "options": [
+        {
+          "label": "Father/Mother",
+          "box": [
+            143.5,
+            405,
+            161.1,
+            430
+          ],
+          "explain": "You are the parent of the person who died."
+        },
+        {
+          "label": "Husband/Wife",
+          "box": [
+            143.5,
+            630,
+            161.1,
+            655
+          ],
+          "explain": "You are their husband or wife."
+        },
+        {
+          "label": "Brother/Sister",
+          "box": [
+            143.5,
+            855,
+            161.1,
+            878
+          ],
+          "explain": "You are their brother or sister."
+        },
+        {
+          "label": "Son/Daughter",
+          "box": [
+            175.3,
+            405,
+            192.9,
+            430
+          ],
+          "explain": "You are their son or daughter."
+        },
+        {
+          "label": "Relative",
+          "box": [
+            175.3,
+            630,
+            192.9,
+            655
+          ],
+          "explain": "Another relative, such as a grandchild, nephew or in-law."
+        },
+        {
+          "label": "Other",
+          "box": [
+            175.3,
+            855,
+            192.9,
+            878
+          ],
+          "explain": "Not a relative, for example a neighbour, the householder or an estate superintendent."
+        }
+      ]
+    },
+    {
+      "id": "informant-nic",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        211.3,
+        545,
+        233.9,
+        880
+      ],
+      "officialLabel": "National Identity Card Number",
+      "label": "Your NIC number",
+      "labelSi": "ඔබේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "always",
+      "whatToWrite": "Write your own NIC number (you are the informant), one character per box.",
+      "whatToWriteSi": "ඔබේම (දැනුම් දෙන්නාගේ) හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් බැගින් ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing the deceased's NIC number here"
+      ],
+      "number": "26",
+      "officialInstruction": "(26)"
+    },
+    {
+      "id": "informant-name",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        236.7,
+        258,
+        291.9,
+        880
+      ],
+      "officialLabel": "Name in Full",
+      "label": "Your full name",
+      "labelSi": "ඔබේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your own full name.",
+      "whatToWriteSi": "ඔබේ සම්පූර්ණ නම ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "27",
+      "freeText": true,
+      "officialInstruction": "(27)"
+    },
+    {
+      "id": "informant-address",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        294.7,
+        258,
+        339.9,
+        880
+      ],
+      "officialLabel": "Postal Address",
+      "label": "Your postal address",
+      "labelSi": "ඔබේ තැපැල් ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your own postal address.",
+      "whatToWriteSi": "ඔබේ තැපැල් ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [],
+      "number": "28",
+      "freeText": true,
+      "officialInstruction": "(28)"
+    },
+    {
+      "id": "informant-mobile",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        342.8,
+        415,
+        378.1,
+        562
+      ],
+      "officialLabel": "Contact Details: Mobile number",
+      "label": "Your mobile number",
+      "labelSi": "ඔබේ ජංගම අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write your mobile number, one digit per box.",
+      "whatToWriteSi": "ඔබේ ජංගම අංකය එක් කොටුවකට එක් ඉලක්කමක් බැගින් ලියන්න.",
+      "example": "0771234567",
+      "rules": [
+        "One digit per box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්"
+      ],
+      "commonMistakes": [],
+      "number": "29",
+      "freeText": true,
+      "officialInstruction": "(29)"
+    },
+    {
+      "id": "informant-landline",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        342.8,
+        705,
+        378.1,
+        880
+      ],
+      "officialLabel": "Land line number",
+      "label": "Landline",
+      "labelSi": "ස්ථාවර දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Write a landline number, if you have one.",
+      "whatToWriteSi": "ස්ථාවර දුරකථනයක් ඇත්නම් ලියන්න.",
+      "example": "",
+      "rules": [
+        "One digit per box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් ඉලක්කමක්"
+      ],
+      "commonMistakes": [],
+      "number": "29",
+      "freeText": true,
+      "officialInstruction": "(29)"
+    },
+    {
+      "id": "informant-email",
+      "sectionId": "informant",
+      "page": 2,
+      "box": [
+        380.9,
+        437,
+        402.8,
+        880
+      ],
+      "officialLabel": "E-mail",
+      "label": "Email",
+      "labelSi": "විද්‍යුත් තැපෑල",
+      "kind": "email",
+      "required": "optional",
+      "whatToWrite": "Write your email address, if you have one.",
+      "whatToWriteSi": "විද්‍යුත් තැපැල් ලිපිනයක් ඇත්නම් ලියන්න.",
+      "example": "ab.perera@example.com",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "29",
+      "freeText": true,
+      "officialInstruction": "(29)"
+    },
+    {
+      "id": "coroner-nic",
+      "sectionId": "coroner",
+      "page": 2,
+      "box": [
+        496.1,
+        555,
+        516.6,
+        868
+      ],
+      "officialLabel": "National Identity Card Number (coroner / Judicial Medical Officer)",
+      "label": "Coroner's NIC number",
+      "labelSi": "මරණ පරීක්ෂකගේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Sudden deaths only: copy the NIC number of the coroner or Judicial Medical Officer from the coroner's certificate (B18), if shown.",
+      "whatToWriteSi": "හදිසි මරණ සඳහා පමණි: මරණ පරීක්ෂක සහතිකයේ (B18) ඇත්නම් මරණ පරීක්ෂකගේ හෝ අධිකරණ වෛද්‍ය නිලධාරියාගේ හැඳුනුම්පත් අංකය පිටපත් කරන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "number": "30",
+      "condition": "Only for a sudden death",
+      "officialInstruction": "(30)",
+      "ask": {
+        "id": "sudden-death",
+        "question": "Was it a sudden death (accident, violence or unexplained), examined by a coroner or Judicial Medical Officer?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes, sudden death",
+            "whatToWrite": "Sudden deaths only: copy the NIC number of the coroner or Judicial Medical Officer from the coroner's certificate (B18), if shown."
+          },
+          {
+            "value": "no",
+            "label": "No, normal death",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "coroner-name",
+      "sectionId": "coroner",
+      "page": 2,
+      "box": [
+        519.4,
+        213,
+        574.6,
+        868
+      ],
+      "officialLabel": "Name",
+      "label": "Coroner's name",
+      "labelSi": "මරණ පරීක්ෂකගේ නම",
+      "kind": "full_name",
+      "required": "conditional",
+      "whatToWrite": "Sudden deaths only: write the coroner's or Judicial Medical Officer's name, as on the B18 certificate.",
+      "whatToWriteSi": "හදිසි මරණ සඳහා පමණි: B18 සහතිකයේ ඇති මරණ පරීක්ෂකගේ නම ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "31",
+      "condition": "Only for a sudden death",
+      "freeText": true,
+      "officialInstruction": "(31)",
+      "ask": {
+        "id": "sudden-death",
+        "question": "Was it a sudden death (accident, violence or unexplained), examined by a coroner or Judicial Medical Officer?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes, sudden death",
+            "whatToWrite": "Sudden deaths only: write the coroner's or Judicial Medical Officer's name, as on the B18 certificate."
+          },
+          {
+            "value": "no",
+            "label": "No, normal death",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "coroner-address",
+      "sectionId": "coroner",
+      "page": 2,
+      "box": [
+        577.4,
+        213,
+        632.5,
+        868
+      ],
+      "officialLabel": "Postal Address",
+      "label": "Coroner's postal address",
+      "labelSi": "මරණ පරීක්ෂකගේ ලිපිනය",
+      "kind": "address",
+      "required": "conditional",
+      "whatToWrite": "Sudden deaths only: write the coroner's office address.",
+      "whatToWriteSi": "හදිසි මරණ සඳහා පමණි: මරණ පරීක්ෂක කාර්යාලයේ ලිපිනය ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "32",
+      "condition": "Only for a sudden death",
+      "freeText": true,
+      "officialInstruction": "(32)",
+      "ask": {
+        "id": "sudden-death",
+        "question": "Was it a sudden death (accident, violence or unexplained), examined by a coroner or Judicial Medical Officer?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes, sudden death",
+            "whatToWrite": "Sudden deaths only: write the coroner's office address."
+          },
+          {
+            "value": "no",
+            "label": "No, normal death",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "coroner-date",
+      "sectionId": "coroner",
+      "page": 2,
+      "box": [
+        635.3,
+        213,
+        667.8,
+        868
+      ],
+      "officialLabel": "Date",
+      "label": "Date of the coroner's certificate",
+      "labelSi": "මරණ පරීක්ෂක සහතිකයේ දිනය",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "Sudden deaths only: write the date on the coroner's certificate.",
+      "whatToWriteSi": "හදිසි මරණ සඳහා පමණි: මරණ පරීක්ෂක සහතිකයේ දිනය ලියන්න.",
+      "example": "",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "33",
+      "condition": "Only for a sudden death",
+      "freeText": true,
+      "officialInstruction": "(33)",
+      "ask": {
+        "id": "sudden-death",
+        "question": "Was it a sudden death (accident, violence or unexplained), examined by a coroner or Judicial Medical Officer?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes, sudden death",
+            "whatToWrite": "Sudden deaths only: write the date on the coroner's certificate."
+          },
+          {
+            "value": "no",
+            "label": "No, normal death",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "declaration-date",
+      "sectionId": "declaration",
+      "page": 2,
+      "box": [
+        738.5,
+        100,
+        756.2,
+        230
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date on the dotted line.",
+      "whatToWriteSi": "තිත් රේඛාව මත අද දිනය ලියන්න.",
+      "example": "08/12/2026",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "declaration-signature",
+      "sectionId": "declaration",
+      "page": 2,
+      "box": [
+        735.0,
+        585,
+        753.4,
+        740
+      ],
+      "officialLabel": "Signature of the Informant",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Read the declaration, then sign on the dotted line. You take responsibility for the information: giving false details is an offence.",
+      "whatToWriteSi": "ප්‍රකාශය කියවා තිත් රේඛාව මත අත්සන් කරන්න. තොරතුරු සඳහා ඔබ වගකිව යුතුය; අසත්‍ය තොරතුරු දීම වරදකි.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign only after checking every page"
+      ],
+      "rulesSi": [
+        "සියලු පිටු පරීක්ෂා කිරීමෙන් පසු පමණක් අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signing before filling the form"
+      ],
+      "freeText": true
+    }
+  ]
+}
