@@ -7,6 +7,7 @@ import {
   FileText,
   MessageSquarePlus,
   RotateCcw,
+  ScanLine,
   X,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
@@ -18,6 +19,10 @@ import {
 } from '@/src/components/ui/ai-orb';
 import { Button } from '@/src/components/ui/button';
 import { CameraCaptureModal } from '@/src/components/ui/camera-capture-modal';
+import {
+  LiveDocumentScanModal,
+  type LiveTurnResult,
+} from '@/src/components/ui/live-document-scan-modal';
 import GlyphMoundVoiceInput from '@/src/components/ui/glyph-mound-voice-input';
 import { StreamingAssistantReply } from '@/src/components/ui/streaming-chat';
 import { useAppState } from '@/src/features/store/AppStateContext';
@@ -79,6 +84,8 @@ export default function AssistantPage() {
     resetConversation,
     createOrGetSessionForService,
     sendChatMessage,
+    recordLiveIntroMessage,
+    recordLiveScanTurn,
   } = useAppState();
 
   const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
@@ -110,6 +117,15 @@ export default function AssistantPage() {
   const [fallbackMatches, setFallbackMatches] = useState<GovernmentService[]>([]);
   const [imageError, setImageError] = useState('');
   const [cameraOpen, setCameraOpen] = useState(false);
+  const [liveScanOpen, setLiveScanOpen] = useState(false);
+  const [liveInitialIntro, setLiveInitialIntro] = useState<{
+    id: string;
+    text: string;
+    durationMs?: number;
+  } | null>(null);
+  const liveConvIdRef = useRef<string | null>(null);
+  const uncommittedLiveScanRef = useRef<ChatImageAttachment | null>(null);
+  const sentLiveScanUrlsRef = useRef<Set<string>>(new Set());
   const [stagedImage, setStagedImage] = useState<{
     id: string;
     fileName: string;
@@ -199,6 +215,27 @@ export default function AssistantPage() {
       playbackFailed: t('assistant.playbackFailed'),
     },
   });
+
+  // Preload CivicAI intro & goodbye audio in idle time so starting and ending Live plays immediately without lag.
+  useEffect(() => {
+    if (ttsAiConfigured === null) return;
+    const intro = t('assistant.livePersonaIntro');
+    const goodbye = t('assistant.livePersonaGoodbye');
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const run = () => {
+      voiceSpeaker.preloadSpeak(intro, language, 'Kore');
+      voiceSpeaker.preloadSpeak(goodbye, language, 'Kore');
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(run, { timeout: 1200 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(run, 350);
+    return () => window.clearTimeout(timer);
+  }, [language, t, ttsAiConfigured, voiceSpeaker.preloadSpeak]);
 
   // Mirror real-time voice words directly into the single text box while recording.
   useEffect(() => {
@@ -519,6 +556,130 @@ export default function AssistantPage() {
     }
   };
 
+  const ensureLiveConversationId = (): string => {
+    if (liveConvIdRef.current) return liveConvIdRef.current;
+    if (activeConversation?.id) {
+      liveConvIdRef.current = activeConversation.id;
+      return activeConversation.id;
+    }
+    const created = createConversation(language);
+    liveConvIdRef.current = created.id;
+    setActiveConvId(created.id);
+    return created.id;
+  };
+
+  const openLiveScan = () => {
+    clearVoiceBurst();
+    voiceInput.cancel();
+    voiceInput.clearError();
+    voiceSpeaker.stop();
+    voiceSpeaker.clearError();
+    // Unlock mobile Web Audio + persistent HTMLAudioElement synchronously inside the user's tap gesture
+    voiceSpeaker.unlockAudio();
+
+    liveConvIdRef.current = activeConversation?.id ?? null;
+    uncommittedLiveScanRef.current = null;
+
+    const introText = t('assistant.livePersonaIntro');
+    const introMsg = handleLiveStartIntro(introText);
+    setLiveInitialIntro(null);
+    setLiveScanOpen(true);
+
+    void voiceSpeaker.speakLiveTurn({
+      messageId: introMsg.id,
+      fullSpokenText: introText,
+      language,
+      voice: 'Kore',
+      onAudioStart: (durationMs) => {
+        setLiveInitialIntro({ id: introMsg.id, text: introText, durationMs });
+      },
+    });
+  };
+
+  const closeLiveScan = () => {
+    setLiveScanOpen(false);
+    const pendingScan = uncommittedLiveScanRef.current;
+    uncommittedLiveScanRef.current = null;
+    if (pendingScan) {
+      const targetId = ensureLiveConversationId();
+      const previewKey = pendingScan.previewUrl ?? '';
+      if (!previewKey || !sentLiveScanUrlsRef.current.has(previewKey)) {
+        if (previewKey) sentLiveScanUrlsRef.current.add(previewKey);
+        const greeting =
+          (pendingScan.context.spokenGreeting || pendingScan.context.summary).trim();
+        const msg = recordLiveScanTurn(targetId, pendingScan, greeting, language);
+        const secs = Math.max(1, Math.round((pendingScan.extractionMs ?? 1000) / 1000));
+        setThoughtDurations((prev) => ({ ...prev, [msg.id]: secs }));
+        setHasAnswered(true);
+      }
+    }
+    liveConvIdRef.current = null;
+    window.requestAnimationFrame(() => scrollChatToBottom(true));
+  };
+
+  const handleLiveStartIntro = (introText: string): ChatMessage => {
+    const targetId = ensureLiveConversationId();
+    const msg = recordLiveIntroMessage(targetId, introText, language);
+    setThoughtDurations((prev) => ({ ...prev, [msg.id]: 1 }));
+    setHasAnswered(true);
+    return msg;
+  };
+
+  const handleLiveDocumentScanned = (attachment: ChatImageAttachment): void => {
+    uncommittedLiveScanRef.current = attachment;
+  };
+
+  const handleAskLiveQuestion = async (
+    transcript: string,
+    attachment?: ChatImageAttachment
+  ): Promise<LiveTurnResult | null> => {
+    const cleaned = transcript.trim();
+    if (!cleaned) return null;
+
+    const targetId = ensureLiveConversationId();
+
+    const previewKey = attachment?.previewUrl ?? '';
+    const isNewAttachment =
+      Boolean(attachment) && (!previewKey || !sentLiveScanUrlsRef.current.has(previewKey));
+
+    if (isNewAttachment && previewKey) {
+      sentLiveScanUrlsRef.current.add(previewKey);
+    }
+    if (attachment && uncommittedLiveScanRef.current?.previewUrl === attachment.previewUrl) {
+      uncommittedLiveScanRef.current = null;
+    }
+
+    const startedAt = performance.now();
+    const assistant = await sendChatMessage(
+      targetId,
+      cleaned,
+      autoReply ? undefined : language,
+      isNewAttachment ? attachment : undefined,
+      false,
+      'live'
+    );
+    const secs = Math.max(1, Math.round((performance.now() - startedAt) / 1000));
+    setThoughtDurations((prev) => ({ ...prev, [assistant.id]: secs }));
+
+    const conversationalLead = stripMarkdown(assistant.content ?? '').trim();
+    const fallbackBody =
+      stripMarkdown(formatAssistantReplyMarkdown(assistant)) ||
+      assistant.structuredCard?.title ||
+      assistant.content;
+    const replyText = conversationalLead || fallbackBody;
+    const spokenText = conversationalLead || buildSpokenText(assistant, buildMessageSegments(assistant));
+
+    setHasAnswered(true);
+    setChatStatus('ready');
+    return {
+      replyText,
+      spokenText,
+      language: assistant.language,
+      messageId: assistant.id,
+      liveAudio: assistant.liveAudio,
+    };
+  };
+
   const hasMessages = Boolean(activeConversation && activeConversation.messages.length > 0);
 
   return (
@@ -585,6 +746,19 @@ export default function AssistantPage() {
                 <p className="mt-1.5 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
                   Start by asking a question or picking a topic below to receive tailored checklists and readiness steps.
                 </p>
+                <div className="mt-5">
+                  <Button
+                    type="button"
+                    size="default"
+                    disabled={sending}
+                    onClick={openLiveScan}
+                    className="gap-2 rounded-full bg-brand-700 px-5 py-2.5 font-display text-sm font-semibold text-white shadow-sm ring-1 ring-brand-800/20 transition-transform hover:scale-[1.02] hover:bg-brand-800 dark:bg-brand-600 dark:hover:bg-brand-500"
+                  >
+                    <span className="h-2 w-2 animate-pulse rounded-full bg-sand motion-reduce:animate-none" aria-hidden="true" />
+                    <ScanLine className="h-4 w-4" aria-hidden="true" />
+                    <span>{t('assistant.liveStart')}</span>
+                  </Button>
+                </div>
                 <div className="mt-6 flex max-w-2xl flex-wrap justify-center gap-2">
                   {SUGGESTED_SERVICES.slice(0, showAllSuggestions ? undefined : FEATURED_SERVICES.size).map(({ service, suggestedQuestion }) => (
                     <Button
@@ -798,6 +972,20 @@ export default function AssistantPage() {
                     </div>
                   </>
                 )}
+                {!sending && (
+                  <div className="flex justify-center pt-3">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="secondary"
+                      onClick={openLiveScan}
+                      className="gap-2 rounded-full bg-sand/85 px-4 text-xs font-semibold text-brand-800 ring-1 ring-neutral-300/70 hover:bg-sand dark:bg-neutral-800 dark:text-brand-200 dark:ring-neutral-700 dark:hover:bg-neutral-700"
+                    >
+                      <ScanLine className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t('assistant.liveStart')}</span>
+                    </Button>
+                  </div>
+                )}
               </>
             )}
             </div>
@@ -979,6 +1167,50 @@ export default function AssistantPage() {
           notFound: t('assistant.cameraNotFound'),
           failed: t('assistant.cameraFailed'),
           uploadFallback: t('assistant.cameraUploadFallback'),
+        }}
+      />
+      <LiveDocumentScanModal
+        open={liveScanOpen}
+        onClose={closeLiveScan}
+        language={language}
+        autoDetectLanguage={autoReply}
+        voiceAiConfigured={voiceInputAiConfigured}
+        isSpeakingReply={voiceSpeaker.state !== 'idle'}
+        initialIntro={liveInitialIntro}
+        onUnlockAudio={voiceSpeaker.unlockAudio}
+        onStopSpeakingReply={voiceSpeaker.stop}
+        onSpeakReply={({ messageId, spokenText, replyLanguage, bundledAudio, onAudioStart }) => {
+          void voiceSpeaker.speakLiveTurn({
+            messageId,
+            fullSpokenText: spokenText,
+            language: replyLanguage,
+            voice: 'Kore',
+            bundledAudio,
+            onAudioStart,
+          });
+        }}
+        onDocumentScanned={handleLiveDocumentScanned}
+        onAskLiveQuestion={handleAskLiveQuestion}
+        labels={{
+          title: t('assistant.liveTitle'),
+          close: t('assistant.liveClose'),
+          personaIntro: t('assistant.livePersonaIntro'),
+          personaGoodbye: t('assistant.livePersonaGoodbye'),
+          hideText: t('assistant.liveHideText'),
+          showText: t('assistant.liveShowText'),
+          muteMic: t('assistant.liveMuteMic'),
+          unmuteMic: t('assistant.liveUnmuteMic'),
+          sendVoiceNow: t('assistant.liveSendVoiceNow'),
+          toggleTextChat: t('assistant.liveToggleTextChat'),
+          textPlaceholder: t('assistant.liveTextPlaceholder'),
+          sendTextMessage: t('assistant.send'),
+          scanningDoc: t('assistant.liveScanningDoc'),
+          transcribing: t('assistant.voiceTranscribing'),
+          thinking: t('assistant.liveThinking'),
+          unsupported: t('assistant.cameraUnsupported'),
+          cameraDenied: t('assistant.cameraPermissionDenied'),
+          micDeniedNotice: t('assistant.liveMicDeniedNotice'),
+          scanFailed: t('assistant.liveScanFailed'),
         }}
       />
     </WorkspaceShell>

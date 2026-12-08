@@ -11,7 +11,7 @@ const environmentSchema = z.object({
   GEMINI_MODEL: modelName.default('gemini-3.1-flash-lite'),
   GEMINI_DOCUMENT_MODEL: modelName.optional(),
   GEMINI_VOICE_MODEL: modelName.optional(),
-  GEMINI_TTS_MODEL: modelName.default('gemini-3.8-flash-lite-tts'),
+  GEMINI_TTS_MODEL: modelName.default('gemini-3.8-flash-tts'),
   ENABLE_SYNTHETIC_ANALYSIS: z.enum(['true', 'false']).default('false'),
 });
 

@@ -9,6 +9,7 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     resolve: { alias: { '@': resolve(import.meta.dirname) } },
     server: {
+      allowedHosts: ['.trycloudflare.com'],
       hmr: process.env.DISABLE_HMR !== 'true',
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
       proxy: { '/api': `http://127.0.0.1:${port}` },

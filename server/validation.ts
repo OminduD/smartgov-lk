@@ -5,10 +5,12 @@ import { ApiError } from './errors';
 export const language = z.enum(['en', 'si', 'ta']);
 export const chatImageContext = z.strictObject({
   attachmentKind: z.enum(['image', 'document']).optional(),
+  isDocument: z.boolean().optional(),
   detectedServiceId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
   documentType: z.string().trim().min(1).max(120),
   readability: z.enum(['clear', 'partial', 'unreadable']),
   summary: z.string().trim().min(1).max(500),
+  spokenGreeting: z.string().trim().min(1).max(260).optional(),
   visibleDetails: z.array(z.string().trim().min(1).max(120)).max(8).default([]),
   missingOrUnclear: z.array(z.string().trim().min(1).max(120)).max(8).default([]),
   searchKeywords: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
@@ -20,6 +22,7 @@ export const chatImageQuery = z.object({
 export const chatRequest = z.strictObject({
   message: z.string().trim().min(1).max(1200),
   language: language.optional(),
+  mode: z.enum(['standard', 'live']).optional(),
   serviceId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
   imageContext: chatImageContext.optional(),
   history: z.array(z.strictObject({
@@ -47,6 +50,7 @@ export const transcribeQuery = z.object({
 export const speakRequest = z.strictObject({
   text: z.string().trim().min(1).max(2000),
   language,
+  voice: z.enum(['Kore', 'Puck']).optional(),
 });
 
 export function validateScenario(service: GovernmentService, answers: z.infer<typeof scenarioAnswers>) {
