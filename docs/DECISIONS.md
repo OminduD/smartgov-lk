@@ -60,6 +60,8 @@ Decisions taken while building `docs/REDESIGN_PLAN.md` that the plan did not cov
 
 ## Needs your decision
 
+0. **Form maps (details).** 8 maps were hand-measured from the official PDFs by a sub-agent: B63, B63A, CR02 (3 of 4 pages; page 4 is officer-only), DRP1 (5 of 8; the rest are instructions), lost-passport complaint, Aswesuma application, claim/objection (+ Forms A, C) and Form B. Gemini drafts were too weak, so none ship. Skipped: B24 (GN's own report, no public PDF) and DS 4 (no official blank PDF found); their `formIds` entries point at nothing and those items use the upload-a-photo guide. Open points: B63/B63A fees are as printed (2016–17) with a "check current fee" note; the complaint form's dates assume DDMMYYYY and its NIC row has 10 boxes (guide says to write a 12-digit NIC along the row); Form B's relationship codes are printed in two lists that both start at 1, so the guide names them instead. The two Aswesuma PDFs are 5–7 MB each in `public/forms/`.
+
 1. **Unreviewed form maps ship.** The new maps are AI-drafted from official PDFs and marked `reviewed: false` (visible notice). Keep them for the demo, or hide until someone checks each box against the paper form?
 2. **Translations need a native review.** Sinhala and Tamil were produced by AI agents. Especially check legal terms, department names, and the Aswesuma text (sources were Sinhala PDFs translated to English, then back).
 3. **Runtime translation costs Gemini calls** for anything not in the dictionaries. Fine for the demo; for production consider turning it off (`tc` then shows English).
