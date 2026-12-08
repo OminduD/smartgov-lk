@@ -5,6 +5,8 @@ import { Button } from '@/src/components/ui/button';
 import { civicApi, type PrepareGuide as Guide } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
 import type { GovernmentService, ServiceRequirement } from '@/src/types';
+import { sampleFor } from '@/src/data/samples';
+import { SampleCard } from './SampleCard';
 
 const cacheKey = (s: string, r: string, l: string) => `civicready.prepare.v1:${s}:${r}:${l}`;
 
@@ -30,20 +32,41 @@ export function PrepareGuide({ service, requirement, onReady }: { service: Gover
     return () => { live = false; };
   }, [guide, key, service.id, requirement.id, language, attempt]);
 
-  if (error) {
+  const sample = sampleFor(requirement);
+  // Shown at once, before (and even without) the AI guide.
+  const instant = (
+    <>
+      <section className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
+        <h2 className="font-semibold">{t('prepare.where')}</h2>
+        <p className="mt-1 text-sm">{requirement.howToGet ?? requirement.description}</p>
+        {requirement.howToGet && requirement.description !== requirement.howToGet && <p className="mt-1 text-sm text-ink-soft">{requirement.description}</p>}
+      </section>
+      {sample && <SampleCard sample={sample} />}
+    </>
+  );
+  if (error || !guide) {
     return (
-      <div className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
-        <p role="alert" className="text-sm text-wrong">{error}</p>
-        <Button className="mt-3" variant="outline" onClick={() => setAttempt((n) => n + 1)}><RotateCcw className="size-4" aria-hidden />{t('build.retry')}</Button>
+      <div className="space-y-4">
+        {instant}
+        {error ? (
+          <div className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
+            <p role="alert" className="text-sm text-wrong">{error}</p>
+            <Button className="mt-3" variant="outline" onClick={() => setAttempt((n) => n + 1)}><RotateCcw className="size-4" aria-hidden />{t('build.retry')}</Button>
+          </div>
+        ) : (
+          <div role="status" className="space-y-2 rounded-(--radius-card) bg-surface p-5 shadow-soft">
+            <p className="flex items-center gap-2 text-sm text-ink-soft"><Loader2 className="size-4 animate-spin" aria-hidden />{t('prepare.loading')}</p>
+            {[0, 1, 2].map((i) => <div key={i} className="h-10 animate-pulse rounded-lg bg-surface-2" />)}
+          </div>
+        )}
+        <Button size="lg" variant="outline" className="w-full sm:w-auto" onClick={onReady}>{t('prepare.ready')}</Button>
       </div>
     );
-  }
-  if (!guide) {
-    return <p role="status" className="flex items-center gap-2 text-ink-soft"><Loader2 className="size-4 animate-spin" aria-hidden />{t('prepare.loading')}</p>;
   }
   const allTicked = guide.looksRight.length > 0 && ticked.size === guide.looksRight.length;
   return (
     <div className="space-y-4">
+      {sample && <SampleCard sample={sample} />}
       <p className="flex items-start gap-2 rounded-xl bg-primary-tint px-3 py-2.5 text-sm text-ink">
         <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />{guide.summary}
       </p>

@@ -18,6 +18,7 @@ import { assistForm } from './controllers/formAssist';
 import { createOfficialForms } from './controllers/officialForms';
 import { locateFormPage } from './controllers/formLocate';
 import { draftFormPage } from './controllers/formDraft';
+import { fetchOfficialForm } from './controllers/formFetch';
 import { createDiscovery } from './controllers/discoverService';
 import { prepareRequirement } from './controllers/prepareRequirement';
 import path from 'node:path';
@@ -137,6 +138,12 @@ export function createApp(
     const { bytes, mime } = validateChatImageBytes(req.body, req.get('content-type'));
     return draftFormPage(req.query, bytes, mime, boundedGenerate);
   }));
+  api.get('/forms/fetch', (req, res, next) => {
+    fetchOfficialForm(req.query.url).then((bytes) => {
+      res.set({ 'Content-Type': 'application/pdf', 'Cache-Control': 'private, max-age=3600' });
+      res.send(bytes);
+    }, next);
+  });
   api.get('/forms/:id/official.pdf', (req, res, next) => {
     officialForms.get(String(req.params.id)).then((form) => {
       res.setHeader('content-type', 'application/pdf');

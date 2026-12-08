@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Download, ExternalLink, Loader2, PenLine, RefreshCcw, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Loader2, PenLine, RefreshCcw, ShieldCheck, Upload } from 'lucide-react';
 import { findService } from '@/src/data/services/registry';
 import { getFormMap } from '@/src/data/forms';
 import type { FormMap } from '@/src/data/forms/schema';
@@ -11,6 +11,7 @@ import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
 import { FormGuide } from '@/src/features/forms/FormGuide';
 import { DraftFormGuide } from '@/src/features/forms/DraftFormGuide';
+import { isFormLike, officialFormPdf } from '@/src/lib/services/forms';
 import { PrepareGuide } from '@/src/features/forms/PrepareGuide';
 import { formTitle } from '@/src/features/forms/text';
 import { RequirementIcon } from '@/src/features/packs/requirementIcon';
@@ -33,6 +34,8 @@ export default function DocumentPage() {
   const userPages = useUserPages(serviceId ?? '', requirement?.formId);
   const pageInput = React.useRef<HTMLInputElement>(null);
   const [pickPage, setPickPage] = React.useState(0);
+  const [pendingFiles, setPendingFiles] = React.useState<File[]>();
+  const copyInput = React.useRef<HTMLInputElement>(null);
 
   // The current official form is fetched live by the server; the guide uses it when it is the one we mapped.
   React.useEffect(() => {
@@ -59,12 +62,15 @@ export default function DocumentPage() {
   }
 
   const isForm = Boolean(requirement.formId);
+  // Forms we haven't mapped still get the box-by-box guide, built by Civic AI from the official PDF or the person's copy.
+  const formLike = isFormLike(requirement);
+  const officialPdf = !map ? officialFormPdf(service, requirement) : undefined;
   const tab: Tab = (params.get('tab') as Tab | null) ?? 'where';
   const setTab = (next: Tab) => setParams((p) => { p.set('tab', next); return p; }, { replace: true });
   const sources = service.officialSources.filter((s) => requirement.sourceIds?.includes(s.id));
   const tabs: Array<{ id: Tab; label: string }> = [
     { id: 'where', label: t('doc.tabs.where') },
-    { id: 'fill', label: isForm ? t('doc.tabs.fill') : t('doc.tabs.prepare') },
+    { id: 'fill', label: formLike ? t('doc.tabs.fill') : t('doc.tabs.prepare') },
     { id: 'add', label: t('doc.tabs.addCheck') },
   ];
   const liveFile = map && official && official.status !== 'changed' ? `/api/forms/${map.id}/official.pdf` : map?.file;
@@ -133,8 +139,33 @@ export default function DocumentPage() {
               </>
             )}
             <Button size="lg" className="w-full sm:w-auto" onClick={() => setTab('fill')}>
-              {isForm ? t('doc.letsFill') : t('doc.letsPrepare')}<ArrowRight className="size-4" aria-hidden />
+              {formLike ? t('doc.letsFill') : t('doc.letsPrepare')}<ArrowRight className="size-4" aria-hidden />
             </Button>
+            {formLike && !map && (
+              <div className="flex flex-wrap items-center gap-3 rounded-(--radius-card) bg-surface p-4 shadow-soft">
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold">{t('doc.haveCopy')}</p>
+                  <p className="text-sm text-ink-soft">{t('doc.haveCopyHint')}</p>
+                </div>
+                <Button variant="outline" onClick={() => copyInput.current?.click()}>
+                  <Upload className="size-4" aria-hidden />{t('doc.uploadCopy')}
+                </Button>
+                {officialPdf && (
+                  <a href={officialPdf.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
+                    <Download className="size-4" aria-hidden />{t('doc.officialForm')}
+                  </a>
+                )}
+                <input
+                  ref={copyInput}
+                  type="file"
+                  accept="image/*,application/pdf"
+                  multiple
+                  className="sr-only"
+                  tabIndex={-1}
+                  onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ''; if (f.length) { setPendingFiles(f); setTab('fill'); } }}
+                />
+              </div>
+            )}
             {sources.length > 0 && (
               <ul className="space-y-2">
                 {sources.map((s) => (
@@ -150,8 +181,19 @@ export default function DocumentPage() {
           </div>
         )}
 
-        {tab === 'fill' && !isForm && (
+        {tab === 'fill' && !formLike && (
           <PrepareGuide service={service} requirement={requirement} onReady={() => { setTab('add'); window.scrollTo({ top: 0 }); }} />
+        )}
+
+        {tab === 'fill' && formLike && !isForm && (
+          <DraftFormGuide
+            service={service}
+            requirement={requirement}
+            officialPdf={officialPdf}
+            pendingFiles={pendingFiles}
+            onPendingUsed={() => setPendingFiles(undefined)}
+            onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }}
+          />
         )}
 
         {tab === 'fill' && isForm && (
@@ -185,7 +227,14 @@ export default function DocumentPage() {
               />
             </>
           ) : (
-            <DraftFormGuide service={service} requirement={requirement} onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }} />
+            <DraftFormGuide
+              service={service}
+              requirement={requirement}
+              officialPdf={officialPdf}
+              pendingFiles={pendingFiles}
+              onPendingUsed={() => setPendingFiles(undefined)}
+              onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }}
+            />
           )
         )}
 

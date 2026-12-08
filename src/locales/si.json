@@ -312,7 +312,11 @@
     "formChanged": "The department has published a newer form than the one this guide was made from. Download the new one; the guide may not line up exactly.",
     "formFallback": "The department's website didn't answer, so this is our saved copy. Check their site for a newer form.",
     "formChangedGuide": "The official form has changed since this guide was made. If your copy looks different, use “This page is different from mine” under each page.",
-    "letsPrepare": "Let's prepare it"
+    "letsPrepare": "Let's prepare it",
+    "haveCopy": "Have the form already?",
+    "haveCopyHint": "Upload a photo or PDF and we'll build a box-by-box filling guide on your own copy.",
+    "uploadCopy": "Upload your form",
+    "officialForm": "Official form (PDF)"
   },
   "formGuide": {
     "showExample": "Show filled example",
@@ -543,7 +547,14 @@
     "reading": "Reading page {number} of your form…",
     "banner": "AI draft from your copy: {count} boxes found. Check each one against the instructions printed on the form.",
     "addPage": "Add next page",
-    "reset": "Start again"
+    "reset": "Start again",
+    "bodyOfficial": "Civic AI can read the department's official form and show every box with what to write, like the passport guide.",
+    "useOfficial": "Build it from the official form",
+    "officialFrom": "From: {title}",
+    "orUpload": "Or use your own copy",
+    "upload": "Add your copy of the form",
+    "fetching": "Getting the official form…",
+    "fetchFailed": "We couldn't get the official form. Upload a photo or PDF of your copy instead."
   },
   "build": {
     "title": "Building a helper from official sources",
@@ -567,7 +578,8 @@
     "looksRight": "Before you hand it in, check:",
     "mistakes": "Mistakes that get it rejected",
     "from": "Based on:",
-    "ready": "It's ready — add it"
+    "ready": "It's ready — add it",
+    "where": "Where to get it"
   },
   "askPanel": {
     "title": "Civic AI",
@@ -584,5 +596,10 @@
     "thinking": "Thinking…",
     "placeholder": "Ask about this step…",
     "send": "Send"
+  },
+  "sample": {
+    "title": "What it looks like",
+    "enlarge": "enlarge",
+    "fictional": "Fictional sample for illustration — yours may look a little different."
   }
 }

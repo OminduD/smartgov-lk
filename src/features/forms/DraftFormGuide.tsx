@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Camera, FileText, Image as ImageIcon, Loader2, Plus, RotateCcw, Sparkles } from 'lucide-react';
+import { Camera, FileDown, FileText, Image as ImageIcon, Loader2, Plus, RotateCcw, Sparkles } from 'lucide-react';
 import type { FormMap } from '@/src/data/forms/schema';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
@@ -9,7 +9,7 @@ import { Button } from '@/src/components/ui/button';
 import { Tile } from '@/src/components/ui/tile';
 import { usePacks } from '@/src/features/packs/PacksContext';
 import type { DraftForm } from '@/src/features/packs/types';
-import type { GovernmentService, ServiceRequirement } from '@/src/types';
+import type { GovernmentService, ServiceRequirement, SourceReference } from '@/src/types';
 import { FormGuide } from './FormGuide';
 
 const MAX_DRAFT_PAGES = 4;
@@ -37,7 +37,16 @@ function draftToMap(draft: DraftForm, service: GovernmentService, requirement: S
  * For forms we have not mapped: the person photographs or uploads their own blank copy, Gemini drafts
  * the boxes and instructions page by page, and the usual guide is shown on their pages (marked as a draft).
  */
-export function DraftFormGuide({ service, requirement, onCheck }: { service: GovernmentService; requirement: ServiceRequirement; onCheck: () => void }) {
+export function DraftFormGuide({ service, requirement, onCheck, officialPdf, pendingFiles, onPendingUsed }: {
+  service: GovernmentService;
+  requirement: ServiceRequirement;
+  onCheck: () => void;
+  /** The department's own blank form, when one is on record: the guide can be built from it in one click. */
+  officialPdf?: SourceReference;
+  /** Files the person picked on the Where tab, handed over to build the guide here. */
+  pendingFiles?: File[];
+  onPendingUsed?: () => void;
+}) {
   const { t, tf } = useI18n();
   const { packForService, ensurePack, updatePack, putBlob, getBlob } = usePacks();
   const draft = packForService(service.id)?.draftForms?.[requirement.id];
@@ -99,6 +108,32 @@ export function DraftFormGuide({ service, requirement, onCheck }: { service: Gov
     }
   };
 
+  const loadOfficial = async () => {
+    if (!officialPdf) return;
+    setError('');
+    setBusy(t('draft.fetching'));
+    try {
+      const res = await fetch(`/api/forms/fetch?${new URLSearchParams({ url: officialPdf.url })}`, { signal: AbortSignal.timeout(30_000) });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null) as { error?: { message?: string } } | null;
+        throw new Error(body?.error?.message ?? t('draft.fetchFailed'));
+      }
+      const blob = await res.blob();
+      await addFiles([new File([blob], 'official-form.pdf', { type: 'application/pdf' })]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+      setBusy('');
+    }
+  };
+
+  const pendingKey = pendingFiles?.map((f) => `${f.name}:${f.size}`).join('|') ?? '';
+  React.useEffect(() => {
+    if (!pendingFiles?.length) return;
+    onPendingUsed?.();
+    void addFiles(pendingFiles);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingKey]);
+
   const reset = async () => {
     const pack = await ensurePack(service.id);
     await updatePack(pack.id, (p) => {
@@ -121,8 +156,17 @@ export function DraftFormGuide({ service, requirement, onCheck }: { service: Gov
       {!draft && (
         <section className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
           <h2 className="flex items-center gap-2 font-semibold"><Sparkles className="size-5 text-primary" aria-hidden />{t('draft.title')}</h2>
-          <p className="mt-1 text-sm text-ink-soft">{t('draft.body')}</p>
-          <div className="mt-4">{tiles}</div>
+          <p className="mt-1 text-sm text-ink-soft">{officialPdf ? t('draft.bodyOfficial') : t('draft.body')}</p>
+          {officialPdf && (
+            <div className="mt-4 rounded-2xl bg-primary-tint p-4">
+              <Button size="lg" disabled={Boolean(busy)} onClick={() => void loadOfficial()}>
+                <FileDown className="size-5" aria-hidden />{t('draft.loadOfficial')}
+              </Button>
+              <p className="mt-2 text-xs text-ink-soft">{tf('draft.officialFrom', { title: officialPdf.title })}</p>
+            </div>
+          )}
+          <p className="mt-4 text-sm font-semibold">{officialPdf ? t('draft.orUpload') : t('draft.upload')}</p>
+          <div className="mt-2">{tiles}</div>
         </section>
       )}
 
