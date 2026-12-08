@@ -6,7 +6,7 @@ import { ApiError } from '../errors';
 
 export type GenerateTask =
   | 'chat' | 'document' | 'transcribe'
-  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist';
+  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist' | 'discover' | 'prepare';
 
 export type Generate = (request: {
   task: GenerateTask;
@@ -15,6 +15,8 @@ export type Generate = (request: {
   schema: z.ZodType;
   /** Defaults to 1800. Keep small for classification-style tasks. */
   maxOutputTokens?: number;
+  /** Ground the answer with Google Search (for services we have no reviewed data for). */
+  search?: boolean;
 }) => Promise<unknown>;
 
 /** Creates a configured GoogleGenAI client when an API key is provided. */
@@ -22,7 +24,7 @@ export function createGenAiClient(apiKey: string | undefined): GoogleGenAI | und
   return apiKey
     ? new GoogleGenAI({
         apiKey,
-        httpOptions: { timeout: 55_000, retryOptions: { attempts: 1 } },
+        httpOptions: { timeout: 95_000, retryOptions: { attempts: 1 } },
       })
     : undefined;
 }
@@ -48,8 +50,8 @@ type ModelClient = Pick<GoogleGenAI, 'models'>;
 /** Tasks that read or classify (no reasoning needed): thinking is turned down to the minimum. */
 const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist']);
 /** Tasks whose answers are reusable for identical input. `check` is cached too: same bytes → same reading. */
-const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document']);
-const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist']);
+const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document', 'discover', 'prepare']);
+const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist', 'discover', 'prepare']);
 const documentTasks = new Set<GenerateTask>(['document', 'check', 'patch', 'formMap', 'letter']);
 
 /** Small LRU with TTL, keyed by a sha256 of the whole request. */
@@ -86,6 +88,8 @@ function statusOf(error: unknown) {
 /** How long a model/key pair should rest after a quota or overload error (ms), or 0 if the error isn't a capacity error. */
 export function cooldownFor(error: unknown): number {
   const status = statusOf(error);
+  // A model-side deadline is an overload too: rest briefly and try the next model.
+  if (status === 504) return 30 * 1000;
   if (status !== 429 && status !== 503) return 0;
   const message = error instanceof Error ? error.message : String(error);
   return /per ?day|daily|PerDay|quota.*day/i.test(message) ? 60 * 60 * 1000 : 60 * 1000;
@@ -113,6 +117,8 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
   const cache = createResponseCache(300, 6 * 60 * 60 * 1000, now);
   const fallbackModels = splitList(config.GEMINI_FALLBACK_MODELS);
   let rotation = 0;
+  // Search grounding has its own (often zero) quota: a refusal there must not rest the key for normal calls.
+  let searchBlockedUntil = 0;
 
   const primaryFor = (task: GenerateTask): { keys: string[]; model: string } => {
     if (task === 'transcribe') return { keys: splitList(keys.voice), model: config.GEMINI_VOICE_MODEL ?? config.GEMINI_MODEL };
@@ -131,12 +137,19 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
         maxOutputTokens: request.maxOutputTokens ?? 1800,
         temperature: 0.1,
         ...(thinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } } : {}),
+        ...(request.search ? { tools: [{ googleSearch: {} }] } : {}),
         // Reading a whole multi-page document takes longer than a chat turn.
-        abortSignal: AbortSignal.timeout(slowTasks.has(request.task) ? 50_000 : 27_000),
+        abortSignal: AbortSignal.timeout(request.search ? 90_000 : slowTasks.has(request.task) ? 50_000 : 27_000),
       },
     });
     try {
-      return JSON.parse(result.text ?? '');
+      const value = JSON.parse(result.text ?? '');
+      // Searched answers carry the pages Google returned, so code can check the model's citations.
+      const chunks = result.candidates?.[0]?.groundingMetadata?.groundingChunks;
+      if (request.search && value && typeof value === 'object' && chunks?.length) {
+        (value as Record<string, unknown>).groundingPages = chunks.flatMap((c) => (c.web?.uri ? [{ uri: c.web.uri, title: c.web.title ?? '' }] : []));
+      }
+      return value;
     } catch {
       throw new ApiError(502, 'AI_OUTPUT_INVALID', 'Gemini did not return a usable result. Try again.');
     }
@@ -146,6 +159,7 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
     const { task } = request;
     const primary = primaryFor(task);
     if (!primary.keys.length) throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
+    if (request.search && searchBlockedUntil > now()) throw new ApiError(503, 'SEARCH_UNAVAILABLE', 'Google Search grounding is not available right now.');
     const { $schema: _schema, ...jsonSchema } = z.toJSONSchema(request.schema);
     const models = [...new Set([primary.model, ...fallbackModels])];
     const offset = rotation++ % primary.keys.length;
@@ -178,6 +192,10 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
           return value;
         } catch (error) {
           lastError = error;
+          if (request.search && statusOf(error) === 429) {
+            searchBlockedUntil = now() + 60 * 60 * 1000;
+            throw new ApiError(503, 'SEARCH_UNAVAILABLE', 'Google Search grounding is not available right now.');
+          }
           const rest = cooldownFor(error);
           if (!rest) throw providerError(error);
           cooldownUntil.set(slot, now() + rest);

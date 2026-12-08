@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Loader2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Loader2, Sparkles } from 'lucide-react';
 import { findService, serviceRegistry } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
@@ -107,6 +107,12 @@ export default function HelperPage() {
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('helper.kicker')}</p>
           <h1 className="mt-1 text-2xl font-bold leading-tight sm:text-[32px]">{serviceName(service, language)}</h1>
           <p className="mt-2 text-ink-soft">{service.shortDescription}</p>
+          {service.id.startsWith('ai-') && (
+            <p className="mt-3 flex items-start gap-2 rounded-xl bg-warn-tint px-3 py-2 text-sm text-warn">
+              <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <span>{tf('build.banner', { date: service.lastReviewed })}</span>
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 flex-col items-center gap-1">
           <ProgressRing value={pack?.lastScore ?? null} size={64} label={t('helper.ready')} />

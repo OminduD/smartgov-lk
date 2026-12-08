@@ -167,7 +167,9 @@
     "procedure": "Application procedure",
     "feesAndTime": "Fees and processing time",
     "officialSources": "Official website and source references",
-    "faqs": "Frequently asked questions"
+    "faqs": "Frequently asked questions",
+    "catWelfare": "Welfare & benefits",
+    "catEducation": "Education & scholarships"
   },
   "workflow": {
     "step1": "Requirements",
@@ -292,7 +294,8 @@
       "where": "Where to get it",
       "fill": "How to fill",
       "add": "Add it",
-      "addCheck": "Add & check"
+      "addCheck": "Add & check",
+      "prepare": "How to prepare"
     },
     "backToHelper": "Back to helper",
     "issuedBy": "Issued by",
@@ -308,7 +311,8 @@
     "formLive": "This is the current form, downloaded live from the department's website (last changed {date}).",
     "formChanged": "The department has published a newer form than the one this guide was made from. Download the new one; the guide may not line up exactly.",
     "formFallback": "The department's website didn't answer, so this is our saved copy. Check their site for a newer form.",
-    "formChangedGuide": "The official form has changed since this guide was made. If your copy looks different, use “This page is different from mine” under each page."
+    "formChangedGuide": "The official form has changed since this guide was made. If your copy looks different, use “This page is different from mine” under each page.",
+    "letsPrepare": "Let's prepare it"
   },
   "formGuide": {
     "showExample": "Show filled example",
@@ -540,5 +544,29 @@
     "banner": "AI draft from your copy: {count} boxes found. Check each one against the instructions printed on the form.",
     "addPage": "Add next page",
     "reset": "Start again"
+  },
+  "build": {
+    "title": "Building a helper from official sources",
+    "opening": "Opening the helper…",
+    "noQuestion": "Tell us which service you need first.",
+    "stageSearch": "Searching official Sri Lankan government websites",
+    "stageRead": "Reading the steps and the documents they ask for",
+    "stageVerify": "Checking that every source page really exists",
+    "stageAssemble": "Putting your checklist together",
+    "retry": "Try again",
+    "note": "Built by Civic AI from official websites. Always confirm with the office before you go.",
+    "cta": "Build a helper with Civic AI",
+    "ctaHint": "Not in our list? Civic AI can look it up on official websites and build a step-by-step helper.",
+    "badge": "Built by Civic AI",
+    "banner": "Civic AI built this helper from official websites on {date}. It hasn't been reviewed by people yet, so check each step with the office.",
+    "rebuild": "Refresh from official sites"
+  },
+  "prepare": {
+    "loading": "Civic AI is writing a guide for this item…",
+    "steps": "How to prepare it",
+    "looksRight": "Before you hand it in, check:",
+    "mistakes": "Mistakes that get it rejected",
+    "from": "Based on:",
+    "ready": "It's ready — add it"
   }
 }

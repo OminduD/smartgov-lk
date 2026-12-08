@@ -11,6 +11,7 @@ import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
 import { FormGuide } from '@/src/features/forms/FormGuide';
 import { DraftFormGuide } from '@/src/features/forms/DraftFormGuide';
+import { PrepareGuide } from '@/src/features/forms/PrepareGuide';
 import { formTitle } from '@/src/features/forms/text';
 import { RequirementIcon } from '@/src/features/packs/requirementIcon';
 import { AddDocument } from '@/src/features/packs/AddDocument';
@@ -63,7 +64,7 @@ export default function DocumentPage() {
   const sources = service.officialSources.filter((s) => requirement.sourceIds?.includes(s.id));
   const tabs: Array<{ id: Tab; label: string }> = [
     { id: 'where', label: t('doc.tabs.where') },
-    ...(isForm ? [{ id: 'fill' as const, label: t('doc.tabs.fill') }] : []),
+    { id: 'fill', label: isForm ? t('doc.tabs.fill') : t('doc.tabs.prepare') },
     { id: 'add', label: t('doc.tabs.addCheck') },
   ];
   const liveFile = map && official && official.status !== 'changed' ? `/api/forms/${map.id}/official.pdf` : map?.file;
@@ -131,8 +132,8 @@ export default function DocumentPage() {
                 </p>
               </>
             )}
-            <Button size="lg" className="w-full sm:w-auto" onClick={() => setTab(isForm ? 'fill' : 'add')}>
-              {isForm ? t('doc.letsFill') : t('doc.letsAdd')}<ArrowRight className="size-4" aria-hidden />
+            <Button size="lg" className="w-full sm:w-auto" onClick={() => setTab('fill')}>
+              {isForm ? t('doc.letsFill') : t('doc.letsPrepare')}<ArrowRight className="size-4" aria-hidden />
             </Button>
             {sources.length > 0 && (
               <ul className="space-y-2">
@@ -149,7 +150,11 @@ export default function DocumentPage() {
           </div>
         )}
 
-        {tab === 'fill' && (
+        {tab === 'fill' && !isForm && (
+          <PrepareGuide service={service} requirement={requirement} onReady={() => { setTab('add'); window.scrollTo({ top: 0 }); }} />
+        )}
+
+        {tab === 'fill' && isForm && (
           map === null ? (
             <p role="status" className="text-ink-soft">{t('formGuide.loading')}</p>
           ) : map ? (

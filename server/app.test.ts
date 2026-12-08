@@ -130,7 +130,7 @@ test('new citizen queries retrieve procedure and facts for the correct service w
     }));
     assert.equal(reply.detectedServiceId, serviceId);
     assert.equal(reply.sources?.[0].url, supportingPassage.source.url);
-    assert.equal(reply.structuredCard?.primaryAction?.route, `/services/${serviceId}`);
+    assert.equal(reply.structuredCard?.primaryAction?.route, `/helper/${serviceId}`);
   }
   assert.equal(identifyService({ message: 'Can I use my passport?', serviceId: 'driving-licence-renewal', history: [] }), 'driving-licence-renewal');
   assert.equal(identifyService({ message: 'I need a certified copy of my marriage certificate', serviceId: 'marriage-registration', history: [] }), 'marriage-certificate');

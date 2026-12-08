@@ -19,6 +19,8 @@ const CATEGORIES: Array<{ id: 'all' | ServiceCategory; labelKey: string }> = [
   { id: 'transport_licensing', labelKey: 'services.catDriving' },
   { id: 'police_clearance', labelKey: 'services.catPolice' },
   { id: 'other_certificates', labelKey: 'services.catTax' },
+  { id: 'welfare', labelKey: 'services.catWelfare' },
+  { id: 'education', labelKey: 'services.catEducation' },
 ];
 
 /** Every service, searchable and grouped by category; each opens its guided helper. */
@@ -78,12 +80,22 @@ export default function BrowsePage() {
         ))}
       </div>
 
-      {groups.length === 0 && (
-        <div className="mt-8 rounded-(--radius-card) bg-surface p-6 text-center shadow-soft">
-          <p className="font-semibold">{t('browse.none')}</p>
-          <Link to={assistantUrl({ question: query })} className="mt-3 inline-flex items-center gap-2 font-semibold text-primary hover:underline">
-            <Sparkles className="size-4" aria-hidden />{t('browse.askAi')}
-          </Link>
+      {(groups.length === 0 || query.trim().length >= 3) && (
+        <div className={cn('rounded-(--radius-card) bg-surface p-6 shadow-soft', groups.length === 0 ? 'mt-8 text-center' : 'mt-6 flex flex-wrap items-center gap-3')}>
+          <p className={cn(groups.length === 0 ? 'font-semibold' : 'min-w-0 flex-1 text-sm text-ink-soft')}>
+            {groups.length === 0 ? t('browse.none') : t('build.ctaHint')}
+          </p>
+          {groups.length === 0 && <p className="mt-1 text-sm text-ink-soft">{t('build.ctaHint')}</p>}
+          <div className={cn('flex flex-wrap items-center gap-3', groups.length === 0 && 'mt-4 justify-center')}>
+            {query.trim().length >= 3 && (
+              <Link to={`/helper/new?${new URLSearchParams({ q: query.trim() })}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-ink shadow-soft hover:opacity-90">
+                <Sparkles className="size-4" aria-hidden />{t('build.cta')}
+              </Link>
+            )}
+            <Link to={assistantUrl({ question: query })} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+              {t('browse.askAi')}
+            </Link>
+          </div>
         </div>
       )}
 

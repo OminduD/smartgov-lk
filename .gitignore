@@ -9,3 +9,6 @@ coverage/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Helpers Civic AI built at runtime from official sites
+/server/.data/

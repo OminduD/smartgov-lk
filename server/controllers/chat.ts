@@ -279,9 +279,9 @@ export async function answerQuestion(
       ta: 'இந்தக் கோரிக்கையை உறுதிப்படுத்த முடியவில்லை. கீழே ஒரு சேவையைத் தேர்ந்தெடுக்கவும் அல்லது எந்த விண்ணப்பம் எனக் குறிப்பிடவும்.',
     };
     const unsupported = {
-      en: 'CivicReady does not have a reviewed guide for that service or situation yet.',
-      si: 'මෙම සේවාව හෝ තත්ත්වය සඳහා CivicReady හි සමාලෝචිත මාර්ගෝපදේශයක් තවම නැත.',
-      ta: 'இந்தச் சேவை அல்லது சூழலுக்கு CivicReady இல் மதிப்பாய்வு செய்யப்பட்ட வழிகாட்டி இன்னும் இல்லை.',
+      en: 'CivicReady does not have a reviewed guide for that service or situation yet. Civic AI can look it up on official government websites and build a step-by-step helper for you.',
+      si: 'මෙම සේවාව හෝ තත්ත්වය සඳහා CivicReady හි සමාලෝචිත මාර්ගෝපදේශයක් තවම නැත. Civic AI හට නිල රජයේ වෙබ් අඩවි පරීක්ෂා කර ඔබට පියවරෙන් පියවර උපකාරකයක් සෑදිය හැක.',
+      ta: 'இந்தச் சேவை அல்லது சூழலுக்கு CivicReady இல் மதிப்பாய்வு செய்யப்பட்ட வழிகாட்டி இன்னும் இல்லை. Civic AI அதிகாரப்பூர்வ அரசாங்க இணையதளங்களில் தேடி உங்களுக்கு படிப்படியான உதவியாளரை உருவாக்க முடியும்.',
     };
     const imageLead = intent !== 'unsupported' && input.imageContext
       ? `${input.imageContext.documentType}: ${input.imageContext.summary} `
@@ -294,7 +294,9 @@ export async function answerQuestion(
         type: 'clarification',
         title: 'Supported services',
         items: supportedServices.map((item) => ({ label: language === 'si' ? item.nameSi : language === 'ta' ? item.nameTa : item.name })),
-        primaryAction: { label: 'Browse services', route: '/services' },
+        primaryAction: intent === 'unsupported' && input.message.trim().length >= 3
+          ? { label: 'Build a helper from official sites', route: `/helper/new?${new URLSearchParams({ q: input.message.trim().slice(0, 300) })}` }
+          : { label: 'Browse services', route: '/services' },
       },
     };
   }
@@ -347,9 +349,8 @@ export async function answerQuestion(
       type: 'service_overview', serviceId: service.id, title: localizedServiceName,
       followUpOptions: response.followUps.map((prompt) => ({ label: prompt, prompt })),
       primaryAction: {
-        label: service.readinessAvailable === false ? 'Open the service guide'
-          : service.id === 'passport-new' ? 'Open the passport checklist' : 'Open the service checklist',
-        route: `/services/${service.slug}`,
+        label: 'Open the step-by-step helper',
+        route: `/helper/${service.id}`,
       },
     },
   };

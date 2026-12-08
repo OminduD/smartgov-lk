@@ -18,6 +18,9 @@ import { assistForm } from './controllers/formAssist';
 import { createOfficialForms } from './controllers/officialForms';
 import { locateFormPage } from './controllers/formLocate';
 import { draftFormPage } from './controllers/formDraft';
+import { createDiscovery } from './controllers/discoverService';
+import { prepareRequirement } from './controllers/prepareRequirement';
+import path from 'node:path';
 import { createEvidenceService } from './documents/evidence';
 import { maxDocumentBytes, validateChatImageBytes } from './documents/files';
 import { ApiError, handleError } from './errors';
@@ -112,6 +115,13 @@ export function createApp(
     });
   });
   api.get('/services', (_req, res) => res.json({ ok: true, data: supportedServices }));
+  const discovery = createDiscovery(boundedGenerate, {
+    file: process.env.CIVIC_DISCOVERY_FILE ?? (process.env.NODE_ENV === 'test' ? undefined : path.resolve('server/.data/discovered-services.json')),
+  });
+  void discovery.load();
+  api.post('/services/discover', aiRateLimit, express.json({ limit: '4kb' }), asyncRoute((req) => discovery.discover(req.body)));
+  api.get('/services/discovered/:id', asyncRoute((req) => discovery.get(String(req.params.id))));
+  api.post('/requirements/prepare', aiRateLimit, express.json({ limit: '4kb' }), asyncRoute((req) => prepareRequirement(req.body, boundedGenerate)));
   const officialForms = createOfficialForms();
   api.get('/forms/:id/status', asyncRoute(async (req) => {
     const form = await officialForms.get(String(req.params.id));

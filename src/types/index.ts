@@ -5,7 +5,9 @@ export type ServiceCategory =
   | 'identity_civil'
   | 'transport_licensing'
   | 'police_clearance'
-  | 'other_certificates';
+  | 'other_certificates'
+  | 'welfare'
+  | 'education';
 
 export type ChecklistStatus =
   | 'not_uploaded'

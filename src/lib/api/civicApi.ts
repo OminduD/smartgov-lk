@@ -27,6 +27,17 @@ function post<T>(path: string, value: unknown, signal?: AbortSignal) {
   return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value), signal });
 }
 
+import type { ServiceDefinition } from '@/src/data/services/registry';
+/** A Civic-AI-built service as it travels over JSON (aliases as RegExp sources). */
+export type SerialisedDefinition = Omit<ServiceDefinition, 'aliases'> & { aliases: string[] };
+export interface PrepareGuide {
+  summary: string;
+  steps: Array<{ title: string; detail: string }>;
+  looksRight: string[];
+  mistakes: string[];
+  sources: Array<{ title: string; url: string }>;
+}
+
 export interface ApiHealth {
   status: string;
   aiConfigured: boolean;
@@ -120,6 +131,11 @@ export const civicApi = {
     request<{ title: string; page: number; fields: import('@/src/features/packs/types').DraftField[] }>(`/forms/draft?${new URLSearchParams({ serviceId, requirementId, page: String(page) })}`, {
       method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(70_000),
     }),
+  discoverService: (question: string, language: SupportedLanguage) =>
+    post<{ serviceId: string; built: boolean; definition?: SerialisedDefinition }>('/services/discover', { question, language }, AbortSignal.timeout(150_000)),
+  discoveredService: (id: string) => request<SerialisedDefinition>(`/services/discovered/${encodeURIComponent(id)}`),
+  prepareGuide: (serviceId: string, requirementId: string, language: SupportedLanguage) =>
+    post<PrepareGuide>('/requirements/prepare', { serviceId, requirementId, language }, AbortSignal.timeout(100_000)),
   formStatus: (formId: string) =>
     request<{ status: 'same' | 'changed' | 'fallback'; lastModified?: string; checkedAt: string; sourceUrl: string }>(`/forms/${formId}/status`),
   assess: (sessionId: string, serviceId: string, answers: Record<string, string | boolean>, evidenceIds: string[], language?: SupportedLanguage) =>
