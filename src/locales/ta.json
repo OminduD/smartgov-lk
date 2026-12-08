@@ -601,5 +601,42 @@
     "title": "What it looks like",
     "enlarge": "enlarge",
     "fictional": "Fictional sample for illustration — yours may look a little different."
+  },
+  "ready": {
+    "title": "You're ready for the office",
+    "subtitle": "Everything for {service}, in one place.",
+    "stillMissing": "Still to add: {list}. You can go, but the office may turn you away without them.",
+    "bring": "What to bring",
+    "ifApplies": "if it applies to you",
+    "bringForm": "The filled, signed form",
+    "bringOriginal": "The original and one clear photocopy",
+    "atOffice": "At the office",
+    "source": "Source",
+    "fees": "Fees",
+    "time": "How long it takes",
+    "feesCaveat": "Fees and times change. Check the current amounts on the official site or at the counter before you pay.",
+    "print": "Print this checklist",
+    "saved": "Saved in My documents"
+  },
+  "my": {
+    "title": "My documents",
+    "subtitle": "Your applications and the documents you added. They stay on this device only.",
+    "empty": "Nothing here yet.",
+    "browse": "Find a service",
+    "progress": "{done} of {total} documents added",
+    "updated": "Updated {date}",
+    "clearAll": "Clear everything on this device",
+    "clearConfirm": "Delete every application and document saved on this device? This can't be undone.",
+    "clearYes": "Yes, delete everything",
+    "cancel": "Cancel",
+    "privacy": "Your documents are stored in this browser only. Nothing is kept on our server after a check.",
+    "notFound": "This application isn't on this device.",
+    "continue": "Continue",
+    "noDocs": "You haven't added any documents to this application yet.",
+    "current": "current",
+    "deletePack": "Delete this application",
+    "deleteConfirm": "Delete this application and its documents from this device?",
+    "deleteYes": "Yes, delete",
+    "viewer": "Document viewer"
   }
 }

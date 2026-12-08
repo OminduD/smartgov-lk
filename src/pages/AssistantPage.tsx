@@ -411,14 +411,8 @@ export default function AssistantPage() {
     setFallbackMatches([]);
   };
 
-  const handleStartWorkflow = (serviceId: string) => {
-    if (findService(serviceId)?.service.readinessAvailable === false) {
-      navigate(`/services/${serviceId}`);
-      return;
-    }
-    const session = createOrGetSessionForService(serviceId);
-    navigate(`/applications/${session.id}`);
-  };
+  // Every service now has the guided helper (checklist, how to fill, add & check).
+  const handleStartWorkflow = (serviceId: string) => navigate(`/helper/${serviceId}`);
 
   const handleStop = () => {
     if (pendingPrompt) {
@@ -888,7 +882,7 @@ export default function AssistantPage() {
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Button>
                           </Link>
-                          {msg.structuredCard.serviceId && findService(msg.structuredCard.serviceId)?.service.readinessAvailable !== false && (
+                          {msg.structuredCard.serviceId && findService(msg.structuredCard.serviceId) && !msg.structuredCard.primaryAction?.route.startsWith('/helper/') && (
                             <Button
                               size="sm"
                               variant="ghost"
