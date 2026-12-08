@@ -143,8 +143,8 @@ export function generateAssistantResponse(params: {
       }));
 
     const content = isMinor
-      ? 'For a minor (under 16) first-time passport application, both parents’ consent and identification copies are required alongside the Birth Certificate and Form K35A. Here is your tailored demonstration checklist:'
-      : 'For an adult (16+) first-time ordinary passport application, prepare Form K35A, original Birth Certificate, valid NIC, authorized studio photo slip, and residence confirmation. Here is your personalized demonstration checklist:';
+      ? 'For a **minor (under 16)** first-time passport application, both parents’ consent and identification copies are required alongside the **Birth Certificate** and **Form K35A**.\n\n- Complete **Form K35A** with parent/guardian details\n- Bring the **original Birth Certificate** and parental consent documents\n- Use the personalized checklist below to track every item'
+      : 'For an **adult (16+)** first-time ordinary passport application, prepare your documents ahead of time so your visit goes smoothly:\n\n- **Form K35A** completed accurately\n- **Original Birth Certificate** and valid **NIC**\n- **Authorized studio photo slip** and residence confirmation\n\n> Check the tailored demonstration checklist below to verify your readiness.';
 
     return {
       id: `msg-${Date.now()}`,
@@ -223,13 +223,13 @@ export function generateAssistantResponse(params: {
 
     const replyPrefix =
       params.language === 'si'
-        ? `ඔබ විමසූ සේවාව "${serviceDisplayName}" (${detectedService.department}) ලෙස හඳුනාගන්නා ලදී. ${detectedService.shortDescription}`
+        ? `ඔබ විමසූ සේවාව **${serviceDisplayName}** (${detectedService.department}) ලෙස හඳුනාගන්නා ලදී.\n\n${detectedService.shortDescription}`
         : params.language === 'ta'
-        ? `நீங்கள் கேட்ட சேவை "${serviceDisplayName}" (${detectedService.department}) என அடையாளம் காணப்பட்டது. ${detectedService.shortDescription}`
-        : `I identified "${serviceDisplayName}" under the ${detectedService.department}. ${detectedService.shortDescription} ${
+        ? `நீங்கள் கேட்ட சேவை **${serviceDisplayName}** (${detectedService.department}) என அடையாளம் காணப்பட்டது.\n\n${detectedService.shortDescription}`
+        : `I found guidance for **${serviceDisplayName}** under the ${detectedService.department}.\n\n${detectedService.shortDescription}\n\n${
             isPassport
-              ? 'To tailor your exact checklist, let me know whether this is a first-time application or renewal, and whether the applicant is an adult or minor.'
-              : 'Review the key requirements below or start a guided readiness check.'
+              ? '- Let me know whether this is a **first-time application** or **renewal**, and whether the applicant is an **adult** or **minor**.\n- You can also pick one of the quick options below to continue.'
+              : '- Review the required documents below or open the **guided readiness check** to verify your paperwork.'
           }`;
 
     return {

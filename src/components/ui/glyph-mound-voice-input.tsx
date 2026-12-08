@@ -9,9 +9,10 @@ import {
   useState,
   type CSSProperties,
   type KeyboardEvent,
+  type ReactNode,
   type RefObject,
 } from "react";
-import { Loader2, Mic, Send, Square } from "lucide-react";
+import { Camera, Loader2, Mic, Paperclip, Send, Square } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { cn } from "@/src/lib/utils";
 import type { SupportedLanguage } from "@/src/types";
@@ -63,6 +64,24 @@ export interface GlyphMoundVoiceInputProps {
   sending?: boolean;
   /** Whether voice input is supported in this browser. */
   voiceSupported?: boolean;
+  /** Optional image upload callback for attaching an image in chat. */
+  onImageSelect?: (file: File) => void;
+  /** Accessible label for the image upload button. */
+  attachImageLabel?: string;
+  /** Disables attachment upload button while sending. */
+  imageDisabled?: boolean;
+  /** Optional callback to open camera capture. */
+  onCameraClick?: () => void;
+  /** Accessible label for the camera button. */
+  cameraLabel?: string;
+  /** Disables camera button while sending. */
+  cameraDisabled?: boolean;
+  /** Accepted file types for the attachment file input. */
+  attachmentAccept?: string;
+  /** Optional attachment preview rendered inside the composer box. */
+  attachmentPreview?: ReactNode;
+  /** Enables Send button even if text is empty when an image is attached. */
+  hasAttachment?: boolean;
   maxLength?: number;
   /** Loop the demo take without interaction (ignored when `livePhase` is provided). */
   autoPlay?: boolean;
@@ -250,6 +269,15 @@ export default function GlyphMoundVoiceInput({
   disabled = false,
   sending = false,
   voiceSupported = true,
+  onImageSelect,
+  attachImageLabel = "Attach image or document",
+  imageDisabled = false,
+  onCameraClick,
+  cameraLabel = "Take photo",
+  cameraDisabled = false,
+  attachmentAccept = "image/jpeg,image/png,image/webp,application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,text/plain,.txt,text/csv,.csv,.md",
+  attachmentPreview,
+  hasAttachment = false,
   maxLength = 1200,
   autoPlay = false,
   height = "100svh",
@@ -274,6 +302,7 @@ export default function GlyphMoundVoiceInput({
   const idlePhRef = useRef<HTMLSpanElement>(null);
   const listenPhRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [demoPhase, setDemoPhase] = useState<GlyphMoundPhase>("idle");
   const [demoSeconds, setDemoSeconds] = useState(0);
@@ -571,7 +600,7 @@ export default function GlyphMoundVoiceInput({
         }
         if (listenPhRef.current) {
           listenPhRef.current.style.opacity =
-            (livePh === "listening" || livePh === "thinking") && !hasWords ? "1" : "0";
+            livePh === "listening" && !hasWords ? "1" : "0";
         }
 
         for (let i = 0; i < ws.length; i += 1) {
@@ -881,9 +910,10 @@ export default function GlyphMoundVoiceInput({
   const activePhase = controlled ? livePhase ?? "idle" : demoPhase;
   const activeSeconds = controlled ? elapsedSeconds : demoSeconds;
   const live = activePhase === "listening" || activePhase === "thinking";
+  const isVoiceLocked = live;
 
   const statusRef = useRef("0:00");
-  if (activePhase === "thinking") statusRef.current = thinkingLabel;
+  if (!controlled && activePhase === "thinking") statusRef.current = thinkingLabel;
   else if (activePhase === "listening") {
     const mins = Math.floor(activeSeconds / 60);
     const secs = activeSeconds % 60;
@@ -898,9 +928,15 @@ export default function GlyphMoundVoiceInput({
       : startLabel;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (isVoiceLocked) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+      }
+      return;
+    }
     if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
-      if (!disabled && (value ?? "").trim()) {
+      if (!disabled && ((value ?? "").trim() || hasAttachment)) {
         onSubmit?.();
       }
     }
@@ -924,26 +960,42 @@ export default function GlyphMoundVoiceInput({
 
         <div
           className={cn(
-            "relative z-10 flex w-full gap-2 py-2 pr-2 pl-4",
-            showAnimatedOverlay ? "min-h-[124px] flex-col justify-between" : "items-center"
+            "relative z-10 flex w-full flex-col gap-2 py-2 pr-2 pl-4",
+            showAnimatedOverlay && "min-h-[124px] justify-between"
           )}
         >
+          {attachmentPreview && (
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              {attachmentPreview}
+            </div>
+          )}
+          <div className={cn("flex w-full gap-2", showAnimatedOverlay ? "flex-1 flex-col justify-between" : "items-center")}>
           <div className={cn("relative min-w-0 flex-1", showAnimatedOverlay && "pr-24 pb-9")}>
             <textarea
               ref={setTextareaRef}
               rows={1}
               lang={language}
               aria-label={inputAriaLabel}
+              aria-readonly={isVoiceLocked || undefined}
               value={showAnimatedOverlay ? activeSource : value}
-              onChange={(e) => onChange(e.target.value)}
+              onChange={(e) => {
+                if (!isVoiceLocked) {
+                  onChange(e.target.value);
+                }
+              }}
               onKeyDown={handleKeyDown}
               placeholder={showAnimatedOverlay ? "" : placeholder}
+              readOnly={isVoiceLocked}
               disabled={disabled}
               maxLength={maxLength}
               className={cn(
                 "relative z-20 block min-h-[24px] w-full resize-none bg-transparent py-1.5 text-sm leading-6 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
                 showAnimatedOverlay
-                  ? "max-h-[76px] text-transparent caret-neutral-900 selection:bg-brand-100 dark:caret-neutral-100 dark:selection:bg-brand-900/50"
+                  ? isVoiceLocked
+                    ? "max-h-[76px] cursor-default text-transparent caret-transparent selection:bg-brand-100 dark:selection:bg-brand-900/50"
+                    : "max-h-[76px] text-transparent caret-neutral-900 selection:bg-brand-100 dark:caret-neutral-100 dark:selection:bg-brand-900/50"
+                  : isVoiceLocked
+                  ? "max-h-[132px] cursor-default text-neutral-900 caret-transparent placeholder:text-neutral-500 dark:text-neutral-100 dark:placeholder:text-neutral-400"
                   : "max-h-[132px] text-neutral-900 placeholder:text-neutral-500 dark:text-neutral-100 dark:placeholder:text-neutral-400"
               )}
             />
@@ -989,17 +1041,12 @@ export default function GlyphMoundVoiceInput({
             )}
           </div>
 
-          {live && (
+          {activePhase === "listening" && (
             <div
               className="pointer-events-none absolute right-3.5 top-3 flex items-center gap-[5px] text-[11px] font-medium tabular-nums text-neutral-600 dark:text-neutral-300"
               aria-hidden="true"
             >
-              <span
-                className={cn(
-                  "block h-[6px] w-[6px] rounded-full bg-brand-700 dark:bg-brand-400",
-                  activePhase === "thinking" && "gmv-pulse"
-                )}
-              />
+              <span className="block h-[6px] w-[6px] rounded-full bg-brand-700 dark:bg-brand-400" />
               <span>{status}</span>
             </div>
           )}
@@ -1010,6 +1057,51 @@ export default function GlyphMoundVoiceInput({
               showAnimatedOverlay && "self-end"
             )}
           >
+            {onImageSelect && (
+              <>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept={attachmentAccept}
+                  className="sr-only"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  onChange={(event) => {
+                    const file = event.target.files?.[0];
+                    event.target.value = "";
+                    if (file) onImageSelect(file);
+                  }}
+                />
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="ghost"
+                  disabled={sending || imageDisabled || activePhase === "listening" || activePhase === "thinking"}
+                  aria-label={attachImageLabel}
+                  title={attachImageLabel}
+                  onClick={() => fileInputRef.current?.click()}
+                  className="h-9 w-9 shrink-0 rounded-xl"
+                >
+                  <Paperclip className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </>
+            )}
+
+            {onCameraClick && (
+              <Button
+                type="button"
+                size="icon"
+                variant="ghost"
+                disabled={sending || cameraDisabled || activePhase === "listening" || activePhase === "thinking"}
+                aria-label={cameraLabel}
+                title={cameraLabel}
+                onClick={onCameraClick}
+                className="h-9 w-9 shrink-0 rounded-xl"
+              >
+                <Camera className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            )}
+
             {voiceSupported && (
               <Button
                 ref={buttonRef}
@@ -1053,13 +1145,14 @@ export default function GlyphMoundVoiceInput({
               <Button
                 type="submit"
                 size="sm"
-                disabled={!value.trim() || activePhase === "listening" || activePhase === "thinking"}
+                disabled={(!value.trim() && !hasAttachment) || activePhase === "listening" || activePhase === "thinking"}
                 className="h-9 shrink-0 rounded-xl px-3.5"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{sendLabel}</span>
               </Button>
             )}
+          </div>
           </div>
         </div>
 

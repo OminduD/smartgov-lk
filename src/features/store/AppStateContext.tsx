@@ -6,7 +6,7 @@ import {
   type PreparationDeadline,
   type ReminderPreferences,
 } from '@/src/lib/notifications/reminders';
-import type { ApplicationSession, ChatConversation, ChatMessage, ReadinessReport, SupportedLanguage, UploadedDocument, User } from '@/src/types';
+import type { ApplicationSession, ChatConversation, ChatImageAttachment, ChatMessage, ReadinessReport, SupportedLanguage, UploadedDocument, User } from '@/src/types';
 
 const guest: User = { id: 'guest', name: 'Guest Citizen', email: '', preferredLanguage: 'en', authProvider: 'guest', consentGiven: false };
 const themeKey = 'civicready_state_v1_theme';
@@ -64,7 +64,14 @@ interface AppState {
   deleteDocument: (docId: string) => void;
   clearAllDocuments: () => void;
   runSessionAssessment: (sessionId: string) => Promise<ReadinessReport | null>;
-  sendChatMessage: (conversationId: string, content: string, language?: SupportedLanguage) => Promise<ChatMessage>;
+  sendChatMessage: (
+    conversationId: string,
+    content: string,
+    language?: SupportedLanguage,
+    newImageAttachment?: ChatImageAttachment,
+    hideDefaultPrompt?: boolean
+  ) => Promise<ChatMessage>;
+  setConversationImage: (conversationId: string, image: ChatImageAttachment | undefined) => void;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetConversation: (conversationId: string) => void;
   resetDemoData: () => void;
@@ -184,20 +191,54 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return conversation;
   }
 
-  async function sendChatMessage(conversationId: string, content: string, language?: SupportedLanguage) {
+  function setConversationImage(conversationId: string, image: ChatImageAttachment | undefined) {
+    setConversations((previous) => previous.map((item) => {
+      if (item.id !== conversationId) return item;
+      if (item.activeImage?.previewUrl && item.activeImage.previewUrl !== image?.previewUrl) {
+        URL.revokeObjectURL(item.activeImage.previewUrl);
+      }
+      return { ...item, activeImage: image };
+    }));
+  }
+
+  async function sendChatMessage(
+    conversationId: string,
+    content: string,
+    language?: SupportedLanguage,
+    newImageAttachment?: ChatImageAttachment,
+    hideDefaultPrompt?: boolean
+  ) {
     const conversation = conversations.find((item) => item.id === conversationId);
+    const activeAttachment = newImageAttachment ?? conversation?.activeImage;
     const assistant = await civicApi.chat({
-      message: content, language,
+      message: content,
+      language,
       serviceId: conversation?.serviceId,
+      imageContext: activeAttachment?.context,
       history: (conversation?.messages ?? []).slice(-6).map((message) => ({
         role: message.role, content: [message.content, ...(message.claims ?? []).map((claim) => claim.text)].join('\n').slice(0, 1200),
       })),
     });
-    const userMessage: ChatMessage = { id: crypto.randomUUID(), role: 'user', content, timestamp: new Date().toISOString(), language: assistant.language };
+    const userMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: 'user',
+      content,
+      timestamp: new Date().toISOString(),
+      language: assistant.language,
+      ...(newImageAttachment ? {
+        attachedImage: {
+          fileName: newImageAttachment.fileName,
+          attachmentKind: newImageAttachment.context.attachmentKind,
+          previewUrl: newImageAttachment.previewUrl,
+          hideDefaultPrompt,
+        },
+      } : {}),
+    };
     setConversations((previous) => previous.map((item) => item.id === conversationId ? {
       ...item,
-      title: item.messages.length ? item.title : content.slice(0, 42),
+      title: item.messages.length ? item.title : (hideDefaultPrompt ? newImageAttachment?.fileName ?? content : content).slice(0, 42),
       serviceId: assistant.detectedServiceId ?? item.serviceId,
+      activeImage: newImageAttachment ?? item.activeImage,
       language: assistant.language,
       messages: [...item.messages, userMessage, assistant],
       updatedAt: assistant.timestamp,
@@ -206,9 +247,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   }
 
   function resetConversation(conversationId: string) {
-    setConversations((previous) => previous.map((item) => item.id === conversationId ? {
-      ...item, title: 'New Citizen Inquiry', serviceId: undefined, messages: [], updatedAt: new Date().toISOString(),
-    } : item));
+    setConversations((previous) => previous.map((item) => {
+      if (item.id !== conversationId) return item;
+      if (item.activeImage?.previewUrl) URL.revokeObjectURL(item.activeImage.previewUrl);
+      return {
+        ...item, title: 'New Citizen Inquiry', serviceId: undefined, activeImage: undefined, messages: [], updatedAt: new Date().toISOString(),
+      };
+    }));
   }
 
   function toggleSaveService(serviceId: string) {
@@ -251,7 +296,12 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     clearAllDocuments();
     setSessions([]);
     setReports([]);
-    setConversations([]);
+    setConversations((previous) => {
+      for (const item of previous) {
+        if (item.activeImage?.previewUrl) URL.revokeObjectURL(item.activeImage.previewUrl);
+      }
+      return [];
+    });
     setDismissedReminderIds([]);
     setUser(guest);
   }
@@ -268,7 +318,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     },
     signOutMock: resetDemoData,
     createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
-    runSessionAssessment, sendChatMessage, createConversation, resetConversation, resetDemoData,
+    runSessionAssessment, sendChatMessage, setConversationImage, createConversation, resetConversation, resetDemoData,
   }}>{children}</AppStateContext.Provider>;
 }
 

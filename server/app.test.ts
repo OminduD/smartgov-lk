@@ -1,6 +1,7 @@
 import { once } from 'node:events';
 import { randomUUID } from 'node:crypto';
 import type { AddressInfo } from 'node:net';
+import { deflateRawSync } from 'node:zlib';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { syntheticPassportPdf } from '../src/data/syntheticPassport';
@@ -10,7 +11,7 @@ import type { Generate } from './ai/gemini';
 import { providerError } from './ai/gemini';
 import { pcmToWavBuffer, validateAudioBytes } from './ai/voice';
 import { answerQuestion, detectReplyLanguage, validateCitations } from './controllers/chat';
-import { validateDocumentBytes } from './documents/files';
+import { extractDocxText, validateChatAttachment, validateChatImageBytes, validateDocumentBytes } from './documents/files';
 import { isRecentIssueDate, readCalendarDate } from './documents/evidence';
 import { findService, serviceRegistry } from '../src/data/services/registry';
 import { identifyService, passportPassages, retrievePassages } from './knowledge/retrieval';
@@ -597,18 +598,18 @@ test('voice validation, WAV header generation, and HTTP transcribe/speak routes 
   assert.equal(badSpeakRes.status, 400);
 });
 
-test('two-key Gemini config routes chat/document to GEMINI_API_KEY and voice to GEMINI_VOICE_API_KEY with fallback', async (t) => {
+test('multi-key Gemini config routes chat to GEMINI_API_KEY and document/voice to dedicated keys with fallback', async (t) => {
   assert.deepEqual(
-    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-key', GEMINI_VOICE_API_KEY: 'voice-key' })),
-    { core: 'core-key', voice: 'voice-key' }
+    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-key', GEMINI_DOCUMENT_API_KEY: 'doc-key', GEMINI_VOICE_API_KEY: 'voice-key' })),
+    { core: 'core-key', document: 'doc-key', voice: 'voice-key' }
   );
   assert.deepEqual(
     resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-only' })),
-    { core: 'core-only', voice: 'core-only' }
+    { core: 'core-only', document: 'core-only', voice: 'core-only' }
   );
 
-  const voiceOnlyConfig = getConfig({ GEMINI_VOICE_API_KEY: 'voice-only-key' });
-  const server = createApp(voiceOnlyConfig).listen(0, '127.0.0.1');
+  const docAndVoiceConfig = getConfig({ GEMINI_DOCUMENT_API_KEY: 'doc-only-key', GEMINI_VOICE_API_KEY: 'voice-only-key' });
+  const server = createApp(docAndVoiceConfig).listen(0, '127.0.0.1');
   t.after(() => server.close());
   await once(server, 'listening');
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
@@ -619,8 +620,217 @@ test('two-key Gemini config routes chat/document to GEMINI_API_KEY and voice to 
   assert.equal(healthJson.data.aiConfigured, true);
   assert.deepEqual(healthJson.data.aiFeatures, {
     chat: false,
-    document: false,
+    document: true,
     voiceInput: true,
     tts: true,
   });
+});
+
+test('two-step chat image extraction feeds extracted details into RAG chat', async (t) => {
+  const validPng = Buffer.from([
+    137, 80, 78, 71, 13, 10, 26, 10,
+    0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196, 137,
+    0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
+  ]);
+  assert.equal(validateChatImageBytes(validPng, 'image/png').mime, 'image/png');
+  assert.throws(() => validateChatImageBytes(validPng, 'application/pdf'), ApiError);
+  assert.throws(() => validateChatImageBytes(validPng.subarray(0, 12), 'image/png'), ApiError);
+
+  const seenTasks: string[] = [];
+  let chatPromptSeen: { question?: string; service?: string; imageContext?: { documentType?: string }; passages?: { id: string }[] } | undefined;
+
+  const generate: Generate = async ({ task, parts }) => {
+    seenTasks.push(task);
+    if (task === 'document') {
+      const inline = parts.find((part) => 'inlineData' in part && part.inlineData);
+      assert.ok(inline && 'inlineData' in inline && inline.inlineData?.mimeType === 'image/png');
+      return {
+        detectedServiceId: 'passport-new',
+        documentType: 'Form K35A Passport Application',
+        readability: 'partial',
+        summary: 'Form K35A is visible, with applicant signature missing at the bottom.',
+        visibleDetails: ['Form K35A header visible', 'Photo box attached'],
+        missingOrUnclear: ['Applicant signature missing'],
+        searchKeywords: ['k35a', 'signature', 'passport', 'documents'],
+      };
+    }
+    chatPromptSeen = JSON.parse(parts[0].text!);
+    return {
+      claims: [
+        { text: 'Submit the signed Form K35A along with your supporting documents.', passageIds: [chatPromptSeen!.passages![0].id] },
+      ],
+      followUps: ['What other documents are required?'],
+      insufficientEvidence: false,
+    };
+  };
+
+  const server = createApp(getConfig(), generate).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
+  // Step 1: Extract details from the uploaded chat image
+  const imageRes = await fetch(`${base}/chat/image?language=en`, {
+    method: 'POST',
+    headers: { 'content-type': 'image/png' },
+    body: validPng,
+  });
+  assert.equal(imageRes.status, 200);
+  const imageJson = await imageRes.json();
+  assert.equal(imageJson.ok, true);
+  assert.equal(imageJson.data.detectedServiceId, 'passport-new');
+  assert.equal(imageJson.data.readability, 'partial');
+
+  // Step 2: Ask a generic follow-up question referencing only the extracted imageContext
+  const chatRes = await fetch(`${base}/chat`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      message: 'Is this okay?',
+      language: 'en',
+      imageContext: imageJson.data,
+      history: [],
+    }),
+  });
+  assert.equal(chatRes.status, 200);
+  const chatJson = await chatRes.json();
+  assert.equal(chatJson.ok, true);
+  assert.equal(chatJson.data.detectedServiceId, 'passport-new');
+  assert.ok(chatJson.data.claims.length > 0);
+  assert.ok(chatJson.data.sources.length > 0);
+  assert.ok(Array.isArray(chatJson.data.thoughts) && chatJson.data.thoughts.length >= 5);
+  assert.ok(chatJson.data.thoughts.some((step: string) => /Reviewed the uploaded image:.*Form K35A/i.test(step)));
+  assert.ok(chatJson.data.thoughts.some((step: string) => /knowledge base/i.test(step)));
+  assert.ok(chatJson.data.thoughts.some((step: string) => /Verified .* official reference/i.test(step)));
+  assert.deepEqual(seenTasks, ['document', 'chat']);
+  assert.equal(chatPromptSeen?.imageContext?.documentType, 'Form K35A Passport Application');
+});
+
+function buildTestDocxBuffer(xml: string): Buffer {
+  const name = Buffer.from('word/document.xml', 'utf8');
+  const uncompressed = Buffer.from(xml, 'utf8');
+  const compressed = deflateRawSync(uncompressed);
+
+  const localHeader = Buffer.alloc(30 + name.length);
+  localHeader.writeUInt32LE(0x04034b50, 0);
+  localHeader.writeUInt16LE(20, 4);
+  localHeader.writeUInt16LE(8, 8);
+  localHeader.writeUInt32LE(compressed.length, 18);
+  localHeader.writeUInt32LE(uncompressed.length, 22);
+  localHeader.writeUInt16LE(name.length, 26);
+  name.copy(localHeader, 30);
+
+  const cdHeader = Buffer.alloc(46 + name.length);
+  cdHeader.writeUInt32LE(0x02014b50, 0);
+  cdHeader.writeUInt16LE(20, 4);
+  cdHeader.writeUInt16LE(20, 6);
+  cdHeader.writeUInt16LE(8, 10);
+  cdHeader.writeUInt32LE(compressed.length, 20);
+  cdHeader.writeUInt32LE(uncompressed.length, 24);
+  cdHeader.writeUInt16LE(name.length, 28);
+  cdHeader.writeUInt32LE(0, 42);
+  name.copy(cdHeader, 46);
+
+  const cdOffset = localHeader.length + compressed.length;
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(cdHeader.length, 12);
+  eocd.writeUInt32LE(cdOffset, 16);
+
+  return Buffer.concat([localHeader, compressed, cdHeader, eocd]);
+}
+
+test('two-step document upload supports PDF, DOCX, and text files through /api/chat/attachment and /api/chat', async (t) => {
+  const docxBuffer = buildTestDocxBuffer(
+    '<w:document><w:body><w:p><w:r><w:t>Application for Driving Licence &amp; Medical</w:t></w:r></w:p><w:p><w:r><w:t>Applicant signature missing</w:t></w:r></w:p></w:body></w:document>'
+  );
+  assert.equal(
+    extractDocxText(docxBuffer),
+    'Application for Driving Licence & Medical\nApplicant signature missing'
+  );
+
+  const pdfBuffer = Buffer.from(syntheticPassportPdf('req-passport-form', 'complete'));
+  assert.equal(validateChatAttachment(pdfBuffer, 'application/pdf', 'form.pdf').kind, 'inline');
+  assert.equal(
+    validateChatAttachment(docxBuffer, 'application/octet-stream', 'notes.docx').kind,
+    'text'
+  );
+  assert.equal(
+    validateChatAttachment(Buffer.from('Need help with Form K35A', 'utf8'), 'text/plain', 'notes.txt').kind,
+    'text'
+  );
+  assert.throws(() => validateChatAttachment(Buffer.from('hello'), 'application/zip', 'archive.zip'), ApiError);
+
+  const seenPayloads: unknown[] = [];
+  const generate: Generate = async ({ task, parts }) => {
+    if (task === 'document') {
+      seenPayloads.push(parts[1]);
+      return {
+        detectedServiceId: 'driving-licence-new',
+        documentType: 'Driving Licence Application Draft',
+        readability: 'clear',
+        summary: 'Draft mentions driving licence medical form with applicant signature missing.',
+        visibleDetails: ['Medical reference mentioned'],
+        missingOrUnclear: ['Applicant signature missing'],
+        searchKeywords: ['driving', 'licence', 'medical', 'application'],
+      };
+    }
+    const prompt = JSON.parse(parts[0].text!);
+    return {
+      claims: [
+        { text: 'Bring your NTMI medical fitness certificate when applying.', passageIds: [prompt.passages[0].id] },
+      ],
+      followUps: ['What documents are required for a driving licence?'],
+      insufficientEvidence: false,
+    };
+  };
+
+  const server = createApp(getConfig(), generate).listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/api`;
+
+  // DOCX upload -> extracted text part sent to Step 1
+  const docxRes = await fetch(`${base}/chat/attachment?language=en&fileName=notes.docx`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
+    body: new Uint8Array(docxBuffer),
+  });
+  assert.equal(docxRes.status, 200);
+  const docxJson = await docxRes.json();
+  assert.equal(docxJson.ok, true);
+  assert.equal(docxJson.data.attachmentKind, 'document');
+  assert.equal(docxJson.data.detectedServiceId, 'driving-licence-new');
+
+  // PDF upload -> inlineData PDF part sent to Step 1
+  const pdfRes = await fetch(`${base}/chat/attachment?language=en&fileName=form.pdf`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/pdf' },
+    body: pdfBuffer,
+  });
+  assert.equal(pdfRes.status, 200);
+  assert.equal(seenPayloads.length, 2);
+  assert.ok('text' in (seenPayloads[0] as Record<string, unknown>));
+  assert.match(String((seenPayloads[0] as { text: string }).text), /Application for Driving Licence & Medical/);
+  assert.equal((seenPayloads[1] as { inlineData?: { mimeType: string } }).inlineData?.mimeType, 'application/pdf');
+
+  // Step 2 RAG chat using DOCX context
+  const chatRes = await fetch(`${base}/chat`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      message: 'What is missing here?',
+      language: 'en',
+      imageContext: docxJson.data,
+      history: [],
+    }),
+  });
+  assert.equal(chatRes.status, 200);
+  const chatJson = await chatRes.json();
+  assert.equal(chatJson.ok, true);
+  assert.equal(chatJson.data.detectedServiceId, 'driving-licence-new');
+  assert.ok(chatJson.data.thoughts.some((step: string) => /Reviewed the uploaded document:/i.test(step)));
+  assert.ok(chatJson.data.thoughts.some((step: string) => /knowledge base/i.test(step)));
 });

@@ -59,22 +59,27 @@ export function identifyService(input: z.infer<typeof chatRequest>): string {
   if (explicit) return explicit.service.id;
   if (active?.excluded?.test(question)) return 'unsupported';
   if (active && isFollowUp(question) && !/\b(?:police clearance|marriage certificate|death certificate)\b/iu.test(question)) return active.service.id;
-  return unsupportedTopic.test(question) ? 'unsupported' : 'clarify';
+  if (unsupportedTopic.test(question)) return 'unsupported';
+  const imageService = findService(input.imageContext?.detectedServiceId)?.service.id;
+  if (imageService) return imageService;
+  return 'clarify';
 }
 
 const tokens = (text: string) => new Set(normalize(text).toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []);
 const common = new Set('a i to for the it my get how what when why can do is need should does where of and about in you passport passports'.split(' '));
 
-export function retrievePassages(serviceId: string, rawQuestion: string, corpus = passages): Passage[] {
+export function retrievePassages(serviceId: string, rawQuestion: string, corpus = passages, extraQueryText?: string): Passage[] {
   const service = findService(serviceId);
   if (!service) return [];
   const question = normalize(rawQuestion);
+  const extra = extraQueryText ? normalize(extraQueryText) : '';
   const explicit = aliasesMatch(service, question);
-  if (!explicit && !isFollowUp(question)) return [];
+  if (!explicit && !isFollowUp(question) && !extra) return [];
   const expanded = localTopics.filter(([pattern]) => pattern.test(question)).map(([, terms]) => terms);
-  const terms = [...tokens([question, ...expanded].join(' '))].filter((term) => !common.has(term));
+  const terms = [...tokens([question, extra, ...expanded].filter(Boolean).join(' '))].filter((term) => !common.has(term));
   const index = corpus.filter((entry) => entry.serviceId === serviceId)
     .map((entry) => ({ entry, keywords: tokens(entry.keywords.join(' ')), content: tokens(entry.text) }));
+  if (!index.length) return [];
   const ranked = index.map(({ entry, keywords, content }) => ({
     entry,
     score: terms.reduce((sum, term) => {
@@ -83,8 +88,9 @@ export function retrievePassages(serviceId: string, rawQuestion: string, corpus 
       return sum + (keywords.has(term) ? 4 : 1) / frequency;
     }, 0),
   })).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score);
-  if (!ranked.length && !explicit) return [];
+  if (!ranked.length && !explicit && !extra) return [];
   const rankedEntries = ranked.map(({ entry }) => entry);
   const base = index.filter(({ entry }) => entry.procedure).map(({ entry }) => entry);
-  return [...new Map([...rankedEntries.slice(0, 8), ...base, ...rankedEntries.slice(8)].map((entry) => [entry.id, entry])).values()].slice(0, 12);
+  const fallback = !rankedEntries.length && extra ? index.slice(0, 6).map(({ entry }) => entry) : [];
+  return [...new Map([...rankedEntries.slice(0, 8), ...base, ...rankedEntries.slice(8), ...fallback].map((entry) => [entry.id, entry])).values()].slice(0, 12);
 }

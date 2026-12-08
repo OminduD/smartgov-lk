@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronRight, ExternalLink, Loader2, Volume2, VolumeX } from "lucide-react";
+import { MarkdownPreview } from "@/src/components/ui/markdown-preview";
+import { tokenizeStreamingWords } from "@/src/lib/markdown/parseMarkdown";
 import { cn } from "@/src/lib/utils";
 import type { SourceReference, SupportedLanguage } from "@/src/types";
 
@@ -24,7 +26,7 @@ export function StreamingChat({
   sources?: string[];
   className?: string;
 }) {
-  const words = answer.split(" ");
+  const words = useMemo(() => tokenizeStreamingWords(answer), [answer]);
   const [phase, setPhase] = useState<Phase>("thinking");
   const [count, setCount] = useState(0);
   const [round, setRound] = useState(0);
@@ -106,15 +108,12 @@ export function StreamingChat({
             </ul>
           </div>
 
-          <p className="min-h-[7rem] text-[15px] leading-7">
-            {words.slice(0, count).join(" ")}
-            {phase === "streaming" ? (
-              <span
-                aria-hidden="true"
-                className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-pulse bg-foreground motion-reduce:animate-none"
-              />
-            ) : null}
-          </p>
+          <MarkdownPreview
+            content={words.slice(0, count).join("")}
+            showCursor={phase === "streaming"}
+            cursorClassName="bg-foreground"
+            className="min-h-[7rem] text-[15px] leading-7"
+          />
 
           <div
             className={cn(
@@ -226,7 +225,7 @@ export function StreamingAssistantReply({
         .filter((seg) => seg.text.trim().length > 0)
         .map((seg) => ({
           ...seg,
-          words: seg.text.trim().split(/\s+/),
+          words: tokenizeStreamingWords(seg.text),
         })),
     [segments]
   );
@@ -352,29 +351,27 @@ export function StreamingAssistantReply({
             (remaining === 0 || idx === prepared.length - 1);
 
           return (
-            <div key={idx} className="mb-2 last:mb-0">
-              <p>
-                {seg.words.slice(0, take).join(" ")}
-                {isLastActiveSeg ? (
-                  <span
-                    aria-hidden="true"
-                    className="ml-0.5 inline-block h-4 w-0.5 translate-y-0.5 animate-pulse bg-neutral-900 motion-reduce:animate-none dark:bg-neutral-100"
-                  />
-                ) : null}
-              </p>
+            <div key={idx} className="mb-2.5 last:mb-0">
+              <MarkdownPreview
+                content={seg.words.slice(0, take).join("")}
+                showCursor={isLastActiveSeg}
+              />
               {segFinished && seg.sourceIds && seg.sourceIds.length > 0 && (
-                <div className="mt-1 flex flex-wrap gap-2 text-xs">
+                <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
                   {sources
-                    .filter((source) => seg.sourceIds!.includes(source.id))
-                    .map((source) => (
+                    .map((source, index) => ({ source, num: index + 1 }))
+                    .filter(({ source }) => seg.sourceIds!.includes(source.id))
+                    .map(({ source, num }) => (
                       <a
                         key={source.id}
                         href={source.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="underline text-brand-700 dark:text-brand-300"
+                        title={source.title}
+                        aria-label={`Source ${num}: ${source.title}`}
+                        className="inline-flex h-5 items-center gap-1 rounded-full bg-white/80 px-2 text-[11px] font-medium text-brand-700 no-underline transition-colors hover:bg-white dark:bg-neutral-700 dark:text-brand-300 dark:hover:bg-neutral-600"
                       >
-                        {source.title}
+                        <span>{num}</span>
                       </a>
                     ))}
                 </div>

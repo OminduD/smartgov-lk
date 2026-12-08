@@ -12,7 +12,7 @@ import {
   type SynthesizeSpeech,
 } from './ai/voice';
 import { resolveApiKeys, type ServerConfig } from './config';
-import { answerQuestion } from './controllers/chat';
+import { analyzeChatAttachment, analyzeChatImage, answerQuestion } from './controllers/chat';
 import { createEvidenceService } from './documents/evidence';
 import { maxDocumentBytes } from './documents/files';
 import { ApiError, handleError } from './errors';
@@ -89,7 +89,7 @@ export function createApp(
     const keys = resolveApiKeys(config);
     const aiFeatures = {
       chat: Boolean(keys.core),
-      document: Boolean(keys.core),
+      document: Boolean(keys.document),
       voiceInput: Boolean(keys.voice),
       tts: Boolean(keys.voice),
     };
@@ -97,7 +97,7 @@ export function createApp(
       ok: true,
       data: {
         status: 'ok',
-        aiConfigured: Boolean(keys.core || keys.voice),
+        aiConfigured: Boolean(keys.core || keys.document || keys.voice),
         aiFeatures,
         syntheticAnalysisEnabled: config.ENABLE_SYNTHETIC_ANALYSIS === 'true',
       },
@@ -117,6 +117,18 @@ export function createApp(
     res.json({ ok: true, data: { requirements: answers.scopeConfirmed === 'no' ? [] : filterApplicableRequirements(service.requirements, answers), unresolved } });
   });
   api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate)));
+  api.post(
+    '/chat/attachment',
+    aiRateLimit,
+    express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }),
+    asyncRoute((req) => analyzeChatAttachment(req.query, req.body, req.get('content-type'), boundedGenerate))
+  );
+  api.post(
+    '/chat/image',
+    aiRateLimit,
+    express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }),
+    asyncRoute((req) => analyzeChatImage(req.query, req.body, req.get('content-type'), boundedGenerate))
+  );
   api.post(
     '/voice/transcribe',
     voiceTranscribeLimit,

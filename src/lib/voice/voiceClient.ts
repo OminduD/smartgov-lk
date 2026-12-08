@@ -10,6 +10,24 @@ const LIVE_PREVIEW_INTERVAL_MS = 1200;
 const MAX_SPEAK_CHARS = 2000;
 const MAX_AUDIO_CACHE_ENTRIES = 20;
 
+export function normalizeTranscript(text: string): string {
+  return text.trim().replace(/\s+/g, ' ');
+}
+
+export function resolveFinalTranscript(
+  previewTranscript: string,
+  backendTranscript: string
+): { transcript: string; matchesLivePreview: boolean } {
+  const cleanPreview = previewTranscript.trim();
+  const cleanBackend = backendTranscript.trim();
+  const transcript = cleanBackend || cleanPreview;
+  const matchesLivePreview =
+    Boolean(cleanPreview) &&
+    Boolean(transcript) &&
+    normalizeTranscript(transcript) === normalizeTranscript(cleanPreview);
+  return { transcript, matchesLivePreview };
+}
+
 const RECORDING_MIME_CANDIDATES = [
   'audio/webm;codecs=opus',
   'audio/webm',
@@ -123,11 +141,19 @@ async function loadSpeechVoices(): Promise<SpeechSynthesisVoice[]> {
   });
 }
 
+export interface VoiceTranscriptMeta {
+  matchesLivePreview: boolean;
+}
+
 export interface UseVoiceInputOptions {
   language: SupportedLanguage;
   autoDetectLanguage: boolean;
   aiConfigured: boolean | null;
-  onTranscript: (text: string, detectedLanguage?: SupportedLanguage) => void;
+  onTranscript: (
+    text: string,
+    detectedLanguage?: SupportedLanguage,
+    meta?: VoiceTranscriptMeta
+  ) => void;
   messages: {
     unsupported: string;
     permissionDenied: string;
@@ -493,7 +519,7 @@ export function useVoiceInput({
       if (unchangedSincePreview) {
         setInterimTranscript('');
         setStatus('idle');
-        onTranscriptRef.current(previewTranscript, language);
+        onTranscriptRef.current(previewTranscript, language, { matchesLivePreview: true });
         return;
       }
 
@@ -504,7 +530,7 @@ export function useVoiceInput({
         setInterimTranscript('');
         setStatus('idle');
         if (previewTranscript) {
-          onTranscriptRef.current(previewTranscript, language);
+          onTranscriptRef.current(previewTranscript, language, { matchesLivePreview: true });
           return;
         }
         setError(messagesRef.current.noSpeech);
@@ -519,12 +545,15 @@ export function useVoiceInput({
         .transcribeAudio(audioBlob, autoDetectLanguage ? undefined : language, controller.signal)
         .then((result) => {
           if (canceledRef.current) return;
-          const finalText = result.transcript.trim() || previewTranscript;
+          const { transcript: finalText, matchesLivePreview } = resolveFinalTranscript(
+            previewTranscript,
+            result.transcript
+          );
           if (!finalText) {
             setError(messagesRef.current.noSpeech);
             return;
           }
-          onTranscriptRef.current(finalText, result.language);
+          onTranscriptRef.current(finalText, result.language, { matchesLivePreview });
         })
         .catch((cause) => {
           if (canceledRef.current || (cause instanceof Error && cause.name === 'AbortError')) return;
@@ -532,7 +561,7 @@ export function useVoiceInput({
             setForceBrowserStt(true);
           }
           if (previewTranscript) {
-            onTranscriptRef.current(previewTranscript, language);
+            onTranscriptRef.current(previewTranscript, language, { matchesLivePreview: true });
             return;
           }
           setError(cause instanceof Error ? cause.message : messagesRef.current.failed);

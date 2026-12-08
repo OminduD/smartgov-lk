@@ -56,7 +56,7 @@ export function createGenerator(config: ServerConfig): Generate {
       model: config.GEMINI_MODEL,
     },
     document: {
-      apiKey: keys.core,
+      apiKey: keys.document,
       model: config.GEMINI_DOCUMENT_MODEL ?? config.GEMINI_MODEL,
     },
     transcribe: {
