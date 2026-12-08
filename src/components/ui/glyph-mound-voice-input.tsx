@@ -12,7 +12,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { Camera, Loader2, Mic, Paperclip, Send, Square } from "lucide-react";
+import { Camera, Loader2, Mic, Paperclip, ScanLine, Send, Square } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { cn } from "@/src/lib/utils";
 import type { SupportedLanguage } from "@/src/types";
@@ -76,6 +76,10 @@ export interface GlyphMoundVoiceInputProps {
   cameraLabel?: string;
   /** Disables camera button while sending. */
   cameraDisabled?: boolean;
+  /** Optional callback to open live document scan + live voice mode. */
+  onLiveClick?: () => void;
+  /** Accessible label for the live scan button. */
+  liveLabel?: string;
   /** Accepted file types for the attachment file input. */
   attachmentAccept?: string;
   /** Optional attachment preview rendered inside the composer box. */
@@ -275,6 +279,8 @@ export default function GlyphMoundVoiceInput({
   onCameraClick,
   cameraLabel = "Take photo",
   cameraDisabled = false,
+  onLiveClick,
+  liveLabel = "Live Scan",
   attachmentAccept = "image/jpeg,image/png,image/webp,application/pdf,.pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx,text/plain,.txt,text/csv,.csv,.md",
   attachmentPreview,
   hasAttachment = false,
@@ -1099,6 +1105,22 @@ export default function GlyphMoundVoiceInput({
                 className="h-9 w-9 shrink-0 rounded-xl"
               >
                 <Camera className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            )}
+
+            {onLiveClick && (
+              <Button
+                type="button"
+                size="sm"
+                variant="ghost"
+                disabled={sending || cameraDisabled || activePhase === "listening" || activePhase === "thinking"}
+                aria-label={liveLabel}
+                title={liveLabel}
+                onClick={onLiveClick}
+                className="h-9 shrink-0 gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-brand-700 hover:bg-brand-50 hover:text-brand-800 dark:text-brand-300 dark:hover:bg-brand-950/60 dark:hover:text-brand-200"
+              >
+                <ScanLine className="h-4 w-4" aria-hidden="true" />
+                <span>{liveLabel}</span>
               </Button>
             )}
 

@@ -59,6 +59,7 @@ export function createApp(
     }
   };
   const boundedGenerate: Generate = (request) => runBounded(() => generate(request));
+  const boundedSynthesize: SynthesizeSpeech = (payload) => runBounded(() => synthesizeSpeech(payload));
   const evidence = createEvidenceService(boundedGenerate);
   const aiRateLimit = rateLimit(15);
   const voiceTranscribeLimit = rateLimit(60);
@@ -116,7 +117,7 @@ export function createApp(
     const unresolved = service.eligibilityQuestions.filter((question) => question.required && !Object.hasOwn(answers, question.id)).map((question) => question.id);
     res.json({ ok: true, data: { requirements: answers.scopeConfirmed === 'no' ? [] : filterApplicableRequirements(service.requirements, answers), unresolved } });
   });
-  api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate)));
+  api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate, boundedSynthesize)));
   api.post(
     '/chat/attachment',
     aiRateLimit,

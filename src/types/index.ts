@@ -248,10 +248,12 @@ export interface StructuredAssistantCard {
 
 export interface ChatImageContext {
   attachmentKind?: 'image' | 'document';
+  isDocument?: boolean;
   detectedServiceId?: string;
   documentType: string;
   readability: 'clear' | 'partial' | 'unreadable';
   summary: string;
+  spokenGreeting?: string;
   visibleDetails: string[];
   missingOrUnclear: string[];
   searchKeywords: string[];
@@ -262,6 +264,13 @@ export interface ChatImageAttachment {
   context: ChatImageContext;
   previewUrl?: string;
   extractionMs?: number;
+}
+
+export interface LiveBundledAudio {
+  audioBase64: string;
+  mimeType: string;
+  firstChunkText: string;
+  remainingText?: string;
 }
 
 export interface ChatMessage {
@@ -283,6 +292,7 @@ export interface ChatMessage {
   structuredCard?: StructuredAssistantCard;
   sources?: SourceReference[];
   claims?: { text: string; sourceIds: string[] }[];
+  liveAudio?: LiveBundledAudio;
 }
 
 export interface ChatConversation {

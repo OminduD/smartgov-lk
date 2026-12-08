@@ -43,7 +43,7 @@ export const civicApi = {
   health: () => request<ApiHealth>('/health'),
   services: () => request<GovernmentService[]>('/services'),
   service: (id: string) => request<GovernmentService>(`/services/${encodeURIComponent(id)}`),
-  chat: (input: { message: string; language?: SupportedLanguage; serviceId?: string; imageContext?: ChatImageContext; history: { role: ChatMessage['role']; content: string }[] }) =>
+  chat: (input: { message: string; language?: SupportedLanguage; mode?: 'standard' | 'live'; serviceId?: string; imageContext?: ChatImageContext; history: { role: ChatMessage['role']; content: string }[] }) =>
     post<ChatMessage>('/chat', input),
   analyzeChatAttachment: (file: Blob, fileName?: string, language?: SupportedLanguage, signal?: AbortSignal) => {
     const params = new URLSearchParams();
@@ -75,13 +75,13 @@ export const civicApi = {
       signal,
     });
   },
-  speakText: async (text: string, language: SupportedLanguage, signal?: AbortSignal): Promise<Blob> => {
+  speakText: async (text: string, language: SupportedLanguage, signal?: AbortSignal, voice?: 'Kore' | 'Puck'): Promise<Blob> => {
     let response: Response;
     try {
       response = await fetch('/api/voice/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text, language }),
+        body: JSON.stringify({ text, language, ...(voice ? { voice } : {}) }),
         signal: signal ?? AbortSignal.timeout(35_000),
       });
     } catch (error) {

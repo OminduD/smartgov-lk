@@ -69,8 +69,20 @@ interface AppState {
     content: string,
     language?: SupportedLanguage,
     newImageAttachment?: ChatImageAttachment,
-    hideDefaultPrompt?: boolean
+    hideDefaultPrompt?: boolean,
+    mode?: 'standard' | 'live'
   ) => Promise<ChatMessage>;
+  recordLiveIntroMessage: (
+    conversationId: string,
+    introText: string,
+    language: SupportedLanguage
+  ) => ChatMessage;
+  recordLiveScanTurn: (
+    conversationId: string,
+    attachment: ChatImageAttachment,
+    greetingText: string,
+    language: SupportedLanguage
+  ) => ChatMessage;
   setConversationImage: (conversationId: string, image: ChatImageAttachment | undefined) => void;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetConversation: (conversationId: string) => void;
@@ -89,6 +101,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [documents, setDocuments] = useState<UploadedDocument[]>([]);
   const [reports, setReports] = useState<ReadinessReport[]>([]);
   const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const conversationsRef = useRef<ChatConversation[]>(conversations);
+  conversationsRef.current = conversations;
   const initialPrefs = useRef(readStoredPrefs());
   const [savedServiceIds, setSavedServiceIds] = useState<string[]>(initialPrefs.current.savedServiceIds);
   const [recentServiceIds, setRecentServiceIds] = useState<string[]>(initialPrefs.current.recentServiceIds);
@@ -187,8 +201,111 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   function createConversation(language: SupportedLanguage, serviceId?: string): ChatConversation {
     const conversation: ChatConversation = { id: crypto.randomUUID(), title: 'New Citizen Inquiry', serviceId, language, updatedAt: new Date().toISOString(), messages: [] };
+    conversationsRef.current = [conversation, ...conversationsRef.current];
     setConversations((previous) => [conversation, ...previous]);
     return conversation;
+  }
+
+  function recordLiveIntroMessage(
+    conversationId: string,
+    introText: string,
+    language: SupportedLanguage
+  ): ChatMessage {
+    const existing = conversationsRef.current.find((item) => item.id === conversationId);
+    const lastMsg = existing?.messages[existing.messages.length - 1];
+    if (lastMsg && lastMsg.role === 'assistant' && lastMsg.content === introText) {
+      return lastMsg;
+    }
+
+    const now = new Date().toISOString();
+    const introMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: 'assistant',
+      content: introText,
+      timestamp: now,
+      language,
+    };
+
+    setConversations((previous) => {
+      const next = previous.map((item) =>
+        item.id === conversationId
+          ? {
+              ...item,
+              language,
+              messages: [...item.messages, introMessage],
+              updatedAt: now,
+            }
+          : item
+      );
+      conversationsRef.current = next;
+      return next;
+    });
+
+    return introMessage;
+  }
+
+  function recordLiveScanTurn(
+    conversationId: string,
+    attachment: ChatImageAttachment,
+    greetingText: string,
+    language: SupportedLanguage
+  ): ChatMessage {
+    const now = new Date().toISOString();
+    const ctx = attachment.context;
+    const thoughts: string[] = [
+      `Live Scan detected "${ctx.documentType}" (${ctx.readability} readability)`,
+    ];
+    if (ctx.visibleDetails.length > 0) {
+      thoughts.push(`Visible on camera: ${ctx.visibleDetails.slice(0, 3).join(', ')}`);
+    }
+    if (ctx.missingOrUnclear.length > 0) {
+      thoughts.push(`Missing or unclear: ${ctx.missingOrUnclear.slice(0, 3).join(', ')}`);
+    }
+
+    const userScanMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: 'user',
+      content: ctx.documentType,
+      timestamp: now,
+      language,
+      attachedImage: {
+        fileName: attachment.fileName,
+        attachmentKind: ctx.attachmentKind ?? 'image',
+        previewUrl: attachment.previewUrl,
+        hideDefaultPrompt: true,
+      },
+    };
+
+    const assistantMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: 'assistant',
+      topic: ctx.documentType,
+      content: greetingText,
+      timestamp: now,
+      language,
+      detectedServiceId: ctx.detectedServiceId,
+      thoughts,
+    };
+
+    setConversations((previous) => {
+      const next = previous.map((item) =>
+        item.id === conversationId
+          ? {
+              ...item,
+              title: item.messages.length ? item.title : ctx.documentType.slice(0, 42),
+              serviceId: ctx.detectedServiceId ?? item.serviceId,
+              activeImage: attachment,
+              language,
+              messages: [...item.messages, userScanMessage, assistantMessage],
+              updatedAt: now,
+            }
+          : item
+      );
+      conversationsRef.current = next;
+      return next;
+    });
+
+    return assistantMessage;
   }
 
   function setConversationImage(conversationId: string, image: ChatImageAttachment | undefined) {
@@ -206,13 +323,15 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     content: string,
     language?: SupportedLanguage,
     newImageAttachment?: ChatImageAttachment,
-    hideDefaultPrompt?: boolean
+    hideDefaultPrompt?: boolean,
+    mode?: 'standard' | 'live'
   ) {
-    const conversation = conversations.find((item) => item.id === conversationId);
+    const conversation = conversationsRef.current.find((item) => item.id === conversationId);
     const activeAttachment = newImageAttachment ?? conversation?.activeImage;
     const assistant = await civicApi.chat({
       message: content,
       language,
+      ...(mode ? { mode } : {}),
       serviceId: conversation?.serviceId,
       imageContext: activeAttachment?.context,
       history: (conversation?.messages ?? []).slice(-6).map((message) => ({
@@ -234,15 +353,20 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         },
       } : {}),
     };
-    setConversations((previous) => previous.map((item) => item.id === conversationId ? {
-      ...item,
-      title: item.messages.length ? item.title : (hideDefaultPrompt ? newImageAttachment?.fileName ?? content : content).slice(0, 42),
-      serviceId: assistant.detectedServiceId ?? item.serviceId,
-      activeImage: newImageAttachment ?? item.activeImage,
-      language: assistant.language,
-      messages: [...item.messages, userMessage, assistant],
-      updatedAt: assistant.timestamp,
-    } : item));
+    const { liveAudio: _transientAudio, ...storedAssistant } = assistant;
+    setConversations((previous) => {
+      const next = previous.map((item) => item.id === conversationId ? {
+        ...item,
+        title: item.messages.length ? item.title : (hideDefaultPrompt ? newImageAttachment?.fileName ?? content : content).slice(0, 42),
+        serviceId: storedAssistant.detectedServiceId ?? item.serviceId,
+        activeImage: newImageAttachment ?? item.activeImage,
+        language: storedAssistant.language,
+        messages: [...item.messages, userMessage, storedAssistant],
+        updatedAt: storedAssistant.timestamp,
+      } : item);
+      conversationsRef.current = next;
+      return next;
+    });
     return assistant;
   }
 
@@ -318,7 +442,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     },
     signOutMock: resetDemoData,
     createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
-    runSessionAssessment, sendChatMessage, setConversationImage, createConversation, resetConversation, resetDemoData,
+    runSessionAssessment, sendChatMessage, recordLiveIntroMessage, recordLiveScanTurn, setConversationImage, createConversation, resetConversation, resetDemoData,
   }}>{children}</AppStateContext.Provider>;
 }
 

@@ -33,6 +33,7 @@ const transcriptSchema = z.strictObject({
 export type SynthesizeSpeech = (request: {
   text: string;
   language: SupportedLanguage;
+  voice?: 'Kore' | 'Puck';
 }) => Promise<{ audio: Buffer; mimeType: string }>;
 
 /** Validates raw recorded audio bytes and normalized MIME type before sending to Gemini. */
@@ -113,29 +114,52 @@ export async function transcribeAudio(
   };
 }
 
+const MAX_SERVER_TTS_CACHE = 24;
+
 /** Builds a Gemini-backed speech synthesizer supporting Sinhala, Tamil, and English text. */
 export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech {
   const client = createGenAiClient(resolveApiKeys(config).voice);
 
-  const modelCandidates = [
-    ...new Set([config.GEMINI_TTS_MODEL, 'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts']),
+  const baseCandidates = [
+    ...new Set([
+      config.GEMINI_TTS_MODEL,
+      'gemini-3.8-flash-tts',
+      'gemini-3.8-flash-lite-tts',
+      'gemini-2.5-flash-preview-tts',
+    ]),
   ];
+  let preferredModel: string | undefined;
+  const audioCache = new Map<string, { audio: Buffer; mimeType: string }>();
 
   return async (payload) => {
     if (!client) {
       throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
     }
-    const { text } = speakRequest.parse(payload);
-    let lastUnavailable: ApiError | undefined;
+    const { text, language, voice } = speakRequest.parse(payload);
+    const chosenVoice = voice ?? 'Kore';
+    const cacheKey = `${chosenVoice}:${language}:${text}`;
+    const cached = audioCache.get(cacheKey);
+    if (cached) {
+      return cached;
+    }
 
-    for (const model of modelCandidates) {
+    const orderedCandidates = preferredModel
+      ? [preferredModel, ...baseCandidates.filter((m) => m !== preferredModel)]
+      : baseCandidates;
+
+    let lastError: ApiError | undefined;
+
+    for (const model of orderedCandidates) {
       try {
+        const promptText = model.includes('2.5-flash')
+          ? `Read the following text aloud verbatim without adding any extra words:\n${text}`
+          : text;
         const result = await client.models.generateContent({
           model,
           contents: [
             {
               role: 'user',
-              parts: [{ text }],
+              parts: [{ text: promptText }],
             },
           ],
           config: {
@@ -143,7 +167,7 @@ export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech 
             speechConfig: {
               voiceConfig: {
                 prebuiltVoiceConfig: {
-                  voiceName: 'Kore',
+                  voiceName: chosenVoice,
                 },
               },
             },
@@ -163,26 +187,39 @@ export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech 
           rawAudio.subarray(0, 4).toString('ascii') === 'RIFF' &&
           rawAudio.subarray(8, 12).toString('ascii') === 'WAVE';
 
-        if (isWav) {
-          return { audio: rawAudio, mimeType: 'audio/wav' };
+        const synthesized = isWav
+          ? { audio: rawAudio, mimeType: 'audio/wav' }
+          : /^audio\/(mpeg|mp3|ogg|webm|aac|mp4)/.test(mime)
+          ? { audio: rawAudio, mimeType: mime.split(';')[0] }
+          : {
+              audio: pcmToWavBuffer(rawAudio, parseSampleRate(mime)),
+              mimeType: 'audio/wav',
+            };
+
+        preferredModel = model;
+        if (audioCache.size >= MAX_SERVER_TTS_CACHE) {
+          const oldestKey = audioCache.keys().next().value;
+          if (oldestKey !== undefined) audioCache.delete(oldestKey);
         }
-        if (/^audio\/(mpeg|mp3|ogg|webm|aac|mp4)/.test(mime)) {
-          return { audio: rawAudio, mimeType: mime.split(';')[0] };
-        }
-        return {
-          audio: pcmToWavBuffer(rawAudio, parseSampleRate(mime)),
-          mimeType: 'audio/wav',
-        };
+        audioCache.set(cacheKey, synthesized);
+        return synthesized;
       } catch (error) {
         const mapped = providerError(error);
-        if (mapped.code === 'AI_MODEL_UNAVAILABLE') {
-          lastUnavailable = mapped;
+        lastError = mapped;
+        // Fall through to alternate TTS models when a candidate has 0 free-tier quota (429), is missing (404), or rejects prompt shape (502)
+        if (
+          mapped.code === 'AI_MODEL_UNAVAILABLE' ||
+          mapped.code === 'AI_RATE_LIMIT' ||
+          mapped.code === 'AI_INPUT_REJECTED' ||
+          mapped.code === 'AI_OUTPUT_INVALID'
+        ) {
+          if (preferredModel === model) preferredModel = undefined;
           continue;
         }
         throw mapped;
       }
     }
 
-    throw lastUnavailable ?? new ApiError(503, 'AI_MODEL_UNAVAILABLE', 'The configured Gemini TTS model is unavailable.');
+    throw lastError ?? new ApiError(503, 'AI_MODEL_UNAVAILABLE', 'The configured Gemini TTS model is unavailable.');
   };
 }
