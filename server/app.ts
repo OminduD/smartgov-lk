@@ -15,10 +15,12 @@ import { resolveApiKeys, type ServerConfig } from './config';
 import { analyzeChatAttachment, analyzeChatImage, answerQuestion } from './controllers/chat';
 import { resolveIntent } from './controllers/intent';
 import { assistForm } from './controllers/formAssist';
+import { assistFormBodyLimit, assistFormPath, assistOnlineForm, isAllowedExtensionOrigin } from './assist/formGuide';
 import { createOfficialForms } from './controllers/officialForms';
 import { locateFormPage } from './controllers/formLocate';
 import { draftFormPage } from './controllers/formDraft';
 import { fetchOfficialForm } from './controllers/formFetch';
+import { translateTexts } from './controllers/translate';
 import { createDiscovery } from './controllers/discoverService';
 import { prepareRequirement } from './controllers/prepareRequirement';
 import path from 'node:path';
@@ -86,6 +88,11 @@ export function createApp(
     // Fetch Metadata describes the browser's public URL even when a proxy rewrites Host.
     const origin = req.get('origin');
     const site = req.get('sec-fetch-site');
+    // The CivicReady browser extension may call the form-guide route, and only that route.
+    if (req.path === assistFormPath && isAllowedExtensionOrigin(origin)) {
+      res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'content-type', Vary: 'Origin' });
+      return req.method === 'OPTIONS' ? void res.sendStatus(204) : next();
+    }
     const matchesHost = ['http://', 'https://'].some((scheme) => origin === scheme + req.get('host'));
     const isCrossSite = site === 'cross-site' || origin === 'null';
     if (isCrossSite || (origin && site !== 'same-origin' && !matchesHost)) {
@@ -96,6 +103,9 @@ export function createApp(
   api.use(rateLimit(100));
   // Registered before the 16 kB JSON parser: it may carry a small JPEG crop of the user's own page.
   api.post('/forms/assist', aiRateLimit, express.json({ limit: '600kb' }), asyncRoute((req) => assistForm(req.body, boundedGenerate)));
+  api.post(assistFormPath, aiRateLimit, express.json({ limit: assistFormBodyLimit }), asyncRoute((req) => assistOnlineForm(req.body, boundedGenerate)));
+  // Before the 16 kB parser: a batch of content strings can be larger.
+  api.post('/translate', rateLimit(60), express.json({ limit: '64kb' }), asyncRoute((req) => translateTexts(req.body, boundedGenerate)));
   api.use(express.json({ limit: '16kb' }));
   api.get('/health', (_req, res) => {
     const keys = resolveApiKeys(config);

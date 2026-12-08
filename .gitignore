@@ -12,3 +12,6 @@ coverage/
 
 # Helpers Civic AI built at runtime from official sites
 /server/.data/
+
+# Translation work files (inputs/outputs for translators)
+/i18n-work/

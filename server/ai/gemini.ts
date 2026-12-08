@@ -6,7 +6,7 @@ import { ApiError } from '../errors';
 
 export type GenerateTask =
   | 'chat' | 'document' | 'transcribe'
-  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist' | 'discover' | 'prepare';
+  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist' | 'discover' | 'prepare' | 'assistForm' | 'translate';
 
 export type Generate = (request: {
   task: GenerateTask;
@@ -48,10 +48,10 @@ type GenerateRequest = Parameters<Generate>[0];
 type ModelClient = Pick<GoogleGenAI, 'models'>;
 
 /** Tasks that read or classify (no reasoning needed): thinking is turned down to the minimum. */
-const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist']);
+const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist', 'assistForm', 'translate']);
 /** Tasks whose answers are reusable for identical input. `check` is cached too: same bytes → same reading. */
 const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document', 'discover', 'prepare']);
-const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist', 'discover', 'prepare']);
+const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist', 'discover', 'prepare', 'assistForm', 'translate']);
 const documentTasks = new Set<GenerateTask>(['document', 'check', 'patch', 'formMap', 'letter']);
 
 /** Small LRU with TTL, keyed by a sha256 of the whole request. */

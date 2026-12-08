@@ -52,6 +52,8 @@ export const formMapSchema = z.object({
   title: z.string(),
   titleSi: z.string(),
   titleTa: z.string(),
+  /** false for maps Civic AI drafted from the official PDF and a developer checked against overlays, but no domain expert reviewed. */
+  reviewed: z.boolean().optional(),
   serviceIds: z.array(z.string()).min(1),
   file: z.string().startsWith('/forms/'),
   instructionsFile: z.string().startsWith('/forms/').optional(),

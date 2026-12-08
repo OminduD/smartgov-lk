@@ -20,7 +20,7 @@ export function FieldAsk({ map, field, answers, image, className }: {
   image?: string;
   className?: string;
 }) {
-  const { t, language } = useI18n();
+  const { t, language, tc } = useI18n();
   const reduce = useReducedMotion();
   const [open, setOpen] = React.useState(false);
   const [text, setText] = React.useState('');
@@ -93,7 +93,7 @@ export function FieldAsk({ map, field, answers, image, className }: {
             className="absolute top-full left-0 z-30 mt-2 w-[min(22rem,calc(100vw-2.5rem))] origin-top-left rounded-(--radius-card) bg-surface p-3 text-sm shadow-[0_12px_40px_rgb(0_0_0/0.18)] ring-1 ring-line"
           >
             <div className="flex items-center justify-between gap-2">
-              <p className="font-semibold">{field.number ? `${field.number}. ` : ''}{field.label}</p>
+              <p className="font-semibold">{field.number ? `${field.number}. ` : ''}{tc(field.label)}</p>
               <button type="button" onClick={() => setOpen(false)} aria-label={t('fieldAsk.close')} className="grid size-6 cursor-pointer place-items-center rounded-full text-ink-soft hover:bg-surface-2">
                 <X className="size-4" aria-hidden />
               </button>

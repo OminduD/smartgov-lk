@@ -25,7 +25,7 @@ const CATEGORIES: Array<{ id: 'all' | ServiceCategory; labelKey: string }> = [
 
 /** Every service, searchable and grouped by category; each opens its guided helper. */
 export default function BrowsePage() {
-  const { t, tf, language } = useI18n();
+  const { t, tf, language, tc } = useI18n();
   const reduce = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const { packForService } = usePacks();
@@ -114,7 +114,7 @@ export default function BrowsePage() {
                   >
                     <span className="min-w-0">
                       <span className="block font-semibold">{serviceName(service, language)}</span>
-                      <span className="mt-1 block text-sm text-ink-soft line-clamp-2">{service.shortDescription}</span>
+                      <span className="mt-1 block text-sm text-ink-soft line-clamp-2">{tc(service.shortDescription)}</span>
                       <span className="mt-2 flex flex-wrap gap-1.5">
                         {formCodeOf(service) && <span className="rounded-md bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink-soft">{formCodeOf(service)}</span>}
                         {progress && progress.done > 0 && <span className="rounded-md bg-primary-tint px-2 py-0.5 text-xs font-semibold text-primary">{tf('browse.progress', { done: progress.done, total: progress.total })}</span>}

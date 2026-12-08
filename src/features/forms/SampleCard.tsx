@@ -5,7 +5,7 @@ import { useI18n } from '@/src/lib/i18n';
 
 /** "What it looks like": a fictional, watermarked sample with notes for its numbered markers. Click to enlarge. */
 export function SampleCard({ sample }: { sample: Sample }) {
-  const { t } = useI18n();
+  const { t, tc } = useI18n();
   const [zoom, setZoom] = React.useState(false);
   React.useEffect(() => {
     if (!zoom) return;
@@ -18,7 +18,7 @@ export function SampleCard({ sample }: { sample: Sample }) {
       <h2 className="font-semibold">{t('sample.title')}</h2>
       <div className="mt-3 grid gap-4 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] md:items-start">
         <button type="button" onClick={() => setZoom(true)} className="group relative overflow-hidden rounded-xl border border-line bg-surface-2 cursor-zoom-in" aria-label={`${sample.alt} — ${t('sample.enlarge')}`}>
-          <img src={sample.src} alt={sample.alt} className="max-h-80 w-full object-contain" loading="lazy" />
+          <img src={sample.src} alt={tc(sample.alt)} className="max-h-80 w-full object-contain" loading="lazy" />
           <span className="absolute right-2 bottom-2 grid size-8 place-items-center rounded-full bg-surface/90 text-ink-soft shadow-soft group-hover:text-ink"><Maximize2 className="size-4" aria-hidden /></span>
         </button>
         <ol className="space-y-2.5">
@@ -27,7 +27,7 @@ export function SampleCard({ sample }: { sample: Sample }) {
               {sample.numbered
                 ? <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-ink">{i + 1}</span>
                 : <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden />}
-              <span>{note}</span>
+              <span>{tc(note)}</span>
             </li>
           ))}
         </ol>

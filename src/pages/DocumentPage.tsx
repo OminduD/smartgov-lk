@@ -24,7 +24,7 @@ type Tab = 'where' | 'fill' | 'add';
 export default function DocumentPage() {
   const { serviceId, requirementId } = useParams();
   const [params, setParams] = useSearchParams();
-  const { t, tf, language } = useI18n();
+  const { t, tf, language, tc } = useI18n();
   const definition = findService(serviceId);
   const service = definition?.service;
   const requirement = service?.requirements.find((r) => r.id === requirementId);
@@ -85,7 +85,7 @@ export default function DocumentPage() {
         </Link>
         <h1 className="mt-2 flex items-center gap-3 text-2xl font-bold leading-tight">
           <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary-tint text-primary"><RequirementIcon requirement={requirement} /></span>
-          {map ? formTitle(map, language) : requirement.title}
+          {map ? formTitle(map, language) : tc(requirement.title)}
         </h1>
 
         <div role="tablist" aria-label={requirement.title} className="mt-5 flex gap-1 rounded-(--radius-control) bg-surface-2 p-1">
@@ -113,9 +113,9 @@ export default function DocumentPage() {
         {tab === 'where' && (
           <div className="space-y-4">
             <div className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
-              <p>{requirement.howToGet ?? requirement.description}</p>
-              {requirement.notes && <p className="mt-2 text-sm text-ink-soft">{requirement.notes}</p>}
-              <p className="mt-3 text-sm"><span className="text-ink-soft">{t('doc.issuedBy')}:</span> <span className="font-medium">{service.department}</span></p>
+              <p>{tc(requirement.howToGet ?? requirement.description)}</p>
+              {requirement.notes && <p className="mt-2 text-sm text-ink-soft">{tc(requirement.notes)}</p>}
+              <p className="mt-3 text-sm"><span className="text-ink-soft">{t('doc.issuedBy')}:</span> <span className="font-medium">{tc(service.department)}</span></p>
             </div>
             {isForm && map && (
               <>

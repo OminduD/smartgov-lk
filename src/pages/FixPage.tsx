@@ -87,9 +87,9 @@ export default function FixPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <Link to={requirement ? `/helper/${service.id}/doc/${requirement.id}` : `/helper/${service.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-ink">
-        <ArrowLeft className="size-4" aria-hidden />{requirement ? requirementTitle(requirement.id) : serviceName(service, language)}
+        <ArrowLeft className="size-4" aria-hidden />{requirement ? requirementTitle(requirement.id, language) : serviceName(service, language)}
       </Link>
-      <h1 className="mt-2 text-2xl font-bold sm:text-[32px]">{requirement ? tf('fix.titleFor', { document: requirementTitle(requirement.id) }) : t('fix.title')}</h1>
+      <h1 className="mt-2 text-2xl font-bold sm:text-[32px]">{requirement ? tf('fix.titleFor', { document: requirementTitle(requirement.id, language) }) : t('fix.title')}</h1>
 
       {problems.length > 0 && !done && (
         <div className="mt-4" aria-hidden>
@@ -219,11 +219,12 @@ function ProblemCrops({ problem, pack }: { problem: Problem; pack: Parameters<ty
   const crops = problem.boxes.length
     ? problem.boxes.map((b) => ({ requirementId: b.documentId, box: b.box }))
     : problem.kind === 'missing_document' ? [] : problem.requirementIds.map((id) => ({ requirementId: id, box: undefined }));
+  const { language } = useI18n();
   if (!crops.length) return null;
   return (
     <div className={cn('grid items-start gap-3', crops.length > 1 ? 'grid-cols-2' : 'grid-cols-1')}>
       {crops.map((c, i) => (
-        <ProblemCrop key={`${c.requirementId}-${i}`} pack={pack} requirementId={c.requirementId} box={c.box} label={requirementTitle(c.requirementId)} />
+        <ProblemCrop key={`${c.requirementId}-${i}`} pack={pack} requirementId={c.requirementId} box={c.box} label={requirementTitle(c.requirementId, language)} />
       ))}
     </div>
   );

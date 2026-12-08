@@ -2,6 +2,7 @@ import en from '@/src/locales/en.json';
 import si from '@/src/locales/si.json';
 import ta from '@/src/locales/ta.json';
 import type { FormMap } from '@/src/data/forms/schema';
+import { staticContent } from '@/src/lib/i18n-content/static';
 import type { Box, GovernmentService, Problem, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
 
 /** Marker the evidence service puts in `warnings` when a form breaks its map rules (so it isn't also reported as unreadable). */
@@ -51,7 +52,7 @@ export function buildProblems({ service, report, documents, formMaps = {}, maxim
     if (!requirement) continue;
     const doc = result.matchedDocumentId ? docById.get(result.matchedDocumentId) : undefined;
     const analysis = doc?.analysis;
-    const document = requirement.title;
+    const document = staticContent(requirement.title, language);
     const base = { requirementIds: [requirement.id] };
 
     if (result.status === 'not_uploaded') {

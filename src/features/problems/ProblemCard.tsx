@@ -8,7 +8,7 @@ import { ProblemCrop } from './ProblemCrop';
 
 /** One problem: icon + title, the affected documents, crops (side by side for a mismatch) and one sentence. */
 export function ProblemCard({ problem, pack, className }: { problem: Problem; pack: Pack | undefined; className?: string }) {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const wrong = problem.severity === 'wrong';
   const Icon = wrong ? XCircle : AlertTriangle;
   const crops = problem.boxes.length
@@ -20,14 +20,14 @@ export function ProblemCard({ problem, pack, className }: { problem: Problem; pa
         <Icon className={cn('mt-0.5 size-5 shrink-0', wrong ? 'text-wrong' : 'text-warn')} aria-label={wrong ? 'Problem' : 'Warning'} />
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold leading-snug">{problem.title}</h3>
-          <p className="mt-0.5 text-xs text-ink-soft">{problem.requirementIds.map(requirementTitle).join(' · ')}</p>
+          <p className="mt-0.5 text-xs text-ink-soft">{problem.requirementIds.map((id) => requirementTitle(id, language)).join(' · ')}</p>
         </div>
         {problem.status === 'acknowledged' && <span className="shrink-0 rounded-full bg-surface-2 px-2 py-0.5 text-xs font-semibold text-ink-soft">{t('check.acknowledged')}</span>}
       </header>
       {crops.length > 0 && (
         <div className={cn('mt-3 grid items-start gap-3', crops.length > 1 ? 'grid-cols-2' : 'grid-cols-1 sm:max-w-md')}>
           {crops.map((c, i) => (
-            <ProblemCrop key={`${c.requirementId}-${i}`} pack={pack} requirementId={c.requirementId} box={c.box} label={requirementTitle(c.requirementId)} />
+            <ProblemCrop key={`${c.requirementId}-${i}`} pack={pack} requirementId={c.requirementId} box={c.box} label={requirementTitle(c.requirementId, language)} />
           ))}
         </div>
       )}

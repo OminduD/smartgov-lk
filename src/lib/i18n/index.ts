@@ -3,6 +3,7 @@ import en from '@/src/locales/en.json';
 import si from '@/src/locales/si.json';
 import ta from '@/src/locales/ta.json';
 import type { SupportedLanguage } from '@/src/types';
+import { contentVersion, subscribeContent, tc as translateContent } from '@/src/lib/i18n-content/store';
 
 type TranslationDictionary = typeof en;
 
@@ -19,6 +20,8 @@ interface I18nContextValue {
   /** `t` with `{name}`-style variables filled in. */
   tf: (path: string, vars: Record<string, string | number>) => string;
   dict: TranslationDictionary;
+  /** Content text (services, forms, AI answers written in English) in the current language. */
+  tc: (text: string) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | undefined>(undefined);
@@ -66,7 +69,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   }, [language]);
 
+  // Re-render when background content translations arrive.
+  const version = React.useSyncExternalStore(subscribeContent, contentVersion, contentVersion);
+  void version;
+
   const dict = dictionaries[language] ?? dictionaries.en;
+  const tc = (text: string) => translateContent(text, language);
 
   const t = (path: string): string => {
     return (
@@ -80,7 +88,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   return React.createElement(
     I18nContext.Provider,
-    { value: { language, setLanguage, t, tf, dict } },
+    { value: { language, setLanguage, t, tf, dict, tc } },
     children
   );
 }

@@ -30,7 +30,7 @@ export function FieldCard({
   compact?: boolean;
   noAsk?: boolean;
 }) {
-  const { t, tf, language } = useI18n();
+  const { t, tf, language, tc } = useI18n();
   const [option, setOption] = React.useState<number | null>(null);
   const what = resolvedWhat(field, language, formAnswers);
   const hasExample = Boolean(field.example || field.exampleParts?.length) && !what.skip;
@@ -66,9 +66,9 @@ export function FieldCard({
       <div className="mt-3 space-y-3 text-sm">
         {field.ask && (
           <fieldset className="rounded-xl bg-primary-tint/60 p-3">
-            <legend className="sr-only">{field.ask.question}</legend>
-            <p className="font-semibold text-ink">{field.ask.question}</p>
-            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={field.ask.question}>
+            <legend className="sr-only">{tc(field.ask.question)}</legend>
+            <p className="font-semibold text-ink">{tc(field.ask.question)}</p>
+            <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={tc(field.ask.question)}>
               {field.ask.options.map((o) => {
                 const on = formAnswers[field.ask!.id] === o.value;
                 return (
@@ -82,7 +82,7 @@ export function FieldCard({
                     className={cn('cursor-pointer rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition-colors',
                       on ? 'bg-primary text-white ring-primary' : 'bg-surface text-ink ring-line hover:ring-primary')}
                   >
-                    {o.label}
+                    {tc(o.label)}
                   </button>
                 );
               })}
@@ -138,8 +138,8 @@ export function FieldCard({
                     className={cn('group w-full cursor-help rounded-lg px-2.5 py-2 text-left ring-1 transition-colors',
                       option === i ? 'bg-primary-tint ring-primary' : 'bg-surface-2/60 ring-transparent hover:ring-line')}
                   >
-                    <span className="flex items-center gap-1.5 font-semibold"><Info className="size-3.5 text-primary" aria-hidden />{o.label}</span>
-                    <span id={`${field.id}-opt-${i}`} className={cn('mt-0.5 block text-xs text-ink-soft', option === i ? 'text-ink' : 'line-clamp-1')}>{o.explain}</span>
+                    <span className="flex items-center gap-1.5 font-semibold"><Info className="size-3.5 text-primary" aria-hidden />{tc(o.label)}</span>
+                    <span id={`${field.id}-opt-${i}`} className={cn('mt-0.5 block text-xs text-ink-soft', option === i ? 'text-ink' : 'line-clamp-1')}>{tc(o.explain)}</span>
                   </button>
                 </li>
               ))}
@@ -162,7 +162,7 @@ export function FieldCard({
           <div>
             <Heading>{t('formGuide.mistakes')}</Heading>
             <ul className="mt-1 space-y-1">
-              {field.commonMistakes.map((m) => (
+              {field.commonMistakes.map((m) => tc(m)).map((m) => (
                 <li key={m} className="flex gap-2"><AlertTriangle className="mt-0.5 size-3.5 shrink-0 text-warn" aria-hidden />{m}</li>
               ))}
             </ul>

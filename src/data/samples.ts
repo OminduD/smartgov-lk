@@ -166,3 +166,6 @@ export function sampleFor(requirement: Pick<ServiceRequirement, 'title' | 'docum
   const text = `${requirement.title} ${requirement.documentType}`;
   return samples.find(({ match }) => match.test(text))?.sample;
 }
+
+/** Every sample, for tooling (translation extraction). */
+export const allSamples = (): Sample[] => samples.map((s) => s.sample);

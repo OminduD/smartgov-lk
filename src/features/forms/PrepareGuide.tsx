@@ -12,7 +12,7 @@ const cacheKey = (s: string, r: string, l: string) => `civicready.prepare.v1:${s
 
 /** "How to prepare" for items that aren't forms: steps, what it should look like, mistakes to avoid. */
 export function PrepareGuide({ service, requirement, onReady }: { service: GovernmentService; requirement: ServiceRequirement; onReady: () => void }) {
-  const { t, language } = useI18n();
+  const { t, language, tc } = useI18n();
   const reduce = useReducedMotion();
   const key = cacheKey(service.id, requirement.id, language);
   const [guide, setGuide] = React.useState<Guide | null>(() => {
@@ -38,8 +38,8 @@ export function PrepareGuide({ service, requirement, onReady }: { service: Gover
     <>
       <section className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
         <h2 className="font-semibold">{t('prepare.where')}</h2>
-        <p className="mt-1 text-sm">{requirement.howToGet ?? requirement.description}</p>
-        {requirement.howToGet && requirement.description !== requirement.howToGet && <p className="mt-1 text-sm text-ink-soft">{requirement.description}</p>}
+        <p className="mt-1 text-sm">{tc(requirement.howToGet ?? requirement.description)}</p>
+        {requirement.howToGet && requirement.description !== requirement.howToGet && <p className="mt-1 text-sm text-ink-soft">{tc(requirement.description)}</p>}
       </section>
       {sample && <SampleCard sample={sample} />}
     </>

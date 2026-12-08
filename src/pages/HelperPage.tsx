@@ -35,7 +35,7 @@ function relatedHelpers(service: GovernmentService): GovernmentService[] {
 
 export default function HelperPage() {
   const { serviceId } = useParams();
-  const { t, tf, language } = useI18n();
+  const { t, tf, language, tc } = useI18n();
   const navigate = useNavigate();
   const reduce = useReducedMotion();
   const { ready, packForService, ensurePack, updatePack, addVersion } = usePacks();
@@ -106,7 +106,7 @@ export default function HelperPage() {
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('helper.kicker')}</p>
           <h1 className="mt-1 text-2xl font-bold leading-tight sm:text-[32px]">{serviceName(service, language)}</h1>
-          <p className="mt-2 text-ink-soft">{service.shortDescription}</p>
+          <p className="mt-2 text-ink-soft">{tc(service.shortDescription)}</p>
           {service.id.startsWith('ai-') && (
             <p className="mt-3 flex items-start gap-2 rounded-xl bg-warn-tint px-3 py-2 text-sm text-warn">
               <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
@@ -186,7 +186,7 @@ export default function HelperPage() {
                     <RequirementIcon requirement={req} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-medium leading-snug">{req.title}</span>
+                    <span className="block font-medium leading-snug">{tc(req.title)}</span>
                     <span className="mt-0.5 block text-xs text-ink-soft line-clamp-1">
                       {req.formId ? `${t('helper.form')} · ${t('helper.howToFill')}` : !req.mandatory ? t('helper.optional') : req.description}
                     </span>
@@ -209,7 +209,7 @@ export default function HelperPage() {
                 {hidden.map((req) => (
                   <li key={req.id} className="flex items-start gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
                     <RequirementIcon requirement={req} className="mt-0.5 size-4 shrink-0 text-ink-soft" />
-                    <span><span className="font-medium">{req.title}</span> — <span className="text-ink-soft">{hiddenReason(req.id)}</span></span>
+                    <span><span className="font-medium">{tc(req.title)}</span> — <span className="text-ink-soft">{hiddenReason(req.id)}</span></span>
                   </li>
                 ))}
               </ul>
@@ -247,7 +247,7 @@ export default function HelperPage() {
               <li key={i} className="flex gap-3 rounded-xl bg-surface px-4 py-3 text-sm shadow-soft">
                 <span className="grid size-6 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-bold">{i + 1}</span>
                 <span className="min-w-0">
-                  {step.text}{' '}
+                  {tc(step.text)}{' '}
                   <a href={step.source.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 font-medium text-primary hover:underline">
                     {t('helper.source')}<ExternalLink className="size-3" aria-hidden />
                   </a>

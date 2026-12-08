@@ -4,6 +4,7 @@ import ta from '@/src/locales/ta.json';
 import type { FormMap } from '@/src/data/forms/schema';
 import type { DocumentCheck, GovernmentService, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
 import { formRuleChecks } from './formRules';
+import { staticContent } from '@/src/lib/i18n-content/static';
 
 type Templates = typeof en.checks;
 const dictionaries: Record<SupportedLanguage, Templates> = { en: en.checks, si: si.checks, ta: ta.checks };
@@ -28,7 +29,8 @@ export function buildChecks({ service, report, documents, formMaps = {}, languag
   const docById = new Map(documents.map((d) => [d.id, d]));
   const titleOfDoc = (documentId: string) => {
     const doc = docById.get(documentId);
-    return service.requirements.find((r) => r.id === doc?.requirementId)?.title ?? '';
+    const title = service.requirements.find((r) => r.id === doc?.requirementId)?.title;
+    return title ? staticContent(title, language) : '';
   };
   const out: DocumentCheck[] = [];
 
@@ -43,7 +45,7 @@ export function buildChecks({ service, report, documents, formMaps = {}, languag
     // 1. Is it the right document?
     const different = analysis.detectedType === 'Different document type';
     const unsure = analysis.detectedType === 'Unidentified document';
-    add('type', different ? 'wrong' : unsure ? 'warn' : 'ok', fill(different ? t.typeWrong : unsure ? t.typeUnsure : t.typeOk, { document: requirement.title }));
+    add('type', different ? 'wrong' : unsure ? 'warn' : 'ok', fill(different ? t.typeWrong : unsure ? t.typeUnsure : t.typeOk, { document: staticContent(requirement.title, language) }));
     if (different) continue;
 
     // 2. Can it be read?
@@ -82,7 +84,7 @@ export function buildChecks({ service, report, documents, formMaps = {}, languag
         const boxes = (ids: string[]) => [...new Set(ids.map((id) => map.fields.find((f) => f.id === id)?.number).filter(Boolean))].join(', ');
         const visualRule = /must not touch|only one cage/i.test(rule);
         add(`rule:${rule}`, broken.length ? (visualRule ? 'warn' : 'wrong') : 'ok',
-          fill(broken.length ? t.ruleBroken : t.ruleOk, { rule, boxes: boxes(broken.length ? broken.map((b) => b.formFieldId) : fieldIds) }));
+          fill(broken.length ? t.ruleBroken : t.ruleOk, { rule: staticContent(rule, language), boxes: boxes(broken.length ? broken.map((b) => b.formFieldId) : fieldIds) }));
       }
     }
   }

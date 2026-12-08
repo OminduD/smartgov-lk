@@ -1,0 +1,165 @@
+// Every string the extension shows, in English, Sinhala and Tamil.
+
+export const languages = /** @type {const} */ ([
+  { code: 'en', name: 'English' },
+  { code: 'si', name: 'සිංහල' },
+  { code: 'ta', name: 'தமிழ்' },
+]);
+
+/** @type {Record<'en' | 'si' | 'ta', Record<string, string>>} */
+export const strings = {
+  en: {
+    tagline: 'Plain help for online government forms',
+    language: 'Language',
+    helpPage: 'Help me fill this page',
+    alwaysHelp: 'Always help on this site',
+    settings: 'Settings',
+    backendUrl: 'CivicReady server address',
+    appUrl: 'CivicReady app address',
+    save: 'Save',
+    saved: 'Saved',
+    working: 'Reading the form labels…',
+    ready: 'Help added to {n} fields. Point at a field or click its dot.',
+    noFields: 'No form fields found on this page.',
+    unavailable: 'CivicReady can’t help on this page.',
+    reloadPage: 'Reload the page, then try again.',
+    serverError: 'Could not reach the CivicReady server. Format checks still work on this page.',
+    privacy: 'CivicReady reads only the field labels. What you type never leaves this page.',
+    notOfficial: 'Not an official government service. CivicReady doesn’t fill in or submit anything.',
+    invalidUrl: 'Enter an address that starts with http:// or https://',
+    permissionDenied: 'Permission to reach that address was not given.',
+    whatToWrite: 'What to write',
+    example: 'Example',
+    fictional: 'made-up example',
+    caution: 'Careful',
+    onTheForm: 'On the form',
+    ask: 'Ask CivicReady',
+    askQuestion: 'How do I fill in “{label}” on the form “{form}”?',
+    required: 'Required',
+    optional: 'Optional',
+    panelTitle: 'CivicReady is helping',
+    documentsNeeded: 'Documents you will usually need',
+    openGuide: 'Open the full guide',
+    close: 'Close',
+    turnOff: 'Stop helping on this page',
+    checksOnly: 'Showing format checks only.',
+    dotLabel: 'CivicReady help for this field',
+    'format.nic': 'An NIC number is 9 digits and the letter V or X (like 961234567V), or 12 digits (like 199612345678).',
+    'format.phone': 'Write 10 digits starting with 0 (like 0771234567), or +94 and 9 digits. No spaces.',
+    'format.date': 'This date isn’t on the calendar. Check the day and the month.',
+    'format.postal_code': 'A Sri Lankan postal code has 5 digits (like 10100).',
+    'format.email': 'This doesn’t look like an email address. It should look like name@example.com.',
+    'format.full_name': 'Names don’t usually have numbers in them. Check for a typing mistake.',
+  },
+  si: {
+    tagline: 'රජයේ මාර්ගගත පෝරම සඳහා සරල උදව්',
+    language: 'භාෂාව',
+    helpPage: 'මෙම පිටුව පිරවීමට මට උදව් කරන්න',
+    alwaysHelp: 'මෙම වෙබ් අඩවියේ සැමවිටම උදව් කරන්න',
+    settings: 'සැකසුම්',
+    backendUrl: 'CivicReady සේවාදායකයේ ලිපිනය',
+    appUrl: 'CivicReady යෙදුමේ ලිපිනය',
+    save: 'සුරකින්න',
+    saved: 'සුරැකිණි',
+    working: 'පෝරමයේ ලේබල කියවමින්…',
+    ready: 'ක්ෂේත්‍ර {n} කට උදව් එක් කළා. ක්ෂේත්‍රයක් මතට මූසිකය ගෙන යන්න, නැතහොත් එහි තිත ක්ලික් කරන්න.',
+    noFields: 'මෙම පිටුවේ පෝරම ක්ෂේත්‍ර කිසිවක් හමු නොවීය.',
+    unavailable: 'CivicReady හට මෙම පිටුවේ උදව් කළ නොහැක.',
+    reloadPage: 'පිටුව නැවත පූරණය කර, නැවත උත්සාහ කරන්න.',
+    serverError: 'CivicReady සේවාදායකයට සම්බන්ධ වීමට නොහැකි විය. ආකෘති පරීක්ෂා තවමත් මෙම පිටුවේ ක්‍රියා කරයි.',
+    privacy: 'CivicReady කියවන්නේ ක්ෂේත්‍රවල ලේබල පමණි. ඔබ ටයිප් කරන දේ කිසිවිටෙක මෙම පිටුවෙන් පිටතට නොයයි.',
+    notOfficial: 'මෙය නිල රජයේ සේවාවක් නොවේ. CivicReady කිසිවක් පුරවන්නේ හෝ ඉදිරිපත් කරන්නේ නැත.',
+    invalidUrl: 'http:// හෝ https:// වලින් ආරම්භ වන ලිපිනයක් ඇතුළත් කරන්න',
+    permissionDenied: 'එම ලිපිනයට සම්බන්ධ වීමට අවසර ලබා දුන්නේ නැත.',
+    whatToWrite: 'ලිවිය යුතු දේ',
+    example: 'උදාහරණය',
+    fictional: 'කල්පිත උදාහරණයකි',
+    caution: 'සැලකිලිමත් වන්න',
+    onTheForm: 'පෝරමයේ',
+    ask: 'CivicReady ගෙන් අසන්න',
+    askQuestion: '“{form}” පෝරමයේ “{label}” පුරවන්නේ කෙසේද?',
+    required: 'අනිවාර්යයි',
+    optional: 'අනිවාර්ය නොවේ',
+    panelTitle: 'CivicReady උදව් කරමින් සිටී',
+    documentsNeeded: 'සාමාන්‍යයෙන් අවශ්‍ය වන ලේඛන',
+    openGuide: 'සම්පූර්ණ මාර්ගෝපදේශය විවෘත කරන්න',
+    close: 'වසන්න',
+    turnOff: 'මෙම පිටුවේ උදව් නවත්වන්න',
+    checksOnly: 'ආකෘති පරීක්ෂා පමණක් පෙන්වයි.',
+    dotLabel: 'මෙම ක්ෂේත්‍රය සඳහා CivicReady උදව්',
+    'format.nic': 'ජාතික හැඳුනුම්පත් අංකය ඉලක්කම් 9 ක් සහ V හෝ X අකුර (උදා: 961234567V), නැතහොත් ඉලක්කම් 12 ක් (උදා: 199612345678) විය යුතුය.',
+    'format.phone': '0 න් ආරම්භ වන ඉලක්කම් 10 ක් (උදා: 0771234567), නැතහොත් +94 සහ ඉලක්කම් 9 ක් ලියන්න. හිස්තැන් තබන්න එපා.',
+    'format.date': 'මෙම දිනය දින දර්ශනයේ නැත. දිනය සහ මාසය පරීක්ෂා කරන්න.',
+    'format.postal_code': 'ශ්‍රී ලංකාවේ තැපැල් කේතයක ඉලක්කම් 5 ක් ඇත (උදා: 10100).',
+    'format.email': 'මෙය විද්‍යුත් තැපැල් ලිපිනයක් ලෙස නොපෙනේ. එය name@example.com වැනි විය යුතුය.',
+    'format.full_name': 'නම්වල සාමාන්‍යයෙන් ඉලක්කම් නැත. ටයිප් කිරීමේ වැරැද්දක් දැයි පරීක්ෂා කරන්න.',
+  },
+  ta: {
+    tagline: 'அரசாங்க இணையப் படிவங்களுக்கான எளிய உதவி',
+    language: 'மொழி',
+    helpPage: 'இந்தப் பக்கத்தை நிரப்ப எனக்கு உதவுங்கள்',
+    alwaysHelp: 'இந்தத் தளத்தில் எப்போதும் உதவுங்கள்',
+    settings: 'அமைப்புகள்',
+    backendUrl: 'CivicReady சேவையக முகவரி',
+    appUrl: 'CivicReady செயலி முகவரி',
+    save: 'சேமி',
+    saved: 'சேமிக்கப்பட்டது',
+    working: 'படிவப் புலங்களின் பெயர்களை வாசிக்கிறது…',
+    ready: '{n} புலங்களுக்கு உதவி சேர்க்கப்பட்டது. ஒரு புலத்தின் மேல் சுட்டியை வைக்கவும் அல்லது அதன் புள்ளியைக் கிளிக் செய்யவும்.',
+    noFields: 'இந்தப் பக்கத்தில் படிவப் புலங்கள் எதுவும் இல்லை.',
+    unavailable: 'இந்தப் பக்கத்தில் CivicReady உதவ முடியாது.',
+    reloadPage: 'பக்கத்தை மீண்டும் ஏற்றி, மறுபடியும் முயற்சிக்கவும்.',
+    serverError: 'CivicReady சேவையகத்தை அணுக முடியவில்லை. இந்தப் பக்கத்தில் வடிவச் சரிபார்ப்புகள் தொடர்ந்து செயல்படும்.',
+    privacy: 'CivicReady புலங்களின் பெயர்களை மட்டுமே வாசிக்கும். நீங்கள் தட்டச்சு செய்பவை ஒருபோதும் இந்தப் பக்கத்தை விட்டு வெளியேறாது.',
+    notOfficial: 'இது அதிகாரபூர்வ அரசாங்கச் சேவை அல்ல. CivicReady எதையும் நிரப்புவதோ சமர்ப்பிப்பதோ இல்லை.',
+    invalidUrl: 'http:// அல்லது https:// எனத் தொடங்கும் முகவரியை உள்ளிடவும்',
+    permissionDenied: 'அந்த முகவரியை அணுக அனுமதி வழங்கப்படவில்லை.',
+    whatToWrite: 'என்ன எழுத வேண்டும்',
+    example: 'உதாரணம்',
+    fictional: 'கற்பனையான உதாரணம்',
+    caution: 'கவனிக்கவும்',
+    onTheForm: 'படிவத்தில்',
+    ask: 'CivicReady இடம் கேளுங்கள்',
+    askQuestion: '“{form}” படிவத்தில் “{label}” என்பதை எப்படி நிரப்புவது?',
+    required: 'கட்டாயம்',
+    optional: 'கட்டாயமில்லை',
+    panelTitle: 'CivicReady உதவுகிறது',
+    documentsNeeded: 'வழக்கமாகத் தேவைப்படும் ஆவணங்கள்',
+    openGuide: 'முழு வழிகாட்டியைத் திறக்கவும்',
+    close: 'மூடு',
+    turnOff: 'இந்தப் பக்கத்தில் உதவியை நிறுத்து',
+    checksOnly: 'வடிவச் சரிபார்ப்புகள் மட்டும் காட்டப்படுகின்றன.',
+    dotLabel: 'இந்தப் புலத்துக்கான CivicReady உதவி',
+    'format.nic': 'தேசிய அடையாள அட்டை எண் 9 இலக்கங்களும் V அல்லது X எழுத்தும் (எ.கா. 961234567V), அல்லது 12 இலக்கங்கள் (எ.கா. 199612345678) கொண்டது.',
+    'format.phone': '0 இல் தொடங்கும் 10 இலக்கங்களை (எ.கா. 0771234567), அல்லது +94 உடன் 9 இலக்கங்களை எழுதவும். இடைவெளிகள் வேண்டாம்.',
+    'format.date': 'இந்தத் திகதி நாட்காட்டியில் இல்லை. நாளையும் மாதத்தையும் சரிபார்க்கவும்.',
+    'format.postal_code': 'இலங்கை அஞ்சல் குறியீட்டில் 5 இலக்கங்கள் உள்ளன (எ.கா. 10100).',
+    'format.email': 'இது மின்னஞ்சல் முகவரி போலத் தெரியவில்லை. name@example.com போல இருக்க வேண்டும்.',
+    'format.full_name': 'பெயர்களில் பொதுவாக இலக்கங்கள் இருக்காது. தட்டச்சுப் பிழை உள்ளதா எனப் பார்க்கவும்.',
+  },
+};
+
+/**
+ * Looks up a string, falling back to English, and fills `{name}` placeholders.
+ * @param {string} language
+ * @param {string} key
+ * @param {Record<string, string | number>} [vars]
+ */
+export function t(language, key, vars = {}) {
+  const table = strings[/** @type {'en' | 'si' | 'ta'} */ (language)] ?? strings.en;
+  const text = table[key] ?? strings.en[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
+}
+
+export const defaultSettings = {
+  language: 'en',
+  backendUrl: 'http://127.0.0.1:3001',
+  appUrl: 'http://localhost:3000',
+  alwaysHosts: /** @type {string[]} */ ([]),
+};
+
+/** Reads the settings with defaults filled in. */
+export async function getSettings() {
+  const stored = await chrome.storage.local.get(Object.keys(defaultSettings));
+  return { ...defaultSettings, ...stored };
+}

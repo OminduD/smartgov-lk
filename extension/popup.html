@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicReady</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/icon32.png" alt="" width="24" height="24">
+    <div>
+      <h1>CivicReady</h1>
+      <p data-i18n="tagline"></p>
+    </div>
+  </header>
+
+  <main>
+    <label class="field">
+      <span data-i18n="language"></span>
+      <select id="language"></select>
+    </label>
+
+    <button id="help" class="primary" type="button" data-i18n="helpPage"></button>
+
+    <label class="check">
+      <input id="always" type="checkbox">
+      <span data-i18n="alwaysHelp"></span>
+    </label>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+
+    <details id="settings">
+      <summary data-i18n="settings"></summary>
+      <form id="settings-form">
+        <label class="field">
+          <span data-i18n="backendUrl"></span>
+          <input id="backendUrl" type="url" inputmode="url" spellcheck="false" placeholder="http://127.0.0.1:3001">
+        </label>
+        <label class="field">
+          <span data-i18n="appUrl"></span>
+          <input id="appUrl" type="url" inputmode="url" spellcheck="false" placeholder="http://localhost:3000">
+        </label>
+        <button type="submit" data-i18n="save"></button>
+        <span id="settings-status" class="status" role="status"></span>
+      </form>
+    </details>
+  </main>
+
+  <footer>
+    <p data-i18n="privacy"></p>
+    <p data-i18n="notOfficial"></p>
+  </footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

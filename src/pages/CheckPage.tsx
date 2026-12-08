@@ -15,7 +15,7 @@ import { cn } from '@/src/lib/utils';
 
 export default function CheckPage() {
   const { serviceId } = useParams();
-  const { t, tf, language } = useI18n();
+  const { t, tf, language, tc } = useI18n();
   const navigate = useNavigate();
   const reduce = useReducedMotion();
   const service = findService(serviceId)?.service;
@@ -135,7 +135,7 @@ export default function CheckPage() {
               </button>
               {okOpen && (
                 <ul className="mt-2 space-y-1 text-sm">
-                  {okItems.map((r) => <li key={r.id} className="rounded-lg bg-ok-tint px-3 py-2 text-ok">✓ {r.title}</li>)}
+                  {okItems.map((r) => <li key={r.id} className="rounded-lg bg-ok-tint px-3 py-2 text-ok">✓ {tc(r.title)}</li>)}
                 </ul>
               )}
             </section>
