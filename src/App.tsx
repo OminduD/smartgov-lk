@@ -17,6 +17,7 @@ import SettingsPage from '@/src/pages/SettingsPage';
 import { Shell } from '@/src/components/layout/Shell';
 import { PacksProvider } from '@/src/features/packs/PacksContext';
 import HelperPage from '@/src/pages/HelperPage';
+import DocumentPage from '@/src/pages/DocumentPage';
 
 const DashboardPage = lazy(() => import('@/src/pages/DashboardPage'));
 const StyleguidePage = lazy(() => import('@/src/pages/StyleguidePage'));
@@ -43,6 +44,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/browse" element={<BrowsePage />} />
               <Route path="/helper/:serviceId" element={<HelperPage />} />
+              <Route path="/helper/:serviceId/doc/:requirementId" element={<DocumentPage />} />
               {import.meta.env.DEV && (
                 <Route path="/styleguide" element={<Suspense fallback={null}><StyleguidePage /></Suspense>} />
               )}

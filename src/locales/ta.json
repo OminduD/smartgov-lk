@@ -275,5 +275,43 @@
     "fullCheck": "Full check",
     "basicCheckHint": "We check that each document looks like the right one and is readable.",
     "officialNotice": "Not an official government website. Always confirm with the official source before you go."
+  },
+  "doc": {
+    "tabs": {
+      "where": "Where to get it",
+      "fill": "How to fill",
+      "add": "Add it"
+    },
+    "backToHelper": "Back to helper",
+    "issuedBy": "Issued by",
+    "officialSource": "Official source",
+    "downloadBlank": "Download blank form",
+    "ourCopy": "Our saved copy",
+    "seeExample": "See a filled example",
+    "notFound": "We couldn't find that document in this helper.",
+    "addComingSoon": "Adding documents arrives in the next step of this helper."
+  },
+  "formGuide": {
+    "showExample": "Show filled example",
+    "hideExample": "Hide example",
+    "print": "Print practice copy",
+    "askAbout": "Ask about this form",
+    "loading": "Opening the official form…",
+    "loadFailed": "We couldn't open the form here. Use the download link instead.",
+    "whatToWrite": "What to write",
+    "example": "Example",
+    "exampleNote": "Fictional example. Write your own details.",
+    "rules": "Rules",
+    "mistakes": "Common mistakes",
+    "mustMatch": "Must match your {document}",
+    "officialInstruction": "Official instruction {number}",
+    "conditional": "Only if it applies",
+    "optional": "Optional",
+    "page": "Page {number}",
+    "noMapTitle": "We haven't mapped this form yet",
+    "noMapBody": "Upload or photograph a blank copy and we'll map it for you.",
+    "printGuideTitle": "How to fill {form}",
+    "fieldCount": "{count} boxes to fill",
+    "jumpToBox": "Show box {number} on the form"
   }
 }
