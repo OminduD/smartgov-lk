@@ -6,6 +6,7 @@ const apiKey = z.string().trim().min(1).optional();
 const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   GEMINI_API_KEY: apiKey,
+  GEMINI_DOCUMENT_API_KEY: apiKey,
   GEMINI_VOICE_API_KEY: apiKey,
   GEMINI_MODEL: modelName.default('gemini-3.1-flash-lite'),
   GEMINI_DOCUMENT_MODEL: modelName.optional(),
@@ -16,10 +17,11 @@ const environmentSchema = z.object({
 
 export type ServerConfig = ReturnType<typeof getConfig>;
 
-/** Resolves the two Gemini API keys: core (chat + document) and voice (STT + TTS fallback to core). */
+/** Resolves the Gemini API keys: core (chat), document (image/document with fallback to core), and voice (STT + TTS with fallback to core). */
 export function resolveApiKeys(config: ServerConfig) {
   return {
     core: config.GEMINI_API_KEY,
+    document: config.GEMINI_DOCUMENT_API_KEY ?? config.GEMINI_API_KEY,
     voice: config.GEMINI_VOICE_API_KEY ?? config.GEMINI_API_KEY,
   };
 }

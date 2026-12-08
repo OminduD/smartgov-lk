@@ -3,10 +3,25 @@ import type { GovernmentService } from '../src/types';
 import { ApiError } from './errors';
 
 export const language = z.enum(['en', 'si', 'ta']);
+export const chatImageContext = z.strictObject({
+  attachmentKind: z.enum(['image', 'document']).optional(),
+  detectedServiceId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
+  documentType: z.string().trim().min(1).max(120),
+  readability: z.enum(['clear', 'partial', 'unreadable']),
+  summary: z.string().trim().min(1).max(500),
+  visibleDetails: z.array(z.string().trim().min(1).max(120)).max(8).default([]),
+  missingOrUnclear: z.array(z.string().trim().min(1).max(120)).max(8).default([]),
+  searchKeywords: z.array(z.string().trim().min(1).max(60)).max(10).default([]),
+});
+export const chatImageQuery = z.object({
+  language: language.optional(),
+  fileName: z.string().trim().min(1).max(160).optional(),
+});
 export const chatRequest = z.strictObject({
   message: z.string().trim().min(1).max(1200),
   language: language.optional(),
   serviceId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
+  imageContext: chatImageContext.optional(),
   history: z.array(z.strictObject({
     role: z.enum(['user', 'assistant']),
     content: z.string().max(1200),

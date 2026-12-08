@@ -244,13 +244,40 @@ export interface StructuredAssistantCard {
   };
 }
 
+export interface ChatImageContext {
+  attachmentKind?: 'image' | 'document';
+  detectedServiceId?: string;
+  documentType: string;
+  readability: 'clear' | 'partial' | 'unreadable';
+  summary: string;
+  visibleDetails: string[];
+  missingOrUnclear: string[];
+  searchKeywords: string[];
+}
+
+export interface ChatImageAttachment {
+  fileName: string;
+  context: ChatImageContext;
+  previewUrl?: string;
+  extractionMs?: number;
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
+  topic?: string;
   content: string;
+  closingNote?: string;
   timestamp: string;
   language: SupportedLanguage;
   detectedServiceId?: string;
+  attachedImage?: {
+    fileName: string;
+    attachmentKind?: 'image' | 'document';
+    previewUrl?: string;
+    hideDefaultPrompt?: boolean;
+  };
+  thoughts?: string[];
   structuredCard?: StructuredAssistantCard;
   sources?: SourceReference[];
   claims?: { text: string; sourceIds: string[] }[];
@@ -260,6 +287,7 @@ export interface ChatConversation {
   id: string;
   title: string;
   serviceId?: string;
+  activeImage?: ChatImageAttachment;
   language: SupportedLanguage;
   updatedAt: string;
   messages: ChatMessage[];

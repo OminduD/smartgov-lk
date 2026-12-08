@@ -1,4 +1,4 @@
-import type { ChatMessage, GovernmentService, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
+import type { ChatImageContext, ChatMessage, GovernmentService, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
 
 export class CivicApiError extends Error {
   constructor(message: string, readonly code?: string) {
@@ -43,8 +43,29 @@ export const civicApi = {
   health: () => request<ApiHealth>('/health'),
   services: () => request<GovernmentService[]>('/services'),
   service: (id: string) => request<GovernmentService>(`/services/${encodeURIComponent(id)}`),
-  chat: (input: { message: string; language?: SupportedLanguage; serviceId?: string; history: { role: ChatMessage['role']; content: string }[] }) =>
+  chat: (input: { message: string; language?: SupportedLanguage; serviceId?: string; imageContext?: ChatImageContext; history: { role: ChatMessage['role']; content: string }[] }) =>
     post<ChatMessage>('/chat', input),
+  analyzeChatAttachment: (file: Blob, fileName?: string, language?: SupportedLanguage, signal?: AbortSignal) => {
+    const params = new URLSearchParams();
+    if (language) params.set('language', language);
+    if (fileName) params.set('fileName', fileName.slice(0, 160));
+    const query = params.toString() ? `?${params.toString()}` : '';
+    return request<ChatImageContext>(`/chat/attachment${query}`, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+      body: file,
+      signal,
+    });
+  },
+  analyzeChatImage: (file: Blob, language?: SupportedLanguage, signal?: AbortSignal) => {
+    const query = language ? `?${new URLSearchParams({ language })}` : '';
+    return request<ChatImageContext>(`/chat/image${query}`, {
+      method: 'POST',
+      headers: { 'Content-Type': file.type || 'application/octet-stream' },
+      body: file,
+      signal,
+    });
+  },
   transcribeAudio: (audio: Blob, language?: SupportedLanguage, signal?: AbortSignal) => {
     const query = language ? `?${new URLSearchParams({ language })}` : '';
     return request<{ transcript: string; language: SupportedLanguage }>(`/voice/transcribe${query}`, {

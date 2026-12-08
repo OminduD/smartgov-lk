@@ -4,8 +4,10 @@ import {
   ArrowRight,
   CheckCircle2,
   FileCheck2,
+  FileText,
   MessageSquarePlus,
   RotateCcw,
+  X,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import {
@@ -15,15 +17,23 @@ import {
   orbStateFor,
 } from '@/src/components/ui/ai-orb';
 import { Button } from '@/src/components/ui/button';
+import { CameraCaptureModal } from '@/src/components/ui/camera-capture-modal';
 import GlyphMoundVoiceInput from '@/src/components/ui/glyph-mound-voice-input';
 import { StreamingAssistantReply } from '@/src/components/ui/streaming-chat';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { CivicApiError, civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
+import {
+  CHAT_ATTACHMENT_ACCEPT,
+  isImageAttachmentFile,
+  isSupportedChatFile,
+  prepareChatAttachment,
+} from '@/src/lib/media/prepareChatImage';
 import { useVoiceInput, useVoiceSpeaker } from '@/src/lib/voice/voiceClient';
+import { formatAssistantReplyMarkdown, stripMarkdown } from '@/src/lib/markdown/parseMarkdown';
 import { findService, serviceRegistry, supportedServices } from '@/src/data/services/registry';
 import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/services/search';
-import type { ChatMessage, GovernmentService, SupportedLanguage } from '@/src/types';
+import type { ChatImageAttachment, ChatMessage, GovernmentService, SupportedLanguage } from '@/src/types';
 
 const SUGGESTED_PROMPTS = [
   ...serviceRegistry.map((definition) => definition.suggestedQuestion),
@@ -48,22 +58,12 @@ const DEFAULT_THOUGHTS = [
 ];
 
 function buildMessageSegments(msg: ChatMessage) {
-  const segments: { text: string; sourceIds?: string[] }[] = [];
-  if (msg.content?.trim()) {
-    segments.push({ text: msg.content.trim() });
-  }
-  if (msg.claims?.length) {
-    for (const claim of msg.claims) {
-      if (claim.text.trim()) {
-        segments.push({ text: claim.text.trim(), sourceIds: claim.sourceIds });
-      }
-    }
-  }
-  return segments;
+  const markdown = formatAssistantReplyMarkdown(msg);
+  return markdown ? [{ text: markdown }] : [];
 }
 
 function buildSpokenText(msg: ChatMessage, segments: { text: string }[]): string {
-  const parts = segments.map((seg) => seg.text.trim()).filter(Boolean);
+  const parts = segments.map((seg) => stripMarkdown(seg.text)).filter(Boolean);
   if (parts.length > 0) return parts.join('. ');
   return msg.structuredCard?.title?.trim() ?? '';
 }
@@ -85,7 +85,13 @@ export default function AssistantPage() {
   const [chatStatus, setChatStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
   const [activity, setActivity] = useState<AgentActivity | undefined>(undefined);
   const [hasAnswered, setHasAnswered] = useState(false);
-  const [pendingPrompt, setPendingPrompt] = useState<{ convId: string; text: string } | null>(null);
+  const [pendingPrompt, setPendingPrompt] = useState<{
+    convId: string;
+    text: string;
+    previewUrl?: string;
+    fileName?: string;
+    hideDefaultPrompt?: boolean;
+  } | null>(null);
   const [holdingMsgId, setHoldingMsgId] = useState<string | null>(null);
   const [streamingMsgId, setStreamingMsgId] = useState<string | null>(null);
   const [streamStopped, setStreamStopped] = useState(false);
@@ -100,11 +106,24 @@ export default function AssistantPage() {
   const [voiceBaseWordCount, setVoiceBaseWordCount] = useState(0);
   const [sendError, setSendError] = useState('');
   const [fallbackMatches, setFallbackMatches] = useState<GovernmentService[]>([]);
+  const [imageError, setImageError] = useState('');
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [stagedImage, setStagedImage] = useState<{
+    id: string;
+    fileName: string;
+    attachmentKind: 'image' | 'document';
+    previewUrl?: string;
+    status: 'processing' | 'ready' | 'error';
+    attachment?: ChatImageAttachment;
+    error?: string;
+  } | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
   const voiceBaseTextRef = useRef('');
   const voiceBurstTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const stepTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const imageAbortRef = useRef<AbortController | null>(null);
+  const stagedImagePromiseRef = useRef<{ id: string; promise: Promise<ChatImageAttachment> } | null>(null);
   const turnSeqRef = useRef(0);
 
   const clearVoiceBurst = () => {
@@ -140,10 +159,17 @@ export default function AssistantPage() {
     language,
     autoDetectLanguage: autoReply,
     aiConfigured: voiceInputAiConfigured,
-    onTranscript: (transcript, detectedLanguage) => {
+    onTranscript: (transcript, detectedLanguage, meta) => {
       const combined = [voiceBaseTextRef.current, transcript].filter(Boolean).join(' ');
-      setInputText(combined);
       setSendError('');
+      if (meta?.matchesLivePreview) {
+        setInputText((prev) => (prev === combined ? prev : combined));
+        clearVoiceBurst();
+        setVoiceBaseWordCount(0);
+        window.requestAnimationFrame(() => inputRef.current?.focus());
+        return;
+      }
+      setInputText(combined);
       clearVoiceBurst();
       setRecentVoiceBurst({ text: combined, language: detectedLanguage ?? language });
       const newWordCount = transcript.trim().split(/\s+/).filter(Boolean).length;
@@ -195,6 +221,86 @@ export default function AssistantPage() {
 
   useEffect(() => clearStepTimers, []);
 
+  useEffect(() => () => {
+    imageAbortRef.current?.abort();
+  }, []);
+
+  const clearStagedImage = (revokePreview = true) => {
+    imageAbortRef.current?.abort();
+    imageAbortRef.current = null;
+    stagedImagePromiseRef.current = null;
+    setImageError('');
+    setStagedImage((prev) => {
+      if (revokePreview && prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      return null;
+    });
+  };
+
+  const handleImageSelect = (file: File) => {
+    if (sending) return;
+    if (!isSupportedChatFile(file)) {
+      setImageError('Choose a JPEG, PNG, WebP, PDF, DOCX, TXT, or CSV file.');
+      return;
+    }
+
+    imageAbortRef.current?.abort();
+    const controller = new AbortController();
+    imageAbortRef.current = controller;
+    const uploadId = crypto.randomUUID();
+    const attachmentKind: 'image' | 'document' = isImageAttachmentFile(file) ? 'image' : 'document';
+    const previewUrl = attachmentKind === 'image' ? URL.createObjectURL(file) : undefined;
+    const startedAt = performance.now();
+
+    setImageError('');
+    setSendError('');
+    setStagedImage((prev) => {
+      if (prev?.previewUrl) URL.revokeObjectURL(prev.previewUrl);
+      return {
+        id: uploadId,
+        fileName: file.name,
+        attachmentKind,
+        previewUrl,
+        status: 'processing',
+      };
+    });
+    window.requestAnimationFrame(() => inputRef.current?.focus());
+
+    const promise = (async (): Promise<ChatImageAttachment> => {
+      const { blob } = await prepareChatAttachment(file);
+      const context = await civicApi.analyzeChatAttachment(
+        blob,
+        file.name,
+        autoReply ? undefined : language,
+        controller.signal
+      );
+      const extractionMs = Math.max(1, Math.round(performance.now() - startedAt));
+      return {
+        fileName: file.name,
+        previewUrl,
+        context,
+        extractionMs,
+      };
+    })();
+
+    stagedImagePromiseRef.current = { id: uploadId, promise };
+
+    void promise.then(
+      (attachment) => {
+        if (controller.signal.aborted) return;
+        setStagedImage((prev) => (prev?.id === uploadId ? { ...prev, status: 'ready', attachment } : prev));
+        if (imageAbortRef.current === controller) imageAbortRef.current = null;
+      },
+      (error) => {
+        if (controller.signal.aborted) return;
+        if (error instanceof Error && error.name === 'AbortError') return;
+        const message = error instanceof Error ? error.message : 'Could not process the uploaded file.';
+        setStagedImage((prev) => (prev?.id === uploadId ? { ...prev, status: 'error', error: message } : prev));
+        setImageError(message);
+        if (imageAbortRef.current === controller) imageAbortRef.current = null;
+      }
+    );
+  };
+
   useEffect(() => {
     const requested = findService(searchParams.get('service') ?? undefined);
     if (requested && !activeConversation?.messages.length) {
@@ -223,7 +329,7 @@ export default function AssistantPage() {
       : orbStateFor({
           status: chatStatus,
           activity,
-          hasDraft: inputText.trim().length > 0,
+          hasDraft: inputText.trim().length > 0 || Boolean(stagedImage),
           hasAnswered,
         });
 
@@ -231,7 +337,7 @@ export default function AssistantPage() {
     turnSeqRef.current += 1;
     clearStepTimers();
     clearVoiceBurst();
-    clearVoiceBurst();
+    clearStagedImage(true);
     voiceInput.cancel();
     voiceInput.clearError();
     voiceSpeaker.stop();
@@ -274,7 +380,10 @@ export default function AssistantPage() {
   };
 
   const handleSend = async (promptOverride?: string) => {
-    const text = (promptOverride ?? inputText).trim();
+    const stagedForTurn = !promptOverride ? stagedImage : null;
+    const rawText = (promptOverride ?? inputText).trim();
+    const hideDefaultPrompt = !rawText && Boolean(stagedForTurn);
+    const text = rawText || (stagedForTurn ? t('assistant.imageReadyPrompt') : '');
     if (!text || sending) return;
 
     clearVoiceBurst();
@@ -298,8 +407,18 @@ export default function AssistantPage() {
     setHoldingMsgId(null);
     setStreamingMsgId(null);
     setStreamStopped(false);
-    setPendingPrompt({ convId: targetId, text });
+    setPendingPrompt({
+      convId: targetId,
+      text,
+      previewUrl: stagedForTurn?.previewUrl,
+      fileName: stagedForTurn?.fileName,
+      hideDefaultPrompt,
+    });
     setInputText('');
+    if (stagedForTurn) {
+      setStagedImage(null);
+      setImageError('');
+    }
     setSendError('');
     setFallbackMatches([]);
 
@@ -321,7 +440,25 @@ export default function AssistantPage() {
     }
 
     try {
-      const assistant = await sendChatMessage(targetId, text, autoReply ? undefined : language);
+      let resolvedAttachment: ChatImageAttachment | undefined;
+      if (stagedForTurn) {
+        if (stagedForTurn.status === 'ready' && stagedForTurn.attachment) {
+          resolvedAttachment = stagedForTurn.attachment;
+        } else if (stagedImagePromiseRef.current?.id === stagedForTurn.id) {
+          resolvedAttachment = await stagedImagePromiseRef.current.promise;
+        } else if (stagedForTurn.status === 'error') {
+          throw new Error(stagedForTurn.error || 'Could not process the uploaded image.');
+        }
+        if (turnSeqRef.current !== turnId) return;
+      }
+
+      const assistant = await sendChatMessage(
+        targetId,
+        text,
+        autoReply ? undefined : language,
+        resolvedAttachment,
+        hideDefaultPrompt
+      );
       if (turnSeqRef.current !== turnId) return;
 
       const remainingMs = reducedMotion
@@ -381,7 +518,8 @@ export default function AssistantPage() {
           ? message
           : `${message} Send the question again to retry.`
       );
-      setInputText(text);
+      setInputText(rawText);
+      if (stagedForTurn) setStagedImage(stagedForTurn);
     }
   };
 
@@ -403,6 +541,7 @@ export default function AssistantPage() {
                 turnSeqRef.current += 1;
                 clearStepTimers();
                 clearVoiceBurst();
+                clearStagedImage(true);
                 voiceInput.cancel();
                 voiceInput.clearError();
                 voiceSpeaker.stop();
@@ -473,7 +612,21 @@ export default function AssistantPage() {
                     return (
                       <div key={msg.id} className="flex flex-col items-end gap-2">
                         <div className="w-fit max-w-full rounded-xl bg-brand-700 px-4 py-3 text-sm leading-relaxed text-white [overflow-wrap:anywhere] sm:max-w-2xl dark:bg-brand-600">
-                          <p>{msg.content}</p>
+                          {msg.attachedImage?.previewUrl ? (
+                            <img
+                              src={msg.attachedImage.previewUrl}
+                              alt={msg.attachedImage.fileName}
+                              className="max-h-48 max-w-full rounded-lg object-contain"
+                            />
+                          ) : msg.attachedImage ? (
+                            <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
+                              <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                              <span className="truncate">{msg.attachedImage.fileName}</span>
+                            </div>
+                          ) : null}
+                          {!msg.attachedImage?.hideDefaultPrompt && (
+                            <p className={msg.attachedImage ? 'mt-2' : undefined}>{msg.content}</p>
+                          )}
                         </div>
                       </div>
                     );
@@ -561,7 +714,7 @@ export default function AssistantPage() {
                       key={msg.id}
                       segments={segments}
                       sources={msg.sources}
-                      thoughts={DEFAULT_THOUGHTS}
+                      thoughts={msg.thoughts && msg.thoughts.length > 0 ? msg.thoughts : DEFAULT_THOUGHTS}
                       thoughtDurationLabel={`Thought for ${secs} ${secs === 1 ? 'second' : 'seconds'}`}
                       animate={msg.id === streamingMsgId}
                       stopped={msg.id === streamingMsgId && streamStopped}
@@ -612,7 +765,21 @@ export default function AssistantPage() {
                   <>
                     <div className="flex flex-col items-end gap-2">
                       <div className="w-fit max-w-full rounded-xl bg-brand-700 px-4 py-3 text-sm leading-relaxed text-white [overflow-wrap:anywhere] sm:max-w-2xl dark:bg-brand-600">
-                        <p>{pendingPrompt.text}</p>
+                        {pendingPrompt.previewUrl ? (
+                          <img
+                            src={pendingPrompt.previewUrl}
+                            alt={pendingPrompt.fileName ?? 'Uploaded image'}
+                            className="max-h-48 max-w-full rounded-lg object-contain"
+                          />
+                        ) : pendingPrompt.fileName ? (
+                          <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
+                            <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                            <span className="truncate">{pendingPrompt.fileName}</span>
+                          </div>
+                        ) : null}
+                        {!pendingPrompt.hideDefaultPrompt && (
+                          <p className={pendingPrompt.previewUrl || pendingPrompt.fileName ? 'mt-2' : undefined}>{pendingPrompt.text}</p>
+                        )}
                       </div>
                     </div>
                     <div className="flex flex-col items-start">
@@ -677,25 +844,20 @@ export default function AssistantPage() {
                 )}
               </div>
             )}
-            {(voiceInput.error || voiceSpeaker.error) && (
+            {(voiceInput.error || voiceSpeaker.error || imageError) && (
               <div
                 role="alert"
                 className="mb-3 rounded-xl bg-red-50/80 p-3 text-xs text-red-800 dark:bg-red-950/40 dark:text-red-200"
               >
-                <p>{voiceInput.error || voiceSpeaker.error}</p>
+                <p>{imageError || voiceInput.error || voiceSpeaker.error}</p>
               </div>
             )}
             <GlyphMoundVoiceInput
               variant="glyph"
               value={inputText}
               onChange={(nextValue) => {
+                if (voiceInput.status !== 'idle') return;
                 setInputText(nextValue);
-                if (voiceInput.status === 'recording') {
-                  voiceBaseTextRef.current = nextValue.trim();
-                  setVoiceBaseWordCount(
-                    nextValue.trim() ? nextValue.trim().split(/\s+/).filter(Boolean).length : 0
-                  );
-                }
                 if (recentVoiceBurst) {
                   clearVoiceBurst();
                   setVoiceBaseWordCount(0);
@@ -741,6 +903,46 @@ export default function AssistantPage() {
               disabled={sending}
               sending={sending}
               voiceSupported={voiceInput.supported}
+              onImageSelect={handleImageSelect}
+              attachImageLabel={t('assistant.attachImage')}
+              onCameraClick={() => setCameraOpen(true)}
+              cameraLabel={t('assistant.cameraStart')}
+              attachmentAccept={CHAT_ATTACHMENT_ACCEPT}
+              attachmentPreview={
+                stagedImage ? (
+                  stagedImage.previewUrl ? (
+                    <div className="relative inline-block">
+                      <img
+                        src={stagedImage.previewUrl}
+                        alt={stagedImage.fileName}
+                        className="h-14 w-14 rounded-xl object-cover ring-1 ring-neutral-200 dark:ring-neutral-700"
+                      />
+                      <button
+                        type="button"
+                        aria-label={t('assistant.imageRemove')}
+                        onClick={() => clearStagedImage(true)}
+                        className="absolute -right-1.5 -top-1.5 grid h-5 w-5 cursor-pointer place-items-center rounded-full bg-neutral-900 text-white shadow-xs transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-700 dark:bg-neutral-100 dark:text-neutral-900"
+                      >
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="relative inline-flex max-w-[240px] items-center gap-2 rounded-xl bg-neutral-100 py-2 pr-7 pl-2.5 text-xs font-medium text-neutral-800 ring-1 ring-neutral-200/80 dark:bg-neutral-800 dark:text-neutral-100 dark:ring-neutral-700">
+                      <FileText className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-400" aria-hidden="true" />
+                      <span className="truncate">{stagedImage.fileName}</span>
+                      <button
+                        type="button"
+                        aria-label={t('assistant.imageRemove')}
+                        onClick={() => clearStagedImage(true)}
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 grid h-5 w-5 cursor-pointer place-items-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-white"
+                      >
+                        <X className="h-3 w-3" aria-hidden="true" />
+                      </button>
+                    </div>
+                  )
+                ) : undefined
+              }
+              hasAttachment={Boolean(stagedImage)}
               maxLength={1200}
               onStopSending={handleStop}
               onVoiceToggle={() => {
@@ -758,6 +960,22 @@ export default function AssistantPage() {
           </form>
         </section>
       </div>
+      <CameraCaptureModal
+        open={cameraOpen}
+        onClose={() => setCameraOpen(false)}
+        onCapture={handleImageSelect}
+        labels={{
+          title: t('assistant.cameraTitle'),
+          capture: t('assistant.cameraCapture'),
+          switchCamera: t('assistant.cameraSwitch'),
+          cancel: t('assistant.cameraCancel'),
+          unsupported: t('assistant.cameraUnsupported'),
+          permissionDenied: t('assistant.cameraPermissionDenied'),
+          notFound: t('assistant.cameraNotFound'),
+          failed: t('assistant.cameraFailed'),
+          uploadFallback: t('assistant.cameraUploadFallback'),
+        }}
+      />
     </WorkspaceShell>
   );
 }
