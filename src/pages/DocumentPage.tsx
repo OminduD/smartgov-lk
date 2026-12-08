@@ -1,12 +1,16 @@
 import * as React from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Download, ExternalLink, FileDown, PenLine } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Loader2, PenLine, RefreshCcw, ShieldCheck } from 'lucide-react';
 import { findService } from '@/src/data/services/registry';
 import { getFormMap } from '@/src/data/forms';
 import type { FormMap } from '@/src/data/forms/schema';
+import { applyUserPages } from '@/src/data/forms/transform';
+import { useUserPages } from '@/src/features/forms/useUserPages';
+import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
 import { FormGuide } from '@/src/features/forms/FormGuide';
+import { DraftFormGuide } from '@/src/features/forms/DraftFormGuide';
 import { formTitle } from '@/src/features/forms/text';
 import { RequirementIcon } from '@/src/features/packs/requirementIcon';
 import { AddDocument } from '@/src/features/packs/AddDocument';
@@ -18,12 +22,24 @@ type Tab = 'where' | 'fill' | 'add';
 export default function DocumentPage() {
   const { serviceId, requirementId } = useParams();
   const [params, setParams] = useSearchParams();
-  const { t, language } = useI18n();
+  const { t, tf, language } = useI18n();
   const definition = findService(serviceId);
   const service = definition?.service;
   const requirement = service?.requirements.find((r) => r.id === requirementId);
   const [map, setMap] = React.useState<FormMap | undefined | null>(null);
   const [showExample, setShowExample] = React.useState(false);
+  const [official, setOfficial] = React.useState<Awaited<ReturnType<typeof civicApi.formStatus>>>();
+  const userPages = useUserPages(serviceId ?? '', requirement?.formId);
+  const pageInput = React.useRef<HTMLInputElement>(null);
+  const [pickPage, setPickPage] = React.useState(0);
+
+  // The current official form is fetched live by the server; the guide uses it when it is the one we mapped.
+  React.useEffect(() => {
+    if (!requirement?.formId) return;
+    let live = true;
+    civicApi.formStatus(requirement.formId).then((s) => live && setOfficial(s), () => undefined);
+    return () => { live = false; };
+  }, [requirement?.formId]);
 
   React.useEffect(() => {
     let live = true;
@@ -42,14 +58,17 @@ export default function DocumentPage() {
   }
 
   const isForm = Boolean(requirement.formId);
-  const tab: Tab = (params.get('tab') as Tab | null) ?? (isForm ? 'fill' : 'add');
+  const tab: Tab = (params.get('tab') as Tab | null) ?? 'where';
   const setTab = (next: Tab) => setParams((p) => { p.set('tab', next); return p; }, { replace: true });
   const sources = service.officialSources.filter((s) => requirement.sourceIds?.includes(s.id));
   const tabs: Array<{ id: Tab; label: string }> = [
     { id: 'where', label: t('doc.tabs.where') },
     ...(isForm ? [{ id: 'fill' as const, label: t('doc.tabs.fill') }] : []),
-    { id: 'add', label: t('doc.tabs.add') },
+    { id: 'add', label: t('doc.tabs.addCheck') },
   ];
+  const liveFile = map && official && official.status !== 'changed' ? `/api/forms/${map.id}/official.pdf` : map?.file;
+  const guideMap = map ? applyUserPages({ ...map, file: liveFile ?? map.file }, userPages.pages) : map;
+  const checkedOn = official?.lastModified ? new Date(official.lastModified).toLocaleDateString(language === 'en' ? 'en-GB' : language, { day: 'numeric', month: 'short', year: 'numeric' }) : undefined;
 
   return (
     <div className={cn('mx-auto', tab === 'fill' ? 'max-w-6xl' : 'max-w-3xl')}>
@@ -92,18 +111,29 @@ export default function DocumentPage() {
               <p className="mt-3 text-sm"><span className="text-ink-soft">{t('doc.issuedBy')}:</span> <span className="font-medium">{service.department}</span></p>
             </div>
             {isForm && map && (
-              <div className="flex flex-wrap gap-2">
-                <a href={map.source.url} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-2 rounded-(--radius-control) bg-primary px-5 text-sm font-semibold text-primary-ink shadow-soft hover:brightness-110">
-                  <Download className="size-4" aria-hidden />{t('doc.downloadBlank')}
-                </a>
-                <a href={map.file} download className="inline-flex h-11 items-center gap-2 rounded-(--radius-control) bg-surface px-5 text-sm font-semibold shadow-soft hover:bg-surface-2">
-                  <FileDown className="size-4" aria-hidden />{t('doc.ourCopy')}
-                </a>
-                <Button variant="soft" onClick={() => { setShowExample(true); setTab('fill'); }}>
-                  <PenLine className="size-4" aria-hidden />{t('doc.seeExample')}
-                </Button>
-              </div>
+              <>
+                <div className="flex flex-wrap gap-2">
+                  <a href={`/api/forms/${map.id}/official.pdf?download=1`} className="inline-flex h-11 items-center gap-2 rounded-(--radius-control) bg-surface px-5 text-sm font-semibold shadow-soft hover:bg-surface-2">
+                    <Download className="size-4" aria-hidden />{t('doc.downloadBlank')}
+                  </a>
+                  <Button variant="soft" onClick={() => { setShowExample(true); setTab('fill'); }}>
+                    <PenLine className="size-4" aria-hidden />{t('doc.seeExample')}
+                  </Button>
+                </div>
+                <p className="flex items-start gap-2 text-xs text-ink-soft">
+                  {official?.status === 'changed' ? <RefreshCcw className="mt-0.5 size-3.5 shrink-0 text-warn" aria-hidden /> : <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-ok" aria-hidden />}
+                  <span>
+                    {!official ? t('doc.formChecking')
+                      : official.status === 'same' ? tf('doc.formLive', { date: checkedOn ?? '' })
+                      : official.status === 'changed' ? t('doc.formChanged')
+                      : t('doc.formFallback')}
+                  </span>
+                </p>
+              </>
             )}
+            <Button size="lg" className="w-full sm:w-auto" onClick={() => setTab(isForm ? 'fill' : 'add')}>
+              {isForm ? t('doc.letsFill') : t('doc.letsAdd')}<ArrowRight className="size-4" aria-hidden />
+            </Button>
             {sources.length > 0 && (
               <ul className="space-y-2">
                 {sources.map((s) => (
@@ -123,12 +153,34 @@ export default function DocumentPage() {
           map === null ? (
             <p role="status" className="text-ink-soft">{t('formGuide.loading')}</p>
           ) : map ? (
-            <FormGuide map={map} serviceId={service.id} showExample={showExample} onShowExample={setShowExample} />
+            <>
+              {userPages.busyPage !== null && (
+                <p role="status" className="mb-3 flex items-center gap-2 rounded-xl bg-primary-tint px-3 py-2 text-sm text-primary">
+                  <Loader2 className="size-4 animate-spin" aria-hidden />{tf('formGuide.pageAligning', { number: userPages.busyPage + 1 })}
+                </p>
+              )}
+              {userPages.error && <p role="alert" className="mb-3 rounded-xl bg-wrong-tint px-3 py-2 text-sm text-wrong">{userPages.error}</p>}
+              {official?.status === 'changed' && <p className="mb-3 rounded-xl bg-warn-tint px-3 py-2 text-sm text-warn">{t('doc.formChangedGuide')}</p>}
+              <FormGuide
+                map={guideMap!}
+                serviceId={service.id}
+                showExample={showExample}
+                onShowExample={setShowExample}
+                onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }}
+                onPageDifferent={(page) => { setPickPage(page); pageInput.current?.click(); }}
+                pageImages={userPages.images}
+              />
+              <input
+                ref={pageInput}
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                tabIndex={-1}
+                onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void userPages.replace(pickPage, f); }}
+              />
+            </>
           ) : (
-            <div className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
-              <h2 className="font-semibold">{t('formGuide.noMapTitle')}</h2>
-              <p className="mt-1 text-sm text-ink-soft">{t('formGuide.noMapBody')}</p>
-            </div>
+            <DraftFormGuide service={service} requirement={requirement} onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }} />
           )
         )}
 

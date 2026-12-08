@@ -1,16 +1,17 @@
 import * as React from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, ChevronRight, ExternalLink } from 'lucide-react';
+import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Loader2 } from 'lucide-react';
 import { findService, serviceRegistry } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
 import { usePacks } from '@/src/features/packs/PacksContext';
-import { allMandatoryAdded, itemStatus, listChangingQuestions, splitRequirements, type ItemStatus } from '@/src/features/packs/status';
+import { itemStatus, listChangingQuestions, pillFor, splitRequirements } from '@/src/features/packs/status';
 import { RequirementIcon } from '@/src/features/packs/requirementIcon';
+import { demoEnabled, demoSets, loadDemoFile } from '@/src/features/packs/demo';
 import { Button } from '@/src/components/ui/button';
 import { ProgressRing } from '@/src/components/ui/progress-ring';
-import { StatusPill, type PillStatus } from '@/src/components/ui/status-pill';
+import { StatusPill } from '@/src/components/ui/status-pill';
 import { cn } from '@/src/lib/utils';
 import type { EligibilityQuestion, GovernmentService, SupportedLanguage } from '@/src/types';
 
@@ -31,16 +32,15 @@ function relatedHelpers(service: GovernmentService): GovernmentService[] {
     .slice(0, 4);
 }
 
-export function pillFor(status: ItemStatus): PillStatus {
-  return status.kind;
-}
 
 export default function HelperPage() {
   const { serviceId } = useParams();
   const { t, tf, language } = useI18n();
   const navigate = useNavigate();
   const reduce = useReducedMotion();
-  const { ready, packForService, ensurePack, updatePack } = usePacks();
+  const { ready, packForService, ensurePack, updatePack, addVersion } = usePacks();
+  const location = useLocation();
+  const [demoBusy, setDemoBusy] = React.useState(false);
   const definition = findService(serviceId);
   const service = definition?.service;
   const [showHidden, setShowHidden] = React.useState(false);
@@ -64,9 +64,27 @@ export default function HelperPage() {
   const answers = pack?.answers ?? {};
   const questions = listChangingQuestions(service);
   const { shown, hidden } = splitRequirements(service, answers);
-  const canCheck = allMandatoryAdded(pack, shown);
+  const canCheck = Boolean(pack?.documents.some((d) => d.versions.length > 0));
   const related = relatedHelpers(service);
   const basic = service.readinessAvailable === false;
+
+  const demoSet = demoEnabled(location.search) ? demoSets[service.id] : undefined;
+  const loadDemo = async () => {
+    if (!demoSet) return;
+    setDemoBusy(true);
+    try {
+      const target = await ensurePack(service.id);
+      // The sample person is unmarried and has no profession proof: keep those rows hidden.
+      await updatePack(target.id, (p) => ({ ...p, answers: {}, problems: [], lastScore: undefined, lastAssessedAt: undefined }));
+      for (const [requirementId, url] of Object.entries(demoSet)) {
+        const n = await loadDemoFile(url);
+        await addVersion(target.id, requirementId, n.blob, { mime: 'image/jpeg', pageCount: n.pageCount, width: n.width, height: n.height });
+      }
+      navigate(`/helper/${service.id}/check`);
+    } finally {
+      setDemoBusy(false);
+    }
+  };
 
   const answer = (questionId: string, value: string) => {
     if (!pack) return;
@@ -198,6 +216,12 @@ export default function HelperPage() {
             {t('helper.checkEverything')}
           </Button>
           {!canCheck && <p className="text-sm text-ink-soft">{t('helper.checkHint')}</p>}
+          {demoSet && (
+            <Button variant="soft" disabled={demoBusy} onClick={() => void loadDemo()} className="sm:ml-auto">
+              {demoBusy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <FlaskConical className="size-4" aria-hidden />}
+              {t('helper.tryDemo')}
+            </Button>
+          )}
         </div>
       </section>
 

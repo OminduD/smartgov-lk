@@ -1,4 +1,4 @@
-import type { ChatImageContext, ChatMessage, GovernmentService, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
+import type { ChatImageContext, ChatMessage, DocumentCheck, GovernmentService, Problem, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
 
 export class CivicApiError extends Error {
   constructor(message: string, readonly code?: string) {
@@ -23,8 +23,8 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return result.data as T;
 }
 
-function post<T>(path: string, value: unknown) {
-  return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+function post<T>(path: string, value: unknown, signal?: AbortSignal) {
+  return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value), signal });
 }
 
 export interface ApiHealth {
@@ -108,10 +108,22 @@ export const civicApi = {
   },
   analyze: (sessionId: string, serviceId: string, requirementId: string, file: Blob) =>
     request<UploadedDocument>(`/documents/analyze?${new URLSearchParams({ sessionId, serviceId, requirementId, syntheticConsent: 'yes' })}`, {
-      method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file,
+      method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file, signal: AbortSignal.timeout(70_000),
     }),
-  assess: (sessionId: string, serviceId: string, answers: Record<string, string | boolean>, evidenceIds: string[]) =>
-    post<ReadinessReport>('/readiness/assess', { sessionId, serviceId, answers, evidenceIds }),
+  formAssist: (body: { formId: string; fieldId?: string; question: string; language: SupportedLanguage; answers?: Record<string, string>; image?: string }, signal?: AbortSignal) =>
+    post<{ answer: string; followUps: string[] }>('/forms/assist', body, signal),
+  locateFormPage: (formId: string, page: number, image: Blob) =>
+    request<{ x: { a: number; b: number }; y: { a: number; b: number }; residual: number; used: number }>(`/forms/${formId}/locate?page=${page}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(60_000),
+    }),
+  draftFormPage: (serviceId: string, requirementId: string, page: number, image: Blob) =>
+    request<{ title: string; page: number; fields: import('@/src/features/packs/types').DraftField[] }>(`/forms/draft?${new URLSearchParams({ serviceId, requirementId, page: String(page) })}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(70_000),
+    }),
+  formStatus: (formId: string) =>
+    request<{ status: 'same' | 'changed' | 'fallback'; lastModified?: string; checkedAt: string; sourceUrl: string }>(`/forms/${formId}/status`),
+  assess: (sessionId: string, serviceId: string, answers: Record<string, string | boolean>, evidenceIds: string[], language?: SupportedLanguage) =>
+    post<ReadinessReport & { problems: Problem[]; checks?: DocumentCheck[] }>('/readiness/assess', { sessionId, serviceId, answers, evidenceIds, ...(language ? { language } : {}) }),
   remove: (sessionId: string, id: string) =>
     request<void>(`/documents/${encodeURIComponent(id)}?${new URLSearchParams({ sessionId })}`, { method: 'DELETE' }),
 };

@@ -22,7 +22,7 @@ export function createGenAiClient(apiKey: string | undefined): GoogleGenAI | und
   return apiKey
     ? new GoogleGenAI({
         apiKey,
-        httpOptions: { timeout: 25_000, retryOptions: { attempts: 1 } },
+        httpOptions: { timeout: 55_000, retryOptions: { attempts: 1 } },
       })
     : undefined;
 }
@@ -48,6 +48,7 @@ type ModelClient = Pick<GoogleGenAI, 'models'>;
 /** Tasks that read or classify (no reasoning needed): thinking is turned down to the minimum. */
 const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist']);
 /** Tasks whose answers are reusable for identical input. `check` is cached too: same bytes → same reading. */
+const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document']);
 const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist']);
 const documentTasks = new Set<GenerateTask>(['document', 'check', 'patch', 'formMap', 'letter']);
 
@@ -130,7 +131,8 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
         maxOutputTokens: request.maxOutputTokens ?? 1800,
         temperature: 0.1,
         ...(thinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } } : {}),
-        abortSignal: AbortSignal.timeout(27_000),
+        // Reading a whole multi-page document takes longer than a chat turn.
+        abortSignal: AbortSignal.timeout(slowTasks.has(request.task) ? 50_000 : 27_000),
       },
     });
     try {

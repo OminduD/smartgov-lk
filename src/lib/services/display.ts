@@ -1,3 +1,4 @@
+import { findService } from '@/src/data/services/registry';
 import type { GovernmentService, SupportedLanguage } from '@/src/types';
 
 /** Service name in the UI language (falls back to English). */
@@ -16,3 +17,10 @@ export function formCodeOf(service: GovernmentService): string | undefined {
 
 /** Most-used helpers, shown as quick chips on Home. Ids must exist in the registry. */
 export const popularServiceIds = ['passport-new', 'birth-certificate-copy', 'nic-first-time', 'driving-licence-new'] as const;
+
+/** Services that are submitted through an official online portal (the browser extension helps there). */
+export function onlineChannelUrl(service: GovernmentService): string | undefined {
+  if (!/\bonline\b|e-services|portal/i.test(`${service.shortDescription} ${service.description}`)) return undefined;
+  const facts = findService(service.id)?.facts ?? [];
+  return facts.find((f) => /online|portal/i.test(f.id))?.source.url ?? service.officialSources[0]?.url;
+}

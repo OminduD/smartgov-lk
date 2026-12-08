@@ -22,3 +22,20 @@ Decisions taken while building `docs/REDESIGN_PLAN.md` that the plan did not cov
 - **Phase 4 — map schema additions:** `cellPitch` (map), `rows`, `freeText` and `exampleParts` (field) so examples are written one letter per cell and ✓ lands in the right cage. `instructionsFile` / `source.instructionsUrl` link the official instruction sheet.
 - **Phase 4 — Tamil:** form maps carry English and Sinhala (per §5.2); Tamil UI falls back to English text for map content.
 - **Phase 4 — B63:** not mapped (plan: "if time allows"); B63 shows the "not mapped yet" state.
+
+## Phase 5 (with mid-phase feedback, 2026-12-08)
+
+- **Gemini reads, code decides — form rules.** Gemini transcribes handwritten boxes verbatim (case kept) and code decides BLOCK CAPITALS / phone format; split dates (Date | Month | Year) are transcribed part by part and assembled in printed order by code. Asking Gemini to judge rules directly gave many false positives.
+- **Visual rules are warnings.** "Signature must not touch the border" / "tick only one cage" are judged by Gemini and shown as "worth checking" (skippable), not must-fix, because they are the least reliable.
+- **Rule breaks don't downgrade the document.** A form with rule breaks stays `requirement_satisfied` for cross-document checks; the breaks are their own problems.
+- **Score counts problems.** The ring = mandatory items added with no must-fix problem (a mismatch costs both documents).
+- **Names in a different order match.** Same words in another order (surname first/last) is a confirmed match.
+- **Per-document flow (user feedback).** Add & check is a page tray (photos/PDF/camera, ≤4 pages, reorder) → Analyze → quiz-style fix guide per document (skip allowed) → next document. Check is possible as soon as one item is added. Missing items show as "Still to add", not as errors.
+- **Line-by-line checks.** Assess also returns `checks` (ok / warn / wrong per document) built deterministically from the report.
+- **Live official forms.** `/api/forms/:id/official.pdf` fetches the department's PDF (6 h cache), compares it with the mapped copy (`same` / `changed` / `fallback`), and the guide uses it when unchanged.
+- **"This page is different from mine".** Gemini locates the known boxes on the user's photo; code fits a robust per-axis scale+offset and moves every box (fields, examples, option cages).
+- **Unmapped forms.** Gemini drafts a guide page by page from the user's own copy, shown as an AI draft.
+- **Per-box Ask, option explanations, "Do you…?" questions** added to the form map (`options`, `ask`); answers kept in `pack.formAnswers`.
+- **Home = original animated landing hero** with the smart search: obvious → helper, otherwise → Civic AI with the question sent. Live mode and All services on Home; Civic AI button in the top bar; floating button opens Civic AI. `/services` is the new catalogue page (`/browse` redirects).
+- **Original maroon/cream palette and Plus Jakarta Sans / Public Sans restored** (user request); redesign tokens mapped onto it.
+- **Camera auto-capture** only fires on a bright frame with a detected document (it captured a black frame before); the page tray uses manual capture.

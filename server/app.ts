@@ -14,8 +14,12 @@ import {
 import { resolveApiKeys, type ServerConfig } from './config';
 import { analyzeChatAttachment, analyzeChatImage, answerQuestion } from './controllers/chat';
 import { resolveIntent } from './controllers/intent';
+import { assistForm } from './controllers/formAssist';
+import { createOfficialForms } from './controllers/officialForms';
+import { locateFormPage } from './controllers/formLocate';
+import { draftFormPage } from './controllers/formDraft';
 import { createEvidenceService } from './documents/evidence';
-import { maxDocumentBytes } from './documents/files';
+import { maxDocumentBytes, validateChatImageBytes } from './documents/files';
 import { ApiError, handleError } from './errors';
 import { scenarioAnswers, speakRequest, validateScenario } from './validation';
 
@@ -86,6 +90,8 @@ export function createApp(
     next();
   });
   api.use(rateLimit(100));
+  // Registered before the 16 kB JSON parser: it may carry a small JPEG crop of the user's own page.
+  api.post('/forms/assist', aiRateLimit, express.json({ limit: '600kb' }), asyncRoute((req) => assistForm(req.body, boundedGenerate)));
   api.use(express.json({ limit: '16kb' }));
   api.get('/health', (_req, res) => {
     const keys = resolveApiKeys(config);
@@ -106,6 +112,30 @@ export function createApp(
     });
   });
   api.get('/services', (_req, res) => res.json({ ok: true, data: supportedServices }));
+  const officialForms = createOfficialForms();
+  api.get('/forms/:id/status', asyncRoute(async (req) => {
+    const form = await officialForms.get(String(req.params.id));
+    return { status: form.status, lastModified: form.lastModified, checkedAt: form.checkedAt, sourceUrl: form.sourceUrl };
+  }));
+  api.post('/forms/:id/locate', aiRateLimit, express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }), asyncRoute((req) => {
+    const { bytes, mime: mimeType } = validateChatImageBytes(req.body, req.get('content-type'));
+    const page = Number(req.query.page ?? 0);
+    if (!Number.isInteger(page) || page < 0 || page > 20) throw new ApiError(400, 'INVALID_PAGE', 'Choose a page of the form.');
+    return locateFormPage(String(req.params.id), page, bytes, mimeType, boundedGenerate);
+  }));
+  api.post('/forms/draft', aiRateLimit, express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }), asyncRoute((req) => {
+    const { bytes, mime } = validateChatImageBytes(req.body, req.get('content-type'));
+    return draftFormPage(req.query, bytes, mime, boundedGenerate);
+  }));
+  api.get('/forms/:id/official.pdf', (req, res, next) => {
+    officialForms.get(String(req.params.id)).then((form) => {
+      res.setHeader('content-type', 'application/pdf');
+      res.setHeader('cache-control', 'public, max-age=3600');
+      res.setHeader('x-form-status', form.status);
+      if (req.query.download) res.setHeader('content-disposition', `attachment; filename="${String(req.params.id).replace(/[^a-z0-9-]/g, '')}.pdf"`);
+      res.send(form.bytes);
+    }, next);
+  });
   api.get('/services/:id', (req, res, next) => {
     const definition = findService(req.params.id);
     if (!definition) return next(new ApiError(404, 'SERVICE_NOT_FOUND', 'CivicReady does not cover this service yet.'));
@@ -155,7 +185,7 @@ export function createApp(
     evidence.remove(z.uuid().parse(req.query.sessionId), z.uuid().parse(req.params.id));
     res.json({ ok: true });
   });
-  api.post('/readiness/assess', (req, res) => res.json({ ok: true, data: evidence.assess(req.body) }));
+  api.post('/readiness/assess', asyncRoute((req) => evidence.assess(req.body)));
   api.use((_req, _res, next) => next(new ApiError(404, 'API_NOT_FOUND', 'This API route does not exist.')));
   app.use('/api', api);
   if (staticDirectory) {

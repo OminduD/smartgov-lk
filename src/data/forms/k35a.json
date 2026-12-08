@@ -169,7 +169,29 @@
         }
       ],
       "freeText": true,
-      "officialInstruction": "(1)"
+      "officialInstruction": "(1)",
+      "options": [
+        {
+          "label": "Normal",
+          "box": [
+            324.6,
+            423.0,
+            343.7,
+            450
+          ],
+          "explain": "Standard service: about 30 working days. Counter fee LKR 10,000."
+        },
+        {
+          "label": "One Day",
+          "box": [
+            324.6,
+            614.0,
+            343.7,
+            642
+          ],
+          "explain": "Same-day issue for a higher fee: LKR 20,000 at the counter. Book or walk in early."
+        }
+      ]
     },
     {
       "id": "travel-document-type",
@@ -211,7 +233,49 @@
         }
       ],
       "freeText": true,
-      "officialInstruction": "(2)"
+      "officialInstruction": "(2)",
+      "options": [
+        {
+          "label": "All Countries",
+          "box": [
+            355.7,
+            423.0,
+            374.8,
+            450
+          ],
+          "explain": "The normal passport, valid for travel to every country. Almost everyone ticks this."
+        },
+        {
+          "label": "Middle East Countries",
+          "box": [
+            355.7,
+            615.0,
+            374.8,
+            643
+          ],
+          "explain": "A passport limited to Middle Eastern countries. Only tick it if the office tells you to."
+        },
+        {
+          "label": "Emergency Certificate",
+          "box": [
+            355.7,
+            764.0,
+            374.8,
+            792
+          ],
+          "explain": "A one-journey travel document for urgent cases. It is not a passport."
+        },
+        {
+          "label": "Identity Certificate",
+          "box": [
+            355.7,
+            906.0,
+            374.8,
+            934
+          ],
+          "explain": "A travel document issued in special cases to people who cannot get a passport. It is not a passport."
+        }
+      ]
     },
     {
       "id": "present-travel-document",
@@ -241,7 +305,24 @@
       "commonMistakes": [
         "Writing your NIC number here"
       ],
-      "officialInstruction": "(3)"
+      "officialInstruction": "(3)",
+      "ask": {
+        "id": "had-passport",
+        "question": "Have you had a Sri Lankan passport before?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the number of your current or last passport (for example N1234567), one character per box. Bring that passport with you."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "nmrp-number",
@@ -269,7 +350,24 @@
         "එක් කොටුවකට එක් අකුරක් පමණි"
       ],
       "commonMistakes": [],
-      "officialInstruction": "(4)"
+      "officialInstruction": "(4)",
+      "ask": {
+        "id": "nmrp",
+        "question": "Did you arrive in Sri Lanka on an old non-machine-readable passport?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write that passport number, one character per box."
+          },
+          {
+            "value": "no",
+            "label": "No / not sure",
+            "whatToWrite": "Leave this box blank. Most people do.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "nic-number",
@@ -659,7 +757,29 @@
         }
       ],
       "freeText": true,
-      "officialInstruction": "(12)"
+      "officialInstruction": "(12)",
+      "options": [
+        {
+          "label": "Female",
+          "box": [
+            722.8,
+            396.0,
+            741.9,
+            423
+          ],
+          "explain": "Tick if you are female, as on your birth certificate."
+        },
+        {
+          "label": "Male",
+          "box": [
+            722.8,
+            534.0,
+            741.9,
+            561
+          ],
+          "explain": "Tick if you are male, as on your birth certificate."
+        }
+      ]
     },
     {
       "id": "profession",
@@ -735,7 +855,29 @@
         }
       ],
       "freeText": true,
-      "officialInstruction": "(14)"
+      "officialInstruction": "(14)",
+      "options": [
+        {
+          "label": "Yes",
+          "box": [
+            785.0,
+            534.0,
+            804.1,
+            561
+          ],
+          "explain": "You hold Sri Lankan dual citizenship. Then also fill 14 (number), 17 and 18."
+        },
+        {
+          "label": "No",
+          "box": [
+            785.0,
+            645.0,
+            804.1,
+            672
+          ],
+          "explain": "You are only a Sri Lankan citizen. Leave 14 (number), 17 and 18 blank."
+        }
+      ]
     },
     {
       "id": "dual-citizenship-number",
@@ -764,7 +906,24 @@
       ],
       "commonMistakes": [],
       "condition": "Only if you have dual citizenship",
-      "officialInstruction": "(14)"
+      "officialInstruction": "(14)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you ticked Yes: write the number of your dual citizenship certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "mobile",
@@ -856,7 +1015,24 @@
       ],
       "commonMistakes": [],
       "condition": "Only if you have dual citizenship",
-      "officialInstruction": "(17)"
+      "officialInstruction": "(17)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for dual citizens: the other country you are a citizen of."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "foreign-passport",
@@ -885,7 +1061,24 @@
       ],
       "commonMistakes": [],
       "condition": "Only if you have dual citizenship",
-      "officialInstruction": "(18)"
+      "officialInstruction": "(18)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for dual citizens: the number of your foreign passport. Bring a photocopy."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "father-guardian-id",
@@ -914,7 +1107,24 @@
       ],
       "commonMistakes": [],
       "condition": "Only for a child under 16",
-      "officialInstruction": "(19)"
+      "officialInstruction": "(19)",
+      "ask": {
+        "id": "child-under-16",
+        "question": "Is this application for a child under 16?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if the application is for a child under 16: the father's or guardian's NIC or passport number."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "mother-guardian-id",
@@ -943,7 +1153,24 @@
       ],
       "commonMistakes": [],
       "condition": "Only for a child under 16",
-      "officialInstruction": "(19)"
+      "officialInstruction": "(19)",
+      "ask": {
+        "id": "child-under-16",
+        "question": "Is this application for a child under 16?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if the application is for a child under 16: the mother's or guardian's NIC or passport number."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
     },
     {
       "id": "signature-left",

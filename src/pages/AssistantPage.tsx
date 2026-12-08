@@ -340,6 +340,22 @@ export default function AssistantPage() {
     );
   };
 
+  // Arriving from Home or the floating button: `?q=` sends that question once, `?live=1` opens Live mode.
+  const entryHandled = useRef(false);
+  useEffect(() => {
+    if (entryHandled.current) return;
+    const q = searchParams.get('q')?.trim();
+    const live = searchParams.get('live') === '1';
+    if (!q && !live) return;
+    entryHandled.current = true;
+    navigate('/assistant', { replace: true });
+    window.setTimeout(() => {
+      if (live) openLiveScan();
+      else if (q) void handleSend(q.slice(0, 1000));
+    }, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
   useEffect(() => {
     const requested = findService(searchParams.get('service') ?? undefined);
     if (requested && !activeConversation?.messages.length) {

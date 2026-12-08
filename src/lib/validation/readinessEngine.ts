@@ -56,6 +56,13 @@ export function evaluateNameMatch(nameA: string, nameB: string): {
 
   const tokensA = normalizeNameTokens(nameA);
   const tokensB = normalizeNameTokens(nameB);
+  // Same words in another order (Sri Lankan documents place the surname first or last) is the same name.
+  if (tokensA.length > 1 && [...tokensA].sort().join(' ') === [...tokensB].sort().join(' ')) {
+    return {
+      status: 'confirmed_match',
+      explanation: 'Full name matches across documents (word order differs).',
+    };
+  }
   const lastA = tokensA[tokensA.length - 1];
   const lastB = tokensB[tokensB.length - 1];
 

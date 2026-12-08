@@ -75,6 +75,7 @@ export function PageView({
   className,
   label,
   numbers = true,
+  marks = [],
 }: {
   map: FormMap;
   pageIndex: number;
@@ -87,6 +88,8 @@ export function PageView({
   className?: string;
   label?: string;
   numbers?: boolean;
+  /** Extra plain outlines (e.g. the option cage being explained). */
+  marks?: Box[];
 }) {
   const page = map.pages.find((p) => p.index === pageIndex) ?? map.pages[0];
   const [fy0, fx0, fy1, fx1] = frame;
@@ -130,6 +133,9 @@ export function PageView({
             </Tag>
           );
         })}
+        {marks.map((box, i) => (
+          <div key={`mark-${i}`} aria-hidden style={boxStyle(box)} className="animate-civic-pulse rounded-[2px] bg-primary/15 ring-2 ring-primary" />
+        ))}
         {examples.map((field) => <HandwrittenExample key={field.id} field={field} map={map} />)}
       </div>
     </div>

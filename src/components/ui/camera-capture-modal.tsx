@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, Loader2, RefreshCw, Upload, X } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
+import { LiveScanGate, sampleVideoSignature, type LiveFrameStatus } from "@/src/lib/media/liveFrameScanner";
 
 export interface CameraCaptureLabels {
   title: string;
@@ -14,6 +15,8 @@ export interface CameraCaptureLabels {
   notFound: string;
   failed: string;
   uploadFallback: string;
+  /** Shown while waiting for the paper to be held still (auto-capture only). */
+  holdSteady?: string;
 }
 
 interface CameraCaptureModalProps {
@@ -21,6 +24,8 @@ interface CameraCaptureModalProps {
   onClose: () => void;
   onCapture: (file: File) => void;
   labels: CameraCaptureLabels;
+  /** Take the photo by itself once the on-device check says the document is held steady (no network). */
+  autoCapture?: boolean;
 }
 
 export function CameraCaptureModal({
@@ -28,7 +33,10 @@ export function CameraCaptureModal({
   onClose,
   onCapture,
   labels,
+  autoCapture = false,
 }: CameraCaptureModalProps) {
+  const [frameStatus, setFrameStatus] = useState<LiveFrameStatus>("initializing");
+  const takePhotoRef = useRef<() => void>(() => undefined);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const fallbackInputRef = useRef<HTMLInputElement | null>(null);
@@ -136,6 +144,28 @@ export function CameraCaptureModal({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose, stopStream]);
 
+  // Steadiness gate: sample small frames on the device; capture once the paper stops moving.
+  useEffect(() => {
+    if (!open || !autoCapture) return;
+    const gate = new LiveScanGate({ steadyTicksRequired: 3 });
+    const scratch = document.createElement("canvas");
+    let done = false;
+    const timer = window.setInterval(() => {
+      const video = videoRef.current;
+      if (done || !video) return;
+      const signature = sampleVideoSignature(video, scratch);
+      if (!signature) return;
+      const decision = gate.evaluate(signature);
+      setFrameStatus(decision.status);
+      // Only a bright frame with a detected document counts: never capture a dark or empty frame.
+      if (decision.shouldScan && decision.trackedBox && signature.meanBrightness >= 60) {
+        done = true;
+        takePhotoRef.current();
+      }
+    }, 350);
+    return () => window.clearInterval(timer);
+  }, [open, autoCapture]);
+
   if (!open) return null;
 
   const handleTakePhoto = () => {
@@ -170,6 +200,7 @@ export function CameraCaptureModal({
       0.9
     );
   };
+  takePhotoRef.current = handleTakePhoto;
 
   return (
     <div
@@ -273,6 +304,12 @@ export function CameraCaptureModal({
               )}
             </div>
             <div className="flex items-center gap-2">
+              {autoCapture && labels.holdSteady && !error && (
+                <span role="status" className="text-xs text-neutral-300">
+                  {frameStatus === "stabilizing" || frameStatus === "scanning" ? <Loader2 className="mr-1 inline h-3 w-3 animate-spin" aria-hidden="true" /> : null}
+                  {labels.holdSteady}
+                </span>
+              )}
               <Button
                 type="button"
                 size="sm"

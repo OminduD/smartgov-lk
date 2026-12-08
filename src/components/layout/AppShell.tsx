@@ -1,3 +1,4 @@
+import { AppHeader } from './AppHeader';
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Settings, X } from 'lucide-react';
@@ -179,17 +180,17 @@ export function WorkspaceShell({
   return (
     <div
       className={cn(
-        'flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100',
+        'flex min-h-screen flex-col bg-paper font-sans text-ink',
         flush && 'lg:h-dvh lg:overflow-hidden'
       )}
     >
-      <PublicHeader />
+      <AppHeader />
 
       {/* Main Content */}
       <main
         className={cn(
           'flex-1',
-          flush ? 'flex min-h-0 flex-col p-0' : 'civic-page-container py-6 sm:py-8'
+          flush ? 'mx-auto flex min-h-0 w-full max-w-6xl flex-col p-0' : 'civic-page-container py-6 sm:py-8'
         )}
       >
         <div

@@ -214,7 +214,9 @@
     "notOfficial": "Not an official government website.",
     "askAnything": "Ask anything",
     "askPlaceholderBody": "Ask a question about any government service. The chat knows which helper and step you are on.",
-    "liveSoon": "Live (coming soon)"
+    "liveSoon": "Live (coming soon)",
+    "services": "Services",
+    "civicAi": "Civic AI"
   },
   "home": {
     "title": "What do you want to do?",
@@ -239,11 +241,19 @@
     "voicePermission": "Allow microphone access to speak.",
     "voiceNoSpeech": "We didn't hear anything. Try again.",
     "voiceFailed": "Voice input failed. Try typing instead.",
-    "intentFailed": "We couldn't reach the helper finder. Showing the closest matches."
+    "intentFailed": "We couldn't reach the helper finder. Showing the closest matches.",
+    "askAi": "Ask Civic AI",
+    "liveMode": "Live mode",
+    "allServices": "All services"
   },
   "browse": {
     "title": "All helpers",
-    "subtitle": "Pick the task you want to get done. Each helper shows exactly what you need."
+    "subtitle": "Pick the task you want to get done. Each helper shows exactly what you need.",
+    "searchPlaceholder": "Search services, e.g. passport, NIC, K35A",
+    "category": "Category",
+    "none": "No service matches that.",
+    "askAi": "Ask Civic AI instead",
+    "progress": "{done}/{total} done"
   },
   "helper": {
     "kicker": "Helper",
@@ -274,13 +284,15 @@
     "basicCheck": "Basic check",
     "fullCheck": "Full check",
     "basicCheckHint": "We check that each document looks like the right one and is readable.",
-    "officialNotice": "Not an official government website. Always confirm with the official source before you go."
+    "officialNotice": "Not an official government website. Always confirm with the official source before you go.",
+    "tryDemo": "Try with sample documents"
   },
   "doc": {
     "tabs": {
       "where": "Where to get it",
       "fill": "How to fill",
-      "add": "Add it"
+      "add": "Add it",
+      "addCheck": "Add & check"
     },
     "backToHelper": "Back to helper",
     "issuedBy": "Issued by",
@@ -289,7 +301,14 @@
     "ourCopy": "Our saved copy",
     "seeExample": "See a filled example",
     "notFound": "We couldn't find that document in this helper.",
-    "addComingSoon": "Adding documents arrives in the next step of this helper."
+    "addComingSoon": "Adding documents arrives in the next step of this helper.",
+    "letsFill": "Let's fill it",
+    "letsAdd": "Add it",
+    "formChecking": "Checking the official website for the latest form…",
+    "formLive": "This is the current form, downloaded live from the department's website (last changed {date}).",
+    "formChanged": "The department has published a newer form than the one this guide was made from. Download the new one; the guide may not line up exactly.",
+    "formFallback": "The department's website didn't answer, so this is our saved copy. Check their site for a newer form.",
+    "formChangedGuide": "The official form has changed since this guide was made. If your copy looks different, use “This page is different from mine” under each page."
   },
   "formGuide": {
     "showExample": "Show filled example",
@@ -312,6 +331,214 @@
     "noMapBody": "Upload or photograph a blank copy and we'll map it for you.",
     "printGuideTitle": "How to fill {form}",
     "fieldCount": "{count} boxes to fill",
-    "jumpToBox": "Show box {number} on the form"
+    "jumpToBox": "Show box {number} on the form",
+    "options": "The choices",
+    "letsCheck": "Let's check it",
+    "doneFilling": "Filled it in? Take photos of the pages and we'll check every box.",
+    "pageDifferent": "This page is different from mine",
+    "pageReplaceAgain": "Use a different photo of this page",
+    "pageAligning": "Lining the guide up with your page {number}…",
+    "askQuestionForm": "Help me fill in {form}.",
+    "askQuestionField": "On {form}, what do I write in box {number} ({label})?"
+  },
+  "problems": {
+    "fields": {
+      "fullName": "name",
+      "dateOfBirth": "date of birth",
+      "identificationNumber": "NIC number",
+      "applicantSignature": "signature",
+      "documentNumber": "reference number",
+      "issueDate": "issue date",
+      "qualificationEvidence": "qualification evidence",
+      "employmentEvidence": "employment evidence",
+      "paymentEvidence": "payment proof",
+      "returnAddressPresent": "return address",
+      "postagePresent": "postage stamp",
+      "address": "address",
+      "expiryDate": "validity date"
+    },
+    "missing_document": {
+      "title": "{document} is missing",
+      "explanation": "Add it so we can check it together with your other documents.",
+      "step": "Get it here: {howToGet}"
+    },
+    "wrong_type": {
+      "title": "This doesn't look like your {expected}",
+      "explanation": "We need your {expected}, but this looks like a different document.",
+      "step1": "Check that you added the right document to this item.",
+      "step2": "Replace it with your {expected}."
+    },
+    "unreadable": {
+      "title": "{document} is hard to read",
+      "explanation": "We couldn't read it clearly. Parts may be blurry, cut off or in shadow.",
+      "step1": "Lay the document flat in good daylight, without flash glare.",
+      "step2": "Fit all four corners in the frame and hold the phone steady.",
+      "step3": "Make sure the text is sharp before you take the photo."
+    },
+    "missing_field": {
+      "title": "We couldn't find the {field} on your {document}",
+      "explanation": "The {field} is missing, empty or not readable on this document.",
+      "step1": "Check that the {field} is filled in on the document.",
+      "step2": "Take a clear photo of just that part."
+    },
+    "mismatch": {
+      "title": "{Field} doesn't match",
+      "explanation": "Your {documents} show different values for the {field}.",
+      "step1": "Use your {reference} as the reference. It is the official record.",
+      "step2": "Correct the {field} on your {other} so it matches exactly."
+    },
+    "form_rule": {
+      "title": "Box {number}: {label}",
+      "explanation": "{rule}",
+      "fallback": "This box doesn't follow the form's rules."
+    },
+    "expired": {
+      "title": "{document} is too old",
+      "explanation": "This certificate must be issued within the last {months} months.",
+      "explanationGeneric": "This document appears to be out of date.",
+      "step": "Get a recently issued copy from the issuing office."
+    },
+    "letter": {
+      "title": "The office asked for: {text}"
+    },
+    "and": "and"
+  },
+  "add": {
+    "consent": "Use sample documents. Don't upload real IDs in this demo.",
+    "photo": "Photo",
+    "photoHint": "From your gallery",
+    "pdf": "PDF",
+    "pdfHint": "Up to 3 pages",
+    "camera": "Camera",
+    "cameraHint": "Hold it steady and we take it",
+    "extension": "Extension",
+    "extensionHint": "For online forms",
+    "extensionTitle": "Fill the online form with CivicReady",
+    "extensionSteps": "Install the CivicReady browser extension, open the official portal, then click “Help me fill this page”. It explains each box and checks formats as you type. It never reads what you type.",
+    "openPortal": "Open the official portal",
+    "preparing": "Preparing your file…",
+    "added": "Added: we'll check it with the others.",
+    "reading": "Reading it…",
+    "readFailed": "We saved it, but couldn't read it yet: {error}",
+    "checkNow": "Check this now",
+    "replace": "Replace it",
+    "current": "Your document",
+    "versions": "{count} versions",
+    "unsupported": "Use a photo (JPG or PNG) or a PDF.",
+    "failed": "We couldn't open that file. Try another photo or PDF.",
+    "camTitle": "Photograph your document",
+    "camCapture": "Take photo",
+    "camSwitch": "Switch camera",
+    "camCancel": "Cancel",
+    "camUnsupported": "This browser can't use the camera. Choose a photo instead.",
+    "camDenied": "Allow camera access to take a photo.",
+    "camNotFound": "No camera found.",
+    "camFailed": "The camera didn't start. Try again or choose a photo.",
+    "camUpload": "Choose a photo instead",
+    "camHold": "Hold the paper still — we'll take it",
+    "tooMany": "Up to {max} pages per document.",
+    "checkFailed": "The check didn't finish. Try again.",
+    "pageCount": "{count} page(s)",
+    "openFix": "Fix {count} thing(s)",
+    "seeResult": "See the result",
+    "trayTitle": "Your pages",
+    "trayCount": "{count} of {max}",
+    "trayHint": "Add every page of this document, in order. Photos, PDFs and camera shots can be mixed.",
+    "pageN": "Page {number}",
+    "removePage": "Remove page {number}",
+    "moveEarlier": "Move page {number} earlier",
+    "moveLater": "Move page {number} later",
+    "addAnother": "Add another page",
+    "addFirst": "Add the first page",
+    "analyze": "Analyze {count} page(s)",
+    "cancelReplace": "Keep the current one",
+    "checkAll": "See the check for all documents"
+  },
+  "check": {
+    "title": "Check",
+    "checking": "Checking your documents…",
+    "analyzing": "Reading each document…",
+    "assessing": "Comparing your documents…",
+    "fixCount": "fix {count}",
+    "problemsHeading": "What to fix",
+    "looksRight": "{count} things look right",
+    "letsCorrect": "Let's correct them",
+    "checkAgain": "Check again",
+    "allGood": "Everything looks right",
+    "allGoodBody": "We didn't find any problems in your documents.",
+    "goReady": "See what to bring",
+    "notReady": "Add every required item first.",
+    "backToHelper": "Back to the list",
+    "failed": "The check didn't finish: {error}",
+    "retry": "Try again",
+    "vs": "vs",
+    "acknowledged": "Skipped",
+    "basicNote": "Basic check: we confirm each document looks like the right one and is readable.",
+    "noCrop": "No preview for this one.",
+    "looksRightOne": "1 thing looks right",
+    "stillToAdd": "Still to add"
+  },
+  "fieldAsk": {
+    "open": "Ask about this box",
+    "title": "Ask about this box",
+    "close": "Close",
+    "thinking": "Thinking…",
+    "placeholder": "Ask anything about this box",
+    "send": "Send",
+    "note": "Answers use this guide and official sources. Check with the office if unsure.",
+    "whatHere": "What do I write here?",
+    "whichOption": "Which one should I tick?",
+    "isMineRight": "Is mine right?",
+    "short": "Ask"
+  },
+  "fix": {
+    "title": "Fix guide",
+    "titleFor": "Fix: {document}",
+    "progress": "Problem {current} of {total}",
+    "fixedSoFar": "{count} fixed",
+    "mustFix": "This must be fixed",
+    "shouldCheck": "Worth checking",
+    "howTo": "How to fix it",
+    "shouldLook": "How it should look",
+    "previous": "Back",
+    "skip": "Skip for now",
+    "skipRight": "It's right, skip",
+    "fixedIt": "I've fixed it",
+    "nothingTitle": "This one looks right",
+    "nothingBody": "We didn't find anything to fix in this document.",
+    "doneTitle": "All done here",
+    "doneBody": "You fixed {fixed} and skipped {skipped}.",
+    "recheckHint": "Fixed it on paper? Add new photos of the corrected pages so we can check them again.",
+    "addCorrected": "Add the corrected pages",
+    "again": "Go through again",
+    "next": "Next: {document}",
+    "checkAll": "Check all documents"
+  },
+  "checks": {
+    "typeOk": "It is a {document}",
+    "typeWrong": "This doesn't look like a {document}",
+    "typeUnsure": "We couldn't tell if this is a {document}",
+    "readableOk": "Clear enough to read",
+    "readableWarn": "Parts are hard to read",
+    "fieldFound": "{field} found",
+    "fieldMissing": "{field} not found",
+    "recentOk": "Issued recently enough",
+    "recentWrong": "Too old: get a newer copy",
+    "matchOk": "{field} matches {others}",
+    "matchWrong": "{field} doesn't match {others}",
+    "matchWarn": "{field} is close to {others}, but check it",
+    "ruleOk": "{rule} (box {boxes})",
+    "ruleBroken": "{rule}: not followed in box {boxes}",
+    "heading": "What we checked",
+    "summary": "{ok} passed · {warn} to look at · {wrong} to fix"
+  },
+  "draft": {
+    "title": "We haven't mapped this form yet — let's do it from your copy",
+    "body": "Photograph or upload your blank (or filled) copy, one page at a time. Civic AI finds every box and explains what to write, right on your page.",
+    "photoHint": "One photo per page",
+    "reading": "Reading page {number} of your form…",
+    "banner": "AI draft from your copy: {count} boxes found. Check each one against the instructions printed on the form.",
+    "addPage": "Add next page",
+    "reset": "Start again"
   }
 }

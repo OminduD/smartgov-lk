@@ -40,7 +40,8 @@ export const assessmentRequest = z.strictObject({
   sessionId: z.uuid(),
   serviceId: z.string().max(64).optional(),
   answers: scenarioAnswers,
-  evidenceIds: z.array(z.uuid()).max(8),
+  evidenceIds: z.array(z.uuid()).max(12),
+  language: language.optional(),
 });
 export const uploadQuery = z.object({
   sessionId: z.uuid(),

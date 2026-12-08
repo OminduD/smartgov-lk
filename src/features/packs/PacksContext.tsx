@@ -23,6 +23,7 @@ interface PacksValue {
   updatePack: (id: string, patch: (pack: Pack) => Pack) => Promise<Pack | undefined>;
   addVersion: (packId: string, requirementId: string, blob: Blob, meta: Omit<PackVersion, 'id' | 'blobKey' | 'addedAt' | 'status'> & Partial<Pick<PackVersion, 'status'>>) => Promise<PackVersion>;
   setProblems: (packId: string, problems: Problem[], score?: number) => Promise<void>;
+  updateVersion: (packId: string, requirementId: string, versionId: string, patch: Partial<PackVersion>) => Promise<Pack | undefined>;
   getBlob: (key: string) => Promise<Blob | undefined>;
   putBlob: (blob: Blob) => Promise<string>;
   deletePack: (id: string) => Promise<void>;
@@ -109,6 +110,12 @@ export function PacksProvider({ children }: { children: React.ReactNode }) {
     }));
   }, [updatePack]);
 
+  const updateVersion = React.useCallback((packId: string, requirementId: string, versionId: string, patch: Partial<PackVersion>) =>
+    updatePack(packId, (pack) => ({
+      ...pack,
+      documents: pack.documents.map((d) => (d.requirementId !== requirementId ? d : { ...d, versions: d.versions.map((v) => (v.id === versionId ? { ...v, ...patch } : v)) })),
+    })), [updatePack]);
+
   const deletePack = React.useCallback(async (id: string) => {
     const pack = packsRef.current.find((p) => p.id === id);
     const next = packsRef.current.filter((p) => p.id !== id);
@@ -132,8 +139,8 @@ export function PacksProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = React.useMemo<PacksValue>(() => ({
-    ready, packs, getPack, packForService, ensurePack, upsertPack, updatePack, addVersion, setProblems, getBlob, putBlob, deletePack, clearAll,
-  }), [ready, packs, getPack, packForService, ensurePack, upsertPack, updatePack, addVersion, setProblems, getBlob, putBlob, deletePack, clearAll]);
+    ready, packs, getPack, packForService, ensurePack, upsertPack, updatePack, addVersion, setProblems, updateVersion, getBlob, putBlob, deletePack, clearAll,
+  }), [ready, packs, getPack, packForService, ensurePack, upsertPack, updatePack, addVersion, setProblems, updateVersion, getBlob, putBlob, deletePack, clearAll]);
 
   return <PacksContext.Provider value={value}>{children}</PacksContext.Provider>;
 }

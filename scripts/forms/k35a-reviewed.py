@@ -131,6 +131,58 @@ fields = [
 ]
 
 # box() above mixes px: x values are already 0-1000 on a 1000 px wide render; y is scaled by 1000/1414.
+
+# ---- Option explanations (hover/tap) and "Do you…?" questions that change what to write ----
+FEES = 'Fees and times are from the Department of Immigration and Emigration passport issue page (adult, all countries, at the counter). Check before you go.'
+OPTIONS = {
+    'type-of-service': [
+        dict(label='Normal', box=box(423, 459, 450, 486), explain='Standard service: about 30 working days. Counter fee LKR 10,000.'),
+        dict(label='One Day', box=box(614, 459, 642, 486), explain='Same-day issue for a higher fee: LKR 20,000 at the counter. Book or walk in early.'),
+    ],
+    'travel-document-type': [
+        dict(label='All Countries', box=box(423, 503, 450, 530), explain='The normal passport, valid for travel to every country. Almost everyone ticks this.'),
+        dict(label='Middle East Countries', box=box(615, 503, 643, 530), explain='A passport limited to Middle Eastern countries. Only tick it if the office tells you to.'),
+        dict(label='Emergency Certificate', box=box(764, 503, 792, 530), explain='A one-journey travel document for urgent cases. It is not a passport.'),
+        dict(label='Identity Certificate', box=box(906, 503, 934, 530), explain='A travel document issued in special cases to people who cannot get a passport. It is not a passport.'),
+    ],
+    'sex': [
+        dict(label='Female', box=box(396, 1022, 423, 1049), explain='Tick if you are female, as on your birth certificate.'),
+        dict(label='Male', box=box(534, 1022, 561, 1049), explain='Tick if you are male, as on your birth certificate.'),
+    ],
+    'dual-citizenship': [
+        dict(label='Yes', box=box(534, 1110, 561, 1137), explain='You hold Sri Lankan dual citizenship. Then also fill 14 (number), 17 and 18.'),
+        dict(label='No', box=box(645, 1110, 672, 1137), explain='You are only a Sri Lankan citizen. Leave 14 (number), 17 and 18 blank.'),
+    ],
+}
+SKIP = 'Leave this box blank.'
+ASKS = {
+    'present-travel-document': dict(id='had-passport', question='Have you had a Sri Lankan passport before?', options=[
+        dict(value='yes', label='Yes', whatToWrite='Write the number of your current or last passport (for example N1234567), one character per box. Bring that passport with you.'),
+        dict(value='no', label='No, this is my first', whatToWrite=SKIP, skip=True),
+    ]),
+    'nmrp-number': dict(id='nmrp', question='Did you arrive in Sri Lanka on an old non-machine-readable passport?', options=[
+        dict(value='yes', label='Yes', whatToWrite='Write that passport number, one character per box.'),
+        dict(value='no', label='No / not sure', whatToWrite=SKIP + ' Most people do.', skip=True),
+    ]),
+}
+DUAL = dict(id='dual', question='Do you hold Sri Lankan dual citizenship?', options=[
+    dict(value='yes', label='Yes', whatToWrite=None),
+    dict(value='no', label='No', whatToWrite=SKIP, skip=True),
+])
+CHILD = dict(id='child-under-16', question='Is this application for a child under 16?', options=[
+    dict(value='yes', label='Yes', whatToWrite=None),
+    dict(value='no', label='No', whatToWrite=SKIP, skip=True),
+])
+for fid in ('dual-citizenship-number', 'foreign-nationality', 'foreign-passport'): ASKS[fid] = DUAL
+for fid in ('father-guardian-id', 'mother-guardian-id'): ASKS[fid] = CHILD
+for fd in fields:
+    if fd['id'] in OPTIONS: fd['options'] = OPTIONS[fd['id']]
+    if fd['id'] in ASKS:
+        a = json.loads(json.dumps(ASKS[fd['id']]))
+        for o in a['options']:
+            if o['whatToWrite'] is None: o['whatToWrite'] = fd['whatToWrite']
+        fd['ask'] = a
+
 out = dict(
     id='k35a',
     title='Form K35A: Application for a Sri Lankan passport',

@@ -37,6 +37,14 @@ export const formFieldSchema = z.object({
   commonMistakes: z.array(z.string()),
   officialInstruction: z.string().optional(),
   mustMatch: z.array(z.object({ requirementId: z.string(), fieldKey: z.string() })).optional(),
+  /** Tick options on the form, each explained on hover/tap. */
+  options: z.array(z.object({ label: z.string(), box: boxSchema, explain: z.string() })).optional(),
+  /** A question whose answer changes what to write (answers are shared by `id` across fields). */
+  ask: z.object({
+    id: z.string(),
+    question: z.string(),
+    options: z.array(z.object({ value: z.string(), label: z.string(), whatToWrite: z.string(), skip: z.boolean().optional() })).min(2),
+  }).optional(),
 });
 
 export const formMapSchema = z.object({

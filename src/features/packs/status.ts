@@ -1,3 +1,4 @@
+import type { PillStatus } from '@/src/components/ui/status-pill';
 import type { EligibilityQuestion, GovernmentService, ServiceRequirement } from '@/src/types';
 import { filterApplicableRequirements } from '@/src/lib/validation/readinessEngine';
 import { currentVersion, type Pack } from './types';
@@ -64,4 +65,8 @@ export function packProgress(pack: Pack, service: GovernmentService): { done: nu
     return s === 'ok' || s === 'added';
   }).length;
   return { done, total: shown.length };
+}
+
+export function pillFor(status: ItemStatus): PillStatus {
+  return status.kind;
 }

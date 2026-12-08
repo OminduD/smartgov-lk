@@ -3,42 +3,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  /* Brand scale re-pointed at the redesign's primary blue (#1E5EFF). */
-  --color-brand-50: #EEF3FF;
-  --color-brand-100: #DCE6FF;
-  --color-brand-200: #B9CCFF;
-  --color-brand-300: #8DABFF;
-  --color-brand-400: #5C84FF;
-  --color-brand-500: #3A6DFF;
-  --color-brand-600: #1E5EFF;
-  --color-brand-700: #1A4FD6;
-  --color-brand-800: #163FA8;
-  --color-brand-900: #12327F;
-  --color-brand-950: #0B1F52;
+  /* Original CivicReady palette: maroon brand on warm cream, gold accent. */
+  --color-brand-50: #FBF1F4;
+  --color-brand-100: #F5E0E7;
+  --color-brand-200: #EDC5D2;
+  --color-brand-300: #DEA4B8;
+  --color-brand-400: #CD829D;
+  --color-brand-500: #A44662;
+  --color-brand-600: #8D324D;
+  --color-brand-700: #7A243B;
+  --color-brand-800: #631B30;
+  --color-brand-900: #4C1425;
+  --color-brand-950: #310D19;
 
-  /* Guided-helper design tokens (dark pairs live in .dark below). */
-  --color-ink: #0F1B2D;
-  --color-ink-soft: #4A5568;
-  --color-paper: #F7F5F0;
+  /* Guided-helper tokens, mapped onto the original palette (dark pairs live in .dark below). */
+  --color-ink: #232631;
+  --color-ink-soft: #544B55;
+  --color-paper: #FAF7F0;
   --color-surface: #FFFFFF;
-  --color-surface-2: #F1EEE7;
-  --color-line: #E6E1D6;
-  --color-primary: #1E5EFF;
+  --color-surface-2: #F4EEE4;
+  --color-line: #E8DED0;
+  --color-primary: #7A243B;
   --color-primary-ink: #FFFFFF;
-  --color-primary-tint: rgb(30 94 255 / 0.10);
-  --color-ok: #12805C;
-  --color-ok-tint: rgb(18 128 92 / 0.10);
+  --color-primary-tint: rgb(122 36 59 / 0.08);
+  --color-ok: #15803D;
+  --color-ok-tint: rgb(21 128 61 / 0.10);
   --color-warn: #B45309;
   --color-warn-tint: rgb(180 83 9 / 0.10);
   --color-wrong: #C62828;
   --color-wrong-tint: rgb(198 40 40 / 0.10);
-  --color-highlight: rgb(255 216 77 / 0.35);
-  --color-highlight-solid: #FFD84D;
+  --color-highlight: rgb(182 138 56 / 0.22);
+  --color-highlight-solid: #D9B25F;
 
   --radius-card: 16px;
   --radius-control: 12px;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
-  --font-sans: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-sans: "Public Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
   --font-hand: "Kalam", "Patrick Hand", cursive;
 
   --color-neutral-50: #FAF7F0;
@@ -59,8 +59,8 @@
 
 @layer base {
   :root {
-    --font-display: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
-    --font-body: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-display: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-body: "Public Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --public-header-bar-height: 4rem;
     --page-max-width: 120rem;
@@ -85,22 +85,22 @@
   .dark {
     --color-neutral-400: #AB9EA8;
     --color-neutral-500: #9A8D98;
-    --color-ink: #E8EDF5;
-    --color-ink-soft: #A3AEC2;
-    --color-paper: #0B1220;
-    --color-surface: #131C2E;
-    --color-surface-2: #1A2438;
-    --color-line: #243049;
-    --color-primary: #5C84FF;
-    --color-primary-ink: #0B1220;
-    --color-primary-tint: rgb(92 132 255 / 0.16);
+    --color-ink: #F4EEE4;
+    --color-ink-soft: #AB9EA8;
+    --color-paper: #171820;
+    --color-surface: #232631;
+    --color-surface-2: #2C2B35;
+    --color-line: #3A3540;
+    --color-primary: #CD829D;
+    --color-primary-ink: #171820;
+    --color-primary-tint: rgb(205 130 157 / 0.16);
     --color-ok: #34C28F;
     --color-ok-tint: rgb(52 194 143 / 0.14);
     --color-warn: #F0A24B;
     --color-warn-tint: rgb(240 162 75 / 0.14);
     --color-wrong: #F26B6B;
     --color-wrong-tint: rgb(242 107 107 / 0.14);
-    --color-highlight: rgb(255 216 77 / 0.30);
+    --color-highlight: rgb(217 178 95 / 0.26);
     --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
     --color-background: var(--color-neutral-950);
     --color-foreground: var(--color-neutral-100);
@@ -295,8 +295,9 @@
     max-width: 28rem;
   }
 
-  .civic-hero-links > a {
+  .civic-hero-links > :is(a, button) {
     flex: 1 1 7rem;
+    justify-content: center;
     min-width: 0;
     min-height: 2.75rem;
     height: auto;
@@ -304,13 +305,13 @@
     overflow-wrap: anywhere;
   }
 
-  .civic-hero-links > a > svg {
+  .civic-hero-links > :is(a, button) > svg {
     display: none;
   }
 }
 
 @media (max-width: 28rem) {
-  .civic-hero-links:is(:lang(si), :lang(ta)) > a {
+  .civic-hero-links:is(:lang(si), :lang(ta)) > :is(a, button) {
     flex: 0 1 auto;
   }
 }
