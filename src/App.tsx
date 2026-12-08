@@ -13,7 +13,10 @@ import ServiceDetailPage from '@/src/pages/ServiceDetailPage';
 import ServicesPage from '@/src/pages/ServicesPage';
 import SettingsPage from '@/src/pages/SettingsPage';
 
+import { Shell } from '@/src/components/layout/Shell';
+
 const DashboardPage = lazy(() => import('@/src/pages/DashboardPage'));
+const StyleguidePage = lazy(() => import('@/src/pages/StyleguidePage'));
 
 export default function App() {
   return (
@@ -33,6 +36,11 @@ export default function App() {
             <Route path="/login" element={<Navigate to="/dashboard" replace />} />
             <Route path="/register" element={<Navigate to="/dashboard" replace />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route element={<Shell />}>
+              {import.meta.env.DEV && (
+                <Route path="/styleguide" element={<Suspense fallback={null}><StyleguidePage /></Suspense>} />
+              )}
+            </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </BrowserRouter>

@@ -3,17 +3,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-50: #FBF1F4;
-  --color-brand-100: #F5E0E7;
-  --color-brand-200: #EDC5D2;
-  --color-brand-300: #DEA4B8;
-  --color-brand-400: #CD829D;
-  --color-brand-500: #A44662;
-  --color-brand-600: #8D324D;
-  --color-brand-700: #7A243B;
-  --color-brand-800: #631B30;
-  --color-brand-900: #4C1425;
-  --color-brand-950: #310D19;
+  /* Brand scale re-pointed at the redesign's primary blue (#1E5EFF). */
+  --color-brand-50: #EEF3FF;
+  --color-brand-100: #DCE6FF;
+  --color-brand-200: #B9CCFF;
+  --color-brand-300: #8DABFF;
+  --color-brand-400: #5C84FF;
+  --color-brand-500: #3A6DFF;
+  --color-brand-600: #1E5EFF;
+  --color-brand-700: #1A4FD6;
+  --color-brand-800: #163FA8;
+  --color-brand-900: #12327F;
+  --color-brand-950: #0B1F52;
+
+  /* Guided-helper design tokens (dark pairs live in .dark below). */
+  --color-ink: #0F1B2D;
+  --color-ink-soft: #4A5568;
+  --color-paper: #F7F5F0;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1EEE7;
+  --color-line: #E6E1D6;
+  --color-primary: #1E5EFF;
+  --color-primary-ink: #FFFFFF;
+  --color-primary-tint: rgb(30 94 255 / 0.10);
+  --color-ok: #12805C;
+  --color-ok-tint: rgb(18 128 92 / 0.10);
+  --color-warn: #B45309;
+  --color-warn-tint: rgb(180 83 9 / 0.10);
+  --color-wrong: #C62828;
+  --color-wrong-tint: rgb(198 40 40 / 0.10);
+  --color-highlight: rgb(255 216 77 / 0.35);
+  --color-highlight-solid: #FFD84D;
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.06);
+  --font-sans: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+  --font-hand: "Kalam", "Patrick Hand", cursive;
 
   --color-neutral-50: #FAF7F0;
   --color-neutral-100: #F4EEE4;
@@ -33,14 +59,13 @@
 
 @layer base {
   :root {
-    --font-display: "Plus Jakarta Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
-    --font-body: "Public Sans", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-display: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
+    --font-body: "Inter", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     --public-header-bar-height: 4rem;
     --page-max-width: 120rem;
     --page-gutter: clamp(1rem, 5vw, 6.5rem);
 
-    --color-primary: var(--color-brand-700);
     --color-background: var(--color-neutral-50);
     --color-foreground: var(--color-neutral-900);
     --color-card: var(--color-white);
@@ -51,7 +76,6 @@
     --color-ring: var(--color-brand-700);
     --color-destructive: #DC2626;
     --color-canvas: var(--color-neutral-50);
-    --color-surface: var(--color-white);
     --color-chart-grid: var(--color-neutral-200);
     --color-chart-label: var(--color-neutral-600);
     --color-success: #16A34A;
@@ -61,7 +85,23 @@
   .dark {
     --color-neutral-400: #AB9EA8;
     --color-neutral-500: #9A8D98;
-    --color-primary: var(--color-brand-400);
+    --color-ink: #E8EDF5;
+    --color-ink-soft: #A3AEC2;
+    --color-paper: #0B1220;
+    --color-surface: #131C2E;
+    --color-surface-2: #1A2438;
+    --color-line: #243049;
+    --color-primary: #5C84FF;
+    --color-primary-ink: #0B1220;
+    --color-primary-tint: rgb(92 132 255 / 0.16);
+    --color-ok: #34C28F;
+    --color-ok-tint: rgb(52 194 143 / 0.14);
+    --color-warn: #F0A24B;
+    --color-warn-tint: rgb(240 162 75 / 0.14);
+    --color-wrong: #F26B6B;
+    --color-wrong-tint: rgb(242 107 107 / 0.14);
+    --color-highlight: rgb(255 216 77 / 0.30);
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
     --color-background: var(--color-neutral-950);
     --color-foreground: var(--color-neutral-100);
     --color-card: var(--color-neutral-900);
@@ -72,7 +112,6 @@
     --color-ring: var(--color-brand-400);
     --color-destructive: #EF4444;
     --color-canvas: var(--color-neutral-950);
-    --color-surface: var(--color-neutral-900);
     --color-chart-grid: var(--color-neutral-700);
     --color-chart-label: var(--color-neutral-300);
   }
@@ -506,3 +545,15 @@ dialog::backdrop {
     opacity: 0.95;
   }
 }
+
+/* Respect reduced motion everywhere (motion/react also reads this). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.font-hand { font-family: var(--font-hand); }

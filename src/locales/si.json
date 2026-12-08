@@ -201,5 +201,19 @@
     "confirmed_match": "ගැලපීම තහවුරුයි",
     "potential_mismatch": "නොගැලපීමක් විය හැකිය",
     "uncertain_extraction": "අවිනිශ්චිත දත්ත ලබාගැනීමකි"
+  },
+  "shell": {
+    "home": "CivicReady home",
+    "myDocuments": "My documents",
+    "browse": "Browse helpers",
+    "settings": "Settings",
+    "themeDark": "Switch to dark theme",
+    "themeLight": "Switch to light theme",
+    "language": "Language",
+    "skipToContent": "Skip to content",
+    "notOfficial": "Not an official government website.",
+    "askAnything": "Ask anything",
+    "askPlaceholderBody": "Ask a question about any government service. The chat knows which helper and step you are on.",
+    "liveSoon": "Live (coming soon)"
   }
 }
