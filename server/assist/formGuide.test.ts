@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createApp } from '../app';
 import { getConfig } from '../config';
 import type { Generate } from '../ai/gemini';
-import { candidateServices, isAllowedExtensionOrigin, assistFormRequest } from './formGuide';
+import { CIVICREADY_EXTENSION_ID, candidateServices, isAllowedExtensionOrigin, assistFormRequest } from './formGuide';
 
 const extension = 'chrome-extension://abcdefghijklmnopabcdefghijklmnop';
 
@@ -99,6 +99,7 @@ test('ALLOWED_EXTENSION_IDS pins the extension ids', () => {
   assert.equal(isAllowedExtensionOrigin('chrome-extension://ABCDEFGHIJKLMNOPABCDEFGHIJKLMNOP', ''), false);
   assert.equal(isAllowedExtensionOrigin('https://abcdefghijklmnopabcdefghijklmnop', ''), false);
   assert.equal(isAllowedExtensionOrigin(undefined, ''), false);
+  assert.equal(isAllowedExtensionOrigin(`chrome-extension://${CIVICREADY_EXTENSION_ID}`, CIVICREADY_EXTENSION_ID), true);
 });
 
 test('the 64 kB JSON limit applies only to /api/assist/form', async (t) => {

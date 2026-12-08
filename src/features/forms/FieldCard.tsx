@@ -13,6 +13,14 @@ const Heading = ({ children }: { children: React.ReactNode }) => (
   <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{children}</p>
 );
 
+/** Small or square boxes would blow up to full card width; keep a crop at most ~9rem tall. */
+function cropMaxWidth(map: FormMap, field: FormField): string {
+  const [y0, x0, y1, x1] = padBox(field.box, 6);
+  const page = map.pages.find((p) => p.index === field.page) ?? map.pages[0];
+  const aspect = ((x1 - x0) * page.widthPt) / Math.max(1, (y1 - y0) * page.heightPt);
+  return `max(8rem, ${(aspect * 9).toFixed(2)}rem)`;
+}
+
 /** One box of the form: what to write (personalised), example, options explained, rules, mistakes, and Ask. */
 export function FieldCard({
   field, map, images, serviceId, active, onActivate, cardRef, formAnswers = {}, onAnswer, compact, noAsk,
@@ -106,7 +114,7 @@ export function FieldCard({
         {showExample && (
           <div>
             <Heading>{t('formGuide.example')}</Heading>
-            <div className="mt-1 overflow-hidden rounded-lg ring-1 ring-line">
+            <div className="mt-1 overflow-hidden rounded-lg ring-1 ring-line" style={{ maxWidth: cropMaxWidth(map, field) }}>
               <PageView
                 map={map}
                 pageIndex={field.page}

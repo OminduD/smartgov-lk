@@ -26,18 +26,36 @@
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
-  "permissions": ["storage"],
-  "host_permissions": ["http://127.0.0.1:3001/*", "http://localhost:3001/*"],
-  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:3001/*",
+    "http://localhost:3001/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
   "web_accessible_resources": [
     {
-      "resources": ["lib/formats.js", "lib/i18n.js"],
-      "matches": ["<all_urls>"]
+      "resources": [
+        "lib/formats.js",
+        "lib/i18n.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
     }
-  ]
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAykcff1MmNXQxSen5YYqo5aqehTnk/ZQ8pD9g6kBnIrXNBOKLGPw4X38SHlCT18oguZZ0xKsUGRVwvzeZykxKS/XFoz36YREOtGGl43ZrSk7u/G1TfrEKnr6XyC3VHvA6D58D8DFR683QmzAyKyB6fJXRdJYB8wqriS8ABX7sATrjc7hAe/OphWyNvkU16gvWVd2khxPDM6eTuM7+az6ZwzyVr4yuZlOoq/ISbbbfjE6Qd6OpNvnwfjMUDggUcVkJWkDVT6ZZZTAoGHF1MKQ8ry3+2ui88dSrGyv4avZKB45HuJjnQ6AjGq3bw4HzNt7/0BKwSx/pYdDNKOzujmDv7wIDAQAB"
 }

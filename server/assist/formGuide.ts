@@ -11,8 +11,17 @@ import { ApiError } from '../errors';
 /** Extension origins look like `chrome-extension://` + a 32-letter id written with a–p. */
 const extensionOrigin = /^chrome-extension:\/\/([a-p]{32})$/;
 
-/** True when `origin` is a browser extension allowed to call this route (optionally pinned by `ALLOWED_EXTENSION_IDS`). */
-export function isAllowedExtensionOrigin(origin: string | undefined, allowedIds = process.env.ALLOWED_EXTENSION_IDS) {
+/** The CivicReady extension's id: fixed by the public `key` in extension/manifest.json, the same on every machine. */
+export const CIVICREADY_EXTENSION_ID = 'ioojebelioheefhmlfapbeibijfofemn';
+
+/**
+ * True when `origin` is a browser extension allowed to call this route. `ALLOWED_EXTENSION_IDS` pins the list;
+ * unset, production accepts only our own extension and development accepts any (for local experiments).
+ */
+export function isAllowedExtensionOrigin(
+  origin: string | undefined,
+  allowedIds = process.env.ALLOWED_EXTENSION_IDS ?? (process.env.NODE_ENV === 'production' ? CIVICREADY_EXTENSION_ID : undefined),
+) {
   const id = origin ? extensionOrigin.exec(origin)?.[1] : undefined;
   if (!id) return false;
   const allowed = (allowedIds ?? '').split(',').map((item) => item.trim()).filter(Boolean);

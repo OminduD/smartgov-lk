@@ -41,7 +41,7 @@ Pages that were already open before you installed the extension need a reload.
 ## Server side
 
 - `server/assist/formGuide.ts` handles `POST /api/assist/form`.
-- It accepts `chrome-extension://<id>` origins on this route only. To allow only your own extension ids, set `ALLOWED_EXTENSION_IDS=<id>[,<id>…]` in the server environment. You can find the id on `chrome://extensions`.
+- It accepts `chrome-extension://<id>` origins on this route only. The manifest carries a public `key`, so the extension's id is always `ioojebelioheefhmlfapbeibijfofemn`, on every machine. In production the server accepts only that id unless `ALLOWED_EXTENSION_IDS=<id>[,<id>…]` says otherwise (set it when the Chrome Web Store gives the published extension its own id). In development any extension id is accepted.
 - The JSON body limit on this route is 64 kB. Other routes keep their own limits.
 
 ## Files

@@ -119,7 +119,7 @@ export function buildSmartReminders(params: {
           severity: diffDays <= 1 ? 'high' : 'medium',
           title: diffDays < 0 ? `Overdue deadline: ${deadline.title}` : `Upcoming deadline (${deadline.dueDate}): ${deadline.title}`,
           description: diffDays < 0 ? 'Target preparation date has passed.' : `${diffDays} day(s) remaining.`,
-          route: deadline.serviceId ? `/services/${deadline.serviceId}` : '/dashboard',
+          route: deadline.serviceId ? `/helper/${deadline.serviceId}` : '/my',
         });
       }
     }

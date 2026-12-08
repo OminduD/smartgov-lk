@@ -34,7 +34,7 @@ export default function SettingsPage() {
   return (
     <WorkspaceShell
       title={t('nav.settings')}
-      breadcrumbs={[{ label: t('nav.dashboard'), to: '/dashboard' }, { label: t('nav.settings') }]}
+      breadcrumbs={[{ label: t('nav.documents'), to: '/my' }, { label: t('nav.settings') }]}
       contentWidthClass="max-w-3xl mx-auto"
     >
       <div className="space-y-6">

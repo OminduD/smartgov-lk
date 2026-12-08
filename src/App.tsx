@@ -3,12 +3,9 @@ import { Toaster } from 'sonner';
 import { lazy, Suspense } from 'react';
 import { AppStateProvider } from '@/src/features/store/AppStateContext';
 import { I18nProvider } from '@/src/lib/i18n';
-import ApplicationWorkflowPage from '@/src/pages/ApplicationWorkflowPage';
 import AssistantPage from '@/src/pages/AssistantPage';
-import CompareServicesPage from '@/src/pages/CompareServicesPage';
 import HomePage from '@/src/pages/HomePage';
 import BrowsePage from '@/src/pages/BrowsePage';
-import ReportPage from '@/src/pages/ReportPage';
 import SettingsPage from '@/src/pages/SettingsPage';
 
 import { Shell } from '@/src/components/layout/Shell';
@@ -25,7 +22,6 @@ import { restoreDiscoveredServices } from '@/src/lib/services/discovered';
 
 restoreDiscoveredServices();
 
-const DashboardPage = lazy(() => import('@/src/pages/DashboardPage'));
 const StyleguidePage = lazy(() => import('@/src/pages/StyleguidePage'));
 
 /** Old service pages now open the guided helper. */
@@ -41,13 +37,13 @@ export default function App() {
         <PacksProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/dashboard" element={<Suspense fallback={<main role="status" className="p-6">Loading dashboard…</main>}><DashboardPage /></Suspense>} />
+            <Route path="/dashboard" element={<Navigate to="/my" replace />} />
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/services/:id" element={<HelperRedirect />} />
-            <Route path="/compare" element={<CompareServicesPage />} />
-            <Route path="/applications/:id" element={<ApplicationWorkflowPage />} />
+            <Route path="/compare" element={<Navigate to="/services" replace />} />
+            <Route path="/applications/:id" element={<Navigate to="/my" replace />} />
             <Route path="/documents" element={<Navigate to="/my" replace />} />
-            <Route path="/reports/:id" element={<ReportPage />} />
+            <Route path="/reports/:id" element={<Navigate to="/my" replace />} />
             <Route path="/login" element={<Navigate to="/my" replace />} />
             <Route path="/register" element={<Navigate to="/my" replace />} />
             <Route path="/settings" element={<SettingsPage />} />

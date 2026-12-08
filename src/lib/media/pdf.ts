@@ -58,8 +58,12 @@ export function usePdfPageImages(url: string | undefined, pageCount: number, wid
     if (!url) return;
     let live = true;
     setState({ images: undefined, error: false });
-    Promise.all(Array.from({ length: pageCount }, (_, i) => pdfPageImage(url, i, width)))
-      .then((images) => live && setState({ images, error: false }))
+    // Show each page as soon as it is drawn (large scans take a while); pages not ready yet are ''.
+    const images: string[] = new Array(pageCount).fill('');
+    Promise.all(Array.from({ length: pageCount }, (_, i) => pdfPageImage(url, i, width).then((img) => {
+      images[i] = img;
+      if (live) setState({ images: [...images], error: false });
+    })))
       .catch(() => live && setState({ images: undefined, error: true }));
     return () => { live = false; };
   }, [url, pageCount, width]);

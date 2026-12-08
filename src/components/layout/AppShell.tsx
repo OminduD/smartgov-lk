@@ -16,8 +16,7 @@ export function PublicHeader() {
   const navLinks = [
     { to: '/services', label: t('nav.services') },
     { to: '/assistant', label: t('nav.assistant') },
-    { to: '/dashboard', label: t('nav.dashboard') },
-    { to: '/documents', label: t('nav.documents') },
+    { to: '/my', label: t('nav.documents') },
   ];
 
   return (
@@ -150,8 +149,8 @@ export function PublicFooter() {
           <Link to="/assistant" className="hover:text-neutral-900 dark:hover:text-neutral-200">
             {t('nav.assistant')}
           </Link>
-          <Link to="/dashboard" className="hover:text-neutral-900 dark:hover:text-neutral-200">
-            {t('nav.dashboard')}
+          <Link to="/my" className="hover:text-neutral-900 dark:hover:text-neutral-200">
+            {t('nav.documents')}
           </Link>
           <Link to="/settings" className="hover:text-neutral-900 dark:hover:text-neutral-200">
             {t('nav.settings')}
