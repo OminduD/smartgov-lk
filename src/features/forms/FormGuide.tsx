@@ -122,6 +122,9 @@ export function FormGuide({ map, serviceId, showExample, onShowExample, onCheck,
     <div>
       {toolbar}
       {error && <p className="mt-4 rounded-xl bg-warn-tint p-3 text-sm text-warn">{t('formGuide.loadFailed')}</p>}
+      {map.reviewed === false && (
+        <p className="mt-4 rounded-xl bg-warn-tint p-3 text-sm text-warn"><span className="font-semibold">{t('formGuide.draftBadge')}</span> {t('formGuide.draftNote')}</p>
+      )}
 
       <div className="screen-only mt-4">
         {desktop ? (

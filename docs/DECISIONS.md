@@ -47,3 +47,26 @@ Decisions taken while building `docs/REDESIGN_PLAN.md` that the plan did not cov
 - **How to prepare** tab for every non-form item (Gemini, grounded on the service's reviewed facts).
 - **Civic AI inside helpers opens as a side panel** (bottom sheet on phones) so the person keeps their place; elsewhere it opens the full page.
 - **Gemini fallback model** gemini-3.5-flash-lite added; a search-quota 429 no longer rests the key for normal calls.
+
+## Overnight build: every form, three languages, extension (2026-12-08 → 09)
+
+- **Sample images** (`public/samples/`, made by `scripts/demo/make-samples.mjs`) for envelope, photo, GN certificate, passbook, medical, A/L results, affidavit, receipt, passport, driving licence, police report. They are drawn mock-ups with numbered notes, never real documents.
+- **Every form-like item gets a box-by-box guide.** Mapped forms use the reviewed map. Unmapped forms: the person uploads photos/PDF (or we load the official PDF from the service's own cited source, server-fetched, PDF only, ≤10 MB) and Gemini drafts the boxes. Non-forms get "How to prepare".
+- **New form maps** (B63, B63A, DRP1, CR02, Aswesuma application/claim/form B, lost-passport complaint …) drafted by a sub-agent from the official PDFs, saved with `reviewed: false`. The guide shows an "AI-drafted guide" notice for those.
+- **Content translations:** UI strings in `src/locales/*.json`; content (service text, requirements, form guidance, sample notes) in `src/data/i18n/content.{si,ta}.json`, keyed by a hash of the English text (`src/lib/i18n-content/key.ts`). Both were translated by AI sub-agents. Anything without a translation (AI-built helpers, new data) is translated at runtime by `/api/translate` (Gemini, cached on server and device); English shows until it arrives. Regenerate the source list with `npx tsx scripts/i18n/extract-content.ts`.
+- `i18n-work/` (translator inputs/outputs) is gitignored; the shipped dictionaries are the source of truth.
+- **Browser extension** (`extension/`, MV3): reads labels on online government forms (never values), asks `/api/assist/form`, shows a card per field in en/si/ta, and checks NIC/phone/email/date formats on the device. Practice page: `/demo/online-form.html`. See `extension/README.md`.
+- **Ready page** (`/helper/:id/ready`) and **My documents** (`/my`, `/my/:packId`) built per plan §4.6–4.7. Old `/services/:id` now redirects to the helper; `/documents` to `/my`; the assistant's "start" opens the helper.
+
+## Needs your decision
+
+1. **Unreviewed form maps ship.** The new maps are AI-drafted from official PDFs and marked `reviewed: false` (visible notice). Keep them for the demo, or hide until someone checks each box against the paper form?
+2. **Translations need a native review.** Sinhala and Tamil were produced by AI agents. Especially check legal terms, department names, and the Aswesuma text (sources were Sinhala PDFs translated to English, then back).
+3. **Runtime translation costs Gemini calls** for anything not in the dictionaries. Fine for the demo; for production consider turning it off (`tc` then shows English).
+4. **Default fallback model** changed to `gemini-3.5-flash-lite,gemini-3.1-flash-lite` because 3.1 returned 503/504 often. Revert if you prefer.
+5. **Search grounding needs a paid key.** The current key has no Google Search quota, so dynamic helpers use the "read official pages" fallback. A key with grounding makes them better.
+6. **Discovered helpers storage** is a JSON file in `server/.data/` (gitignored). For a hosted demo, it resets on every deploy; a database is needed if they should persist.
+7. **Extension:** production backend origin isn't in `host_permissions` yet, and `ALLOWED_EXTENSION_IDS` is unset (any extension id may call `/api/assist/form`). Set both before publishing. Task names `formAssist` (paper forms) and `assistForm` (online forms) are easy to confuse; rename if you like.
+8. **Old pages kept on disk** (`ServiceDetailPage`, `DocumentsPage`, `ApplicationWorkflowPage`, dashboard, compare, reports) but no longer linked from the main flow. `ServicesPage.tsx` was deleted earlier (replaced by Browse). Delete the rest or keep?
+9. **PR #8** is closed but still visible with its old history. Only GitHub Support can delete it and purge the old SHAs (27c2946, fe97148..d6b9d47).
+10. **Not verified live tonight** (dev server stays off as you asked): an end-to-end dynamic helper build, the official-PDF load in the browser, the extension in real Chrome (tested headless with mocks), and the Ready/My pages visually. Please click through these first.

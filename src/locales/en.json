@@ -347,7 +347,9 @@
     "pageReplaceAgain": "Use a different photo of this page",
     "pageAligning": "Lining the guide up with your page {number}…",
     "askQuestionForm": "Help me fill in {form}.",
-    "askQuestionField": "On {form}, what do I write in box {number} ({label})?"
+    "askQuestionField": "On {form}, what do I write in box {number} ({label})?",
+    "draftBadge": "AI-drafted guide.",
+    "draftNote": "Civic AI read the official form to make this. It hasn't been checked by a person yet, so follow the printed instructions on the form if they differ."
   },
   "problems": {
     "fields": {
