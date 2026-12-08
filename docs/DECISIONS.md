@@ -64,6 +64,7 @@ Decisions taken while building `docs/REDESIGN_PLAN.md` that the plan did not cov
 
 1. **Unreviewed form maps ship.** The new maps are AI-drafted from official PDFs and marked `reviewed: false` (visible notice). Keep them for the demo, or hide until someone checks each box against the paper form?
 2. **Translations need a native review.** Sinhala and Tamil were produced by AI agents. Especially check legal terms, department names, and the Aswesuma text (sources were Sinhala PDFs translated to English, then back).
+2b. **Terms the translators flagged for review:** "Moor" → මුස්ලිම් (certificates may say ශ්‍රී ලංකා මුවර්); WBB written out in full (long); "circle the number" phrasing varies in Sinhala; "cage/box" is කොටුව / கட்டம் (DRP1's own print may differ); Tamil "household" = குடும்பம். Where a map has its own `labelSi`, that wins over the translated label. Exam term "Common General Paper" in Tamil needs confirming.
 3. **Runtime translation costs Gemini calls** for anything not in the dictionaries. Fine for the demo; for production consider turning it off (`tc` then shows English).
 4. **Default fallback model** changed to `gemini-3.5-flash-lite,gemini-3.1-flash-lite` because 3.1 returned 503/504 often. Revert if you prefer.
 5. **Search grounding needs a paid key.** The current key has no Google Search quota, so dynamic helpers use the "read official pages" fallback. A key with grounding makes them better.
