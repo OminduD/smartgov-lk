@@ -51,11 +51,12 @@ test('service identification handles ambiguity, unrelated queries, contextual qu
   assert.equal(identifyService({ ...input, message: question }), 'passport-new');
   assert.equal(identifyService({ ...input, message: 'How do I apply?' }), 'clarify');
   assert.equal(identifyService({ ...input, message: 'How do I apply?', serviceId: 'passport-new' }), 'passport-new');
-  assert.equal(identifyService({ ...input, message: 'How do I renew my passport?' }), 'unsupported');
+  assert.equal(identifyService({ ...input, message: 'How do I renew my passport?' }), 'passport-renewal');
+  assert.equal(identifyService({ ...input, message: 'How do I get a passport for my child?' }), 'unsupported');
   assert.equal(identifyService({ ...input, message: 'Tell me a joke', serviceId: 'passport-new' }), 'clarify');
   assert.equal(identifyService({ ...input, message: 'கடவுச்சீட்டு' }), 'passport-new');
   assert.equal(identifyService({ ...input, message: 'විදේශ ගමන් බලපත්‍රය' }), 'passport-new');
-  assert.equal(identifyService({ ...input, message: 'I lost my identity card' }), 'unsupported');
+  assert.equal(identifyService({ ...input, message: 'I lost my identity card' }), 'nic-replacement');
   assert.equal(identifyService({ ...input, message: 'How can I get a driving licence?' }), 'driving-licence-new');
   assert.equal(identifyService({ ...input, message: 'I need a copy of my birth certificate' }), 'birth-certificate-copy');
   assert.equal(identifyService({ ...input, message: 'I need a driving licence and a passport' }), 'clarify');
@@ -82,17 +83,57 @@ test('retrieval isolates services, returns query-relevant evidence, and rejects 
   assert.deepEqual(retrievePassages('passport-new', question, [unrelated]), []);
 });
 
-test('every catalogue requirement has a verified source, scoped extraction profile and a synthetic sample', () => {
+test('all official guidance is sourced and each automated requirement has a profile and a synthetic sample', () => {
   const ids = new Set<string>();
   for (const definition of serviceRegistry) {
+    const sources = definition.service.officialSources;
+    assert.ok(definition.steps.every(({ source }) => sources.includes(source)));
+    assert.ok(definition.facts?.every(({ source }) => sources.includes(source)) ?? true);
     for (const item of definition.service.requirements) {
       assert.ok(!ids.has(item.id));
       ids.add(item.id);
-      assert.ok(item.sourceIds?.every((id) => definition.service.officialSources.some((source) => source.id === id && source.verificationStatus === 'verified_reference')));
-      assert.ok(definition.evidence[item.id]?.kind);
-      assert.match(syntheticPassportPdf(item.id, 'complete'), /SYNTHETIC DEMO/);
+      assert.ok(item.sourceIds?.length && item.sourceIds.every((id) => sources.some((source) => source.id === id && source.verificationStatus === 'verified_reference')));
+      if (definition.service.readinessAvailable !== false) {
+        assert.ok(definition.evidence[item.id]?.kind);
+        assert.match(syntheticPassportPdf(item.id, 'complete'), /SYNTHETIC DEMO/);
+      }
     }
   }
+});
+
+test('new citizen queries retrieve procedure and facts for the correct service with official citations', async () => {
+  const cases = [
+    ['How do I renew my passport online?', 'passport-renewal', /14–21 days/],
+    ['My passport was stolen. What is the fine?', 'passport-lost', /20,000/],
+    ['My passport is damaged. How do I get a replacement?', 'passport-damaged', /damaged booklet/],
+    ['எனது அடையாள அட்டை தொலைந்துவிட்டது', 'nic-replacement', /12-digit/],
+    ['How can I replace my damaged NIC?', 'nic-amendment', /old card/],
+    ['I need a certified copy of our marriage certificate', 'marriage-certificate', /B121/],
+    ['How can I register our marriage?', 'marriage-registration', /14 days/],
+    ['How much is a certified death certificate copy?', 'death-certificate-copy', /250/],
+    ['How do I register a death at home?', 'death-registration', /B24/],
+    ['රියදුරු බලපත්‍රය අලුත් කිරීම', 'driving-licence-renewal', /fitness certificate/],
+    ['How do I get a duplicate driving licence after it was stolen?', 'driving-licence-duplicate', /six months/],
+    ['How do I apply for a heavy vehicle driving licence?', 'driving-licence-heavy', /at least three months/],
+    ['How do I convert my UK driving licence?', 'driving-licence-foreign-conversion', /one year/],
+    ['How can I obtain a Grama Niladhari character certificate?', 'grama-niladhari-residence', /verify residence/],
+  ] as const;
+  for (const [message, serviceId, expected] of cases) {
+    assert.equal(identifyService({ message, history: [] }), serviceId, message);
+    const passages = retrievePassages(serviceId, message);
+    assert.ok(passages.every((passage) => passage.serviceId === serviceId), message);
+    const supportingPassage = passages.find(({ text }) => expected.test(text));
+    assert.ok(supportingPassage, message);
+    const reply = await answerQuestion({ message }, async () => ({
+      claims: [{ text: 'Verified guidance for this service.', passageIds: [supportingPassage.id] }],
+      followUps: [], insufficientEvidence: false,
+    }));
+    assert.equal(reply.detectedServiceId, serviceId);
+    assert.equal(reply.sources?.[0].url, supportingPassage.source.url);
+    assert.equal(reply.structuredCard?.primaryAction?.route, `/services/${serviceId}`);
+  }
+  assert.equal(identifyService({ message: 'Can I use my passport?', serviceId: 'driving-licence-renewal', history: [] }), 'driving-licence-renewal');
+  assert.equal(identifyService({ message: 'I need a certified copy of my marriage certificate', serviceId: 'marriage-registration', history: [] }), 'marriage-certificate');
 });
 
 test('issue date rules reject future and invalid dates and clamp end-of-month cutoffs', () => {
@@ -269,14 +310,11 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
 
   assert.equal((await fetch(base + '/health')).status, 200);
   const catalogue = await (await fetch(base + '/services')).json();
-  assert.deepEqual(catalogue.data.map((service: { id: string }) => service.id), [
-    'passport-new',
-    'birth-certificate-copy',
-    'driving-licence-new',
-    'tin-registration',
-    'police-clearance',
-    'nic-first-time',
-  ]);
+  assert.deepEqual(catalogue.data.map((service: { id: string }) => service.id), serviceRegistry.map(({ service }) => service.id));
+  const replacement = await (await fetch(base + '/services/nic-replacement')).json();
+  assert.equal(replacement.data.readinessAvailable, false);
+  assert.ok(replacement.data.requirements.some((item: { title: string }) => /police complaint/i.test(item.title)));
+  assert.equal((await json('/readiness/assess', { sessionId, serviceId: 'nic-replacement', answers: {}, evidenceIds: [] })).status, 404);
   const checklist = await (await fetch(base + '/services/passport-new/checklist?' + new URLSearchParams(answers))).json();
   assert.equal(checklist.data.requirements.length, 4);
   assert.equal((await fetch(base + '/services/driving-licence')).status, 404);

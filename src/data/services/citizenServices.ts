@@ -166,7 +166,7 @@ export const policeClearance: ServiceDefinition = {
     ],
     faqs: [],
   },
-  aliases: [/\bpolice clearance\b|\bclearance certificate\b|පොලිස් නිෂ්කාශන|පොලිස් වාර්තා|பொலிஸ் நற்சான்றிதழ்|காவல்துறை அனுமதி/iu],
+  aliases: [/\bpolice clearance\b|\bclearance certificate\b|පොලිස් නිෂ්කාශන|பொலிஸ் நற்சான்றிதழ்|காவல்துறை அனுமதி/iu],
   excluded: /\b(?:foreigner|non-citizen|diplomatic)\b/iu,
   steps: policeSteps,
   facts: [
@@ -237,7 +237,7 @@ export const nicFirstTime: ServiceDefinition = {
   excluded: /\b(?:lost|replace\w*|renew\w*|duplicate|damaged|amend\w*)\b|නැති|අලුත්|தொலைந்த|புதுப்பித்தல்/iu,
   steps: nicSteps,
   facts: [
-    { id: 'nic-certifier', source: drpNormal, text: 'First-time NIC applications must be submitted through the School Principal, Grama Niladhari (countersigned by the Divisional Secretary), or Estate Superintendent.', keywords: ['submit', 'grama niladhari', 'school', 'principal', 'divisional secretary', 'certify'] },
+    { id: 'nic-certifier', source: drpNormal, text: 'School and Pirivena applicants apply through the Principal or Parivenadhipathi, estate residents through the Estate Superintendent, and other residents through their local Grama Niladhari with the Divisional Secretary’s countersignature. DRP describes certification of the NIC application. Ask the local officer about residence evidence needed for that certification.', keywords: ['submit', 'grama niladhari', 'school', 'principal', 'divisional secretary', 'certify', 'residence', 'address'] },
   ],
   evidence: {
     'req-nic-form': { kind: 'drp1' },

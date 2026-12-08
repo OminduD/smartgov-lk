@@ -2,11 +2,15 @@ import type { GovernmentService, ServiceRequirement, SourceReference, SupportedL
 import { passportService, passportSources, passportSteps } from '../passport';
 import { birthCopy, drivingLicence } from './civilServices';
 import { nicFirstTime, policeClearance, tinRegistration } from './citizenServices';
+import { identityGuides } from './identityGuides';
+import { civilRecordGuides } from './civilRecordGuides';
+import { drivingGuides } from './drivingGuides';
 
 export type SourcedText = { text: string; source: SourceReference };
 export type ServiceDefinition = {
   service: GovernmentService;
   aliases: readonly RegExp[];
+  supersedes?: string;
   excluded?: RegExp;
   steps: readonly SourcedText[];
   facts?: readonly (SourcedText & { id: string; keywords: string[] })[];
@@ -42,8 +46,17 @@ export const serviceRegistry: readonly ServiceDefinition[] = [
   tinRegistration,
   policeClearance,
   nicFirstTime,
+  ...identityGuides,
+  ...civilRecordGuides,
+  ...drivingGuides,
 ];
 export const supportedServices = serviceRegistry.map(({ service }) => service);
+export function matchServiceDefinitions(question: string) {
+  const matches = serviceRegistry.filter(({ aliases }) => aliases.some((alias) => alias.test(question)));
+  const superseded = new Set(matches.map(({ supersedes }) => supersedes));
+  return matches.filter(({ service }) => !superseded.has(service.id));
+}
+
 export function findService(id: string | undefined) {
   return serviceRegistry.find(({ service }) => service.id === id || service.slug === id);
 }

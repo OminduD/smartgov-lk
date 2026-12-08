@@ -87,9 +87,11 @@ export interface ServiceRequirement {
 export interface ServiceFAQ {
   question: string;
   answer: string;
+  sourceId?: string;
 }
 
 export interface GovernmentService {
+  readinessAvailable?: false;
   id: string;
   slug: string;
   name: string;

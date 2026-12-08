@@ -65,6 +65,7 @@ export function createEvidenceService(generate: Generate) {
       if (!target) throw new ApiError(404, 'REQUIREMENT_NOT_FOUND', 'This checklist item is unavailable for this service.');
       const { definition, requirement } = target;
       const profile = definition.evidence[requirement.id];
+      if (!profile) throw new ApiError(404, 'REQUIREMENT_NOT_FOUND', 'Document analysis is unavailable for this guide.');
       const { bytes, mime } = validateDocumentBytes(body, contentType);
       sweep();
       const digest = createHmac('sha256', hashKey).update(input.sessionId).update(bytes).digest('hex');
@@ -157,6 +158,7 @@ export function createEvidenceService(generate: Generate) {
       const definition = findService(input.serviceId ?? 'passport-new');
       if (!definition) throw new ApiError(404, 'SERVICE_NOT_FOUND', 'CivicReady does not cover this service yet.');
       const { service } = definition;
+      if (service.readinessAvailable === false) throw new ApiError(404, 'ASSESSMENT_NOT_AVAILABLE', 'Automated readiness assessment is unavailable for this guide.');
       const answers = validateScenario(service, input.answers);
       sweep();
       const documents = [...new Set(input.evidenceIds)].map((id) => {

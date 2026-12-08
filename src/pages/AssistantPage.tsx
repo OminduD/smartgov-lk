@@ -32,15 +32,16 @@ import {
 import { useVoiceInput, useVoiceSpeaker } from '@/src/lib/voice/voiceClient';
 import { formatAssistantReplyMarkdown, stripMarkdown } from '@/src/lib/markdown/parseMarkdown';
 import { findService, serviceRegistry, supportedServices } from '@/src/data/services/registry';
-import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/services/search';
+import { filterServices } from '@/src/lib/services/search';
 import type { ChatImageAttachment, ChatMessage, GovernmentService, SupportedLanguage } from '@/src/types';
 
-const SUGGESTED_PROMPTS = [
-  ...serviceRegistry.map((definition) => definition.suggestedQuestion),
-  'What documents do I need for a passport?',
-  'Can I apply for a passport online?',
-  'What should I do if a required passport document is missing?',
-  'Where can I find official passport application instructions?',
+const FEATURED_SERVICES = new Set([
+  'passport-renewal', 'nic-replacement', 'marriage-registration', 'death-certificate-copy',
+  'driving-licence-renewal', 'grama-niladhari-residence',
+]);
+const SUGGESTED_SERVICES = [
+  ...serviceRegistry.filter(({ service }) => FEATURED_SERVICES.has(service.id)),
+  ...serviceRegistry.filter(({ service }) => !FEATURED_SERVICES.has(service.id)),
 ];
 
 const PRE_STREAM_ACTIVITIES: AgentActivity[] = [
@@ -82,6 +83,7 @@ export default function AssistantPage() {
 
   const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
   const [inputText, setInputText] = useState('');
+  const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const [chatStatus, setChatStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
   const [activity, setActivity] = useState<AgentActivity | undefined>(undefined);
   const [hasAnswered, setHasAnswered] = useState(false);
@@ -357,6 +359,10 @@ export default function AssistantPage() {
   };
 
   const handleStartWorkflow = (serviceId: string) => {
+    if (findService(serviceId)?.service.readinessAvailable === false) {
+      navigate(`/services/${serviceId}`);
+      return;
+    }
     const session = createOrGetSessionForService(serviceId);
     navigate(`/applications/${session.id}`);
   };
@@ -501,17 +507,7 @@ export default function AssistantPage() {
       const message = error instanceof Error ? error.message : 'The assistant could not respond.';
       const canFallback = !(error instanceof CivicApiError && error.code === 'ORIGIN_DENIED');
       if (canFallback) {
-        const matched = filterServices(supportedServices, text);
-        const outOfScope = detectOutOfScopeCitizenIntent(text);
-        if (matched.length > 0) {
-          setFallbackMatches(matched);
-        } else if (outOfScope.matched) {
-          setFallbackMatches(
-            outOfScope.relatedServiceIds
-              .map((id) => supportedServices.find((s) => s.id === id))
-              .filter((s): s is GovernmentService => Boolean(s))
-          );
-        }
+        setFallbackMatches(filterServices(supportedServices, text));
       }
       setSendError(
         error instanceof CivicApiError && error.code === 'ORIGIN_DENIED'
@@ -590,18 +586,27 @@ export default function AssistantPage() {
                   Start by asking a question or picking a topic below to receive tailored checklists and readiness steps.
                 </p>
                 <div className="mt-6 flex max-w-2xl flex-wrap justify-center gap-2">
-                  {SUGGESTED_PROMPTS.slice(0, 6).map((prompt) => (
+                  {SUGGESTED_SERVICES.slice(0, showAllSuggestions ? undefined : FEATURED_SERVICES.size).map(({ service, suggestedQuestion }) => (
                     <Button
-                      key={prompt}
+                      key={service.id}
                       size="sm"
                       variant="ghost"
-                      onClick={() => void handleSend(prompt)}
+                      onClick={() => void handleSend(suggestedQuestion)}
                       className="h-auto whitespace-normal rounded-full bg-sand/75 px-3.5 py-2 text-left text-neutral-800 hover:bg-sand dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700"
                     >
-                      {prompt}
+                      {suggestedQuestion}
                     </Button>
                   ))}
                 </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="mt-2 text-brand-700 dark:text-brand-400"
+                  aria-expanded={showAllSuggestions}
+                  onClick={() => setShowAllSuggestions((visible) => !visible)}
+                >
+                  {t(showAllSuggestions ? 'assistant.fewerTopics' : 'assistant.moreTopics')}
+                </Button>
               </div>
             ) : (
               <>
@@ -693,7 +698,7 @@ export default function AssistantPage() {
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Button>
                           </Link>
-                          {msg.structuredCard.serviceId && (
+                          {msg.structuredCard.serviceId && findService(msg.structuredCard.serviceId)?.service.readinessAvailable !== false && (
                             <Button
                               size="sm"
                               variant="ghost"
@@ -836,7 +841,7 @@ export default function AssistantPage() {
                           className="bg-white hover:bg-neutral-100 dark:bg-neutral-900 dark:hover:bg-neutral-800"
                         >
                           <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                          Prepare: {language === 'si' ? svc.nameSi : language === 'ta' ? svc.nameTa : svc.name}
+                          {svc.readinessAvailable === false ? 'View guide' : 'Prepare'} · {language === 'si' ? svc.nameSi : language === 'ta' ? svc.nameTa : svc.name}
                         </Button>
                       ))}
                     </div>

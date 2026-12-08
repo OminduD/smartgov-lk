@@ -9,11 +9,13 @@ import { Input, Skeleton } from '@/src/components/ui/primitives';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
-import { detectOutOfScopeCitizenIntent, filterServices } from '@/src/lib/services/search';
+import { filterServices } from '@/src/lib/services/search';
 import { cn } from '@/src/lib/utils';
 import type { GovernmentService, ServiceCategory } from '@/src/types';
 
-const SEARCH_SUGGESTIONS = ['Passport', 'TIN Tax IRD', 'Police clearance', 'First-time NIC', 'Birth certificate B63', 'Driving licence DMT'];
+const SEARCH_SUGGESTIONS = [
+  'Passport renewal', 'Lost NIC', 'Marriage certificate', 'Death certificate', 'Driving licence renewal', 'Residence certificate',
+];
 
 const VALID_CATEGORIES = new Set<'all' | ServiceCategory>([
   'all',
@@ -52,7 +54,6 @@ export default function ServicesPage() {
   const [reloadNonce, setReloadNonce] = useState(0);
   const filtered = filterServices(catalogue, query, category);
   const services = savedOnly ? filtered.filter((s) => savedServiceIds.includes(s.id)) : filtered;
-  const outOfScope = detectOutOfScopeCitizenIntent(query);
   const recentServices = recentServiceIds
     .map((id) => catalogue.find((s) => s.id === id))
     .filter((s): s is GovernmentService => Boolean(s));
@@ -154,29 +155,6 @@ export default function ServicesPage() {
             ))}
           </div>
 
-          {outOfScope.matched && (
-            <Card className="bg-amber-100/75 p-4 text-sm dark:bg-amber-950/40">
-              <p className="font-semibold text-amber-950 dark:text-amber-200">
-                Guidance for your query ({outOfScope.officialDepartment})
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-amber-900 dark:text-amber-100">
-                {outOfScope.message}
-              </p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {outOfScope.officialUrl && (
-                  <a href={outOfScope.officialUrl} target="_blank" rel="noreferrer">
-                    <Button size="sm" variant="outline">Open official department guidance</Button>
-                  </a>
-                )}
-                {outOfScope.relatedServiceIds.map((relId) => (
-                  <Link key={relId} to={`/services/${relId}`}>
-                    <Button size="sm">Open related guide</Button>
-                  </Link>
-                ))}
-              </div>
-            </Card>
-          )}
-
           <div
             role="tablist"
             aria-label="Service categories"
@@ -264,7 +242,7 @@ export default function ServicesPage() {
                   </CardHeader>
                   <CardFooter>
                     <span className="text-xs text-neutral-500 tabular-nums dark:text-neutral-400">
-                      {service.requirements.length} required items
+                      {service.requirements.length} checklist items
                     </span>
                     <Link to={`/services/${service.id}`}>
                       <Button size="sm" variant="outline">

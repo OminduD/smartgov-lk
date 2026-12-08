@@ -1,4 +1,5 @@
 import type { GovernmentService, ServiceCategory } from '@/src/types';
+import { matchServiceDefinitions } from '@/src/data/services/registry';
 
 const SERVICE_KEYWORDS: Record<string, string[]> = {
   'passport-new': [
@@ -35,7 +36,7 @@ const SERVICE_KEYWORDS: Record<string, string[]> = {
 };
 
 function normalizeSearchText(value: string): string {
-  return value.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  return value.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -55,6 +56,9 @@ export function filterServices(
 
   const compactQuery = normalizedQuery.replace(/[\s-]+/g, '');
   const tokens = normalizedQuery.split(' ').filter(Boolean);
+  const intentMatches = new Set(matchServiceDefinitions(normalizedQuery)
+    .filter((definition) => !definition.excluded?.test(normalizedQuery))
+    .map(({ service }) => service.id));
 
   const scored = byCategory
     .map((service) => {
@@ -73,9 +77,10 @@ export function filterServices(
         tokens.every((token) => combined.includes(token)) ||
         (compactQuery.length >= 3 && compactCombined.includes(compactQuery));
 
-      if (!matchesAllTokens) return null;
+      const matchesIntent = intentMatches.has(service.id);
+      if (!matchesAllTokens && !matchesIntent) return null;
 
-      let score = 0;
+      let score = matchesIntent ? 200 : 0;
       for (const title of titles) {
         if (title === normalizedQuery) score += 100;
         else if (title.includes(normalizedQuery)) score += 50;
@@ -95,50 +100,6 @@ export function filterServices(
 
   scored.sort((a, b) => b.score - a.score);
   return scored.map((entry) => entry.service);
-}
-
-export interface NaturalLanguageGuidance {
-  matched: boolean;
-  topic: 'nic_replacement' | 'passport_renewal' | 'none';
-  message: string;
-  officialUrl?: string;
-  officialDepartment?: string;
-  relatedServiceIds: string[];
-}
-
-/**
- * Provides honest, deterministic guidance when a citizen asks a natural-language question
- * about a service outside the currently supported preparation checklists (e.g. lost NIC).
- */
-export function detectOutOfScopeCitizenIntent(query: string): NaturalLanguageGuidance {
-  const q = normalizeSearchText(query);
-  if (!q) return { matched: false, topic: 'none', message: '', relatedServiceIds: [] };
-
-  if (/\b(lost|replace|replacement|missing|renew|damaged)\b.*\b(nic|identity card|id card)\b|\b(nic|identity card)\b.*\b(lost|replace|missing|renew|damaged)\b|නැති.*හැඳුනුම්පත|தொலைந்த.*அடையாள அட்டை/iu.test(q)) {
-    return {
-      matched: true,
-      topic: 'nic_replacement',
-      message:
-        'Lost, damaged, or replacement National Identity Card (NIC) workflows are outside CivicReady’s first-time NIC checklist. Consult the Department for Registration of Persons (DRP) directly. If you also need a certified copy of your birth certificate, you can prepare it below.',
-      officialDepartment: 'Department for Registration of Persons (DRP)',
-      officialUrl: 'https://drp.gov.lk/en/normal.php',
-      relatedServiceIds: ['birth-certificate-copy', 'nic-first-time'],
-    };
-  }
-
-  if (/\b(renew|renewal)\b.*\bpassport\b|\bpassport\b.*\b(renew|renewal)\b|අලුත් කිරීම|புதுப்பித்தல்/iu.test(q)) {
-    return {
-      matched: true,
-      topic: 'passport_renewal',
-      message:
-        'Passport renewal is outside CivicReady’s first-time adult passport checklist. Check the Department of Immigration & Emigration’s official notice for renewal and online channels.',
-      officialDepartment: 'Department of Immigration & Emigration',
-      officialUrl: 'https://www.immigration.gov.lk/pages_e.php?id=65',
-      relatedServiceIds: ['passport-new'],
-    };
-  }
-
-  return { matched: false, topic: 'none', message: '', relatedServiceIds: [] };
 }
 
 export function getRelatedServices(
