@@ -42,6 +42,13 @@ export interface ApiHealth {
 export const civicApi = {
   health: () => request<ApiHealth>('/health'),
   services: () => request<GovernmentService[]>('/services'),
+  intent: (text: string, language: SupportedLanguage, signal?: AbortSignal) =>
+    request<{ matches: Array<{ serviceId: string; confidence: 'high' | 'medium' }>; source: 'local' | 'ai' }>('/intent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, language }),
+      signal,
+    }),
   service: (id: string) => request<GovernmentService>(`/services/${encodeURIComponent(id)}`),
   chat: (input: { message: string; language?: SupportedLanguage; mode?: 'standard' | 'live'; serviceId?: string; imageContext?: ChatImageContext; history: { role: ChatMessage['role']; content: string }[] }) =>
     post<ChatMessage>('/chat', input),

@@ -12,6 +12,13 @@ export function AskAnything() {
   const [open, setOpen] = React.useState(false);
   const close = React.useCallback(() => setOpen(false), []);
 
+  // Any screen can open the drawer with `window.dispatchEvent(new CustomEvent('civicready:ask'))`.
+  React.useEffect(() => {
+    const onAsk = () => setOpen(true);
+    window.addEventListener('civicready:ask', onAsk);
+    return () => window.removeEventListener('civicready:ask', onAsk);
+  }, []);
+
   return (
     <>
       <button

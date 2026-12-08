@@ -215,5 +215,34 @@
     "askAnything": "Ask anything",
     "askPlaceholderBody": "Ask a question about any government service. The chat knows which helper and step you are on.",
     "liveSoon": "Live (coming soon)"
+  },
+  "home": {
+    "title": "What do you want to do?",
+    "subtitle": "Tell us in your own words. We'll build a helper for that exact task.",
+    "placeholder": "e.g. get my first passport",
+    "inputLabel": "Describe what you want to do",
+    "go": "Go",
+    "micStart": "Speak instead of typing",
+    "micStop": "Stop recording",
+    "listening": "Listening…",
+    "transcribing": "Turning your voice into text…",
+    "finding": "Finding your helper…",
+    "suggestions": "Suggestions",
+    "didYouMean": "Did you mean…",
+    "noMatchTitle": "We don't have a helper for that yet",
+    "noMatchBody": "These are the closest helpers we have. You can also ask a question.",
+    "askInstead": "Ask anything instead",
+    "quickPicks": "Popular",
+    "resume": "Continue where you left off",
+    "helperFor": "{name} helper",
+    "voiceUnsupported": "Voice input isn't supported in this browser.",
+    "voicePermission": "Allow microphone access to speak.",
+    "voiceNoSpeech": "We didn't hear anything. Try again.",
+    "voiceFailed": "Voice input failed. Try typing instead.",
+    "intentFailed": "We couldn't reach the helper finder. Showing the closest matches."
+  },
+  "browse": {
+    "title": "All helpers",
+    "subtitle": "Pick the task you want to get done. Each helper shows exactly what you need."
   }
 }

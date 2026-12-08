@@ -7,7 +7,8 @@ import ApplicationWorkflowPage from '@/src/pages/ApplicationWorkflowPage';
 import AssistantPage from '@/src/pages/AssistantPage';
 import CompareServicesPage from '@/src/pages/CompareServicesPage';
 import DocumentsPage from '@/src/pages/DocumentsPage';
-import LandingPage from '@/src/pages/LandingPage';
+import HomePage from '@/src/pages/HomePage';
+import BrowsePage from '@/src/pages/BrowsePage';
 import ReportPage from '@/src/pages/ReportPage';
 import ServiceDetailPage from '@/src/pages/ServiceDetailPage';
 import ServicesPage from '@/src/pages/ServicesPage';
@@ -24,7 +25,6 @@ export default function App() {
       <AppStateProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<LandingPage />} />
             <Route path="/dashboard" element={<Suspense fallback={<main role="status" className="p-6">Loading dashboard…</main>}><DashboardPage /></Suspense>} />
             <Route path="/assistant" element={<AssistantPage />} />
             <Route path="/services" element={<ServicesPage />} />
@@ -37,6 +37,8 @@ export default function App() {
             <Route path="/register" element={<Navigate to="/dashboard" replace />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route element={<Shell />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/browse" element={<BrowsePage />} />
               {import.meta.env.DEV && (
                 <Route path="/styleguide" element={<Suspense fallback={null}><StyleguidePage /></Suspense>} />
               )}

@@ -16,6 +16,8 @@ interface I18nContextValue {
   language: SupportedLanguage;
   setLanguage: (lang: SupportedLanguage) => void;
   t: (path: string) => string;
+  /** `t` with `{name}`-style variables filled in. */
+  tf: (path: string, vars: Record<string, string | number>) => string;
   dict: TranslationDictionary;
 }
 
@@ -34,6 +36,10 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string | un
     }
   }
   return typeof current === 'string' ? current : undefined;
+}
+
+export function fillTemplate(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -70,9 +76,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const tf = (path: string, vars: Record<string, string | number>) => fillTemplate(t(path), vars);
+
   return React.createElement(
     I18nContext.Provider,
-    { value: { language, setLanguage, t, dict } },
+    { value: { language, setLanguage, t, tf, dict } },
     children
   );
 }

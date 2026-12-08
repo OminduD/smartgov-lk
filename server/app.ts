@@ -13,6 +13,7 @@ import {
 } from './ai/voice';
 import { resolveApiKeys, type ServerConfig } from './config';
 import { analyzeChatAttachment, analyzeChatImage, answerQuestion } from './controllers/chat';
+import { resolveIntent } from './controllers/intent';
 import { createEvidenceService } from './documents/evidence';
 import { maxDocumentBytes } from './documents/files';
 import { ApiError, handleError } from './errors';
@@ -117,6 +118,7 @@ export function createApp(
     const unresolved = service.eligibilityQuestions.filter((question) => question.required && !Object.hasOwn(answers, question.id)).map((question) => question.id);
     res.json({ ok: true, data: { requirements: answers.scopeConfirmed === 'no' ? [] : filterApplicableRequirements(service.requirements, answers), unresolved } });
   });
+  api.post('/intent', aiRateLimit, asyncRoute((req) => resolveIntent(req.body, boundedGenerate)));
   api.post('/chat', aiRateLimit, asyncRoute((req) => answerQuestion(req.body, boundedGenerate, boundedSynthesize)));
   api.post(
     '/chat/attachment',
