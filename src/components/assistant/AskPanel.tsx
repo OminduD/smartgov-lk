@@ -5,6 +5,7 @@ import { ArrowUpRight, ImagePlus, Loader2, Mic, Radio, Send, Sparkles, Square, X
 import { useVoiceInput } from '@/src/lib/voice/voiceClient';
 import { imageFromTransfer } from '@/src/lib/media/filledSample';
 import { openImage } from '@/src/components/ui/image-viewer';
+import { HelperOffer } from './HelperOffer';
 import { askAboutScreenshot, ScreenshotAnswer, type ScreenshotResult } from './ScreenshotAnswer';
 import { CivicApiError, civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
@@ -21,7 +22,7 @@ export interface PanelContext {
   formId?: string;
   formFieldId?: string;
 }
-type Turn = { role: 'user' | 'assistant'; content: string; followUps?: string[]; failed?: boolean; image?: string; shot?: ScreenshotResult };
+type Turn = { role: 'user' | 'assistant'; content: string; followUps?: string[]; failed?: boolean; image?: string; shot?: ScreenshotResult; serviceId?: string };
 
 /**
  * Civic AI beside the helper: opens over the right edge (bottom sheet on phones) so the person keeps their
@@ -96,7 +97,7 @@ export function AskPanel({ open, context, initialQuestion, initialImage, onClose
         const scoped = requirement ? `${question}\n\n(About: ${requirement.title})` : question;
         const r = await civicApi.chat({ message: scoped, language, serviceId: context.serviceId, history: history.slice(-6) });
         const followUps = r.structuredCard?.followUpOptions?.map((o) => o.prompt).slice(0, 3);
-        setTurns((prev) => [...prev, { role: 'assistant', content: r.content, followUps }]);
+        setTurns((prev) => [...prev, { role: 'assistant', content: r.content, followUps, serviceId: r.detectedServiceId }]);
       }
     } catch (e) {
       setTurns((prev) => [...prev, { role: 'assistant', content: e instanceof Error ? e.message : String(e), failed: true }]);
@@ -234,6 +235,9 @@ export function AskPanel({ open, context, initialQuestion, initialImage, onClose
                 )}>
                   {turn.image && <img src={turn.image} alt={t('shot.yours')} onClick={() => openImage(turn.image!, t('shot.yours'))} className={cn('max-h-48 cursor-zoom-in rounded-lg', turn.content && 'mb-2')} />}
                   {turn.shot ? <div className="whitespace-normal"><ScreenshotAnswer result={turn.shot} compact serviceId={context.serviceId ?? turn.shot.guide.serviceId} /></div> : turn.role === 'assistant' ? stripMarkdown(turn.content) : turn.content}
+                  {!turn.shot && turn.serviceId && turn.serviceId !== context.serviceId && (
+                    <div className="mt-2 whitespace-normal"><HelperOffer serviceId={turn.serviceId} variant="button" /></div>
+                  )}
                   {turn.role === 'assistant' && i === turns.length - 1 && !!turn.followUps?.length && (
                     <div className="mt-2 flex flex-col items-start gap-1.5">
                       {turn.followUps.map((f) => (

@@ -14,6 +14,7 @@ import {
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { RecentChats } from '@/src/components/assistant/RecentChats';
 import { ChatTypePicker } from '@/src/components/assistant/ChatTypePicker';
+import { HelperOffer } from '@/src/components/assistant/HelperOffer';
 import { askAboutScreenshot, ScreenshotAnswer } from '@/src/components/assistant/ScreenshotAnswer';
 import { Sheet } from '@/src/components/ui/sheet';
 import { imageFromTransfer } from '@/src/lib/media/filledSample';
@@ -981,6 +982,8 @@ export default function AssistantPage() {
 
                   const secs = thoughtDurations[msg.id] ?? 2;
                   const segments = buildMessageSegments(msg);
+                  // The service this answer is about: offer its step-by-step helper at the top and the end.
+                  const helperId = msg.detectedServiceId ?? msg.structuredCard?.serviceId;
                   const structuredNode = msg.structuredCard ? (
                     <div className="w-full max-w-2xl rounded-2xl bg-white p-4 dark:bg-neutral-900">
                       <p className="font-display text-sm font-semibold text-neutral-900 dark:text-white">
@@ -1032,7 +1035,7 @@ export default function AssistantPage() {
                         </div>
                       )}
 
-                      {msg.structuredCard.primaryAction && (
+                      {msg.structuredCard.primaryAction && !(helperId && msg.structuredCard.primaryAction.route === `/helper/${helperId}`) && (
                         <div className="mt-3 flex flex-wrap gap-2 pt-2">
                           <Link to={msg.structuredCard.primaryAction.route}>
                             <Button size="sm" variant="default">
@@ -1057,8 +1060,9 @@ export default function AssistantPage() {
                   ) : null;
 
                   return (
+                    <div key={msg.id} className="flex flex-col gap-3">
+                    {helperId && findService(helperId) && <div className="w-full max-w-2xl text-sm"><HelperOffer serviceId={helperId} variant="card" /></div>}
                     <StreamingAssistantReply
-                      key={msg.id}
                       segments={segments}
                       sources={msg.sources}
                       thoughts={msg.thoughts && msg.thoughts.length > 0 ? msg.thoughts : DEFAULT_THOUGHTS}
@@ -1084,7 +1088,12 @@ export default function AssistantPage() {
                           : undefined
                       }
                       sourcesTitle={t('assistant.sourcesLabel')}
-                      extraContent={structuredNode}
+                      extraContent={
+                        <>
+                          {structuredNode}
+                          {helperId && msg.id !== streamingMsgId && <div className="mt-3 w-full max-w-2xl"><HelperOffer serviceId={helperId} variant="button" /></div>}
+                        </>
+                      }
                       messageLanguage={msg.language}
                       speakState={
                         voiceSpeaker.activeMessageId === msg.id ? voiceSpeaker.state : 'idle'
@@ -1105,6 +1114,7 @@ export default function AssistantPage() {
                         stop: t('assistant.speakStop'),
                       }}
                     />
+                    </div>
                   );
                 })}
 

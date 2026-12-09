@@ -1,12 +1,10 @@
 import * as React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Download, Globe, ListChecks, ListOrdered } from 'lucide-react';
+import { Download, ListOrdered } from 'lucide-react';
 import { findService } from '@/src/data/services/registry';
-import { onlineGuideFor } from '@/src/data/online';
-import { serviceName } from '@/src/lib/services/display';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { drawFilledSample, screenshotToJpeg, type ScreenshotGuide } from '@/src/lib/media/filledSample';
 import { useI18n } from '@/src/lib/i18n';
+import { HelperOffer } from './HelperOffer';
 import { openImage } from '@/src/components/ui/image-viewer';
 
 export type ScreenshotResult = { guide: ScreenshotGuide; sampleUrl: string };
@@ -24,13 +22,13 @@ export async function askAboutScreenshot(file: Blob, input: { language: 'en' | '
 
 /** Civic AI's answer to a screenshot: steps, the filled sample of the person's own screenshot, then each box. */
 export function ScreenshotAnswer({ result, compact = false, serviceId }: { result: ScreenshotResult; compact?: boolean; serviceId?: string }) {
-  const { t, tf, language } = useI18n();
+  const { t, tf } = useI18n();
   const service = serviceId ? findService(serviceId)?.service : undefined;
-  const online = service ? onlineGuideFor(service.id) : undefined;
   const { guide, sampleUrl } = result;
   const [boxesOpen, setBoxesOpen] = React.useState(!compact);
   return (
     <div className="space-y-3 text-sm">
+      <HelperOffer serviceId={service?.id} variant="card" />
       {guide.title && <p className="font-semibold">{guide.title}</p>}
       {guide.summary && <p>{guide.summary}</p>}
       {guide.steps.length > 0 && (
@@ -64,22 +62,7 @@ export function ScreenshotAnswer({ result, compact = false, serviceId }: { resul
           ))}
         </ol>
       )}
-      {service && (
-        <div className="rounded-xl bg-primary-tint p-3">
-          <p className="flex items-center gap-2 font-semibold text-primary"><ListChecks className="size-4" aria-hidden />{serviceName(service, language)}</p>
-          <p className="mt-0.5 text-xs text-ink-soft">{t('shot.helperBody')}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <Link to={`/helper/${service.id}`} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-xs font-semibold text-primary-ink hover:brightness-110">
-              {t('shot.openHelper')}<ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-            {online && (
-              <Link to={`/helper/${service.id}/online`} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-surface px-3.5 text-xs font-semibold text-primary ring-1 ring-primary/20 hover:bg-surface-2">
-                <Globe className="size-3.5" aria-hidden />{t('shot.openLive')}
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
+      <HelperOffer serviceId={service?.id} variant="button" />
     </div>
   );
 }
