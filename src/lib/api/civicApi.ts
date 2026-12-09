@@ -1,4 +1,4 @@
-import type { ChatImageContext, ChatMessage, GovernmentService, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
+import type { ChatImageContext, ChatMessage, DocumentCheck, GovernmentService, Problem, ReadinessReport, SupportedLanguage, UploadedDocument } from '@/src/types';
 
 export class CivicApiError extends Error {
   constructor(message: string, readonly code?: string) {
@@ -23,8 +23,19 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return result.data as T;
 }
 
-function post<T>(path: string, value: unknown) {
-  return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value) });
+function post<T>(path: string, value: unknown, signal?: AbortSignal) {
+  return request<T>(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value), signal });
+}
+
+import type { ServiceDefinition } from '@/src/data/services/registry';
+/** A Civic-AI-built service as it travels over JSON (aliases as RegExp sources). */
+export type SerialisedDefinition = Omit<ServiceDefinition, 'aliases'> & { aliases: string[] };
+export interface PrepareGuide {
+  summary: string;
+  steps: Array<{ title: string; detail: string }>;
+  looksRight: string[];
+  mistakes: string[];
+  sources: Array<{ title: string; url: string }>;
 }
 
 export interface ApiHealth {
@@ -42,6 +53,13 @@ export interface ApiHealth {
 export const civicApi = {
   health: () => request<ApiHealth>('/health'),
   services: () => request<GovernmentService[]>('/services'),
+  intent: (text: string, language: SupportedLanguage, signal?: AbortSignal) =>
+    request<{ matches: Array<{ serviceId: string; confidence: 'high' | 'medium' }>; source: 'local' | 'ai' }>('/intent', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text, language }),
+      signal,
+    }),
   service: (id: string) => request<GovernmentService>(`/services/${encodeURIComponent(id)}`),
   chat: (input: { message: string; language?: SupportedLanguage; mode?: 'standard' | 'live'; serviceId?: string; imageContext?: ChatImageContext; history: { role: ChatMessage['role']; content: string }[] }) =>
     post<ChatMessage>('/chat', input),
@@ -101,10 +119,35 @@ export const civicApi = {
   },
   analyze: (sessionId: string, serviceId: string, requirementId: string, file: Blob) =>
     request<UploadedDocument>(`/documents/analyze?${new URLSearchParams({ sessionId, serviceId, requirementId, syntheticConsent: 'yes' })}`, {
-      method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file,
+      method: 'POST', headers: { 'Content-Type': file.type || 'application/octet-stream' }, body: file, signal: AbortSignal.timeout(70_000),
     }),
-  assess: (sessionId: string, serviceId: string, answers: Record<string, string | boolean>, evidenceIds: string[]) =>
-    post<ReadinessReport>('/readiness/assess', { sessionId, serviceId, answers, evidenceIds }),
+  formAssist: (body: { formId: string; fieldId?: string; question: string; language: SupportedLanguage; answers?: Record<string, string>; image?: string }, signal?: AbortSignal) =>
+    post<{ answer: string; followUps: string[] }>('/forms/assist', body, signal),
+  locateFormPage: (formId: string, page: number, image: Blob) =>
+    request<{ x: { a: number; b: number }; y: { a: number; b: number }; residual: number; used: number }>(`/forms/${formId}/locate?page=${page}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(60_000),
+    }),
+  screenshotGuide: (image: Blob, input: { language: SupportedLanguage; serviceId?: string; question?: string }, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ language: input.language });
+    if (input.serviceId) params.set('serviceId', input.serviceId);
+    if (input.question) params.set('question', input.question.slice(0, 400));
+    return request<import('@/src/lib/media/filledSample').ScreenshotGuide>(`/assist/screenshot?${params}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: signal ?? AbortSignal.timeout(80_000),
+    });
+  },
+  draftFormPage: (serviceId: string, requirementId: string, page: number, image: Blob) =>
+    request<{ title: string; page: number; fields: import('@/src/features/packs/types').DraftField[] }>(`/forms/draft?${new URLSearchParams({ serviceId, requirementId, page: String(page) })}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(70_000),
+    }),
+  discoverService: (question: string, language: SupportedLanguage) =>
+    post<{ serviceId: string; built: boolean; definition?: SerialisedDefinition }>('/services/discover', { question, language }, AbortSignal.timeout(150_000)),
+  discoveredService: (id: string) => request<SerialisedDefinition>(`/services/discovered/${encodeURIComponent(id)}`),
+  prepareGuide: (serviceId: string, requirementId: string, language: SupportedLanguage) =>
+    post<PrepareGuide>('/requirements/prepare', { serviceId, requirementId, language }, AbortSignal.timeout(100_000)),
+  formStatus: (formId: string) =>
+    request<{ status: 'same' | 'changed' | 'fallback'; lastModified?: string; checkedAt: string; sourceUrl: string }>(`/forms/${formId}/status`),
+  assess: (sessionId: string, serviceId: string, answers: Record<string, string | boolean>, evidenceIds: string[], language?: SupportedLanguage) =>
+    post<ReadinessReport & { problems: Problem[]; checks?: DocumentCheck[] }>('/readiness/assess', { sessionId, serviceId, answers, evidenceIds, ...(language ? { language } : {}) }),
   remove: (sessionId: string, id: string) =>
     request<void>(`/documents/${encodeURIComponent(id)}?${new URLSearchParams({ sessionId })}`, { method: 'DELETE' }),
 };

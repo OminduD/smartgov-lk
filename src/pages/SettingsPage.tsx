@@ -34,7 +34,7 @@ export default function SettingsPage() {
   return (
     <WorkspaceShell
       title={t('nav.settings')}
-      breadcrumbs={[{ label: t('nav.dashboard'), to: '/dashboard' }, { label: t('nav.settings') }]}
+      breadcrumbs={[{ label: t('nav.documents'), to: '/my' }, { label: t('nav.settings') }]}
       contentWidthClass="max-w-3xl mx-auto"
     >
       <div className="space-y-6">
@@ -161,7 +161,7 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Privacy & Document Controls</CardTitle>
             <CardDescription>
-              Clear temporary synthetic evidence and start a fresh guest session.
+              Clear the documents checked in this session and start fresh.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

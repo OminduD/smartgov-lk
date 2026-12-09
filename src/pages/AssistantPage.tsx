@@ -5,12 +5,20 @@ import {
   CheckCircle2,
   FileCheck2,
   FileText,
+  History,
   MessageSquarePlus,
   RotateCcw,
   ScanLine,
   X,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
+import { RecentChats } from '@/src/components/assistant/RecentChats';
+import { ChatTypePicker } from '@/src/components/assistant/ChatTypePicker';
+import { HelperOffer } from '@/src/components/assistant/HelperOffer';
+import { askAboutScreenshot, ScreenshotAnswer } from '@/src/components/assistant/ScreenshotAnswer';
+import { Sheet } from '@/src/components/ui/sheet';
+import { imageFromTransfer } from '@/src/lib/media/filledSample';
+import { openImage } from '@/src/components/ui/image-viewer';
 import {
   type AgentActivity,
   AiOrb,
@@ -86,9 +94,15 @@ export default function AssistantPage() {
     sendChatMessage,
     recordLiveIntroMessage,
     recordLiveScanTurn,
+    deleteConversation,
+    recordScreenshotTurn,
+    setConversationService,
   } = useAppState();
+  /** Chat type before the first message creates the conversation. */
+  const [draftType, setDraftType] = useState<string | undefined>(undefined);
+  const [recentOpen, setRecentOpen] = useState(false);
 
-  const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
+  const [activeConvId, setActiveConvId] = useState<string>('');
   const [inputText, setInputText] = useState('');
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const [chatStatus, setChatStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
@@ -134,6 +148,8 @@ export default function AssistantPage() {
     status: 'processing' | 'ready' | 'error';
     attachment?: ChatImageAttachment;
     error?: string;
+    /** The picture itself, so a form screenshot can also get a filled sample. */
+    file?: File;
   } | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -248,8 +264,15 @@ export default function AssistantPage() {
 
   const sending = chatStatus === 'submitted' || chatStatus === 'streaming';
 
-  const activeConversation =
-    conversations.find((c) => c.id === activeConvId) ?? conversations[0];
+  const activeConversation = conversations.find((c) => c.id === activeConvId);
+  /** The chat's type: a service (passport, NIC…) or undefined for a general chat. Set by a picture, the question, or the person. */
+  const chatType = activeConversation ? activeConversation.serviceId : draftType;
+  const setChatType = (serviceId: string | undefined) => {
+    if (activeConversation) setConversationService(activeConversation.id, serviceId);
+    else setDraftType(serviceId);
+  };
+  const setChatTypeRef = useRef(setChatType);
+  setChatTypeRef.current = setChatType;
 
   const clearStepTimers = () => {
     for (const timer of stepTimersRef.current) {
@@ -300,6 +323,7 @@ export default function AssistantPage() {
         attachmentKind,
         previewUrl,
         status: 'processing',
+        file: attachmentKind === 'image' ? file : undefined,
       };
     });
     window.requestAnimationFrame(() => inputRef.current?.focus());
@@ -327,6 +351,8 @@ export default function AssistantPage() {
       (attachment) => {
         if (controller.signal.aborted) return;
         setStagedImage((prev) => (prev?.id === uploadId ? { ...prev, status: 'ready', attachment } : prev));
+        // A picture of a passport, NIC, form… sets the chat's type to that service.
+        if (attachment.context.detectedServiceId) setChatTypeRef.current(attachment.context.detectedServiceId);
         if (imageAbortRef.current === controller) imageAbortRef.current = null;
       },
       (error) => {
@@ -339,6 +365,22 @@ export default function AssistantPage() {
       }
     );
   };
+
+  // Arriving from Home or the floating button: `?q=` sends that question once, `?live=1` opens Live mode.
+  const entryHandled = useRef(false);
+  useEffect(() => {
+    if (entryHandled.current) return;
+    const q = searchParams.get('q')?.trim();
+    const live = searchParams.get('live') === '1';
+    if (!q && !live) return;
+    entryHandled.current = true;
+    navigate('/assistant', { replace: true });
+    window.setTimeout(() => {
+      if (live) openLiveScan();
+      else if (q) void handleSend(q.slice(0, 1000));
+    }, 0);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   useEffect(() => {
     const requested = findService(searchParams.get('service') ?? undefined);
@@ -372,6 +414,96 @@ export default function AssistantPage() {
           hasAnswered,
         });
 
+  const openConversation = (id: string) => {
+    if (sending) return;
+    resetTurnState();
+    setActiveConvId(id);
+    setRecentOpen(false);
+  };
+
+  const removeConversation = (id: string) => {
+    if (sending) return;
+    deleteConversation(id);
+    if (id === activeConvId) { resetTurnState(); setActiveConvId(''); }
+  };
+
+  /**
+   * A picture sent with an optional question: if it is a form (a screenshot of a website screen or a paper form),
+   * Civic AI says how to fill it and draws a filled sample. Returns false when it isn't a form, so the normal
+   * picture chat answers instead.
+   */
+  const tryFormScreenshot = async (file: File, question: string, previewUrl: string | undefined, fileName: string): Promise<boolean> => {
+    let targetId = activeConversation?.id;
+    if (!targetId) {
+      const created = createConversation(language, draftType);
+      targetId = created.id;
+      setActiveConvId(created.id);
+    }
+    const url = previewUrl ?? URL.createObjectURL(file);
+    setSendError('');
+    setPendingPrompt({ convId: targetId, text: question, previewUrl: url, fileName, hideDefaultPrompt: !question });
+    setChatStatus('submitted');
+    try {
+      const { guide, sampleUrl } = await askAboutScreenshot(file, { language, serviceId: chatType, question: question || undefined });
+      const formService = chatType ?? guide.serviceId;
+      recordScreenshotTurn(targetId, { question, fileName, previewUrl: url, guide, sampleUrl, language, serviceId: formService });
+      if (!chatType && formService) setConversationService(targetId, formService);
+      setInputText('');
+      setStagedImage(null);
+      setChatStatus('ready');
+      setHasAnswered(true);
+      setPendingPrompt(null);
+      return true;
+    } catch {
+      setPendingPrompt(null);
+      setChatStatus('ready');
+      return false;
+    }
+  };
+
+  const handleImageSelectRef = useRef(handleImageSelect);
+  handleImageSelectRef.current = handleImageSelect;
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const file = imageFromTransfer(e.clipboardData);
+      if (!file) return;
+      e.preventDefault();
+      handleImageSelectRef.current(file);
+    };
+    const onDragOver = (e: DragEvent) => { if (e.dataTransfer && [...e.dataTransfer.items].some((i) => i.type.startsWith('image/'))) e.preventDefault(); };
+    const onDrop = (e: DragEvent) => {
+      const file = imageFromTransfer(e.dataTransfer);
+      if (!file) return;
+      e.preventDefault();
+      handleImageSelectRef.current(file);
+    };
+    window.addEventListener('paste', onPaste);
+    window.addEventListener('dragover', onDragOver);
+    window.addEventListener('drop', onDrop);
+    return () => { window.removeEventListener('paste', onPaste); window.removeEventListener('dragover', onDragOver); window.removeEventListener('drop', onDrop); };
+  }, []);
+
+  function resetTurnState() {
+    turnSeqRef.current += 1;
+    clearStepTimers();
+    clearVoiceBurst();
+    clearStagedImage(true);
+    voiceInput.cancel();
+    voiceInput.clearError();
+    voiceSpeaker.stop();
+    voiceSpeaker.clearError();
+    setInputText('');
+    setChatStatus('ready');
+    setActivity(undefined);
+    setHasAnswered(false);
+    setPendingPrompt(null);
+    setHoldingMsgId(null);
+    setStreamingMsgId(null);
+    setStreamStopped(false);
+    setSendError('');
+    setFallbackMatches([]);
+  }
+
   const handleNewConversation = () => {
     turnSeqRef.current += 1;
     clearStepTimers();
@@ -383,6 +515,7 @@ export default function AssistantPage() {
     voiceSpeaker.clearError();
     const created = createConversation(language);
     setActiveConvId(created.id);
+    setDraftType(undefined);
     setInputText('');
     setChatStatus('ready');
     setActivity(undefined);
@@ -395,14 +528,8 @@ export default function AssistantPage() {
     setFallbackMatches([]);
   };
 
-  const handleStartWorkflow = (serviceId: string) => {
-    if (findService(serviceId)?.service.readinessAvailable === false) {
-      navigate(`/services/${serviceId}`);
-      return;
-    }
-    const session = createOrGetSessionForService(serviceId);
-    navigate(`/applications/${session.id}`);
-  };
+  // Every service now has the guided helper (checklist, how to fill, add & check).
+  const handleStartWorkflow = (serviceId: string) => navigate(`/helper/${serviceId}`);
 
   const handleStop = () => {
     if (pendingPrompt) {
@@ -425,6 +552,9 @@ export default function AssistantPage() {
   const handleSend = async (promptOverride?: string) => {
     const stagedForTurn = !promptOverride ? stagedImage : null;
     const rawText = (promptOverride ?? inputText).trim();
+    if (stagedForTurn?.file && !sending) {
+      if (await tryFormScreenshot(stagedForTurn.file, rawText, stagedForTurn.previewUrl, stagedForTurn.fileName || 'screenshot.png')) return;
+    }
     const hideDefaultPrompt = !rawText && Boolean(stagedForTurn);
     const text = rawText || (stagedForTurn ? t('assistant.imageReadyPrompt') : '');
     if (!text || sending) return;
@@ -437,7 +567,7 @@ export default function AssistantPage() {
 
     let targetId = activeConversation?.id;
     if (!targetId) {
-      const created = createConversation(language);
+      const created = createConversation(language, draftType);
       targetId = created.id;
       setActiveConvId(created.id);
     }
@@ -719,6 +849,10 @@ export default function AssistantPage() {
               Reset chat
             </Button>
           )}
+          <Button size="sm" variant="ghost" onClick={() => setRecentOpen(true)} className="lg:hidden">
+            <History className="h-4 w-4" aria-hidden="true" />
+            {t('recent.title')}
+          </Button>
           <Button
             size="sm"
             variant="ghost"
@@ -732,11 +866,27 @@ export default function AssistantPage() {
         </div>
       }
     >
-      <div className="flex flex-1 min-h-0 w-full flex-col">
+      <Sheet open={recentOpen} onClose={() => setRecentOpen(false)} title={t('recent.title')}>
+        <RecentChats conversations={conversations} activeId={activeConversation?.id} onOpen={openConversation} onDelete={removeConversation} disabled={sending} />
+      </Sheet>
+      <div className="flex flex-1 min-h-0 w-full">
+        <aside aria-label={t('recent.title')} className="hidden w-64 shrink-0 flex-col border-r border-line lg:flex">
+          <p className="flex items-center gap-2 px-4 pt-5 pb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft"><History className="size-3.5" aria-hidden />{t('recent.title')}</p>
+          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+            <RecentChats conversations={conversations} activeId={activeConversation?.id} onOpen={openConversation} onDelete={removeConversation} disabled={sending} />
+          </div>
+        </aside>
+      <div className="flex flex-1 min-h-0 min-w-0 flex-col">
         {/* Active Chat Area */}
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <div className="border-b border-line px-4 py-2.5 sm:px-8">
+            <div className="mx-auto flex w-full max-w-4xl items-center gap-3">
+              <ChatTypePicker value={chatType} onChange={setChatType} disabled={sending} />
+              <p className="hidden min-w-0 truncate text-xs text-ink-soft sm:block">{t('chatType.why')}</p>
+            </div>
+          </div>
           <div ref={chatContainerRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-8">
-            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col space-y-5">
+            <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col space-y-5">
             {!hasMessages && !showPendingForActive ? (
               <div className="my-auto flex flex-col items-center justify-center py-12 text-center">
                 <AiOrb decorative size="lg" state={orbState} className="mb-3" />
@@ -746,6 +896,7 @@ export default function AssistantPage() {
                 <p className="mt-1.5 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
                   Start by asking a question or picking a topic below to receive tailored checklists and readiness steps.
                 </p>
+                <p className="mt-3 rounded-xl bg-primary-tint px-3 py-2 text-xs text-primary">{t('shot.hint')}</p>
                 <div className="mt-5">
                   <Button
                     type="button"
@@ -795,7 +946,8 @@ export default function AssistantPage() {
                             <img
                               src={msg.attachedImage.previewUrl}
                               alt={msg.attachedImage.fileName}
-                              className="max-h-48 max-w-full rounded-lg object-contain"
+                              onClick={() => openImage(msg.attachedImage!.previewUrl!, msg.attachedImage!.fileName)}
+                              className="max-h-48 max-w-full cursor-zoom-in rounded-lg object-contain"
                             />
                           ) : msg.attachedImage ? (
                             <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
@@ -811,8 +963,27 @@ export default function AssistantPage() {
                     );
                   }
 
+                  if (msg.screenshot) {
+                    return (
+                      <div key={msg.id} className="w-full max-w-2xl rounded-2xl bg-white p-4 dark:bg-neutral-900">
+                        {msg.screenshot.sampleUrl ? (
+                          <ScreenshotAnswer result={{ guide: msg.screenshot.guide, sampleUrl: msg.screenshot.sampleUrl }} serviceId={msg.detectedServiceId ?? activeConversation?.serviceId} />
+                        ) : (
+                          <div className="space-y-2 text-sm">
+                            <p className="font-semibold">{msg.screenshot.guide.title}</p>
+                            {msg.screenshot.guide.summary && <p>{msg.screenshot.guide.summary}</p>}
+                            <ol className="list-decimal space-y-1 pl-5">{msg.screenshot.guide.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+                            <p className="text-xs text-ink-soft">{t('shot.sampleGone')}</p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
                   const secs = thoughtDurations[msg.id] ?? 2;
                   const segments = buildMessageSegments(msg);
+                  // The service this answer is about: offer its step-by-step helper at the top and the end.
+                  const helperId = msg.detectedServiceId ?? msg.structuredCard?.serviceId;
                   const structuredNode = msg.structuredCard ? (
                     <div className="w-full max-w-2xl rounded-2xl bg-white p-4 dark:bg-neutral-900">
                       <p className="font-display text-sm font-semibold text-neutral-900 dark:text-white">
@@ -864,7 +1035,7 @@ export default function AssistantPage() {
                         </div>
                       )}
 
-                      {msg.structuredCard.primaryAction && (
+                      {msg.structuredCard.primaryAction && !(helperId && msg.structuredCard.primaryAction.route === `/helper/${helperId}`) && (
                         <div className="mt-3 flex flex-wrap gap-2 pt-2">
                           <Link to={msg.structuredCard.primaryAction.route}>
                             <Button size="sm" variant="default">
@@ -872,7 +1043,7 @@ export default function AssistantPage() {
                               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                             </Button>
                           </Link>
-                          {msg.structuredCard.serviceId && findService(msg.structuredCard.serviceId)?.service.readinessAvailable !== false && (
+                          {msg.structuredCard.serviceId && findService(msg.structuredCard.serviceId) && !msg.structuredCard.primaryAction?.route.startsWith('/helper/') && (
                             <Button
                               size="sm"
                               variant="ghost"
@@ -889,8 +1060,9 @@ export default function AssistantPage() {
                   ) : null;
 
                   return (
+                    <div key={msg.id} className="flex flex-col gap-3">
+                    {helperId && findService(helperId) && <div className="w-full max-w-2xl text-sm"><HelperOffer serviceId={helperId} variant="card" /></div>}
                     <StreamingAssistantReply
-                      key={msg.id}
                       segments={segments}
                       sources={msg.sources}
                       thoughts={msg.thoughts && msg.thoughts.length > 0 ? msg.thoughts : DEFAULT_THOUGHTS}
@@ -916,7 +1088,12 @@ export default function AssistantPage() {
                           : undefined
                       }
                       sourcesTitle={t('assistant.sourcesLabel')}
-                      extraContent={structuredNode}
+                      extraContent={
+                        <>
+                          {structuredNode}
+                          {helperId && msg.id !== streamingMsgId && <div className="mt-3 w-full max-w-2xl"><HelperOffer serviceId={helperId} variant="button" /></div>}
+                        </>
+                      }
                       messageLanguage={msg.language}
                       speakState={
                         voiceSpeaker.activeMessageId === msg.id ? voiceSpeaker.state : 'idle'
@@ -937,6 +1114,7 @@ export default function AssistantPage() {
                         stop: t('assistant.speakStop'),
                       }}
                     />
+                    </div>
                   );
                 })}
 
@@ -948,7 +1126,8 @@ export default function AssistantPage() {
                           <img
                             src={pendingPrompt.previewUrl}
                             alt={pendingPrompt.fileName ?? 'Uploaded image'}
-                            className="max-h-48 max-w-full rounded-lg object-contain"
+                            onClick={() => openImage(pendingPrompt.previewUrl!, pendingPrompt.fileName ?? '')}
+                            className="max-h-48 max-w-full cursor-zoom-in rounded-lg object-contain"
                           />
                         ) : pendingPrompt.fileName ? (
                           <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
@@ -999,8 +1178,8 @@ export default function AssistantPage() {
             }}
             className="bg-neutral-50/90 px-4 py-3.5 backdrop-blur-xs sm:px-8 dark:bg-neutral-950/90"
           >
-            <div className="mx-auto w-full max-w-3xl">
-            <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400">{t('workflow.chatPrivacy')}</p>
+            <div className="mx-auto w-full max-w-4xl">
+            <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400">{t('chatType.privacy')}</p>
             <label className="mb-2 flex items-center gap-2 text-xs">
               <input
                 type="checkbox"
@@ -1108,7 +1287,8 @@ export default function AssistantPage() {
                       <img
                         src={stagedImage.previewUrl}
                         alt={stagedImage.fileName}
-                        className="h-14 w-14 rounded-xl object-cover ring-1 ring-neutral-200 dark:ring-neutral-700"
+                        onClick={() => openImage(stagedImage.previewUrl!, stagedImage.fileName)}
+                        className="h-14 w-14 cursor-zoom-in rounded-xl object-cover ring-1 ring-neutral-200 dark:ring-neutral-700"
                       />
                       <button
                         type="button"
@@ -1152,6 +1332,7 @@ export default function AssistantPage() {
             </div>
           </form>
         </section>
+      </div>
       </div>
       <CameraCaptureModal
         open={cameraOpen}

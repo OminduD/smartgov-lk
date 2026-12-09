@@ -57,31 +57,22 @@ async function assertMobileLayout(page) {
   const width = await evaluate('document.documentElement.scrollWidth');
   assert.ok(width <= 392, `${page} overflows the 390 px viewport (content width ${width})`);
 }
-async function selectRadio(name, value) {
-  await until(() => evaluate(`(() => {
-    const field = document.querySelector('input[name="${name}"][value="${value}"]');
-    field?.click();
-    return Boolean(field);
-  })()`), `choose ${name}`);
-}
 async function checkExpandedGuides() {
-  for (const [id, title, expected] of [
-    ['birth-certificate-copy', 'Certified birth certificate copy', 'Stamped, self-addressed envelope'],
-    ['driving-licence-new', 'First-time light-vehicle driving licence', 'NTMI Aptitude Medical Certificate'],
+  for (const [id, title, expected, formReq] of [
+    ['birth-certificate-copy', 'Certified birth certificate copy', 'Stamped, self-addressed envelope', 'req-birth-b63'],
+    ['driving-licence-new', 'First-time light-vehicle driving licence', 'NTMI Aptitude Medical Certificate', undefined],
   ]) {
-    await cdp('Page.navigate', { url: `${base}/services/${id}` });
+    await cdp('Page.navigate', { url: `${base}/helper/${id}` });
     await visible(title);
-    await assertMobileLayout(title);
-    await click('Start document readiness check');
-    await click('Eligibility');
-    await selectRadio('scopeConfirmed', 'yes');
-    if (id === 'birth-certificate-copy') await selectRadio('postalDelivery', 'yes');
-    await click('Checklist');
-    await visible('Step 3 of 7');
     await visible(expected);
-    await assertMobileLayout(`${title} checklist`);
+    await assertMobileLayout(`${title} helper`);
+    if (formReq) {
+      await cdp('Page.navigate', { url: `${base}/helper/${id}/doc/${formReq}?tab=fill` });
+      await visible('AI-drafted guide.');
+      await assertMobileLayout(`${title} form guide`);
+    }
   }
-  console.log('Chromium 390 px expanded guides verified: service details, routing and service-specific checklist conditions.');
+  console.log('Chromium 390 px helpers verified: checklists, service-specific items and a drafted form guide.');
 }
 
 try {
@@ -106,54 +97,25 @@ try {
     await cdp('Page.navigate', { url: base + '/assistant' });
     await visible('I need to get a passport. How do I do that?');
     await click('I need to get a passport. How do I do that?');
-    await visible('Open the passport checklist', 34_000);
+    await visible('Open the step-by-step helper', 34_000);
     const sourceHrefs = await evaluate(`[...document.querySelectorAll('a[href*="immigration.gov.lk"]')].map(a => a.href)`);
     assert.ok(sourceHrefs.length > 0 && sourceHrefs.every((href) => new URL(href).hostname === 'www.immigration.gov.lk'));
     await assertMobileLayout('Assistant');
-    await click('Open the passport checklist');
-    await click('Start document readiness check');
-    await visible('Step 1 of 7');
-    await click('Eligibility');
-    await visible('Is this your first ordinary passport');
-    for (const [name, value] of [['scopeConfirmed', 'yes'], ['marriedName', 'no'], ['includeProfession', 'no']]) {
-      await selectRadio(name, value);
-    }
-    await click('Upload');
-    await visible('Step 4 of 7');
-    for (const requirementId of ['req-passport-form', 'req-passport-birth-cert', 'req-passport-nic', 'req-passport-photo-slip']) {
-      assert.equal(await evaluate(`(() => {
-        const select = document.querySelector('#target-requirement-select');
-        if (!select || ![...select.options].some(option => option.value === '${requirementId}')) return false;
-        select.value = '${requirementId}';
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        return true;
-      })()`), true);
-      await until(() => evaluate(`(() => {
-        const box = [...document.querySelectorAll('input[type=checkbox]')].find(item => item.getClientRects().length);
-        if (!box || box.disabled) return false;
-        if (!box.checked) box.click();
-        return true;
-      })()`), 'synthetic consent');
-      await click('Analyze sample');
-      await visible('Analysis finished.', 34_000);
-    }
-    await click('Review Analysis Results');
-    await visible('Step 5 of 7');
-    await until(() => evaluate(`(() => {
-      const candidates = [...document.querySelectorAll('button')].filter(button => /assess|readiness/i.test(button.textContent) && !button.disabled && button.getClientRects().length);
-      const button = candidates.find(button => /run|calculate|check|generate/i.test(button.textContent));
-      if (!button) return false;
-      button.click();
-      return true;
-    })()`), 'run readiness assessment');
-    await visible('Step 6 of 7');
-    await visible('100%');
-    await click('Open Printable Report');
-    await visible('100%');
-    await assertMobileLayout('Report');
+    await click('Open the step-by-step helper');
+    await visible('First-time ordinary passport');
+    await assertMobileLayout('Helper');
+    await cdp('Page.navigate', { url: `${base}/helper/passport-new/doc/req-passport-form?tab=fill` });
+    await visible('Normal or one-day service', 20_000);
+    await assertMobileLayout('K35A guide');
+    await cdp('Page.navigate', { url: `${base}/helper/passport-new/ready` });
+    await visible("You're ready for the office");
+    await assertMobileLayout('Ready');
     const print = await cdp('Page.printToPDF', { printBackground: true });
     assert.equal(Buffer.from(print.data, 'base64').subarray(0, 5).toString(), '%PDF-');
-    console.log('Chromium 390 px live passport journey verified: source citations, four synthetic analyses, 100% and PDF print.');
+    await cdp('Page.navigate', { url: `${base}/my` });
+    await visible('My documents');
+    await assertMobileLayout('My documents');
+    console.log('Chromium 390 px passport journey verified: assistant with sources, helper, K35A guide, Ready with PDF print, My documents.');
   }
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Browser smoke failed.');

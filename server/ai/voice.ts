@@ -118,7 +118,7 @@ const MAX_SERVER_TTS_CACHE = 24;
 
 /** Builds a Gemini-backed speech synthesizer supporting Sinhala, Tamil, and English text. */
 export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech {
-  const client = createGenAiClient(resolveApiKeys(config).voice);
+  const client = createGenAiClient(resolveApiKeys(config).voice?.split(',')[0]?.trim());
 
   const baseCandidates = [
     ...new Set([

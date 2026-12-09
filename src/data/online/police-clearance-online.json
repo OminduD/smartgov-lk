@@ -1,0 +1,29 @@
+{
+  "id": "police-clearance-online",
+  "serviceIds": [
+    "police-clearance"
+  ],
+  "title": "Apply for a police clearance certificate online (Sri Lanka Police e-Services)",
+  "portal": {
+    "name": "Sri Lanka Police – Police Clearance Certificate e-Service",
+    "url": "https://eservices.police.lk/ClearanceCertificate/apply"
+  },
+  "sources": [
+    {
+      "title": "Sri Lanka Police – Police Clearance Certificate online application (portal and its English screen text)",
+      "url": "https://eservices.police.lk/ClearanceCertificate/apply"
+    },
+    {
+      "title": "Sri Lanka Police – portal answer lists (sex, marital status, purpose, collection, countries)",
+      "url": "https://eservices.police.lk/api/public/reference/form-options"
+    },
+    {
+      "title": "Sri Lanka Police – Clearance certificates page (instructions in English, Sinhala and Tamil)",
+      "url": "https://police.lk/clearance-certificates/"
+    },
+    {
+      "title": "Sri Lanka Police – Instruction Sheet for clearance applications (English, 2024-12-03)",
+      "url": "https://police.lk/wp-content/uploads/2026/02/English_clearance_instruction_2024-12-03.pdf"
+    }
+  ]
+}

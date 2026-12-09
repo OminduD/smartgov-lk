@@ -1,0 +1,642 @@
+{
+  "id": "b63",
+  "title": "Form B 63: Application for a birth certificate or search of registers",
+  "titleSi": "B 63 ආකෘතිය: උප්පැන්න සහතිකයක් ගැනීමේ සහ/හෝ ලේකම් පොත් සෙවීමේ ඉල්ලුම් පත්‍රය",
+  "titleTa": "B 63 படிவம்: பிறப்புச் சான்றிதழ் அல்லது பதிவேடுகளைத் தேடுவதற்கான விண்ணப்பம்",
+  "reviewed": false,
+  "serviceIds": [
+    "birth-certificate-copy"
+  ],
+  "file": "/forms/b63.pdf",
+  "source": {
+    "url": "https://www.rgd.gov.lk/web/images/pdf/birth/Application_for_birth_certificate_or_search_registeres_2017-04-25.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 614.4,
+      "heightPt": 877.44
+    },
+    {
+      "index": 1,
+      "widthPt": 616.32,
+      "heightPt": 877.44
+    }
+  ],
+  "sections": [
+    {
+      "id": "request",
+      "title": "You and whose certificate",
+      "titleSi": "ඔබ සහ කාගේ සහතිකයද",
+      "page": 0,
+      "box": [
+        252.8,
+        62,
+        395.7,
+        942
+      ]
+    },
+    {
+      "id": "event",
+      "title": "Birth details",
+      "titleSi": "උපත් විස්තර",
+      "page": 0,
+      "box": [
+        395.7,
+        62,
+        478.3,
+        942
+      ]
+    },
+    {
+      "id": "register",
+      "title": "Where it was registered",
+      "titleSi": "ලියාපදිංචි කළ ස්ථානය",
+      "page": 0,
+      "box": [
+        478.3,
+        62,
+        621.1,
+        942
+      ]
+    },
+    {
+      "id": "parents",
+      "title": "Parents",
+      "titleSi": "දෙමාපියන්",
+      "page": 0,
+      "box": [
+        621.1,
+        62,
+        725.5,
+        942
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Fee",
+      "titleSi": "ගාස්තුව",
+      "page": 0,
+      "box": [
+        725.5,
+        62,
+        925.8,
+        942
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Authorisation, date and signature",
+      "titleSi": "අවසරය, දිනය සහ අත්සන",
+      "page": 1,
+      "box": [
+        80.8,
+        45,
+        309.0,
+        960
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "applicant-name-address",
+      "sectionId": "request",
+      "page": 0,
+      "box": [
+        255.6,
+        337,
+        301.8,
+        940
+      ],
+      "officialLabel": "Name of Applicant and Address",
+      "label": "Your name and address",
+      "labelSi": "ඔබේ නම සහ ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your own full name and the address where the certificate should be posted or where you can be contacted.",
+      "whatToWriteSi": "ඔබේ සම්පූර්ණ නම සහ සහතිකය තැපැල් කළ යුතු හෝ ඔබව සම්බන්ධ කරගත හැකි ලිපිනය ලියන්න.",
+      "example": "A.B. PERERA, 12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen",
+        "Write in Sinhala, Tamil or English"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න",
+        "සිංහලෙන්, දෙමළෙන් හෝ ඉංග්‍රීසියෙන් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the name of the person on the certificate here instead of your own",
+        "Leaving out the postal town"
+      ],
+      "number": "1",
+      "freeText": true
+    },
+    {
+      "id": "person-full-name",
+      "sectionId": "request",
+      "page": 0,
+      "box": [
+        306.0,
+        337,
+        393.6,
+        576
+      ],
+      "officialLabel": "Full name of person respecting whose birth application is made?",
+      "label": "Full name of the person on the certificate",
+      "labelSi": "සහතිකයේ සඳහන් පුද්ගලයාගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the full name exactly as it was registered. If the certificate is for you, this is your own name as on your birth certificate.",
+      "whatToWriteSi": "ලියාපදිංචි කළ පරිදිම සම්පූර්ණ නම ලියන්න. සහතිකය ඔබ සඳහා නම්, ඔබේ උප්පැන්න සහතිකයේ ඇති ඔබේම නම ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Full name, not initials",
+        "Same spelling as in the register"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "ලේඛනයේ ඇති අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing only initials",
+        "Using a later or married name that is not in the register"
+      ],
+      "number": "2",
+      "freeText": true
+    },
+    {
+      "id": "sex",
+      "sectionId": "request",
+      "page": 0,
+      "box": [
+        306.0,
+        691,
+        393.6,
+        756
+      ],
+      "officialLabel": "Sex",
+      "label": "Sex",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write Male or Female.",
+      "whatToWriteSi": "පුරුෂ හෝ ස්ත්‍රී ලෙස ලියන්න.",
+      "example": "MALE",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "copies",
+      "sectionId": "request",
+      "page": 0,
+      "box": [
+        306.0,
+        878,
+        393.6,
+        940
+      ],
+      "officialLabel": "No. of Copies required",
+      "label": "Number of copies",
+      "labelSi": "අවශ්‍ය පිටපත් ගණන",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write how many certified copies you need. You pay the fee for each copy.",
+      "whatToWriteSi": "ඔබට අවශ්‍ය සහතික කළ පිටපත් ගණන ලියන්න. එක් එක් පිටපත සඳහා ගාස්තුව ගෙවිය යුතුය.",
+      "example": "2",
+      "rules": [
+        "A number, e.g. 1 or 2",
+        "Pay the fee for every copy"
+      ],
+      "rulesSi": [
+        "අංකයක්, උදා: 1 හෝ 2",
+        "සෑම පිටපතකටම ගාස්තුව ගෙවන්න"
+      ],
+      "commonMistakes": [
+        "Paying for fewer copies than you ask for"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "date-of-event",
+      "sectionId": "event",
+      "page": 0,
+      "box": [
+        397.8,
+        337,
+        476.2,
+        443
+      ],
+      "officialLabel": "Date of Birth",
+      "label": "Date of birth",
+      "labelSi": "උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write the day, month and year of the birth. If you are not sure, give the closest date you know.",
+      "whatToWriteSi": "උපන් දිනය, මාසය සහ වර්ෂය ලියන්න. නිශ්චිතව නොදන්නේ නම් දන්නා ළඟම දිනය ලියන්න.",
+      "example": "1996-04-12",
+      "rules": [
+        "Day, month and year",
+        "Write the year in full (4 digits)"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය සහ වර්ෂය",
+        "වර්ෂය ඉලක්කම් 4න් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the registration date instead of the date of the birth"
+      ],
+      "number": "3",
+      "freeText": true
+    },
+    {
+      "id": "place-of-event",
+      "sectionId": "event",
+      "page": 0,
+      "box": [
+        397.8,
+        790,
+        476.2,
+        940
+      ],
+      "officialLabel": "Place of occurrence (Hospital, House No. and Street, Town or Village or name of Estate)",
+      "label": "Where the birth happened",
+      "labelSi": "උපත සිදු වූ ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the hospital name, or the house number and street, and the town, village or estate where the birth happened.",
+      "whatToWriteSi": "රෝහලේ නම, නැතහොත් නිවසේ අංකය සහ වීදිය, සහ උපත සිදු වූ නගරය, ගම හෝ වත්ත ලියන්න.",
+      "example": "CASTLE STREET HOSPITAL, COLOMBO",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing your current address instead of where the birth happened"
+      ],
+      "number": "3",
+      "freeText": true
+    },
+    {
+      "id": "registrar-division",
+      "sectionId": "register",
+      "page": 0,
+      "box": [
+        480.4,
+        337,
+        528.7,
+        538
+      ],
+      "officialLabel": "Registrar's Division",
+      "label": "Registrar's division",
+      "labelSi": "රෙජිස්ට්‍රාර් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the registrar's division where the birth was registered. It is printed on any earlier certificate; if you do not know, ask the Divisional Secretariat for the place of the birth.",
+      "whatToWriteSi": "උපත ලියාපදිංචි කළ රෙජිස්ට්‍රාර් කොට්ඨාසය ලියන්න. එය පැරණි සහතිකයක සඳහන් වේ; නොදන්නේ නම් ප්‍රාදේශීය ලේකම් කාර්යාලයෙන් විමසන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the district instead of the registrar's division"
+      ],
+      "number": "4",
+      "freeText": true
+    },
+    {
+      "id": "revenue-district",
+      "sectionId": "register",
+      "page": 0,
+      "box": [
+        480.4,
+        700,
+        528.7,
+        940
+      ],
+      "officialLabel": "Revenue District",
+      "label": "District",
+      "labelSi": "ආදායම් දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where the birth was registered.",
+      "whatToWriteSi": "උපත ලියාපදිංචි කළ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing the province instead of the district"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "registration-entry",
+      "sectionId": "register",
+      "page": 0,
+      "box": [
+        532.9,
+        337,
+        619.0,
+        442
+      ],
+      "officialLabel": "No. and date of Registration Entry (If known)",
+      "label": "Registration number and date (if known)",
+      "labelSi": "ලියාපදිංචි අංකය සහ දිනය (දන්නේ නම්)",
+      "kind": "number",
+      "required": "optional",
+      "whatToWrite": "If you have an old certificate, copy the entry number and the registration date from it. This makes the cheaper LKR 100 fee apply.",
+      "whatToWriteSi": "පැරණි සහතිකයක් තිබේ නම් එහි ඇති ලියාපදිංචි අංකය සහ ලියාපදිංචි කළ දිනය පිටපත් කරන්න. එවිට අඩු ගාස්තුව (රු. 100) අදාළ වේ.",
+      "example": "No. 1234, 1996-04-20",
+      "rules": [
+        "Entry number and registration date, from an earlier certificate"
+      ],
+      "rulesSi": [
+        "පැරණි සහතිකයක ඇති ලියාපදිංචි අංකය සහ දිනය"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here",
+        "Writing the date of birth instead of the registration date"
+      ],
+      "number": "5",
+      "freeText": true,
+      "ask": {
+        "id": "know-entry",
+        "question": "Do you know the registration number or date of the birth (it is printed on an old certificate)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Copy the entry number and registration date from the old certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. Fill the search period instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-period",
+      "sectionId": "register",
+      "page": 0,
+      "box": [
+        532.9,
+        790,
+        619.0,
+        940
+      ],
+      "officialLabel": "Period of search desired, if any. (The maximum period of search is limited to 2 years.)",
+      "label": "Years to search (if you do not know the entry)",
+      "labelSi": "සෙවිය යුතු කාලය (ලියාපදිංචි අංකය නොදන්නේ නම්)",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "If you do not know the registration number or date, write the period the office should search, at most two years.",
+      "whatToWriteSi": "ලියාපදිංචි අංකය හෝ දිනය නොදන්නේ නම්, සෙවිය යුතු කාලය ලියන්න. උපරිමය අවුරුදු දෙකකි.",
+      "example": "1996 TO 1997",
+      "rules": [
+        "At most 2 years"
+      ],
+      "rulesSi": [
+        "උපරිම අවුරුදු 2යි"
+      ],
+      "commonMistakes": [
+        "Asking for more than two years",
+        "Filling this when you already know the entry number"
+      ],
+      "condition": "Only if you do not know the registration number or date",
+      "freeText": true,
+      "ask": {
+        "id": "know-entry",
+        "question": "Do you know the registration number or date of the birth (it is printed on an old certificate)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Write the years the office should search, for example 1996 TO 1997. At most two years."
+          }
+        ]
+      }
+    },
+    {
+      "id": "father-name",
+      "sectionId": "parents",
+      "page": 0,
+      "box": [
+        623.2,
+        337,
+        668.1,
+        940
+      ],
+      "officialLabel": "Father's full name",
+      "label": "Father's full name",
+      "labelSi": "පියාගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the father's full name as it was registered.",
+      "whatToWriteSi": "ලියාපදිංචි කළ පරිදි පියාගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "KAMAL PERERA",
+      "rules": [
+        "Full name, not initials"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "6",
+      "freeText": true
+    },
+    {
+      "id": "mother-name",
+      "sectionId": "parents",
+      "page": 0,
+      "box": [
+        672.3,
+        337,
+        723.4,
+        940
+      ],
+      "officialLabel": "Mother's full name (maiden name)",
+      "label": "Mother's full name (maiden name)",
+      "labelSi": "මවගේ සම්පූර්ණ නම (විවාහයට පෙර)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the mother's full name before marriage (maiden name).",
+      "whatToWriteSi": "මවගේ විවාහයට පෙර සම්පූර්ණ නම ලියන්න.",
+      "example": "NIROSHA SILVA",
+      "rules": [
+        "Use the maiden name"
+      ],
+      "rulesSi": [
+        "විවාහයට පෙර නම"
+      ],
+      "commonMistakes": [
+        "Writing the mother's married surname"
+      ],
+      "number": "7",
+      "freeText": true
+    },
+    {
+      "id": "amount-paid",
+      "sectionId": "payment",
+      "page": 0,
+      "box": [
+        848.7,
+        130,
+        871.8,
+        330
+      ],
+      "officialLabel": "Amount of money paid for charges  Rs.",
+      "label": "Fee you paid",
+      "labelSi": "ගෙවූ ගාස්තුව",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the total fee you paid (fee per copy × number of copies). The form prints LKR 100 per copy when you give the registration date or entry number, and LKR 200 when the office must search up to two years of registers. Check the current fee before paying.",
+      "whatToWriteSi": "ඔබ ගෙවූ මුළු ගාස්තුව ලියන්න (එක් පිටපතක ගාස්තුව × පිටපත් ගණන).",
+      "example": "200",
+      "rules": [
+        "Fee × number of copies",
+        "Attach the bank receipt for a postal application"
+      ],
+      "rulesSi": [
+        "ගාස්තුව × පිටපත් ගණන",
+        "තැපැල් අයදුම්පතකට බැංකු රිසිට්පත අමුණන්න"
+      ],
+      "commonMistakes": [
+        "Paying by ATM or online transfer, which the office does not accept",
+        "Forgetting the receipt"
+      ],
+      "number": "8",
+      "freeText": true
+    },
+    {
+      "id": "authorisation",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        85.7,
+        50,
+        214.2,
+        955
+      ],
+      "officialLabel": "I authorise the Registrar-General and the officers of the Registrar-General's Department to make search on my behalf… (To be struck off if applicant makes the search.)",
+      "label": "Permission for the office to search",
+      "labelSi": "කාර්යාලයට සෙවීමට අවසරය",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Leave this paragraph as it is if the office will search the registers for you. Strike it out only if you will search the registers yourself.",
+      "whatToWriteSi": "කාර්යාලය ඔබ වෙනුවෙන් ලේඛන සොයන්නේ නම් මෙම ඡේදය එලෙසම තබන්න. ඔබම සොයන්නේ නම් පමණක් එය කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike out only if you search yourself"
+      ],
+      "rulesSi": [
+        "ඔබම සොයන්නේ නම් පමණක් කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Striking it out when you want the office to search"
+      ],
+      "condition": "Strike out only if you will search the registers yourself",
+      "freeText": true,
+      "ask": {
+        "id": "self-search",
+        "question": "Will you search the registers yourself?",
+        "options": [
+          {
+            "value": "no",
+            "label": "No, the office searches",
+            "whatToWrite": "Leave this paragraph as it is.",
+            "skip": true
+          },
+          {
+            "value": "yes",
+            "label": "Yes, I search myself",
+            "whatToWrite": "Draw one line through this paragraph."
+          }
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        231.7,
+        130,
+        261.2,
+        330
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date.",
+      "whatToWriteSi": "අද දිනය ලියන්න.",
+      "example": "08/12/2026",
+      "rules": [
+        "Day/month/year"
+      ],
+      "rulesSi": [
+        "දිනය/මාසය/වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        238.8,
+        690,
+        273.9,
+        935
+      ],
+      "officialLabel": "Signature of Applicant",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line above \"Signature of Applicant\".",
+      "whatToWriteSi": "\"ඉල්ලුම්කරුගේ අත්සන\" යන්නට ඉහළ තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign as on your NIC"
+      ],
+      "rulesSi": [
+        "ඔබේ හැඳුනුම්පතේ ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "freeText": true,
+      "mustMatch": [
+        {
+          "requirementId": "req-birth-b63",
+          "fieldKey": "applicantSignature"
+        }
+      ]
+    }
+  ]
+}

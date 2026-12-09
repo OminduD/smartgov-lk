@@ -1,0 +1,1306 @@
+{
+  "id": "k35a",
+  "title": "Form K35A: Application for a Sri Lankan passport",
+  "titleSi": "K35A ආකෘතිය: ශ්‍රී ලංකා ගමන් බලපත්‍ර අයදුම්පත",
+  "titleTa": "K35A படிவம்: இலங்கை கடவுச்சீட்டு விண்ணப்பம்",
+  "serviceIds": [
+    "passport-new",
+    "passport-renewal",
+    "passport-lost",
+    "passport-damaged"
+  ],
+  "file": "/forms/k35a.pdf",
+  "cellPitch": 27.8,
+  "instructionsFile": "/forms/k35a-instructions.pdf",
+  "source": {
+    "url": "https://www.immigration.gov.lk/content/files/applications/passport_application.pdf",
+    "retrievedAt": "2026-12-08",
+    "instructionsUrl": "https://www.immigration.gov.lk/content/files/applications/instructions_english_td.pdf"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 595.44,
+      "heightPt": 842.16
+    },
+    {
+      "index": 1,
+      "widthPt": 595.44,
+      "heightPt": 842.16
+    }
+  ],
+  "sections": [
+    {
+      "id": "service",
+      "title": "Service and travel document",
+      "titleSi": "සේවාව සහ ගමන් ලේඛනය",
+      "page": 0,
+      "box": [
+        319.7,
+        40.0,
+        424.3,
+        945
+      ]
+    },
+    {
+      "id": "identity",
+      "title": "Your NIC and name",
+      "titleSi": "ජාතික හැඳුනුම්පත සහ නම",
+      "page": 0,
+      "box": [
+        424.3,
+        40.0,
+        548.1,
+        945
+      ]
+    },
+    {
+      "id": "address",
+      "title": "Your address",
+      "titleSi": "ලිපිනය",
+      "page": 0,
+      "box": [
+        548.1,
+        40.0,
+        622.3,
+        945
+      ]
+    },
+    {
+      "id": "birth",
+      "title": "Birth details",
+      "titleSi": "උපත් විස්තර",
+      "page": 0,
+      "box": [
+        622.3,
+        40.0,
+        746.1,
+        945
+      ]
+    },
+    {
+      "id": "contact",
+      "title": "Job, citizenship and contact",
+      "titleSi": "රැකියාව, පුරවැසිභාවය සහ සම්බන්ධතා",
+      "page": 0,
+      "box": [
+        749.6,
+        40.0,
+        901.7,
+        945
+      ]
+    },
+    {
+      "id": "dual",
+      "title": "Only for dual citizens",
+      "titleSi": "ද්විත්ව පුරවැසියන්ට පමණි",
+      "page": 1,
+      "box": [
+        31.8,
+        68.0,
+        127.3,
+        945
+      ]
+    },
+    {
+      "id": "child",
+      "title": "Only for a child under 16",
+      "titleSi": "වයස 16ට අඩු දරුවෙකු සඳහා පමණි",
+      "page": 1,
+      "box": [
+        134.4,
+        68.0,
+        208.6,
+        945
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Signature and declaration",
+      "titleSi": "අත්සන සහ ප්‍රකාශය",
+      "page": 1,
+      "box": [
+        212.2,
+        40.0,
+        555.2,
+        960
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "type-of-service",
+      "number": "1",
+      "sectionId": "service",
+      "page": 0,
+      "box": [
+        321.8,
+        318.0,
+        345.8,
+        646
+      ],
+      "officialLabel": "Type of Service",
+      "label": "Normal or one-day service",
+      "labelSi": "සාමාන්‍ය හෝ එක් දින සේවාව",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick Normal for the standard service, or One Day if you will pay for same-day service.",
+      "whatToWriteSi": "සාමාන්‍ය සේවාව සඳහා Normal ද, එදිනම සේවාව සඳහා One Day ද ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking both cages",
+        "Writing \"Normal\" instead of ticking"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            324.6,
+            423.0,
+            343.7,
+            450
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(1)",
+      "options": [
+        {
+          "label": "Normal",
+          "box": [
+            324.6,
+            423.0,
+            343.7,
+            450
+          ],
+          "explain": "Standard service: about 30 working days. Counter fee LKR 10,000."
+        },
+        {
+          "label": "One Day",
+          "box": [
+            324.6,
+            614.0,
+            343.7,
+            642
+          ],
+          "explain": "Same-day issue for a higher fee: LKR 20,000 at the counter. Book or walk in early."
+        }
+      ]
+    },
+    {
+      "id": "travel-document-type",
+      "number": "2",
+      "sectionId": "service",
+      "page": 0,
+      "box": [
+        352.2,
+        318.0,
+        377.7,
+        938
+      ],
+      "officialLabel": "Type of Travel Document",
+      "label": "Type of travel document",
+      "labelSi": "ගමන් ලේඛන වර්ගය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "For an ordinary passport valid for all countries, tick All Countries.",
+      "whatToWriteSi": "සියලු රටවල් සඳහා වලංගු සාමාන්‍ය ගමන් බලපත්‍රයක් සඳහා All Countries ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking Emergency or Identity Certificate by mistake"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            355.7,
+            423.0,
+            374.8,
+            450
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(2)",
+      "options": [
+        {
+          "label": "All Countries",
+          "box": [
+            355.7,
+            423.0,
+            374.8,
+            450
+          ],
+          "explain": "The normal passport, valid for travel to every country. Almost everyone ticks this."
+        },
+        {
+          "label": "Middle East Countries",
+          "box": [
+            355.7,
+            615.0,
+            374.8,
+            643
+          ],
+          "explain": "A passport limited to Middle Eastern countries. Only tick it if the office tells you to."
+        },
+        {
+          "label": "Emergency Certificate",
+          "box": [
+            355.7,
+            764.0,
+            374.8,
+            792
+          ],
+          "explain": "A one-journey travel document for urgent cases. It is not a passport."
+        },
+        {
+          "label": "Identity Certificate",
+          "box": [
+            355.7,
+            906.0,
+            374.8,
+            934
+          ],
+          "explain": "A travel document issued in special cases to people who cannot get a passport. It is not a passport."
+        }
+      ]
+    },
+    {
+      "id": "present-travel-document",
+      "number": "3",
+      "sectionId": "service",
+      "page": 0,
+      "box": [
+        400.3,
+        77.0,
+        421.5,
+        350
+      ],
+      "officialLabel": "Present Travel Document No. (If any)",
+      "label": "Your previous passport number",
+      "labelSi": "පෙර ගමන් බලපත්‍ර අංකය",
+      "kind": "passport_number",
+      "required": "optional",
+      "whatToWrite": "First-time applicants leave this blank. If you had a passport before, write its number.",
+      "whatToWriteSi": "පළමු වරට අයදුම් කරන්නන් මෙය හිස්ව තබන්න. පෙර ගමන් බලපත්‍රයක් තිබුණේ නම් එහි අංකය ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here"
+      ],
+      "officialInstruction": "(3)",
+      "ask": {
+        "id": "had-passport",
+        "question": "Have you had a Sri Lankan passport before?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the number of your current or last passport (for example N1234567), one character per box. Bring that passport with you."
+          },
+          {
+            "value": "no",
+            "label": "No, this is my first",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "nmrp-number",
+      "number": "4",
+      "sectionId": "service",
+      "page": 0,
+      "box": [
+        400.3,
+        657.0,
+        421.5,
+        938
+      ],
+      "officialLabel": "NMRP No. (If any)",
+      "label": "Non-machine-readable passport number",
+      "labelSi": "යන්ත්‍ර කියවිය නොහැකි ගමන් බලපත්‍ර අංකය",
+      "kind": "passport_number",
+      "required": "optional",
+      "whatToWrite": "Only if you arrived in Sri Lanka on a non-machine-readable passport. Most people leave it blank.",
+      "whatToWriteSi": "යන්ත්‍ර කියවිය නොහැකි ගමන් බලපත්‍රයකින් ශ්‍රී ලංකාවට පැමිණියේ නම් පමණි. බොහෝ දෙනා මෙය හිස්ව තබයි.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "officialInstruction": "(4)",
+      "ask": {
+        "id": "nmrp",
+        "question": "Did you arrive in Sri Lanka on an old non-machine-readable passport?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write that passport number, one character per box."
+          },
+          {
+            "value": "no",
+            "label": "No / not sure",
+            "whatToWrite": "Leave this box blank. Most people do.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "nic-number",
+      "number": "5",
+      "sectionId": "identity",
+      "page": 0,
+      "box": [
+        429.3,
+        325.0,
+        449.8,
+        659
+      ],
+      "officialLabel": "National Identity Card No.",
+      "label": "Your NIC number",
+      "labelSi": "ඔබේ ජාතික හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "always",
+      "whatToWrite": "Copy your NIC number exactly, one character per box.",
+      "whatToWriteSi": "ඔබේ හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් ලෙස නිවැරදිව පිටපත් කරන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box",
+        "Must match your NIC card exactly"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "ඔබේ හැඳුනුම්පතට හරියටම ගැළපිය යුතුය"
+      ],
+      "commonMistakes": [
+        "Mixing up the old (9 digits + V) and new (12 digits) number",
+        "Skipping a digit"
+      ],
+      "officialInstruction": "(5)",
+      "mustMatch": [
+        {
+          "requirementId": "req-passport-nic",
+          "fieldKey": "identificationNumber"
+        }
+      ]
+    },
+    {
+      "id": "surname",
+      "number": "6",
+      "sectionId": "identity",
+      "page": 0,
+      "box": [
+        456.9,
+        325.0,
+        495.0,
+        937
+      ],
+      "officialLabel": "Surname",
+      "label": "Surname (family name)",
+      "labelSi": "වාසගම",
+      "kind": "surname",
+      "required": "always",
+      "whatToWrite": "Write your surname (family name). If you use your spouse's name after marriage, write that name as well and bring the marriage certificate.",
+      "whatToWriteSi": "ඔබේ වාසගම ලියන්න. විවාහයෙන් පසු සහකරුගේ නම භාවිත කරන්නේ නම් එයද ලියා විවාහ සහතිකය රැගෙන එන්න.",
+      "example": "PERERA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Writing in small letters",
+        "Putting your given names here",
+        "No empty box between two names"
+      ],
+      "rows": 2,
+      "officialInstruction": "(6)",
+      "mustMatch": [
+        {
+          "requirementId": "req-passport-birth-cert",
+          "fieldKey": "fullName"
+        }
+      ]
+    },
+    {
+      "id": "other-names",
+      "number": "7",
+      "sectionId": "identity",
+      "page": 0,
+      "box": [
+        506.4,
+        325.0,
+        545.3,
+        937
+      ],
+      "officialLabel": "Other Names",
+      "label": "Other names",
+      "labelSi": "අනෙකුත් නම්",
+      "kind": "other_names",
+      "required": "always",
+      "whatToWrite": "Write the rest of your full name, exactly as in column 2 of your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ 2 වන තීරුවේ ඇති පරිදි ඔබේ සම්පූර්ණ නමේ ඉතිරි කොටස ලියන්න.",
+      "example": "ASHAN BANDARA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words",
+        "Must match column 2 of your birth certificate"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න",
+        "උප්පැන්න සහතිකයේ 2 වන තීරුවට ගැළපිය යුතුය"
+      ],
+      "commonMistakes": [
+        "Using initials instead of full names",
+        "Spelling that differs from the birth certificate"
+      ],
+      "rows": 2,
+      "officialInstruction": "(7)",
+      "mustMatch": [
+        {
+          "requirementId": "req-passport-birth-cert",
+          "fieldKey": "fullName"
+        }
+      ]
+    },
+    {
+      "id": "permanent-address",
+      "number": "8",
+      "sectionId": "address",
+      "page": 0,
+      "box": [
+        550.2,
+        325.0,
+        590.5,
+        937
+      ],
+      "officialLabel": "Permanent Address",
+      "label": "Permanent address in Sri Lanka",
+      "labelSi": "ශ්‍රී ලංකාවේ ස්ථිර ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your home address in Sri Lanka.",
+      "whatToWriteSi": "ශ්‍රී ලංකාවේ ඔබේ නිවසේ ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Writing an overseas address"
+      ],
+      "rows": 2,
+      "officialInstruction": "(8)"
+    },
+    {
+      "id": "district",
+      "number": "8.1",
+      "sectionId": "address",
+      "page": 0,
+      "box": [
+        598.3,
+        325.0,
+        619.5,
+        659
+      ],
+      "officialLabel": "District",
+      "label": "District",
+      "labelSi": "දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where your home is.",
+      "whatToWriteSi": "ඔබේ නිවස පිහිටි දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing the divisional secretariat instead of the district"
+      ],
+      "officialInstruction": "(8.1)"
+    },
+    {
+      "id": "date-of-birth",
+      "number": "9",
+      "sectionId": "birth",
+      "page": 0,
+      "box": [
+        625.9,
+        318.0,
+        648.5,
+        830
+      ],
+      "officialLabel": "Date of Birth",
+      "label": "Date of birth",
+      "labelSi": "උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write the day, month and year exactly as on your birth certificate.",
+      "whatToWriteSi": "ඔබේ උප්පැන්න සහතිකයේ ඇති පරිදි දිනය, මාසය සහ වර්ෂය ලියන්න.",
+      "example": "12 / 04 / 1996",
+      "rules": [
+        "Day, then month, then year",
+        "Must match your birth certificate"
+      ],
+      "rulesSi": [
+        "දිනය, ඉන්පසු මාසය, ඉන්පසු වර්ෂය",
+        "උප්පැන්න සහතිකයට ගැළපිය යුතුය"
+      ],
+      "commonMistakes": [
+        "Swapping the day and the month",
+        "Writing a two-digit year"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            627.3,
+            378.0,
+            647.1,
+            436
+          ],
+          "text": "12"
+        },
+        {
+          "box": [
+            627.3,
+            558.0,
+            647.1,
+            614
+          ],
+          "text": "04"
+        },
+        {
+          "box": [
+            627.3,
+            714.0,
+            647.1,
+            826
+          ],
+          "text": "1996"
+        }
+      ],
+      "officialInstruction": "(9)",
+      "mustMatch": [
+        {
+          "requirementId": "req-passport-birth-cert",
+          "fieldKey": "dateOfBirth"
+        }
+      ]
+    },
+    {
+      "id": "birth-certificate",
+      "number": "10",
+      "sectionId": "birth",
+      "page": 0,
+      "box": [
+        659.8,
+        318.0,
+        682.5,
+        938
+      ],
+      "officialLabel": "Birth Certificate No. / District",
+      "label": "Birth certificate number and district",
+      "labelSi": "උප්පැන්න සහතික අංකය සහ දිස්ත්‍රික්කය",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the birth certificate number, then the district printed on it.",
+      "whatToWriteSi": "උප්පැන්න සහතික අංකය සහ එහි සඳහන් දිස්ත්‍රික්කය ලියන්න.",
+      "example": "1234 · COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here",
+        "Leaving out the district"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            661.2,
+            359.0,
+            681.0,
+            470
+          ],
+          "text": "1234"
+        },
+        {
+          "box": [
+            661.2,
+            600.0,
+            681.0,
+            937
+          ],
+          "text": "COLOMBO"
+        }
+      ],
+      "officialInstruction": "(10)"
+    },
+    {
+      "id": "place-of-birth",
+      "number": "11",
+      "sectionId": "birth",
+      "page": 0,
+      "box": [
+        691.7,
+        325.0,
+        712.2,
+        937
+      ],
+      "officialLabel": "Place of Birth",
+      "label": "Place of birth",
+      "labelSi": "උපන් ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the place of birth exactly as on your birth certificate.",
+      "whatToWriteSi": "උප්පැන්න සහතිකයේ ඇති පරිදි උපන් ස්ථානය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Must match your birth certificate"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "උප්පැන්න සහතිකයට ගැළපිය යුතුය"
+      ],
+      "commonMistakes": [
+        "Writing your current town instead"
+      ],
+      "officialInstruction": "(11)"
+    },
+    {
+      "id": "sex",
+      "number": "12",
+      "sectionId": "birth",
+      "page": 0,
+      "box": [
+        719.9,
+        318.0,
+        744.0,
+        566
+      ],
+      "officialLabel": "Sex",
+      "label": "Sex",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick Female or Male.",
+      "whatToWriteSi": "Female හෝ Male ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking both"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            722.1,
+            533.0,
+            741.9,
+            562
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(12)",
+      "options": [
+        {
+          "label": "Female",
+          "box": [
+            722.8,
+            396.0,
+            741.9,
+            423
+          ],
+          "explain": "Tick if you are female, as on your birth certificate."
+        },
+        {
+          "label": "Male",
+          "box": [
+            722.8,
+            534.0,
+            741.9,
+            561
+          ],
+          "explain": "Tick if you are male, as on your birth certificate."
+        }
+      ]
+    },
+    {
+      "id": "profession",
+      "number": "13",
+      "sectionId": "contact",
+      "page": 0,
+      "box": [
+        756.0,
+        325.0,
+        776.5,
+        937
+      ],
+      "officialLabel": "Profession/ Occupation/ Job",
+      "label": "Profession or job",
+      "labelSi": "වෘත්තිය හෝ රැකියාව",
+      "kind": "occupation",
+      "required": "optional",
+      "whatToWrite": "Write your job or profession. If you want it shown in the passport, bring certificates that prove it.",
+      "whatToWriteSi": "ඔබේ රැකියාව හෝ වෘත්තිය ලියන්න. එය ගමන් බලපත්‍රයේ දැක්වීමට අවශ්‍ය නම් එය සනාථ කරන සහතික රැගෙන එන්න.",
+      "example": "ENGINEER",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "One letter in each box",
+        "Leave one box empty between words"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "වචන දෙකක් අතර එක් කොටුවක් හිස්ව තබන්න"
+      ],
+      "commonMistakes": [
+        "Writing a profession you cannot prove with a certificate"
+      ],
+      "officialInstruction": "(13)"
+    },
+    {
+      "id": "dual-citizenship",
+      "number": "14",
+      "sectionId": "contact",
+      "page": 0,
+      "box": [
+        782.9,
+        414.0,
+        806.2,
+        675
+      ],
+      "officialLabel": "Have you obtained Dual Citizenship in Sri Lanka?",
+      "label": "Dual citizenship",
+      "labelSi": "ද්විත්ව පුරවැසිභාවය",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick No unless you hold Sri Lankan dual citizenship.",
+      "whatToWriteSi": "ශ්‍රී ලංකා ද්විත්ව පුරවැසිභාවය නොමැති නම් No ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving both cages empty"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            785.0,
+            645.0,
+            804.8,
+            674
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "(14)",
+      "options": [
+        {
+          "label": "Yes",
+          "box": [
+            785.0,
+            534.0,
+            804.1,
+            561
+          ],
+          "explain": "You hold Sri Lankan dual citizenship. Then also fill 14 (number), 17 and 18."
+        },
+        {
+          "label": "No",
+          "box": [
+            785.0,
+            645.0,
+            804.1,
+            672
+          ],
+          "explain": "You are only a Sri Lankan citizen. Leave 14 (number), 17 and 18 blank."
+        }
+      ]
+    },
+    {
+      "id": "dual-citizenship-number",
+      "number": "14",
+      "sectionId": "contact",
+      "page": 0,
+      "box": [
+        806.9,
+        325.0,
+        827.4,
+        659
+      ],
+      "officialLabel": "If Yes, Dual Citizenship No.",
+      "label": "Dual citizenship certificate number",
+      "labelSi": "ද්විත්ව පුරවැසි සහතික අංකය",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Only if you ticked Yes: write the number of your dual citizenship certificate.",
+      "whatToWriteSi": "Yes ලකුණු කළේ නම් පමණක් ද්විත්ව පුරවැසි සහතිකයේ අංකය ලියන්න.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "condition": "Only if you have dual citizenship",
+      "officialInstruction": "(14)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you ticked Yes: write the number of your dual citizenship certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mobile",
+      "number": "15",
+      "sectionId": "contact",
+      "page": 0,
+      "box": [
+        847.9,
+        657.0,
+        868.5,
+        937
+      ],
+      "officialLabel": "Mobile/ Phone No.",
+      "label": "Mobile number",
+      "labelSi": "ජංගම දුරකථන අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write a mobile number that can receive the SMS when your passport is ready.",
+      "whatToWriteSi": "ගමන් බලපත්‍රය සූදානම් වූ විට SMS ලැබිය හැකි ජංගම දුරකථන අංකයක් ලියන්න.",
+      "example": "0771234567",
+      "rules": [
+        "One letter in each box",
+        "10 digits starting with 0"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "0 න් ආරම්භ වන ඉලක්කම් 10"
+      ],
+      "commonMistakes": [
+        "Leaving out a digit",
+        "Adding spaces or dashes"
+      ],
+      "officialInstruction": "(15)"
+    },
+    {
+      "id": "email",
+      "number": "16",
+      "sectionId": "contact",
+      "page": 0,
+      "box": [
+        876.9,
+        325.0,
+        897.5,
+        937
+      ],
+      "officialLabel": "E-mail Address",
+      "label": "Email address",
+      "labelSi": "විද්‍යුත් තැපැල් ලිපිනය",
+      "kind": "email",
+      "required": "optional",
+      "whatToWrite": "Write your email address, one character per box.",
+      "whatToWriteSi": "ඔබේ විද්‍යුත් තැපැල් ලිපිනය එක් කොටුවකට එක් අක්ෂරයක් ලෙස ලියන්න.",
+      "example": "AB.PERERA@EXAMPLE.COM",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Missing the @ sign"
+      ],
+      "officialInstruction": "(16)"
+    },
+    {
+      "id": "foreign-nationality",
+      "number": "17",
+      "sectionId": "dual",
+      "page": 1,
+      "box": [
+        56.6,
+        459.0,
+        87.0,
+        935
+      ],
+      "officialLabel": "Foreign Nationality",
+      "label": "Your other nationality",
+      "labelSi": "විදේශ ජාතිකත්වය",
+      "kind": "country",
+      "required": "conditional",
+      "whatToWrite": "Only for dual citizens: the other country you are a citizen of.",
+      "whatToWriteSi": "ද්විත්ව පුරවැසියන්ට පමණි: ඔබ පුරවැසිභාවය ලබා ඇති අනෙක් රට.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [],
+      "condition": "Only if you have dual citizenship",
+      "officialInstruction": "(17)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for dual citizens: the other country you are a citizen of."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "foreign-passport",
+      "number": "18",
+      "sectionId": "dual",
+      "page": 1,
+      "box": [
+        91.9,
+        459.0,
+        122.3,
+        935
+      ],
+      "officialLabel": "Foreign Passport No.",
+      "label": "Your foreign passport number",
+      "labelSi": "විදේශ ගමන් බලපත්‍ර අංකය",
+      "kind": "passport_number",
+      "required": "conditional",
+      "whatToWrite": "Only for dual citizens: the number of your foreign passport. Bring a photocopy.",
+      "whatToWriteSi": "ද්විත්ව පුරවැසියන්ට පමණි: විදේශ ගමන් බලපත්‍රයේ අංකය. පිටපතක් රැගෙන එන්න.",
+      "example": "",
+      "rules": [
+        "Use BLOCK CAPITALS"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න"
+      ],
+      "commonMistakes": [],
+      "condition": "Only if you have dual citizenship",
+      "officialInstruction": "(18)",
+      "ask": {
+        "id": "dual",
+        "question": "Do you hold Sri Lankan dual citizenship?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only for dual citizens: the number of your foreign passport. Bring a photocopy."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "father-guardian-id",
+      "number": "19",
+      "sectionId": "child",
+      "page": 1,
+      "box": [
+        181.8,
+        134.0,
+        203.0,
+        470
+      ],
+      "officialLabel": "Father / Guardian NIC No. / Present Travel Document No.",
+      "label": "Father's or guardian's NIC or passport number",
+      "labelSi": "පියාගේ/භාරකරුගේ හැඳුනුම්පත් හෝ ගමන් බලපත්‍ර අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Only if the application is for a child under 16: the father's or guardian's NIC or passport number.",
+      "whatToWriteSi": "16ට අඩු දරුවෙකු සඳහා නම් පමණි: පියාගේ හෝ භාරකරුගේ අංකය.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "condition": "Only for a child under 16",
+      "officialInstruction": "(19)",
+      "ask": {
+        "id": "child-under-16",
+        "question": "Is this application for a child under 16?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if the application is for a child under 16: the father's or guardian's NIC or passport number."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "mother-guardian-id",
+      "number": "19",
+      "sectionId": "child",
+      "page": 1,
+      "box": [
+        181.8,
+        589.0,
+        203.0,
+        925
+      ],
+      "officialLabel": "Mother / Guardian NIC No. / Present Travel Document No.",
+      "label": "Mother's or guardian's NIC or passport number",
+      "labelSi": "මවගේ/භාරකාරියගේ හැඳුනුම්පත් හෝ ගමන් බලපත්‍ර අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Only if the application is for a child under 16: the mother's or guardian's NIC or passport number.",
+      "whatToWriteSi": "16ට අඩු දරුවෙකු සඳහා නම් පමණි: මවගේ හෝ භාරකාරියගේ අංකය.",
+      "example": "",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [],
+      "condition": "Only for a child under 16",
+      "officialInstruction": "(19)",
+      "ask": {
+        "id": "child-under-16",
+        "question": "Is this application for a child under 16?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if the application is for a child under 16: the mother's or guardian's NIC or passport number."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "signature-left",
+      "number": "20",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        257.4,
+        220.0,
+        339.5,
+        512
+      ],
+      "officialLabel": "Applicant signature (cage 1)",
+      "label": "Your signature, first cage",
+      "labelSi": "ඔබේ අත්සන - පළමු කොටුව",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign inside the cage. Keep the whole signature away from the border lines.",
+      "whatToWriteSi": "කොටුව ඇතුළත අත්සන් කරන්න. අත්සනේ කිසිදු කොටසක් මායිම් රේඛා ස්පර්ශ නොකළ යුතුය.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Signature must not touch the border",
+        "Sign the same way in both cages"
+      ],
+      "rulesSi": [
+        "අත්සන මායිම ස්පර්ශ නොකළ යුතුය",
+        "කොටු දෙකෙහිම එකම ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signature touching or crossing the border",
+        "Signing too small or too faint"
+      ],
+      "freeText": true,
+      "officialInstruction": "(20)"
+    },
+    {
+      "id": "signature-right",
+      "number": "20",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        257.4,
+        528.0,
+        339.5,
+        811
+      ],
+      "officialLabel": "Applicant signature (cage 2)",
+      "label": "Your signature, second cage",
+      "labelSi": "ඔබේ අත්සන - දෙවන කොටුව",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign again inside the second cage, the same way as the first.",
+      "whatToWriteSi": "දෙවන කොටුව ඇතුළත පළමු ලෙසම නැවත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Signature must not touch the border",
+        "Sign the same way in both cages"
+      ],
+      "rulesSi": [
+        "අත්සන මායිම ස්පර්ශ නොකළ යුතුය",
+        "කොටු දෙකෙහිම එකම ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signature touching or crossing the border",
+        "A different signature from cage 1"
+      ],
+      "freeText": true,
+      "officialInstruction": "(20)"
+    },
+    {
+      "id": "declaration-date",
+      "number": "21",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        495.0,
+        115.0,
+        523.3,
+        325
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date when you sign the declaration.",
+      "whatToWriteSi": "ප්‍රකාශයට අත්සන් කරන දිනය ලියන්න.",
+      "example": "08/12/2026",
+      "rules": [
+        "Day/month/year"
+      ],
+      "rulesSi": [
+        "දිනය/මාසය/වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true,
+      "officialInstruction": "(21)"
+    },
+    {
+      "id": "declaration-signature",
+      "number": "21",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        491.5,
+        625.0,
+        523.3,
+        940
+      ],
+      "officialLabel": "Signature of the Applicant",
+      "label": "Your signature on the declaration",
+      "labelSi": "ප්‍රකාශයේ ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Read the declaration, then sign on the dotted line.",
+      "whatToWriteSi": "ප්‍රකාශය කියවා තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign only after reading the declaration"
+      ],
+      "rulesSi": [
+        "ප්‍රකාශය කියවීමෙන් පසු පමණක් අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signing before filling the form"
+      ],
+      "freeText": true,
+      "officialInstruction": "(21)"
+    }
+  ]
+}

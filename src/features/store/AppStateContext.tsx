@@ -11,6 +11,31 @@ import type { ApplicationSession, ChatConversation, ChatImageAttachment, ChatMes
 const guest: User = { id: 'guest', name: 'Guest Citizen', email: '', preferredLanguage: 'en', authProvider: 'guest', consentGiven: false };
 const themeKey = 'civicready_state_v1_theme';
 const prefsKey = 'civicready_state_v1_prefs';
+const chatsKey = 'civicready_chats_v1';
+const MAX_SAVED_CHATS = 30;
+
+/** Past Civic AI chats kept on this device. Pictures (object URLs) don't survive a reload, so they are dropped. */
+function readStoredChats(): ChatConversation[] {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(chatsKey) ?? '[]') as ChatConversation[];
+    return Array.isArray(parsed) ? parsed.filter((c) => c && typeof c.id === 'string' && Array.isArray(c.messages)) : [];
+  } catch {
+    return [];
+  }
+}
+function storableChats(list: ChatConversation[]): ChatConversation[] {
+  return list
+    .filter((c) => c.messages.length > 0)
+    .slice(0, MAX_SAVED_CHATS)
+    .map(({ activeImage: _image, ...c }) => ({
+      ...c,
+      messages: c.messages.map(({ liveAudio: _audio, ...m }) => ({
+        ...m,
+        ...(m.attachedImage ? { attachedImage: { ...m.attachedImage, previewUrl: undefined } } : {}),
+        ...(m.screenshot ? { screenshot: { guide: m.screenshot.guide } } : {}),
+      })),
+    }));
+}
 
 function readStoredPrefs(): {
   savedServiceIds: string[];
@@ -86,6 +111,10 @@ interface AppState {
   setConversationImage: (conversationId: string, image: ChatImageAttachment | undefined) => void;
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetConversation: (conversationId: string) => void;
+  deleteConversation: (conversationId: string) => void;
+  /** The chat's type (a service id), or undefined for a general chat. */
+  setConversationService: (conversationId: string, serviceId: string | undefined) => void;
+  recordScreenshotTurn: (conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage; serviceId?: string }) => void;
   resetDemoData: () => void;
 }
 
@@ -100,7 +129,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [sessions, setSessions] = useState<ApplicationSession[]>([]);
   const [documents, setDocuments] = useState<UploadedDocument[]>([]);
   const [reports, setReports] = useState<ReadinessReport[]>([]);
-  const [conversations, setConversations] = useState<ChatConversation[]>([]);
+  const [conversations, setConversations] = useState<ChatConversation[]>(readStoredChats);
   const conversationsRef = useRef<ChatConversation[]>(conversations);
   conversationsRef.current = conversations;
   const initialPrefs = useRef(readStoredPrefs());
@@ -116,6 +145,13 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     try { localStorage.setItem(themeKey, JSON.stringify(theme)); } catch { /* Theme remains usable in memory. */ }
   }, [theme]);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try { localStorage.setItem(chatsKey, JSON.stringify(storableChats(conversations))); } catch { /* Full storage: chats stay in memory. */ }
+    }, 400);
+    return () => window.clearTimeout(timer);
+  }, [conversations]);
 
   useEffect(() => {
     try {
@@ -370,6 +406,42 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return assistant;
   }
 
+  function setConversationService(conversationId: string, serviceId: string | undefined) {
+    setConversations((previous) => {
+      const next = previous.map((item) => (item.id === conversationId ? { ...item, serviceId } : item));
+      conversationsRef.current = next;
+      return next;
+    });
+  }
+
+  function deleteConversation(conversationId: string) {
+    setConversations((previous) => {
+      const next = previous.filter((item) => item.id !== conversationId);
+      conversationsRef.current = next;
+      return next;
+    });
+  }
+
+  function recordScreenshotTurn(conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage; serviceId?: string }) {
+    const now = new Date().toISOString();
+    const user: ChatMessage = {
+      id: crypto.randomUUID(), role: 'user', content: input.question, timestamp: now, language: input.language,
+      attachedImage: { fileName: input.fileName, attachmentKind: 'image', previewUrl: input.previewUrl, hideDefaultPrompt: !input.question },
+    };
+    const assistant: ChatMessage = {
+      id: crypto.randomUUID(), role: 'assistant', content: input.guide.summary || input.guide.title, timestamp: now, language: input.language,
+      screenshot: { guide: input.guide, sampleUrl: input.sampleUrl },
+      ...(input.serviceId ? { detectedServiceId: input.serviceId } : {}),
+    };
+    setConversations((previous) => {
+      const next = previous.map((item) => item.id === conversationId
+        ? { ...item, title: item.messages.length ? item.title : (input.guide.title || input.question || input.fileName).slice(0, 42), messages: [...item.messages, user, assistant], updatedAt: now }
+        : item);
+      conversationsRef.current = next;
+      return next;
+    });
+  }
+
   function resetConversation(conversationId: string) {
     setConversations((previous) => previous.map((item) => {
       if (item.id !== conversationId) return item;
@@ -442,7 +514,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     },
     signOutMock: resetDemoData,
     createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
-    runSessionAssessment, sendChatMessage, recordLiveIntroMessage, recordLiveScanTurn, setConversationImage, createConversation, resetConversation, resetDemoData,
+    runSessionAssessment, sendChatMessage, recordLiveIntroMessage, recordLiveScanTurn, setConversationImage, createConversation, resetConversation, deleteConversation, setConversationService, recordScreenshotTurn, resetDemoData,
   }}>{children}</AppStateContext.Provider>;
 }
 

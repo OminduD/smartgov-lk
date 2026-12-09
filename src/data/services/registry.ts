@@ -5,6 +5,8 @@ import { nicFirstTime, policeClearance, tinRegistration } from './citizenService
 import { identityGuides } from './identityGuides';
 import { civilRecordGuides } from './civilRecordGuides';
 import { drivingGuides } from './drivingGuides';
+import { educationGuides } from './educationGuides';
+import { welfareGuides } from './welfareGuides';
 
 export type SourcedText = { text: string; source: SourceReference };
 export type ServiceDefinition = {
@@ -49,19 +51,73 @@ export const serviceRegistry: readonly ServiceDefinition[] = [
   ...identityGuides,
   ...civilRecordGuides,
   ...drivingGuides,
+  ...educationGuides,
+  ...welfareGuides,
 ];
+
+/** Requirements whose title names an official form, linked to their form map id (§5.1). */
+/** Other official forms the person may need instead (offered as a switch on the guide), e.g. E41 for Muslim marriages. */
+export const alternativeFormIds: Record<string, string[]> = {
+  'req-marriage-certificate-1': ['e41'],
+};
+
+const formIds: Record<string, string> = {
+  'req-passport-form': 'k35a',
+  'req-passport-renewal-2': 'k35a',
+  'req-passport-lost-1': 'k35a',
+  'req-passport-damaged-2': 'k35a',
+  'req-passport-lost-6': 'passport-lost-complaint',
+  'req-birth-b63': 'b63',
+  'req-nic-form': 'drp1',
+  'req-nic-replacement-1': 'drp1',
+  'req-nic-amendment-1': 'drp1',
+  'req-death-certificate-copy-1': 'b63a',
+  'req-death-registration-1': 'cr02',
+  'req-death-registration-2': 'b24',
+  'req-grama-niladhari-residence-2': 'ds4',
+  'req-aswesuma-apply-1': 'aswesuma-application',
+  'req-aswesuma-appeal-1': 'aswesuma-claim',
+  'req-aswesuma-appeal-2': 'aswesuma-claim',
+  'req-aswesuma-appeal-3': 'aswesuma-form-b',
+  'req-aswesuma-appeal-4': 'aswesuma-claim',
+  // B121 covers General and Kandyan marriages; its first box tells Muslim-marriage applicants to use the E41 map instead.
+  'req-marriage-certificate-1': 'b121',
+  'req-marriage-registration-1': 'marriage-notice',
+};
+for (const { service } of serviceRegistry) {
+  for (const requirement of service.requirements) {
+    const formId = formIds[requirement.id];
+    if (formId) requirement.formId ??= formId;
+  }
+}
+
 export const supportedServices = serviceRegistry.map(({ service }) => service);
+
+/**
+ * Helpers Civic AI built at runtime from official websites for services we have no reviewed data for.
+ * Kept apart from the reviewed registry: lookups see them, catalogue lists only show them where asked.
+ */
+const discovered = new Map<string, ServiceDefinition>();
+export function registerDiscoveredService(definition: ServiceDefinition) {
+  if (serviceRegistry.some(({ service }) => service.id === definition.service.id)) return;
+  discovered.set(definition.service.id, definition);
+}
+export function discoveredServices(): ServiceDefinition[] {
+  return [...discovered.values()];
+}
+const everyDefinition = () => (discovered.size ? [...serviceRegistry, ...discovered.values()] : serviceRegistry);
+
 export function matchServiceDefinitions(question: string) {
-  const matches = serviceRegistry.filter(({ aliases }) => aliases.some((alias) => alias.test(question)));
+  const matches = everyDefinition().filter(({ aliases }) => aliases.some((alias) => alias.test(question)));
   const superseded = new Set(matches.map(({ supersedes }) => supersedes));
   return matches.filter(({ service }) => !superseded.has(service.id));
 }
 
 export function findService(id: string | undefined) {
-  return serviceRegistry.find(({ service }) => service.id === id || service.slug === id);
+  return everyDefinition().find(({ service }) => service.id === id || service.slug === id);
 }
 export function findRequirement(id: string, serviceId?: string): { definition: ServiceDefinition; requirement: ServiceRequirement } | undefined {
-  for (const definition of serviceId ? serviceRegistry.filter(({ service }) => service.id === serviceId) : serviceRegistry) {
+  for (const definition of serviceId ? everyDefinition().filter(({ service }) => service.id === serviceId) : everyDefinition()) {
     const requirement = definition.service.requirements.find((item) => item.id === id);
     if (requirement) return { definition, requirement };
   }

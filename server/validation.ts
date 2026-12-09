@@ -30,13 +30,18 @@ export const chatRequest = z.strictObject({
     content: z.string().max(1200),
   })).max(6).default([]),
 });
+export const intentRequest = z.strictObject({
+  text: z.string().trim().min(1).max(300),
+  language: language.optional(),
+});
 export const scenarioAnswers = z.record(z.string().regex(/^[a-zA-Z][a-zA-Z0-9]{0,39}$/), z.union([z.string().max(50), z.boolean()]))
   .refine((answers) => Object.keys(answers).length <= 12);
 export const assessmentRequest = z.strictObject({
   sessionId: z.uuid(),
   serviceId: z.string().max(64).optional(),
   answers: scenarioAnswers,
-  evidenceIds: z.array(z.uuid()).max(8),
+  evidenceIds: z.array(z.uuid()).max(12),
+  language: language.optional(),
 });
 export const uploadQuery = z.object({
   sessionId: z.uuid(),

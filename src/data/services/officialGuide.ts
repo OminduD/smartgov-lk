@@ -15,13 +15,15 @@ type Guide = Pick<GovernmentService, 'id' | 'name' | 'nameSi' | 'nameTa' | 'cate
     answers: Answer[];
     fees: SourcedText;
     timing: SourcedText;
+    /** Official blank form PDFs, listed as sources so the item's "Official form (PDF)" link can find them. */
+    forms?: SourceReference[];
   };
 
 export function officialGuide(guide: Guide): ServiceDefinition {
-  const { aliases, supersedes, suggestedQuestion, steps, documents, answers, fees, timing, ...summary } = guide;
+  const { aliases, supersedes, suggestedQuestion, steps, documents, answers, fees, timing, forms = [], ...summary } = guide;
   const { id } = summary;
   const sources = [...steps.map(({ source }) => source), ...documents.map(([, , source]) => source),
-    ...answers.map(([, , , , source]) => source), fees.source, timing.source];
+    ...answers.map(([, , , , source]) => source), fees.source, timing.source, ...forms];
   const facts = [
     { id: `${id}-fees`, ...fees, keywords: ['fee', 'fees', 'charge', 'cost', 'payment', 'penalty', 'fine'] },
     { id: `${id}-timing`, ...timing, keywords: ['time', 'days', 'hours', 'how long', 'processing', 'delivery', 'collect'] },

@@ -1,0 +1,818 @@
+{
+  "id": "b121",
+  "title": "Form B 121: Application for a General or Kandyan marriage certificate or search of registers",
+  "titleSi": "B 121 ආකෘතිය: විවාහ (සාමාන්‍ය හෝ උඩරට) සහතිකයක් ගැනීමේ සහ නොහොත් ලේකම් පොත් සොයා බැලීමේ ඉල්ලුම් පත්‍රය",
+  "titleTa": "B 121 படிவம்: பொது அல்லது கண்டிய திருமண சான்றிதழிற்கும் அல்லது பதிவேடுகளைத் தேடுவதற்குமான விண்ணப்பம்",
+  "reviewed": false,
+  "serviceIds": [
+    "marriage-certificate"
+  ],
+  "file": "/forms/b121.pdf",
+  "source": {
+    "url": "https://www.rgd.gov.lk/web/images/application_forms/marriage/Application_for_certificate_of_marriage_2017-04-25.pdf",
+    "retrievedAt": "2026-12-09"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 627.84,
+      "heightPt": 825.6
+    },
+    {
+      "index": 1,
+      "widthPt": 625.92,
+      "heightPt": 823.68
+    }
+  ],
+  "sections": [
+    {
+      "id": "applicant",
+      "title": "You and the request",
+      "titleSi": "ඔබ සහ ඉල්ලීම",
+      "page": 0,
+      "box": [
+        212.9,
+        72,
+        347.5,
+        937
+      ]
+    },
+    {
+      "id": "parties",
+      "title": "The married couple",
+      "titleSi": "විවාහක යුවළ",
+      "page": 0,
+      "box": [
+        347.5,
+        72,
+        450.2,
+        937
+      ]
+    },
+    {
+      "id": "solemnized",
+      "title": "Who solemnized the marriage",
+      "titleSi": "විවාහය සිදු කළේ කවුද",
+      "page": 0,
+      "box": [
+        450.2,
+        72,
+        745.2,
+        937
+      ]
+    },
+    {
+      "id": "when",
+      "title": "Where and when",
+      "titleSi": "ස්ථානය සහ දිනය",
+      "page": 0,
+      "box": [
+        745.2,
+        72,
+        952.9,
+        937
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Fee",
+      "titleSi": "ගාස්තුව",
+      "page": 1,
+      "box": [
+        49.4,
+        58,
+        191.5,
+        935
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Authorisation, date and signature",
+      "titleSi": "අවසරය, දිනය සහ අත්සන",
+      "page": 1,
+      "box": [
+        191.5,
+        45,
+        401.2,
+        950
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "applicant-name-address",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        213.7,
+        494,
+        272.2,
+        935
+      ],
+      "officialLabel": "Name of Applicant and Address",
+      "label": "Your name and address",
+      "labelSi": "ඔබේ නම සහ ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write your own full name and the address where the certificate should be posted or where you can be contacted. This form is for General and Kandyan marriages only.",
+      "whatToWriteSi": "ඔබේ සම්පූර්ණ නම සහ සහතිකය තැපැල් කළ යුතු හෝ ඔබව සම්බන්ධ කරගත හැකි ලිපිනය ලියන්න. මෙම ආකෘතිය සාමාන්‍ය සහ උඩරට විවාහ සඳහා පමණි; මුස්ලිම් විවාහ සඳහා E41 ආකෘතිය භාවිත කරන්න.",
+      "example": "A.B. PERERA, 12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen",
+        "Write in Sinhala, Tamil or English",
+        "Muslim marriages use Form E41, not this form"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න",
+        "සිංහලෙන්, දෙමළෙන් හෝ ඉංග්‍රීසියෙන් ලියන්න",
+        "මුස්ලිම් විවාහ සඳහා මෙය නොව E41 ආකෘතිය"
+      ],
+      "commonMistakes": [
+        "Using this form for a Muslim marriage (use E41)",
+        "Leaving out the postal town"
+      ],
+      "number": "1",
+      "freeText": true,
+      "ask": {
+        "id": "marriage-law",
+        "question": "Under which law was the marriage registered?",
+        "options": [
+          {
+            "value": "general",
+            "label": "General (registrar or church)",
+            "whatToWrite": "Write your own full name and the address where the certificate should be posted or where you can be contacted. This form is for General and Kandyan marriages only."
+          },
+          {
+            "value": "kandyan",
+            "label": "Kandyan",
+            "whatToWrite": "Write your own full name and the address where the certificate should be posted or where you can be contacted. This form is for General and Kandyan marriages only."
+          },
+          {
+            "value": "muslim",
+            "label": "Muslim",
+            "whatToWrite": "This form is not for Muslim marriages. Use Form E41 (Muslim marriage or divorce certificate) instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "marriage-type",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        273.0,
+        494,
+        346.8,
+        701
+      ],
+      "officialLabel": "Whether the application refers to a General or Kandyan marriage",
+      "label": "General or Kandyan marriage",
+      "labelSi": "සාමාන්‍ය හෝ උඩරට විවාහය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write GENERAL or KANDYAN. A marriage at a registrar's office or a church is usually General; Kandyan marriages are registered under Kandyan law and the certificate says so.",
+      "whatToWriteSi": "GENERAL (සාමාන්‍ය) හෝ KANDYAN (උඩරට) ලෙස ලියන්න. රෙජිස්ට්‍රාර් කාර්යාලයක හෝ පල්ලියක සිදු කළ විවාහයක් සාමාන්‍යයෙන් සාමාන්‍ය විවාහයකි.",
+      "example": "GENERAL",
+      "rules": [
+        "One word: GENERAL or KANDYAN"
+      ],
+      "rulesSi": [
+        "එක් වචනයක්: GENERAL හෝ KANDYAN"
+      ],
+      "commonMistakes": [
+        "Writing the religion instead of the marriage law"
+      ],
+      "number": "2",
+      "freeText": true,
+      "ask": {
+        "id": "marriage-law",
+        "question": "Under which law was the marriage registered?",
+        "options": [
+          {
+            "value": "general",
+            "label": "General (registrar or church)",
+            "whatToWrite": "Write GENERAL."
+          },
+          {
+            "value": "kandyan",
+            "label": "Kandyan",
+            "whatToWrite": "Write KANDYAN."
+          },
+          {
+            "value": "muslim",
+            "label": "Muslim",
+            "whatToWrite": "This form is not for Muslim marriages. Use Form E41 (Muslim marriage or divorce certificate) instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "copies",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        273.0,
+        702,
+        346.8,
+        935
+      ],
+      "officialLabel": "No. of Copies required",
+      "label": "Number of copies",
+      "labelSi": "අවශ්‍ය පිටපත් ගණන",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write how many certified copies you need, in the space after the printed words. You pay the fee for each copy.",
+      "whatToWriteSi": "ඔබට අවශ්‍ය සහතික කළ පිටපත් ගණන මුද්‍රිත වචනවලට පසු ඇති ඉඩේ ලියන්න. එක් එක් පිටපත සඳහා ගාස්තුව ගෙවිය යුතුය.",
+      "example": "2",
+      "rules": [
+        "A number, e.g. 1 or 2",
+        "Pay the fee for every copy"
+      ],
+      "rulesSi": [
+        "අංකයක්, උදා: 1 හෝ 2",
+        "සෑම පිටපතකටම ගාස්තුව ගෙවන්න"
+      ],
+      "commonMistakes": [
+        "Paying for fewer copies than you ask for"
+      ],
+      "number": "3",
+      "exampleParts": [
+        {
+          "box": [
+            317.9,
+            872,
+            343.7,
+            932
+          ],
+          "text": "2"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "male-party",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        347.5,
+        494,
+        406.1,
+        935
+      ],
+      "officialLabel": "Full name of male party",
+      "label": "Husband's full name",
+      "labelSi": "පුරුෂ පක්ෂයේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the husband's full name exactly as it was written in the marriage register.",
+      "whatToWriteSi": "විවාහ ලේඛනයේ ලියා ඇති පරිදිම ස්වාමිපුරුෂයාගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Full name, not initials",
+        "Same spelling as in the register"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "ලේඛනයේ ඇති අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "4",
+      "freeText": true
+    },
+    {
+      "id": "female-party",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        406.1,
+        494,
+        450.2,
+        935
+      ],
+      "officialLabel": "Full name of female party",
+      "label": "Wife's full name",
+      "labelSi": "ස්ත්‍රී පක්ෂයේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the wife's full name as it was at the time of the marriage (her name before marriage).",
+      "whatToWriteSi": "විවාහය සිදු වූ අවස්ථාවේ තිබූ (විවාහයට පෙර) බිරිඳගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "NIROSHA KUMARI SILVA",
+      "rules": [
+        "Use her name before marriage"
+      ],
+      "rulesSi": [
+        "විවාහයට පෙර නම ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing her married surname instead of the name in the register"
+      ],
+      "number": "5",
+      "freeText": true
+    },
+    {
+      "id": "registrar-name",
+      "sectionId": "solemnized",
+      "page": 0,
+      "box": [
+        450.2,
+        494,
+        501.9,
+        935
+      ],
+      "officialLabel": "If marriage was solemnized by a registrar: His name",
+      "label": "Registrar's name",
+      "labelSi": "රෙජිස්ට්‍රාර්ගේ නම",
+      "kind": "full_name",
+      "required": "conditional",
+      "whatToWrite": "Write the name of the Registrar of Marriages who solemnized the marriage. It appears on the marriage certificate. Leave blank if you do not know it.",
+      "whatToWriteSi": "විවාහය සිදු කළ විවාහ රෙජිස්ට්‍රාර්ගේ නම ලියන්න. එය විවාහ සහතිකයේ සඳහන් වේ. නොදන්නේ නම් හිස්ව තබන්න.",
+      "example": "S.M. JAYASINGHE",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the name of a witness"
+      ],
+      "number": "6 (1)",
+      "condition": "Only if a Registrar of Marriages solemnized the marriage",
+      "freeText": true,
+      "ask": {
+        "id": "solemnized-by",
+        "question": "Who solemnized the marriage?",
+        "options": [
+          {
+            "value": "registrar",
+            "label": "A Registrar of Marriages",
+            "whatToWrite": "Write the name of the Registrar of Marriages who solemnized the marriage. It appears on the marriage certificate. Leave blank if you do not know it."
+          },
+          {
+            "value": "clergyman",
+            "label": "A clergyman, in a church",
+            "whatToWrite": "Leave this box blank. Fill item 7 instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "registrar-office",
+      "sectionId": "solemnized",
+      "page": 0,
+      "box": [
+        501.9,
+        494,
+        549.0,
+        935
+      ],
+      "officialLabel": "Situation of his principal office",
+      "label": "Registrar's office",
+      "labelSi": "රෙජිස්ට්‍රාර්ගේ ප්‍රධාන කාර්යාලය පිහිටි ස්ථානය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "Write where the registrar's office is (town or Divisional Secretariat).",
+      "whatToWriteSi": "රෙජිස්ට්‍රාර්ගේ කාර්යාලය පිහිටි ස්ථානය (නගරය හෝ ප්‍රාදේශීය ලේකම් කාර්යාලය) ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing your home address"
+      ],
+      "number": "6 (2)",
+      "condition": "Only if a Registrar of Marriages solemnized the marriage",
+      "freeText": true,
+      "ask": {
+        "id": "solemnized-by",
+        "question": "Who solemnized the marriage?",
+        "options": [
+          {
+            "value": "registrar",
+            "label": "A Registrar of Marriages",
+            "whatToWrite": "Write where the registrar's office is (town or Divisional Secretariat)."
+          },
+          {
+            "value": "clergyman",
+            "label": "A clergyman, in a church",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "registration-division",
+      "sectionId": "solemnized",
+      "page": 0,
+      "box": [
+        549.0,
+        494,
+        601.5,
+        935
+      ],
+      "officialLabel": "Registration Division",
+      "label": "Registration division",
+      "labelSi": "ලියාපදිංචි කිරීමේ කොට්ඨාසය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "Write the registration division of the registrar, as printed on the marriage certificate.",
+      "whatToWriteSi": "විවාහ සහතිකයේ සඳහන් රෙජිස්ට්‍රාර්ගේ ලියාපදිංචි කිරීමේ කොට්ඨාසය ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing the district instead of the division"
+      ],
+      "number": "6 (3)",
+      "condition": "Only if a Registrar of Marriages solemnized the marriage",
+      "freeText": true,
+      "ask": {
+        "id": "solemnized-by",
+        "question": "Who solemnized the marriage?",
+        "options": [
+          {
+            "value": "registrar",
+            "label": "A Registrar of Marriages",
+            "whatToWrite": "Write the registration division of the registrar, as printed on the marriage certificate."
+          },
+          {
+            "value": "clergyman",
+            "label": "A clergyman, in a church",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "place-solemnized",
+      "sectionId": "solemnized",
+      "page": 0,
+      "box": [
+        601.5,
+        494,
+        649.4,
+        935
+      ],
+      "officialLabel": "Place where solemnized",
+      "label": "Where the marriage took place",
+      "labelSi": "විවාහය සිදුකරන ලද ස්ථානය",
+      "kind": "place",
+      "required": "conditional",
+      "whatToWrite": "Write where the marriage was solemnized, for example the registrar's office, a hotel or a home address.",
+      "whatToWriteSi": "විවාහය සිදු කළ ස්ථානය ලියන්න, උදා: රෙජිස්ට්‍රාර් කාර්යාලය, හෝටලයක් හෝ නිවසක ලිපිනය.",
+      "example": "REGISTRAR'S OFFICE, MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing your current address instead of the place of the marriage"
+      ],
+      "number": "6 (4)",
+      "condition": "Only if a Registrar of Marriages solemnized the marriage",
+      "freeText": true,
+      "ask": {
+        "id": "solemnized-by",
+        "question": "Who solemnized the marriage?",
+        "options": [
+          {
+            "value": "registrar",
+            "label": "A Registrar of Marriages",
+            "whatToWrite": "Write where the marriage was solemnized, for example the registrar's office, a hotel or a home address."
+          },
+          {
+            "value": "clergyman",
+            "label": "A clergyman, in a church",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "clergyman-church",
+      "sectionId": "solemnized",
+      "page": 0,
+      "box": [
+        649.4,
+        494,
+        745.2,
+        935
+      ],
+      "officialLabel": "If marriage was solemnized by a Clergyman name and situation of Church",
+      "label": "Clergyman and church",
+      "labelSi": "දේවගැතිවරයාගේ නම සහ දේවස්ථානය",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Write the clergyman's name and the name and town of the church where the marriage was solemnized.",
+      "whatToWriteSi": "විවාහය සිදු කළ දේවගැතිවරයාගේ නම සහ දේවස්ථානයේ නම හා පිහිටි නගරය ලියන්න.",
+      "example": "REV. J. FERNANDO, ST. MARY'S CHURCH, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Filling this for a registrar marriage (use item 6)"
+      ],
+      "number": "7",
+      "condition": "Only if a clergyman solemnized the marriage in a church",
+      "freeText": true,
+      "ask": {
+        "id": "solemnized-by",
+        "question": "Who solemnized the marriage?",
+        "options": [
+          {
+            "value": "registrar",
+            "label": "A Registrar of Marriages",
+            "whatToWrite": "Leave this box blank. Fill item 6 instead.",
+            "skip": true
+          },
+          {
+            "value": "clergyman",
+            "label": "A clergyman, in a church",
+            "whatToWrite": "Write the clergyman's name and the name and town of the church where the marriage was solemnized."
+          }
+        ]
+      }
+    },
+    {
+      "id": "district",
+      "sectionId": "when",
+      "page": 0,
+      "box": [
+        745.2,
+        494,
+        803.8,
+        935
+      ],
+      "officialLabel": "District in which marriage was solemnized",
+      "label": "District of the marriage",
+      "labelSi": "විවාහය සිදුකරන ලද දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where the marriage was solemnized. Send this form to the District Registrar of that Divisional Secretariat.",
+      "whatToWriteSi": "විවාහය සිදු කළ දිස්ත්‍රික්කය ලියන්න. මෙම ආකෘතිය එම ප්‍රාදේශීය ලේකම් කොට්ඨාසයේ දිස්ත්‍රික් රෙජිස්ට්‍රාර් වෙත යවන්න.",
+      "example": "COLOMBO",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing the district where you live now"
+      ],
+      "number": "8",
+      "freeText": true
+    },
+    {
+      "id": "marriage-date",
+      "sectionId": "when",
+      "page": 0,
+      "box": [
+        803.8,
+        494,
+        857.0,
+        935
+      ],
+      "officialLabel": "Date of marriage (if exact date is known)",
+      "label": "Date of marriage (if you know it)",
+      "labelSi": "විවාහ වූ දිනය (නියම දිනය දන්නේ නම්)",
+      "kind": "date",
+      "required": "conditional",
+      "whatToWrite": "Write the exact date of the marriage. If you do not know it, leave this blank and fill item 10.",
+      "whatToWriteSi": "විවාහ වූ නියම දිනය ලියන්න. නොදන්නේ නම් මෙය හිස්ව තබා 10 වන අයිතමය පුරවන්න.",
+      "example": "2020-06-15",
+      "rules": [
+        "Day, month and year",
+        "Write the year in full (4 digits)"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය සහ වර්ෂය",
+        "වර්ෂය ඉලක්කම් 4න් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the date you are applying"
+      ],
+      "number": "9",
+      "condition": "Only if you know the exact date",
+      "freeText": true,
+      "ask": {
+        "id": "know-date",
+        "question": "Do you know the exact date of the marriage?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the exact date of the marriage. If you do not know it, leave this blank and fill item 10."
+          },
+          {
+            "value": "no",
+            "label": "No, the office must search",
+            "whatToWrite": "Leave this box blank. Fill item 10 instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-period",
+      "sectionId": "when",
+      "page": 0,
+      "box": [
+        857.0,
+        494,
+        952.1,
+        935
+      ],
+      "officialLabel": "If exact date of marriage is not known period of search desired (The maximum period of search is limited to Two years)",
+      "label": "Years to search (if you do not know the date)",
+      "labelSi": "සෙවිය යුතු කාලය (දිනය නොදන්නේ නම්)",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "If you do not know the exact date, write the period the office should search, at most two years.",
+      "whatToWriteSi": "නියම දිනය නොදන්නේ නම්, සෙවිය යුතු කාලය ලියන්න. උපරිමය අවුරුදු දෙකකි.",
+      "example": "2020 TO 2021",
+      "rules": [
+        "At most 2 years"
+      ],
+      "rulesSi": [
+        "උපරිම අවුරුදු 2යි"
+      ],
+      "commonMistakes": [
+        "Asking for more than two years",
+        "Filling this when you already know the date"
+      ],
+      "number": "10",
+      "condition": "Only if you do not know the exact date",
+      "freeText": true,
+      "ask": {
+        "id": "know-date",
+        "question": "Do you know the exact date of the marriage?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "no",
+            "label": "No, the office must search",
+            "whatToWrite": "Write the years the office should search, for example 2020 TO 2021. At most two years."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amount-paid",
+      "sectionId": "payment",
+      "page": 1,
+      "box": [
+        53.2,
+        95,
+        189.2,
+        345
+      ],
+      "officialLabel": "Amount of money paid for charges  Rs.",
+      "label": "Fee you paid",
+      "labelSi": "ගෙවූ ගාස්තුව",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the total fee you paid (fee per copy × number of copies) after \"Rs.\". The form prints LKR 100 per copy when you give the registration date or entry number and LKR 200 when the office must search up to two years of registers; RGD now lists LKR 120 per copy and LKR 250 for a search. Check the current fee before paying. Pay in cash, or for a postal application deposit the fee to the Registrar General's Bank of Ceylon account shown on the form and attach the receipt.",
+      "whatToWriteSi": "\"රු.\" ට පසු ඔබ ගෙවූ මුළු ගාස්තුව ලියන්න (පිටපතක ගාස්තුව × පිටපත් ගණන). ආකෘතියේ ලියාපදිංචි දිනය හෝ අංකය දෙන විට පිටපතකට රු. 100 ක් සහ අවුරුදු දෙකක් දක්වා සෙවීමකට රු. 200 ක් ලෙස සඳහන් වේ; දැන් RGD පිටපතකට රු. 120 ක් සහ සෙවීමකට රු. 250 ක් ලෙස දක්වයි. ගෙවීමට පෙර වත්මන් ගාස්තුව තහවුරු කරගන්න.",
+      "example": "240",
+      "rules": [
+        "Fee × number of copies",
+        "Attach the bank receipt for a postal application"
+      ],
+      "rulesSi": [
+        "ගාස්තුව × පිටපත් ගණන",
+        "තැපැල් අයදුම්පතකට බැංකු රිසිට්පත අමුණන්න"
+      ],
+      "commonMistakes": [
+        "Paying by ATM or online transfer, which the office does not accept",
+        "Forgetting the receipt"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            144.4,
+            160,
+            168.7,
+            300
+          ],
+          "text": "240"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "authorisation",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        190.0,
+        50,
+        305.5,
+        945
+      ],
+      "officialLabel": "I Authorise the Registrar-General and the officers of the Registrar-General's Department to make search on my behalf… (To be struck off if applicant makes the search.)",
+      "label": "Permission for the office to search",
+      "labelSi": "කාර්යාලයට සෙවීමට අවසරය",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Leave this paragraph as it is if the office will search the registers for you. Strike it out only if you will search the registers yourself.",
+      "whatToWriteSi": "කාර්යාලය ඔබ වෙනුවෙන් ලේඛන සොයන්නේ නම් මෙම ඡේදය එලෙසම තබන්න. ඔබම සොයන්නේ නම් පමණක් එය කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike out only if you search yourself"
+      ],
+      "rulesSi": [
+        "ඔබම සොයන්නේ නම් පමණක් කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Striking it out when you want the office to search"
+      ],
+      "condition": "Strike out only if you will search the registers yourself",
+      "freeText": true,
+      "ask": {
+        "id": "self-search",
+        "question": "Will you search the registers yourself?",
+        "options": [
+          {
+            "value": "no",
+            "label": "No, the office searches",
+            "whatToWrite": "Leave this paragraph as it is.",
+            "skip": true
+          },
+          {
+            "value": "yes",
+            "label": "Yes, I search myself",
+            "whatToWrite": "Draw one line through this paragraph."
+          }
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        319.1,
+        105,
+        348.0,
+        290
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date on the dotted line.",
+      "whatToWriteSi": "තිත් රේඛාව මත අද දිනය ලියන්න.",
+      "example": "09/12/2026",
+      "rules": [
+        "Day/month/year"
+      ],
+      "rulesSi": [
+        "දිනය/මාසය/වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        307.8,
+        665,
+        338.1,
+        940
+      ],
+      "officialLabel": "Signature of Applicant",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line above \"Signature of Applicant\".",
+      "whatToWriteSi": "\"ඉල්ලුම්කරුගේ අත්සන\" යන්නට ඉහළ තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign as on your NIC"
+      ],
+      "rulesSi": [
+        "ඔබේ හැඳුනුම්පතේ ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "freeText": true
+    }
+  ]
+}

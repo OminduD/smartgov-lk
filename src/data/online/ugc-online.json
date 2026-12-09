@@ -1,0 +1,29 @@
+{
+  "id": "ugc-online",
+  "serviceIds": [
+    "university-admission"
+  ],
+  "title": "Apply online for state university admission (UGC)",
+  "portal": {
+    "name": "University Grants Commission – Application for University Admission",
+    "url": "https://admission.ugc.ac.lk/"
+  },
+  "sources": [
+    {
+      "title": "UGC – Admission to Undergraduate Courses of the Universities in Sri Lanka, Academic Year 2025/2026 (handbook, English), Section 5: Method of online application for university admission",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf"
+    },
+    {
+      "title": "UGC – University admission, Academic Year 2025/2026 (press notice)",
+      "url": "https://www.ugc.ac.lk/downloads/admissions/paperAdvertisement/year2026/EnglishAd-2.pdf"
+    },
+    {
+      "title": "UGC – Application for University Admission (online application and user registration)",
+      "url": "https://admission.ugc.ac.lk/"
+    },
+    {
+      "title": "University Grants Commission – official website",
+      "url": "https://www.ugc.ac.lk/"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "aswesuma-online",
+  "serviceIds": [
+    "aswesuma-apply",
+    "aswesuma-appeal"
+  ],
+  "title": "Use Aswesuma eServices: check the list, log in, and submit an appeal, objection or update",
+  "portal": {
+    "name": "Welfare Benefits Board – eServices (IWMS)",
+    "url": "https://eservices.wbb.gov.lk"
+  },
+  "sources": [
+    {
+      "title": "Welfare Benefits Board – eServices login page",
+      "url": "https://eservices.wbb.gov.lk/dashboard"
+    },
+    {
+      "title": "Welfare Benefits Board – Social Registry 2025 public list",
+      "url": "https://eservices.wbb.gov.lk/aswesuma/2025"
+    },
+    {
+      "title": "Welfare Benefits Board – home page and notices",
+      "url": "https://www.wbb.gov.lk/"
+    },
+    {
+      "title": "Welfare Benefits Board – Main application for submitting claims and objections (paper form, Sinhala)",
+      "url": "https://www.wbb.gov.lk/backend/assets/publications/web/20261030/01%20%E0%B7%84%E0%B7%92%E0%B6%B8%E0%B7%92%E0%B6%9A%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B7%91%E0%B6%B8%E0%B7%8A,%20%E0%B7%80%E0%B7%92%E0%B6%BB%E0%B7%9D%E0%B6%B0%E0%B6%AD%E0%B7%8F%20%E0%B6%89%E0%B6%AF%E0%B7%92%E0%B6%BB%E0%B7%92%E0%B6%B4%E0%B6%AD%E0%B7%8A%20%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8%E0%B7%9A%20%E0%B6%85%E0%B6%BA%E0%B6%AF%E0%B7%94%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%8A_%E0%B6%BB%E0%B6%BA%20Final.pdf"
+    },
+    {
+      "title": "Newswire – Deadline for Aswesuma appeals and objections extended to November 15 (WBB statement, 11 Nov 2026)",
+      "url": "https://www.newswire.lk/2026/11/11/deadline-for-aswesuma-appeals-and-objections-extended-to-november-15/"
+    },
+    {
+      "title": "Daily Mirror – Annual information updates begin for 'Aswesuma' beneficiaries",
+      "url": "https://www.dailymirror.lk/breaking-news/Annual-information-updates-begin-for-Aswesuma-beneficiaries/108-324485"
+    }
+  ]
+}

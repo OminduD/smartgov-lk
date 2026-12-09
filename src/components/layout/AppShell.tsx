@@ -1,3 +1,4 @@
+import { AppHeader } from './AppHeader';
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Settings, X } from 'lucide-react';
@@ -15,8 +16,7 @@ export function PublicHeader() {
   const navLinks = [
     { to: '/services', label: t('nav.services') },
     { to: '/assistant', label: t('nav.assistant') },
-    { to: '/dashboard', label: t('nav.dashboard') },
-    { to: '/documents', label: t('nav.documents') },
+    { to: '/my', label: t('nav.documents') },
   ];
 
   return (
@@ -149,8 +149,8 @@ export function PublicFooter() {
           <Link to="/assistant" className="hover:text-neutral-900 dark:hover:text-neutral-200">
             {t('nav.assistant')}
           </Link>
-          <Link to="/dashboard" className="hover:text-neutral-900 dark:hover:text-neutral-200">
-            {t('nav.dashboard')}
+          <Link to="/my" className="hover:text-neutral-900 dark:hover:text-neutral-200">
+            {t('nav.documents')}
           </Link>
           <Link to="/settings" className="hover:text-neutral-900 dark:hover:text-neutral-200">
             {t('nav.settings')}
@@ -179,17 +179,17 @@ export function WorkspaceShell({
   return (
     <div
       className={cn(
-        'flex min-h-screen flex-col bg-neutral-50 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100',
+        'flex min-h-screen flex-col bg-paper font-sans text-ink',
         flush && 'lg:h-dvh lg:overflow-hidden'
       )}
     >
-      <PublicHeader />
+      <AppHeader wide={flush} />
 
       {/* Main Content */}
       <main
         className={cn(
           'flex-1',
-          flush ? 'flex min-h-0 flex-col p-0' : 'civic-page-container py-6 sm:py-8'
+          flush ? 'flex min-h-0 w-full flex-col p-0' : 'civic-page-container py-6 sm:py-8'
         )}
       >
         <div

@@ -1,0 +1,1036 @@
+{
+  "id": "marriage-notice",
+  "title": "Form B 100: Notice of Marriage (General marriage)",
+  "titleSi": "B 100 ආකෘතිය: විවාහ දැන්වීම",
+  "titleTa": "B 100 படிவம்: கலியாண அறிவித்தல்",
+  "reviewed": false,
+  "serviceIds": [
+    "marriage-registration"
+  ],
+  "file": "/forms/marriage-notice.pdf",
+  "source": {
+    "url": "https://www.rgd.gov.lk/web/images/application_forms/marriage/Notice_of_marriage_2017-04-25.pdf",
+    "retrievedAt": "2026-12-09"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 593.28,
+      "heightPt": 854.4
+    },
+    {
+      "index": 1,
+      "widthPt": 593.28,
+      "heightPt": 854.4
+    }
+  ],
+  "sections": [
+    {
+      "id": "to",
+      "title": "Registrar, you and the place of marriage",
+      "titleSi": "රෙජිස්ට්‍රාර්, ඔබ සහ විවාහ ස්ථානය",
+      "page": 0,
+      "box": [
+        232.6,
+        30,
+        309.0,
+        810
+      ]
+    },
+    {
+      "id": "parties",
+      "title": "Both parties",
+      "titleSi": "පාර්ශ්ව දෙක",
+      "page": 0,
+      "box": [
+        316.7,
+        56,
+        800.7,
+        806
+      ]
+    },
+    {
+      "id": "declaration",
+      "title": "Residence, date and your signature",
+      "titleSi": "පදිංචිය, දිනය සහ ඔබේ අත්සන",
+      "page": 1,
+      "box": [
+        41.7,
+        180,
+        368.1,
+        940
+      ]
+    },
+    {
+      "id": "witnesses",
+      "title": "Two witnesses",
+      "titleSi": "සාක්ෂිකරුවන් දෙදෙනා",
+      "page": 1,
+      "box": [
+        385.4,
+        190,
+        500.0,
+        925
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "registrar-division",
+      "sectionId": "to",
+      "page": 0,
+      "box": [
+        243.1,
+        308,
+        257.6,
+        785
+      ],
+      "officialLabel": "To the Registrar of Marriages of the Division of … in",
+      "label": "Registrar's division",
+      "labelSi": "විවාහ රෙජිස්ට්‍රාර් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the division of the Registrar of Marriages you are giving notice to: the division where you have lived for the last ten days or more. If you and your partner live in different divisions, each registrar gets a notice.",
+      "whatToWriteSi": "ඔබ දැනුම් දෙන විවාහ රෙජිස්ට්‍රාර්ගේ කොට්ඨාසය ලියන්න: ඔබ පසුගිය දින දහයක් හෝ වැඩි කාලයක් පදිංචිව සිටි කොට්ඨාසය. ඔබ දෙදෙනා වෙනත් කොට්ඨාසවල පදිංචි නම්, එක් එක් රෙජිස්ට්‍රාර් වෙත දැන්වීමක් දිය යුතුය.",
+      "example": "MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen",
+        "Fill in two copies of this notice (duplicate)"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න",
+        "මෙම දැන්වීමේ පිටපත් දෙකක් පුරවන්න"
+      ],
+      "commonMistakes": [
+        "Writing the division where the wedding will be held when you live elsewhere"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "registrar-district",
+      "sectionId": "to",
+      "page": 0,
+      "box": [
+        257.6,
+        130,
+        272.2,
+        785
+      ],
+      "officialLabel": "the District of",
+      "label": "District",
+      "labelSi": "දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district of that registrar's division.",
+      "whatToWriteSi": "එම රෙජිස්ට්‍රාර් කොට්ඨාසය අයත් දිස්ත්‍රික්කය ලියන්න.",
+      "example": "COLOMBO",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing the province instead of the district"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "notice-giver",
+      "sectionId": "to",
+      "page": 0,
+      "box": [
+        273.6,
+        250,
+        288.9,
+        760
+      ],
+      "officialLabel": "I, the undersigned … hereby",
+      "label": "Your full name (the person giving notice)",
+      "labelSi": "දැන්වීම දෙන ඔබේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your own full name. You are one of the two people getting married; the other party is described in the table below.",
+      "whatToWriteSi": "ඔබේම සම්පූර්ණ නම ලියන්න. ඔබ විවාහ වන දෙදෙනාගෙන් එක් අයෙකි; අනෙක් පාර්ශ්වය පහත වගුවේ විස්තර කෙරේ.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Full name, not initials",
+        "Same as on your NIC"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "ඔබේ හැඳුනුම්පතේ ලෙසම"
+      ],
+      "commonMistakes": [
+        "Writing the registrar's name"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "place-of-marriage",
+      "sectionId": "to",
+      "page": 0,
+      "box": [
+        288.9,
+        360,
+        304.2,
+        765
+      ],
+      "officialLabel": "give you notice that a Marriage is intended to be held at * … within three calendar months",
+      "label": "Where the marriage will be held",
+      "labelSi": "විවාහය පැවැත්වීමට අදහස් කරන ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the name of the church, the registrar's office or other place where the marriage will be solemnized. The marriage must take place within three months of this notice.",
+      "whatToWriteSi": "විවාහය සිදු කරන දේවස්ථානය, රෙජිස්ට්‍රාර් කාර්යාලය හෝ වෙනත් ස්ථානයේ නම ලියන්න. විවාහය මෙම දැන්වීමෙන් මාස තුනක් ඇතුළත සිදු විය යුතුය.",
+      "example": "REGISTRAR'S OFFICE, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing a date here instead of a place"
+      ],
+      "freeText": true,
+      "officialInstruction": "* Here insert the name of Church, Registrar's Office or other place where the marriage is to be solemnized"
+    },
+    {
+      "id": "male-name",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        340.3,
+        308,
+        421.5,
+        555
+      ],
+      "officialLabel": "Name in full of each party (Male party)",
+      "label": "Full name (male)",
+      "labelSi": "සම්පූර්ණ නම (පුරුෂ පාර්ශ්වය)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the full name of each party, exactly as on the birth certificate.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ සම්පූර්ණ නම උප්පැන්න සහතිකයේ ඇති පරිදිම ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Full name, not initials",
+        "Same spelling as on the birth certificate"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "උප්පැන්න සහතිකයේ ඇති අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing only initials",
+        "Spelling that differs from the birth certificate"
+      ],
+      "number": "1",
+      "freeText": true
+    },
+    {
+      "id": "female-name",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        340.3,
+        557,
+        421.5,
+        803
+      ],
+      "officialLabel": "Name in full of each party (Female party)",
+      "label": "Full name (female)",
+      "labelSi": "සම්පූර්ණ නම (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the full name of each party, exactly as on the birth certificate.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ සම්පූර්ණ නම උප්පැන්න සහතිකයේ ඇති පරිදිම ලියන්න.",
+      "example": "NIROSHA KUMARI SILVA",
+      "rules": [
+        "Full name, not initials",
+        "Same spelling as on the birth certificate"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "උප්පැන්න සහතිකයේ ඇති අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing only initials",
+        "Spelling that differs from the birth certificate"
+      ],
+      "number": "1",
+      "freeText": true
+    },
+    {
+      "id": "male-civil-condition",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        422.9,
+        308,
+        477.8,
+        555
+      ],
+      "officialLabel": "Civil Condition† (Male party)",
+      "label": "Civil condition (male)",
+      "labelSi": "සිවිල් තත්ත්වය (පුරුෂ පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write Bachelor or Widower for the man, Spinster or Widow for the woman. If divorced, write \"The divorced husband (or wife) of\", the former spouse's name, and the former surname as the form's note shows.",
+      "whatToWriteSi": "පුරුෂයා සඳහා අවිවාහක (Bachelor) හෝ වැන්දඹු (Widower) ද, ස්ත්‍රිය සඳහා අවිවාහක (Spinster) හෝ වැන්දඹු (Widow) ද ලියන්න. දික්කසාද වී නම්, ආකෘතියේ සටහනේ පරිදි හිටපු කලත්‍රයාගේ නම සමඟ ලියන්න.",
+      "example": "BACHELOR",
+      "rules": [
+        "Bachelor/Widower for the man, Spinster/Widow for the woman"
+      ],
+      "rulesSi": [
+        "පුරුෂයාට Bachelor/Widower, ස්ත්‍රියට Spinster/Widow"
+      ],
+      "commonMistakes": [
+        "Writing \"single\" or \"married\"",
+        "Not giving the divorce details when divorced"
+      ],
+      "number": "2",
+      "freeText": true,
+      "officialInstruction": "† i.e. bachelor or widower, spinster or widow. In the case of divorced persons the condition is described as \"The divorced husband/wife of …\""
+    },
+    {
+      "id": "female-civil-condition",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        422.9,
+        557,
+        477.8,
+        803
+      ],
+      "officialLabel": "Civil Condition† (Female party)",
+      "label": "Civil condition (female)",
+      "labelSi": "සිවිල් තත්ත්වය (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write Bachelor or Widower for the man, Spinster or Widow for the woman. If divorced, write \"The divorced husband (or wife) of\", the former spouse's name, and the former surname as the form's note shows.",
+      "whatToWriteSi": "පුරුෂයා සඳහා අවිවාහක (Bachelor) හෝ වැන්දඹු (Widower) ද, ස්ත්‍රිය සඳහා අවිවාහක (Spinster) හෝ වැන්දඹු (Widow) ද ලියන්න. දික්කසාද වී නම්, ආකෘතියේ සටහනේ පරිදි හිටපු කලත්‍රයාගේ නම සමඟ ලියන්න.",
+      "example": "SPINSTER",
+      "rules": [
+        "Bachelor/Widower for the man, Spinster/Widow for the woman"
+      ],
+      "rulesSi": [
+        "පුරුෂයාට Bachelor/Widower, ස්ත්‍රියට Spinster/Widow"
+      ],
+      "commonMistakes": [
+        "Writing \"single\" or \"married\"",
+        "Not giving the divorce details when divorced"
+      ],
+      "number": "2",
+      "freeText": true,
+      "officialInstruction": "† i.e. bachelor or widower, spinster or widow. In the case of divorced persons the condition is described as \"The divorced husband/wife of …\""
+    },
+    {
+      "id": "male-race-profession",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        479.2,
+        308,
+        526.4,
+        555
+      ],
+      "officialLabel": "Race and rank or profession (Male party)",
+      "label": "Race and occupation (male)",
+      "labelSi": "ජාතිය හා තරාතිරම හෝ රක්ෂාව (පුරුෂ පාර්ශ්වය)",
+      "kind": "occupation",
+      "required": "always",
+      "whatToWrite": "Write the race (as on the birth certificate) and the job of each party, for example SINHALESE, TEACHER.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ ජාතිය (උප්පැන්න සහතිකයේ ලෙස) සහ රැකියාව ලියන්න, උදා: SINHALESE, TEACHER.",
+      "example": "SINHALESE, TEACHER",
+      "rules": [
+        "Race and occupation, separated by a comma"
+      ],
+      "rulesSi": [
+        "ජාතිය සහ රැකියාව, කොමාවකින් වෙන් කර"
+      ],
+      "commonMistakes": [
+        "Writing the religion instead of the race"
+      ],
+      "number": "3",
+      "freeText": true
+    },
+    {
+      "id": "female-race-profession",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        479.2,
+        557,
+        526.4,
+        803
+      ],
+      "officialLabel": "Race and rank or profession (Female party)",
+      "label": "Race and occupation (female)",
+      "labelSi": "ජාතිය හා තරාතිරම හෝ රක්ෂාව (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "occupation",
+      "required": "always",
+      "whatToWrite": "Write the race (as on the birth certificate) and the job of each party, for example SINHALESE, TEACHER.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ ජාතිය (උප්පැන්න සහතිකයේ ලෙස) සහ රැකියාව ලියන්න, උදා: SINHALESE, TEACHER.",
+      "example": "SINHALESE, NURSE",
+      "rules": [
+        "Race and occupation, separated by a comma"
+      ],
+      "rulesSi": [
+        "ජාතිය සහ රැකියාව, කොමාවකින් වෙන් කර"
+      ],
+      "commonMistakes": [
+        "Writing the religion instead of the race"
+      ],
+      "number": "3",
+      "freeText": true
+    },
+    {
+      "id": "male-age",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        527.8,
+        308,
+        570.1,
+        555
+      ],
+      "officialLabel": "Age last Birthday (Male party)",
+      "label": "Age (male)",
+      "labelSi": "පසුගිය උපන් දිනයේ වයස (පුරුෂ පාර්ශ්වය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the age of each party at the last birthday. Both must be at least 18.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ පසුගිය උපන් දිනයේ වයස ලියන්න. දෙදෙනාම අවම වශයෙන් 18 විය යුතුය.",
+      "example": "30",
+      "rules": [
+        "Age in years, both at least 18"
+      ],
+      "rulesSi": [
+        "වයස අවුරුදුවලින්, දෙදෙනාම අවම 18"
+      ],
+      "commonMistakes": [
+        "Writing the date of birth instead of the age"
+      ],
+      "number": "4",
+      "freeText": true
+    },
+    {
+      "id": "female-age",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        527.8,
+        557,
+        570.1,
+        803
+      ],
+      "officialLabel": "Age last Birthday (Female party)",
+      "label": "Age (female)",
+      "labelSi": "පසුගිය උපන් දිනයේ වයස (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the age of each party at the last birthday. Both must be at least 18.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ පසුගිය උපන් දිනයේ වයස ලියන්න. දෙදෙනාම අවම වශයෙන් 18 විය යුතුය.",
+      "example": "28",
+      "rules": [
+        "Age in years, both at least 18"
+      ],
+      "rulesSi": [
+        "වයස අවුරුදුවලින්, දෙදෙනාම අවම 18"
+      ],
+      "commonMistakes": [
+        "Writing the date of birth instead of the age"
+      ],
+      "number": "4",
+      "freeText": true
+    },
+    {
+      "id": "male-dwelling",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        571.5,
+        308,
+        627.8,
+        555
+      ],
+      "officialLabel": "Dwelling Place (Male party)",
+      "label": "Home address (male)",
+      "labelSi": "පදිංචි ස්ථානය (පුරුෂ පාර්ශ්වය)",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the address where each party lives now.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය දැනට පදිංචි ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out the town"
+      ],
+      "number": "5",
+      "freeText": true
+    },
+    {
+      "id": "female-dwelling",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        571.5,
+        557,
+        627.8,
+        803
+      ],
+      "officialLabel": "Dwelling Place (Female party)",
+      "label": "Home address (female)",
+      "labelSi": "පදිංචි ස්ථානය (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the address where each party lives now.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය දැනට පදිංචි ලිපිනය ලියන්න.",
+      "example": "45 LAKE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out the town"
+      ],
+      "number": "5",
+      "freeText": true
+    },
+    {
+      "id": "male-division-district",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        629.2,
+        308,
+        677.8,
+        555
+      ],
+      "officialLabel": "Division and Revenue District (Male party)",
+      "label": "Division and district (male)",
+      "labelSi": "කොට්ඨාසය හා ආදායම් දිස්ත්‍රික්කය (පුරුෂ පාර්ශ්වය)",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the registrar's division and the district where each party lives.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය පදිංචි රෙජිස්ට්‍රාර් කොට්ඨාසය සහ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "MAHARAGAMA, COLOMBO",
+      "rules": [
+        "Division, then district"
+      ],
+      "rulesSi": [
+        "කොට්ඨාසය, ඊළඟට දිස්ත්‍රික්කය"
+      ],
+      "commonMistakes": [
+        "Writing only the district"
+      ],
+      "number": "6",
+      "freeText": true
+    },
+    {
+      "id": "female-division-district",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        629.2,
+        557,
+        677.8,
+        803
+      ],
+      "officialLabel": "Division and Revenue District (Female party)",
+      "label": "Division and district (female)",
+      "labelSi": "කොට්ඨාසය හා ආදායම් දිස්ත්‍රික්කය (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the registrar's division and the district where each party lives.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය පදිංචි රෙජිස්ට්‍රාර් කොට්ඨාසය සහ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "MAHARAGAMA, COLOMBO",
+      "rules": [
+        "Division, then district"
+      ],
+      "rulesSi": [
+        "කොට්ඨාසය, ඊළඟට දිස්ත්‍රික්කය"
+      ],
+      "commonMistakes": [
+        "Writing only the district"
+      ],
+      "number": "6",
+      "freeText": true
+    },
+    {
+      "id": "male-residence-length",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        679.2,
+        308,
+        719.4,
+        555
+      ],
+      "officialLabel": "Length of Residence in Division (Male party)",
+      "label": "How long you have lived there (male)",
+      "labelSi": "කොට්ඨාසයේ පදිංචි කාලය (පුරුෂ පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write how long each party has lived in that division, for example 5 YEARS. The registrar needs at least ten days before the notice.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය එම කොට්ඨාසයේ පදිංචිව සිටි කාලය ලියන්න, උදා: අවුරුදු 5. දැන්වීමට පෙර අවම දින දහයක් අවශ්‍යයි.",
+      "example": "5 YEARS",
+      "rules": [
+        "Years, months or days"
+      ],
+      "rulesSi": [
+        "අවුරුදු, මාස හෝ දින"
+      ],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "7",
+      "freeText": true
+    },
+    {
+      "id": "female-residence-length",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        679.2,
+        557,
+        719.4,
+        803
+      ],
+      "officialLabel": "Length of Residence in Division (Female party)",
+      "label": "How long you have lived there (female)",
+      "labelSi": "කොට්ඨාසයේ පදිංචි කාලය (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write how long each party has lived in that division, for example 5 YEARS. The registrar needs at least ten days before the notice.",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වය එම කොට්ඨාසයේ පදිංචිව සිටි කාලය ලියන්න, උදා: අවුරුදු 5. දැන්වීමට පෙර අවම දින දහයක් අවශ්‍යයි.",
+      "example": "3 YEARS",
+      "rules": [
+        "Years, months or days"
+      ],
+      "rulesSi": [
+        "අවුරුදු, මාස හෝ දින"
+      ],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "7",
+      "freeText": true
+    },
+    {
+      "id": "male-father",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        720.8,
+        308,
+        798.6,
+        555
+      ],
+      "officialLabel": "Father's Name in full and Rank or Profession (Male party)",
+      "label": "Father's full name and occupation (male)",
+      "labelSi": "පියාගේ සම්පූර්ණ නම හා තරාතිරම හෝ රක්ෂාව (පුරුෂ පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write each party's father's full name and his job (write DECEASED after the name if he has died, if the registrar asks).",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ පියාගේ සම්පූර්ණ නම සහ ඔහුගේ රැකියාව ලියන්න.",
+      "example": "KAMAL PERERA, BUSINESSMAN",
+      "rules": [
+        "Full name, then occupation"
+      ],
+      "rulesSi": [
+        "සම්පූර්ණ නම, ඊළඟට රැකියාව"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "8",
+      "freeText": true
+    },
+    {
+      "id": "female-father",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        720.8,
+        557,
+        798.6,
+        803
+      ],
+      "officialLabel": "Father's Name in full and Rank or Profession (Female party)",
+      "label": "Father's full name and occupation (female)",
+      "labelSi": "පියාගේ සම්පූර්ණ නම හා තරාතිරම හෝ රක්ෂාව (ස්ත්‍රී පාර්ශ්වය)",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write each party's father's full name and his job (write DECEASED after the name if he has died, if the registrar asks).",
+      "whatToWriteSi": "එක් එක් පාර්ශ්වයේ පියාගේ සම්පූර්ණ නම සහ ඔහුගේ රැකියාව ලියන්න.",
+      "example": "SUNIL SILVA, FARMER",
+      "rules": [
+        "Full name, then occupation"
+      ],
+      "rulesSi": [
+        "සම්පූර්ණ නම, ඊළඟට රැකියාව"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "8",
+      "freeText": true
+    },
+    {
+      "id": "residence-days",
+      "sectionId": "declaration",
+      "page": 1,
+      "box": [
+        111.1,
+        728,
+        127.1,
+        830
+      ],
+      "officialLabel": "And I further declare that I and (if the case be so) the other party herein named, for the space of … days immediately preceding the giving of this notice",
+      "label": "Days lived in the division before this notice",
+      "labelSi": "දැන්වීමට පෙර කොට්ඨාසයේ පදිංචිව සිටි දින ගණන",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the number of days you (and, if so, your partner) have lived in the division just before giving this notice. RGD requires at least ten days.",
+      "whatToWriteSi": "මෙම දැන්වීම දීමට පෙර ඔබ (සහ අදාළ නම් ඔබේ සහකරු/සහකාරිය) කොට්ඨාසයේ පදිංචිව සිටි දින ගණන ලියන්න. අවම වශයෙන් දින දහයක් අවශ්‍යයි.",
+      "example": "30",
+      "rules": [
+        "At least 10 days"
+      ],
+      "rulesSi": [
+        "අවම දින 10"
+      ],
+      "commonMistakes": [
+        "Writing years instead of days"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "residence-division",
+      "sectionId": "declaration",
+      "page": 1,
+      "box": [
+        131.2,
+        200,
+        146.5,
+        935
+      ],
+      "officialLabel": "within the above mentioned division of",
+      "label": "Division you live in",
+      "labelSi": "පදිංචි කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the name of the division you have lived in (the same division as at the top of page 1).",
+      "whatToWriteSi": "ඔබ පදිංචිව සිටි කොට්ඨාසයේ නම ලියන්න (1 වන පිටුවේ ඉහළ ඇති කොට්ඨාසයම).",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing a different division from page 1"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signed-date",
+      "sectionId": "declaration",
+      "page": 1,
+      "box": [
+        318.1,
+        598,
+        336.1,
+        935
+      ],
+      "officialLabel": "In witness whereof I have hereunto set and subscribed my hand this … day of …",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write the day after \"this\" and the month and year after \"day of\". Fill this in front of the witnesses and the officer who certifies the notice.",
+      "whatToWriteSi": "\"this\" ට පසු දිනය ද \"day of\" ට පසු මාසය සහ වර්ෂය ද ලියන්න. සාක්ෂිකරුවන් සහ දැන්වීම සහතික කරන නිලධාරියා ඉදිරියේ මෙය පුරවන්න.",
+      "example": "9TH DECEMBER 2026",
+      "rules": [
+        "Day, then month and year"
+      ],
+      "rulesSi": [
+        "දිනය, ඊළඟට මාසය සහ වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Signing before you are in front of the certifying officer"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            319.4,
+            600,
+            334.7,
+            700
+          ],
+          "text": "9TH"
+        },
+        {
+          "box": [
+            319.4,
+            775,
+            334.7,
+            935
+          ],
+          "text": "DECEMBER 2026"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "declaration",
+      "page": 1,
+      "box": [
+        341.7,
+        685,
+        362.5,
+        925
+      ],
+      "officialLabel": "Signature",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line, in front of the two witnesses and the officer who certifies the notice (a Marriage Registrar, Justice of the Peace, Notary Public or minister of religion).",
+      "whatToWriteSi": "සාක්ෂිකරුවන් දෙදෙනා සහ දැන්වීම සහතික කරන නිලධාරියා (විවාහ රෙජිස්ට්‍රාර්, සාමදාන විනිසුරු, නොතාරිස් හෝ දේවගැති) ඉදිරියේ තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign as on your NIC",
+        "Sign in front of the officer"
+      ],
+      "rulesSi": [
+        "ඔබේ හැඳුනුම්පතේ ලෙස අත්සන් කරන්න",
+        "නිලධාරියා ඉදිරියේ අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Signing at home before meeting the officer"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "witness1-name",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        415.3,
+        291,
+        455.6,
+        463
+      ],
+      "officialLabel": "Attesting Witnesses (1): Full Names",
+      "label": "Full name of witness 1",
+      "labelSi": "සාක්ෂිකරු 1 ගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "The first witness writes their full name. Witnesses must be adults who see you sign.",
+      "whatToWriteSi": "සාක්ෂිකරු 1 තම සම්පූර්ණ නම ලියයි. සාක්ෂිකරුවන් ඔබ අත්සන් කරනු දකින වැඩිහිටියන් විය යුතුය.",
+      "example": "W.K. SILVA",
+      "rules": [
+        "Full name, not initials only"
+      ],
+      "rulesSi": [
+        "සම්පූර්ණ නම"
+      ],
+      "commonMistakes": [
+        "A witness who did not see you sign"
+      ],
+      "number": "(1)",
+      "freeText": true
+    },
+    {
+      "id": "witness1-profession",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        415.3,
+        464,
+        455.6,
+        600
+      ],
+      "officialLabel": "Attesting Witnesses (1): Rank or Profession",
+      "label": "Occupation of witness 1",
+      "labelSi": "සාක්ෂිකරු 1 ගේ තරාතිරම හෝ රක්ෂාව",
+      "kind": "occupation",
+      "required": "always",
+      "whatToWrite": "Write the witness's job.",
+      "whatToWriteSi": "සාක්ෂිකරුගේ රැකියාව ලියන්න.",
+      "example": "ACCOUNTANT",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "(1)",
+      "freeText": true
+    },
+    {
+      "id": "witness1-residence",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        415.3,
+        601,
+        455.6,
+        806
+      ],
+      "officialLabel": "Attesting Witnesses (1): Place of Residence",
+      "label": "Address of witness 1",
+      "labelSi": "සාක්ෂිකරු 1 ගේ පදිංචි ස්ථානය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the witness's home address.",
+      "whatToWriteSi": "සාක්ෂිකරුගේ නිවසේ ලිපිනය ලියන්න.",
+      "example": "20 HIGH LEVEL ROAD, MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving out the town"
+      ],
+      "number": "(1)",
+      "freeText": true
+    },
+    {
+      "id": "witness1-signature",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        415.3,
+        807,
+        455.6,
+        920
+      ],
+      "officialLabel": "Attesting Witnesses (1): Signature",
+      "label": "Signature of witness 1",
+      "labelSi": "සාක්ෂිකරු 1 ගේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "The witness signs here, in front of you and the certifying officer.",
+      "whatToWriteSi": "සාක්ෂිකරු ඔබ සහ සහතික කරන නිලධාරියා ඉදිරියේ මෙහි අත්සන් කරයි.",
+      "example": "W.K.Silva",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Signing for the witness yourself"
+      ],
+      "number": "(1)",
+      "freeText": true
+    },
+    {
+      "id": "witness2-name",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        456.2,
+        291,
+        497.2,
+        463
+      ],
+      "officialLabel": "Attesting Witnesses (2): Full Names",
+      "label": "Full name of witness 2",
+      "labelSi": "සාක්ෂිකරු 2 ගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "The second witness writes their full name. Witnesses must be adults who see you sign.",
+      "whatToWriteSi": "සාක්ෂිකරු 2 තම සම්පූර්ණ නම ලියයි. සාක්ෂිකරුවන් ඔබ අත්සන් කරනු දකින වැඩිහිටියන් විය යුතුය.",
+      "example": "R.M. FERNANDO",
+      "rules": [
+        "Full name, not initials only"
+      ],
+      "rulesSi": [
+        "සම්පූර්ණ නම"
+      ],
+      "commonMistakes": [
+        "A witness who did not see you sign"
+      ],
+      "number": "(2)",
+      "freeText": true
+    },
+    {
+      "id": "witness2-profession",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        456.2,
+        464,
+        497.2,
+        600
+      ],
+      "officialLabel": "Attesting Witnesses (2): Rank or Profession",
+      "label": "Occupation of witness 2",
+      "labelSi": "සාක්ෂිකරු 2 ගේ තරාතිරම හෝ රක්ෂාව",
+      "kind": "occupation",
+      "required": "always",
+      "whatToWrite": "Write the witness's job.",
+      "whatToWriteSi": "සාක්ෂිකරුගේ රැකියාව ලියන්න.",
+      "example": "ENGINEER",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "(2)",
+      "freeText": true
+    },
+    {
+      "id": "witness2-residence",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        456.2,
+        601,
+        497.2,
+        806
+      ],
+      "officialLabel": "Attesting Witnesses (2): Place of Residence",
+      "label": "Address of witness 2",
+      "labelSi": "සාක්ෂිකරු 2 ගේ පදිංචි ස්ථානය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the witness's home address.",
+      "whatToWriteSi": "සාක්ෂිකරුගේ නිවසේ ලිපිනය ලියන්න.",
+      "example": "8 STATION ROAD, MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving out the town"
+      ],
+      "number": "(2)",
+      "freeText": true
+    },
+    {
+      "id": "witness2-signature",
+      "sectionId": "witnesses",
+      "page": 1,
+      "box": [
+        456.2,
+        807,
+        497.2,
+        920
+      ],
+      "officialLabel": "Attesting Witnesses (2): Signature",
+      "label": "Signature of witness 2",
+      "labelSi": "සාක්ෂිකරු 2 ගේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "The witness signs here, in front of you and the certifying officer.",
+      "whatToWriteSi": "සාක්ෂිකරු ඔබ සහ සහතික කරන නිලධාරියා ඉදිරියේ මෙහි අත්සන් කරයි.",
+      "example": "R.M.Fernando",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Signing for the witness yourself"
+      ],
+      "number": "(2)",
+      "freeText": true
+    }
+  ]
+}

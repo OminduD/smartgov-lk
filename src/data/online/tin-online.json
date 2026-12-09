@@ -1,0 +1,33 @@
+{
+  "id": "tin-online",
+  "serviceIds": [
+    "tin-registration"
+  ],
+  "title": "Register for a TIN online as an individual (IRD Taxpayer Registration e-Service)",
+  "portal": {
+    "name": "Inland Revenue Department – Registration eService (RAMIS)",
+    "url": "https://eservices.ird.gov.lk/Registration/TINRegistration/ShowRequestHeader"
+  },
+  "sources": [
+    {
+      "title": "Inland Revenue Department – How to register as a taxpayer (quick guide, TIN Registration v0.11)",
+      "url": "https://www.ird.gov.lk/en/eServices/Lists/Registration/Attachments/1/TIN%20Registration%20v0%2011.pdf"
+    },
+    {
+      "title": "Inland Revenue Department – Taxpayer Guidelines for Registration and Update (2026)",
+      "url": "https://www.ird.gov.lk/en/Downloads/SiteAssets/TPR_Guidelines_2026_E.pdf"
+    },
+    {
+      "title": "Inland Revenue Department – e-Services: Taxpayer Registration",
+      "url": "https://www.ird.gov.lk/en/eServices/sitepages/Registration.aspx?menuid=180101"
+    },
+    {
+      "title": "IRD Registration eService (RAMIS) – Taxpayer Registration Details page",
+      "url": "https://eservices.ird.gov.lk/Registration/TINRegistration/ShowRequestHeader"
+    },
+    {
+      "title": "Simplebooks – How to get a TIN number in Sri Lanka online (2026 guide, secondary source)",
+      "url": "https://simplebooks.com/srilanka/tin-registration-in-sri-lanka-latest-update"
+    }
+  ]
+}

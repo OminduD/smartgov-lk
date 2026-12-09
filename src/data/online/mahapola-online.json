@@ -1,0 +1,61 @@
+{
+  "id": "mahapola-online",
+  "serviceIds": [
+    "mahapola-scholarship"
+  ],
+  "title": "Mahapola scholarship online registration",
+  "portal": {
+    "name": "Mahapola Online Registration (Mahapola Higher Education Scholarship Trust Fund)",
+    "url": "https://mahapola.lk/BankApp2025/"
+  },
+  "sources": [
+    {
+      "title": "Mahapola Trust Fund – Important notice to Mahapola scholarship recipients (online registration, 2024/2025)",
+      "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=128:not-registered-2024-25&catid=8:latest-news&Itemid=124&lang=en"
+    },
+    {
+      "title": "Mahapola Online Registration portal – login page",
+      "url": "https://mahapola.lk/BankApp2025/"
+    },
+    {
+      "title": "Instructions for Online Registration published on the website of the Mahapola Trust Fund (Eastern University notice, 2024/2025)",
+      "url": "https://esn.ac.lk/sites/default/files/2026-07/Notice.pdf"
+    },
+    {
+      "title": "University of Colombo, Faculty of Science – Online Registration of Mahapola Scholarship (2024/2025 intake)",
+      "url": "https://science.cmb.ac.lk/study-areas/online-registration-of-mahapola-scholarship/"
+    },
+    {
+      "title": "University of Jaffna Welfare Services – Awarding of Mahapola Higher Education Scholarship (2024/2025)",
+      "url": "https://welfare.jfn.ac.lk/2026/07/21/awarding-of-mahapola-higher-education-scholarship/"
+    },
+    {
+      "title": "University of Kelaniya – Mahapola online registration instructions",
+      "url": "https://news.kln.ac.lk/images/news25/January/not15/Instructions.pdf"
+    },
+    {
+      "title": "Rajarata University – Mahapola bank detail change request (bank detail labels)",
+      "url": "https://www.rjt.ac.lk/wp-content/uploads/2022/05/mahapola-bank-detail-change.pdf"
+    },
+    {
+      "title": "Sri Lanka Law College – Mahapola scholarship application (family, income and Grama Niladhari / Divisional Secretary certification sections)",
+      "url": "https://www.sllc.ac.lk/uploaded_docs/1758278240_Mahapola.pdf"
+    },
+    {
+      "title": "SLIATE – Mahapola scholarship application, academic year 2026",
+      "url": "https://www.sliate.ac.lk/attachments/article/486/2026%20Acdemic%20Year%20Mahapola%20%20Application.pdf"
+    },
+    {
+      "title": "SLIATE – Instructions for applicants to fill the Mahapola scholarship application form (2026)",
+      "url": "https://www.sliate.ac.lk/attachments/article/486/Instruction%20Form%20(Mahapola).pdf"
+    },
+    {
+      "title": "Mahapola Trust Fund – Eligibility criteria",
+      "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=38&Itemid=160&lang=en"
+    },
+    {
+      "title": "Mahapola Trust Fund – Restructuring of Mahapola scholarship monthly installment payments (guideline)",
+      "url": "https://mahapola.lk/images/pdf/2020/Guideline_English.pdf"
+    }
+  ]
+}

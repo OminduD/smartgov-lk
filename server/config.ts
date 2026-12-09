@@ -11,6 +11,8 @@ const environmentSchema = z.object({
   GEMINI_MODEL: modelName.default('gemini-3.1-flash-lite'),
   GEMINI_DOCUMENT_MODEL: modelName.optional(),
   GEMINI_VOICE_MODEL: modelName.optional(),
+  /** Comma-separated models tried in order after the primary one hits a quota (429) or overload (503). */
+  GEMINI_FALLBACK_MODELS: z.string().regex(/^gemini-[a-z0-9.-]+(\s*,\s*gemini-[a-z0-9.-]+)*$/).default('gemini-3.5-flash-lite,gemini-3.1-flash-lite'),
   GEMINI_TTS_MODEL: modelName.default('gemini-3.8-flash-tts'),
   ENABLE_SYNTHETIC_ANALYSIS: z.enum(['true', 'false']).default('false'),
 });

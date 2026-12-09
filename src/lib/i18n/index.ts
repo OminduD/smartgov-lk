@@ -3,6 +3,7 @@ import en from '@/src/locales/en.json';
 import si from '@/src/locales/si.json';
 import ta from '@/src/locales/ta.json';
 import type { SupportedLanguage } from '@/src/types';
+import { contentVersion, subscribeContent, tc as translateContent } from '@/src/lib/i18n-content/store';
 
 type TranslationDictionary = typeof en;
 
@@ -16,7 +17,11 @@ interface I18nContextValue {
   language: SupportedLanguage;
   setLanguage: (lang: SupportedLanguage) => void;
   t: (path: string) => string;
+  /** `t` with `{name}`-style variables filled in. */
+  tf: (path: string, vars: Record<string, string | number>) => string;
   dict: TranslationDictionary;
+  /** Content text (services, forms, AI answers written in English) in the current language. */
+  tc: (text: string) => string;
 }
 
 const I18nContext = createContext<I18nContextValue | undefined>(undefined);
@@ -34,6 +39,10 @@ function getNestedValue(obj: Record<string, unknown>, path: string): string | un
     }
   }
   return typeof current === 'string' ? current : undefined;
+}
+
+export function fillTemplate(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
@@ -60,7 +69,12 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     }
   }, [language]);
 
+  // Re-render when background content translations arrive.
+  const version = React.useSyncExternalStore(subscribeContent, contentVersion, contentVersion);
+  void version;
+
   const dict = dictionaries[language] ?? dictionaries.en;
+  const tc = (text: string) => translateContent(text, language);
 
   const t = (path: string): string => {
     return (
@@ -70,9 +84,11 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
     );
   };
 
+  const tf = (path: string, vars: Record<string, string | number>) => fillTemplate(t(path), vars);
+
   return React.createElement(
     I18nContext.Provider,
-    { value: { language, setLanguage, t, dict } },
+    { value: { language, setLanguage, t, tf, dict, tc } },
     children
   );
 }

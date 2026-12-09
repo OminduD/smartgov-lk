@@ -5,7 +5,9 @@ export type ServiceCategory =
   | 'identity_civil'
   | 'transport_licensing'
   | 'police_clearance'
-  | 'other_certificates';
+  | 'other_certificates'
+  | 'welfare'
+  | 'education';
 
 export type ChecklistStatus =
   | 'not_uploaded'
@@ -82,6 +84,10 @@ export interface ServiceRequirement {
   notes?: string;
   sourceIds?: string[];
   verificationStatus: VerificationStatus;
+  /** Links to a reviewed form map in `src/data/forms/`, e.g. 'k35a'. */
+  formId?: string;
+  /** Short "where to get it"; falls back to `description`. */
+  howToGet?: string;
 }
 
 export interface ServiceFAQ {
@@ -120,6 +126,15 @@ export interface ExtractedField {
   confidence: number;
   isSensitive?: boolean;
   maskedValue?: string;
+  /** Where the value sits on the uploaded (normalised) image, 0–1000. Not sensitive. */
+  box?: Box | null;
+}
+
+/** A form-map rule the filled form breaks, found in the same extraction call. */
+export interface RuleViolation {
+  formFieldId: string;
+  rule: string;
+  box: Box | null;
 }
 
 export interface DocumentAnalysis {
@@ -129,6 +144,11 @@ export interface DocumentAnalysis {
   imageQuality: 'clear' | 'acceptable' | 'unclear';
   extractedFields: ExtractedField[];
   missingFields: string[];
+  ruleViolations?: RuleViolation[];
+  /** 'full' when the requirement has an evidence profile, 'basic' in generic mode. */
+  checkLevel?: 'full' | 'basic';
+  /** Generic mode: is this plausibly the expected document? */
+  plausible?: 'yes' | 'no' | 'unsure';
   expiryStatus: 'valid' | 'expiring_soon' | 'expired' | 'not_applicable';
   warnings: string[];
   analyzedAt: string;
@@ -293,6 +313,8 @@ export interface ChatMessage {
   sources?: SourceReference[];
   claims?: { text: string; sourceIds: string[] }[];
   liveAudio?: LiveBundledAudio;
+  /** Civic AI's answer to a pasted or uploaded screenshot of a form. The filled sample is kept on this tab only. */
+  screenshot?: { guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl?: string };
 }
 
 export interface ChatConversation {
@@ -320,4 +342,38 @@ export interface KnowledgeChunk {
   verificationStatus: VerificationStatus;
   content: string;
   keywords: string[];
+}
+
+/** [ymin, xmin, ymax, xmax] on a 0–1000 scale relative to the (normalised) image — Gemini's convention. */
+export type Box = [ymin: number, xmin: number, ymax: number, xmax: number];
+
+export type ProblemKind =
+  | 'missing_document' | 'wrong_type' | 'unreadable' | 'missing_field'
+  | 'mismatch' | 'form_rule' | 'expired' | 'letter';
+
+/** One line of "what we checked" on a document. */
+export interface DocumentCheck {
+  id: string;
+  requirementId: string;
+  status: 'ok' | 'warn' | 'wrong';
+  label: string;
+}
+
+export interface Problem {
+  /** Stable: `${kind}:${requirementId}:${fieldKey ?? ''}` */
+  id: string;
+  kind: ProblemKind;
+  severity: 'wrong' | 'warn';
+  /** In the user's language. */
+  title: string;
+  explanation: string;
+  fixSteps: string[];
+  /** Documents involved. */
+  requirementIds: string[];
+  fieldKey?: string;
+  /** For form_rule: the field id in the form map. */
+  formFieldId?: string;
+  /** Where to crop; may be empty. `documentId` is the pack document's requirement id. */
+  boxes: Array<{ documentId: string; box: Box }>;
+  status: 'open' | 'fixed' | 'acknowledged';
 }

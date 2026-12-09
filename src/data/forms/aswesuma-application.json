@@ -1,0 +1,989 @@
+{
+  "id": "aswesuma-application",
+  "title": "\"Aswesuma\" model application form (second phase, 2024)",
+  "titleSi": "\"අස්වැසුම\" ආදර්ශ අයදුම්පත්‍රය - දෙවන අදියර (2024)",
+  "titleTa": "\"அஸ்வெசும\" மாதிரி விண்ணப்பப் படிவம் - இரண்டாம் கட்டம் (2024)",
+  "reviewed": false,
+  "serviceIds": [
+    "aswesuma-apply"
+  ],
+  "file": "/forms/aswesuma-application.pdf",
+  "cellPitch": 28.75,
+  "source": {
+    "url": "https://www.wbb.gov.lk/backend/assets/publications/sinhala_application_new.pdf",
+    "retrievedAt": "2026-12-08"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 612,
+      "heightPt": 1008
+    }
+  ],
+  "sections": [
+    {
+      "id": "basic",
+      "title": "(අ) Basic information",
+      "titleSi": "(අ) මූලික තොරතුරු",
+      "page": 0,
+      "box": [
+        124.5,
+        33,
+        250.2,
+        958
+      ]
+    },
+    {
+      "id": "applicant",
+      "title": "(ආ) About you, the applicant",
+      "titleSi": "(ආ) අයදුම්කරුගේ තොරතුරු",
+      "page": 0,
+      "box": [
+        256.8,
+        33,
+        568.9,
+        958
+      ]
+    },
+    {
+      "id": "members",
+      "title": "(ඇ) Household members",
+      "titleSi": "(ඇ) පවුලේ සාමාජිකයන් පිළිබඳ තොරතුරු",
+      "page": 0,
+      "box": [
+        576.8,
+        33,
+        737.7,
+        958
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Declaration and signature",
+      "titleSi": "ප්‍රකාශය සහ අත්සන",
+      "page": 0,
+      "box": [
+        746.8,
+        33,
+        850.0,
+        958
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "has-qr-hh",
+      "sectionId": "basic",
+      "page": 0,
+      "box": [
+        147.5,
+        726,
+        167.6,
+        905
+      ],
+      "officialLabel": "දැනටමත් අයදුම්කරුට හෝ පවුලේ සාමාජිකයෙකුට QR කේතයක්/HH අංකයක් තිබේද? (අදාළ පිළිතුර ඉදිරියෙන් ✓ ලකුණ යොදන්න)",
+      "label": "Do you already have a QR code or HH number?",
+      "labelSi": "දැනටමත් QR කේතයක් හෝ HH අංකයක් තිබේද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick ඔව් (Yes) if you or a household member got a QR code or HH number when your house was surveyed in the first phase. Tick නැත (No) if you are new.",
+      "whatToWriteSi": "පළමු අදියරේ නිවාස තොරතුරු සංගණනයේදී ඔබට හෝ පවුලේ සාමාජිකයෙකුට QR කේතයක් / HH අංකයක් ලැබුණේ නම් ඔව් ද, නව අයදුම්කරුවෙකු නම් නැත ද ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Ticking both",
+        "Ticking No when a household member already has an HH number"
+      ],
+      "number": "01",
+      "exampleParts": [
+        {
+          "box": [
+            150.0,
+            871,
+            165.1,
+            902
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "01",
+      "options": [
+        {
+          "label": "ඔව් (Yes)",
+          "box": [
+            150.0,
+            765,
+            165.1,
+            796
+          ],
+          "explain": "Your household was surveyed in phase one and has a QR code or HH number. Then fill 02 and 03."
+        },
+        {
+          "label": "නැත (No)",
+          "box": [
+            150.0,
+            871,
+            165.1,
+            902
+          ],
+          "explain": "You have no QR code or HH number. Leave 02 and 03 blank."
+        }
+      ]
+    },
+    {
+      "id": "hh-number",
+      "sectionId": "basic",
+      "page": 0,
+      "box": [
+        177.9,
+        395,
+        193.1,
+        800
+      ],
+      "officialLabel": "ඔව් නම්, අදාළ HH අංකය සඳහන් කරන්න*",
+      "label": "Your HH number",
+      "labelSi": "HH අංකය",
+      "kind": "number",
+      "required": "conditional",
+      "whatToWrite": "Only if you ticked Yes: write the HH number exactly as on the slip or SMS you received.",
+      "whatToWriteSi": "ඔව් ලකුණු කළේ නම් පමණක්: ඔබට ලැබුණු පත්‍රිකාවේ හෝ SMS පණිවිඩයේ ඇති HH අංකය නිවැරදිව ලියන්න.",
+      "example": "HH0000012345",
+      "rules": [
+        "Copy every character exactly"
+      ],
+      "rulesSi": [
+        "සෑම අක්ෂරයක්ම නිවැරදිව පිටපත් කරන්න"
+      ],
+      "commonMistakes": [
+        "Writing the NIC number here"
+      ],
+      "number": "02",
+      "condition": "Only if you have a QR code or HH number",
+      "freeText": true,
+      "officialInstruction": "01",
+      "ask": {
+        "id": "has-hh",
+        "question": "Did you or anyone in your household get a QR code or HH number in the first-phase Aswesuma survey?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Only if you ticked Yes: write the HH number exactly as on the slip or SMS you received."
+          },
+          {
+            "value": "no",
+            "label": "No, we are new applicants",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hh-nic",
+      "sectionId": "basic",
+      "page": 0,
+      "box": [
+        202.8,
+        448,
+        220.4,
+        793
+      ],
+      "officialLabel": "HH අංකයට අදාළ ජාතික හැඳුනුම්පත් අංකය*",
+      "label": "NIC number linked to the HH number",
+      "labelSi": "HH අංකයට අදාළ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Write the NIC number of the person the HH number was registered under, one character per box.",
+      "whatToWriteSi": "HH අංකය ලියාපදිංචි කළ පුද්ගලයාගේ හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් ලෙස ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි"
+      ],
+      "commonMistakes": [
+        "Writing a different family member's NIC"
+      ],
+      "number": "03",
+      "condition": "Only if you have a QR code or HH number",
+      "officialInstruction": "01",
+      "ask": {
+        "id": "has-hh",
+        "question": "Did you or anyone in your household get a QR code or HH number in the first-phase Aswesuma survey?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Write the NIC number of the person the HH number was registered under, one character per box."
+          },
+          {
+            "value": "no",
+            "label": "No, we are new applicants",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "language",
+      "sectionId": "basic",
+      "page": 0,
+      "box": [
+        225.9,
+        462,
+        239.8,
+        770
+      ],
+      "officialLabel": "වැඩසටහන පිළිබඳ දැනුම්දීම් කළ යුතු භාෂාව කුමක්ද ?",
+      "label": "Language for messages",
+      "labelSi": "දැනුම්දීම් සඳහා භාෂාව",
+      "kind": "text",
+      "required": "optional",
+      "whatToWrite": "Write the language you want WBB to use when it contacts you: Sinhala, Tamil or English.",
+      "whatToWriteSi": "සුබසාධක ප්‍රතිලාභ මණ්ඩලය ඔබව සම්බන්ධ කර ගැනීමට භාවිත කළ යුතු භාෂාව ලියන්න: සිංහල, දෙමළ හෝ ඉංග්‍රීසි.",
+      "example": "සිංහල",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "04",
+      "freeText": true
+    },
+    {
+      "id": "name-english",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        284.2,
+        385,
+        299.3,
+        940
+      ],
+      "officialLabel": "අයදුම්කරුගේ සම්පූර්ණ නම* (ඉංග්‍රීසි කැපිටල් අකුරෙන්)",
+      "label": "Your full name in English",
+      "labelSi": "ඔබේ සම්පූර්ණ නම (ඉංග්‍රීසියෙන්)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your full name in English BLOCK CAPITALS, as on your NIC.",
+      "whatToWriteSi": "ඔබේ හැඳුනුම්පතේ ඇති පරිදි සම්පූර්ණ නම ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Writing only initials",
+        "Writing in Sinhala here"
+      ],
+      "number": "05",
+      "freeText": true,
+      "officialInstruction": "05"
+    },
+    {
+      "id": "name-sinhala",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        312.7,
+        385,
+        343.0,
+        940
+      ],
+      "officialLabel": "අයදුම්කරුගේ සම්පූර්ණ නම (සිංහලෙන්)*",
+      "label": "Your full name in Sinhala",
+      "labelSi": "ඔබේ සම්පූර්ණ නම (සිංහලෙන්)",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your full name again in Sinhala (or Tamil, if you prefer Tamil).",
+      "whatToWriteSi": "ඔබේ සම්පූර්ණ නම නැවත සිංහලෙන් (දෙමළ කැමති නම් දෙමළෙන්) ලියන්න.",
+      "example": "අශාන් බණ්ඩාර පෙරේරා",
+      "rules": [
+        "Write in Sinhala or Tamil, whichever you prefer",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "ඔබ කැමති සිංහල හෝ දෙමළ භාෂාවෙන් ලියන්න",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Leaving it blank because you wrote it in English"
+      ],
+      "number": "06",
+      "freeText": true
+    },
+    {
+      "id": "address",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        343.7,
+        385,
+        373.4,
+        945
+      ],
+      "officialLabel": "ලිපිනය (ඉංග්‍රීසි කැපිටල් අකුරෙන්)*",
+      "label": "Your address in English",
+      "labelSi": "ලිපිනය (ඉංග්‍රීසියෙන්)",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the address where your household lives, in English BLOCK CAPITALS.",
+      "whatToWriteSi": "ඔබේ පවුල ජීවත් වන ලිපිනය ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Use BLOCK CAPITALS",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "ඉංග්‍රීසි කැපිටල් අකුරෙන් ලියන්න",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Writing a temporary or work address"
+      ],
+      "number": "07",
+      "freeText": true,
+      "officialInstruction": "05"
+    },
+    {
+      "id": "date-of-birth",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        395.3,
+        213,
+        411.1,
+        444
+      ],
+      "officialLabel": "උපන් දිනය* (දිනය / මාසය / වර්ෂය)",
+      "label": "Date of birth",
+      "labelSi": "උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write your date of birth: day (2 boxes), month (2 boxes), year (4 boxes).",
+      "whatToWriteSi": "ඔබේ උපන් දිනය ලියන්න: දිනය (කොටු 2), මාසය (කොටු 2), වර්ෂය (කොටු 4).",
+      "example": "12041996",
+      "rules": [
+        "Day, month, then year",
+        "One digit per box",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය, පසුව වර්ෂය",
+        "එක් කොටුවකට එක් ඉලක්කමක්",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Writing the year first"
+      ],
+      "number": "08",
+      "exampleParts": [
+        {
+          "box": [
+            395.3,
+            213,
+            411.1,
+            271
+          ],
+          "text": "12"
+        },
+        {
+          "box": [
+            395.3,
+            271,
+            411.1,
+            329
+          ],
+          "text": "04"
+        },
+        {
+          "box": [
+            395.3,
+            329,
+            411.1,
+            444
+          ],
+          "text": "1996"
+        }
+      ]
+    },
+    {
+      "id": "sex",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        382.5,
+        600,
+        398.3,
+        945
+      ],
+      "officialLabel": "ස්ත්‍රී/පුරුෂ",
+      "label": "Sex",
+      "labelSi": "ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write ස්ත්‍රී (female) or පුරුෂ (male).",
+      "whatToWriteSi": "ස්ත්‍රී හෝ පුරුෂ ලෙස ලියන්න.",
+      "example": "පුරුෂ",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "09",
+      "freeText": true
+    },
+    {
+      "id": "nic",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        419.6,
+        312,
+        437.2,
+        657
+      ],
+      "officialLabel": "ජාතික හැඳුනුම්පත් අංකය*",
+      "label": "Your NIC number",
+      "labelSi": "ඔබේ හැඳුනුම්පත් අංකය",
+      "kind": "nic",
+      "required": "always",
+      "whatToWrite": "Write your NIC number, one character per box. An old number is 9 digits and V.",
+      "whatToWriteSi": "ඔබේ හැඳුනුම්පත් අංකය එක් කොටුවකට එක් අක්ෂරයක් ලෙස ලියන්න.",
+      "example": "199610312345",
+      "rules": [
+        "One letter in each box",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "එක් කොටුවකට එක් අකුරක් පමණි",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Skipping a digit",
+        "Mixing up the old and new number"
+      ],
+      "number": "10",
+      "officialInstruction": "01"
+    },
+    {
+      "id": "province",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        442.0,
+        175,
+        456.6,
+        462
+      ],
+      "officialLabel": "පළාත*",
+      "label": "Province",
+      "labelSi": "පළාත",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the province you live in.",
+      "whatToWriteSi": "ඔබ පදිංචි පළාත ලියන්න.",
+      "example": "බස්නාහිර",
+      "rules": [
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Writing the district instead"
+      ],
+      "number": "11",
+      "freeText": true
+    },
+    {
+      "id": "district",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        442.0,
+        625,
+        456.6,
+        930
+      ],
+      "officialLabel": "දිස්ත්‍රික්කය*",
+      "label": "District",
+      "labelSi": "දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write your district.",
+      "whatToWriteSi": "ඔබේ දිස්ත්‍රික්කය ලියන්න.",
+      "example": "කොළඹ",
+      "rules": [
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [],
+      "number": "12",
+      "freeText": true
+    },
+    {
+      "id": "ds-division",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        459.0,
+        205,
+        473.6,
+        465
+      ],
+      "officialLabel": "ප්‍රාදේශීය ලේකම් කොට්ඨාශය*",
+      "label": "Divisional Secretariat division",
+      "labelSi": "ප්‍රාදේශීය ලේකම් කොට්ඨාසය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write your Divisional Secretariat division.",
+      "whatToWriteSi": "ඔබේ ප්‍රාදේශීය ලේකම් කොට්ඨාසය ලියන්න.",
+      "example": "මහරගම",
+      "rules": [
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [],
+      "number": "13",
+      "freeText": true
+    },
+    {
+      "id": "gn-division",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        459.0,
+        625,
+        473.6,
+        930
+      ],
+      "officialLabel": "ග්‍රාම නිලධාරී වසම*",
+      "label": "Grama Niladhari division",
+      "labelSi": "ග්‍රාම නිලධාරී වසම",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the name of your Grama Niladhari division.",
+      "whatToWriteSi": "ඔබේ ග්‍රාම නිලධාරී වසමේ නම ලියන්න.",
+      "example": "මහරගම බටහිර",
+      "rules": [
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [],
+      "number": "14",
+      "freeText": true
+    },
+    {
+      "id": "gn-number",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        484.5,
+        285,
+        499.1,
+        578
+      ],
+      "officialLabel": "ග්‍රාම නිලධාරී වසම් අංකය",
+      "label": "Grama Niladhari division number",
+      "labelSi": "ග්‍රාම නිලධාරී වසම් අංකය",
+      "kind": "number",
+      "required": "optional",
+      "whatToWrite": "Write the division number if you know it (your Grama Niladhari can tell you).",
+      "whatToWriteSi": "දන්නේ නම් වසම් අංකය ලියන්න (ග්‍රාම නිලධාරීගෙන් විමසිය හැක).",
+      "example": "123",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "15",
+      "freeText": true
+    },
+    {
+      "id": "mobile",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        503.9,
+        255,
+        518.5,
+        478
+      ],
+      "officialLabel": "ජංගම දුරකථන අංකය*",
+      "label": "Mobile number",
+      "labelSi": "ජංගම දුරකථන අංකය",
+      "kind": "phone",
+      "required": "always",
+      "whatToWrite": "Write an active mobile number of yours or of another adult in the household. WBB sends messages about the programme to it.",
+      "whatToWriteSi": "ඔබේ හෝ පවුලේ වෙනත් වැඩිහිටි සාමාජිකයෙකුගේ සක්‍රිය ජංගම දුරකථන අංකයක් ලියන්න. වැඩසටහන පිළිබඳ පණිවිඩ එයට එවනු ලැබේ.",
+      "example": "0771234567",
+      "rules": [
+        "10 digits starting with 0",
+        "A number that is switched on and in use",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "0 න් ආරම්භ වන ඉලක්කම් 10",
+        "භාවිතයේ ඇති අංකයක්",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Giving a number that is no longer used"
+      ],
+      "number": "16",
+      "freeText": true,
+      "officialInstruction": "16"
+    },
+    {
+      "id": "other-phone",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        503.9,
+        662,
+        518.5,
+        930
+      ],
+      "officialLabel": "වෙනත් දුරකථන අංක",
+      "label": "Other phone number",
+      "labelSi": "වෙනත් දුරකථන අංකය",
+      "kind": "phone",
+      "required": "optional",
+      "whatToWrite": "Another number WBB can use to reach you, if you have one.",
+      "whatToWriteSi": "ඔබව සම්බන්ධ කරගත හැකි වෙනත් අංකයක් ඇත්නම් ලියන්න.",
+      "example": "0112345678",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "number": "16",
+      "freeText": true
+    },
+    {
+      "id": "household-size",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        522.8,
+        385,
+        539.8,
+        501
+      ],
+      "officialLabel": "පවුලේ සිටින මුළු සාමාජිකයින් සංඛ්‍යාව*",
+      "label": "Number of people in your household",
+      "labelSi": "පවුලේ මුළු සාමාජික සංඛ්‍යාව",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write how many people live and eat together as your household, including you. A household is people who cook and eat together and share income and expenses.",
+      "whatToWriteSi": "ඔබ ඇතුළුව එකට ජීවත් වී, එකට ආහාර පිසා ගන්නා සහ ආදායම් වියදම් බෙදා ගන්නා පවුලේ සාමාජිකයින් ගණන ලියන්න.",
+      "example": "4",
+      "rules": [
+        "Count yourself too",
+        "Must match the members listed in (ඇ)",
+        "Required (starred): an incomplete form is rejected"
+      ],
+      "rulesSi": [
+        "ඔබවත් ගණන් කරන්න",
+        "(ඇ) කොටසේ සාමාජිකයින් ගණනට ගැළපිය යුතුය",
+        "අනිවාර්යයි (තරු ලකුණ): අසම්පූර්ණ අයදුම්පත් ප්‍රතික්ෂේප වේ"
+      ],
+      "commonMistakes": [
+        "Counting relatives who live and cook separately",
+        "A number that differs from the member list"
+      ],
+      "number": "17",
+      "freeText": true
+    },
+    {
+      "id": "samurdhi",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        542.8,
+        790,
+        562.8,
+        953
+      ],
+      "officialLabel": "මීට පෙර ඔබේ පවුල සමෘද්ධි ප්‍රතිලාභය ලබාගෙන තිබේද?",
+      "label": "Has your household received Samurdhi before?",
+      "labelSi": "මීට පෙර සමෘද්ධි ලැබුණාද?",
+      "kind": "checkbox",
+      "required": "always",
+      "whatToWrite": "Tick ඔව් (Yes) if your household has received the Samurdhi benefit before, otherwise tick නැත (No).",
+      "whatToWriteSi": "ඔබේ පවුලට මීට පෙර සමෘද්ධි ප්‍රතිලාභය ලැබී ඇත්නම් ඔව් ද, නැතිනම් නැත ද ලකුණු කරන්න.",
+      "example": "✓",
+      "rules": [
+        "Tick (✓) only one cage"
+      ],
+      "rulesSi": [
+        "එක් කොටුවක් පමණක් (✓) ලකුණු කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving both empty"
+      ],
+      "number": "18",
+      "exampleParts": [
+        {
+          "box": [
+            545.2,
+            919,
+            560.4,
+            950
+          ],
+          "text": "✓"
+        }
+      ],
+      "freeText": true,
+      "officialInstruction": "18",
+      "options": [
+        {
+          "label": "ඔව් (Yes)",
+          "box": [
+            545.2,
+            829,
+            560.4,
+            860
+          ],
+          "explain": "Your household has received Samurdhi payments before."
+        },
+        {
+          "label": "නැත (No)",
+          "box": [
+            545.2,
+            919,
+            560.4,
+            950
+          ],
+          "explain": "Your household has never received Samurdhi."
+        }
+      ]
+    },
+    {
+      "id": "members-name",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        632.1,
+        157,
+        729.8,
+        485
+      ],
+      "officialLabel": "සම්පූර්ණ නම",
+      "label": "Full name of each household member",
+      "labelSi": "එක් එක් සාමාජිකයාගේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "List everyone in your household, one per row, starting with yourself. If there are more than 6, attach a sheet with the same columns.",
+      "whatToWriteSi": "ඔබෙන් පටන්ගෙන පවුලේ සියලු සාමාජිකයින් එක් පේළියකට එක් අයෙකු බැගින් ලියන්න. 6කට වඩා සිටී නම් එම තීරු සහිත වෙනම පත්‍රයක් අමුණන්න.",
+      "example": "ASHAN BANDARA PERERA",
+      "rules": [
+        "One person per row",
+        "Attach a sheet if more than 6"
+      ],
+      "rulesSi": [
+        "එක් පේළියකට එක් අයෙකු",
+        "6කට වැඩි නම් අමුණුමක් එක් කරන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out children",
+        "Listing relatives who live in another household"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            632.1,
+            157,
+            647.2,
+            485
+          ],
+          "text": "ASHAN BANDARA PERERA"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "members-sex",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        632.1,
+        485,
+        729.8,
+        581
+      ],
+      "officialLabel": "ස්ත්‍රී/පුරුෂ",
+      "label": "Sex of each member",
+      "labelSi": "එක් එක් සාමාජිකයාගේ ස්ත්‍රී/පුරුෂ භාවය",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write ස්ත්‍රී (female) or පුරුෂ (male) for each person.",
+      "whatToWriteSi": "එක් එක් අය සඳහා ස්ත්‍රී හෝ පුරුෂ ලියන්න.",
+      "example": "පුරුෂ",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [],
+      "exampleParts": [
+        {
+          "box": [
+            632.1,
+            485,
+            647.2,
+            581
+          ],
+          "text": "පුරුෂ"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "members-dob",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        632.1,
+        581,
+        729.8,
+        718
+      ],
+      "officialLabel": "උපන් දිනය (දිනය / මාසය / වර්ෂය)",
+      "label": "Date of birth of each member",
+      "labelSi": "එක් එක් සාමාජිකයාගේ උපන් දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write each person's date of birth: day, month, year in the three small columns.",
+      "whatToWriteSi": "එක් එක් අයගේ උපන් දිනය දිනය, මාසය, වර්ෂය ලෙස කුඩා තීරු තුනේ ලියන්න.",
+      "example": "12 04 1996",
+      "rules": [
+        "Day, month, year"
+      ],
+      "rulesSi": [
+        "දිනය, මාසය, වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Leaving a child's date of birth blank"
+      ],
+      "exampleParts": [
+        {
+          "box": [
+            632.1,
+            581,
+            647.2,
+            718
+          ],
+          "text": "12 04 1996"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "members-nic",
+      "sectionId": "members",
+      "page": 0,
+      "box": [
+        632.1,
+        718,
+        729.8,
+        936
+      ],
+      "officialLabel": "ජාතික හැඳුනුම්පත් අංකය",
+      "label": "NIC number of each member aged 18+",
+      "labelSi": "18+ සාමාජිකයින්ගේ හැඳුනුම්පත් අංක",
+      "kind": "nic",
+      "required": "conditional",
+      "whatToWrite": "Write the NIC number of every member aged 18 or over. Leave it blank for children.",
+      "whatToWriteSi": "වයස 18 හෝ ඊට වැඩි සෑම සාමාජිකයෙකුගේම හැඳුනුම්පත් අංකය ලියන්න. ළමුන් සඳහා හිස්ව තබන්න.",
+      "example": "199610312345",
+      "rules": [
+        "Required for everyone aged 18 or over"
+      ],
+      "rulesSi": [
+        "වයස 18+ සැමට අනිවාර්යයි"
+      ],
+      "commonMistakes": [
+        "Leaving out an adult's NIC number"
+      ],
+      "condition": "Only for members aged 18 or over",
+      "exampleParts": [
+        {
+          "box": [
+            632.1,
+            718,
+            647.2,
+            936
+          ],
+          "text": "199610312345"
+        }
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 0,
+      "box": [
+        813.6,
+        80,
+        830.6,
+        290
+      ],
+      "officialLabel": "අයදුම්කරුගේ අත්සන",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Read the two statements above, then sign on the dotted line. By signing you confirm the details are true; giving false information can stop your benefits and lead to a fine or jail.",
+      "whatToWriteSi": "ඉහත ප්‍රකාශ දෙක කියවා තිත් රේඛාව මත අත්සන් කරන්න. අසත්‍ය තොරතුරු දීමෙන් ප්‍රතිලාභ අහිමි විය හැකි අතර දඩයකට හෝ සිරදඬුවමකට යටත් විය හැක.",
+      "example": "A.B.Perera",
+      "rules": [
+        "Sign only after checking every answer"
+      ],
+      "rulesSi": [
+        "සියලු පිළිතුරු පරීක්ෂා කිරීමෙන් පසුව පමණක් අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 0,
+      "box": [
+        813.6,
+        750,
+        830.6,
+        925
+      ],
+      "officialLabel": "දිනය",
+      "label": "Date",
+      "labelSi": "දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date.",
+      "whatToWriteSi": "අද දිනය ලියන්න.",
+      "example": "08/12/2026",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    }
+  ]
+}

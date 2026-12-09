@@ -130,7 +130,7 @@ test('new citizen queries retrieve procedure and facts for the correct service w
     }));
     assert.equal(reply.detectedServiceId, serviceId);
     assert.equal(reply.sources?.[0].url, supportingPassage.source.url);
-    assert.equal(reply.structuredCard?.primaryAction?.route, `/services/${serviceId}`);
+    assert.equal(reply.structuredCard?.primaryAction?.route, `/helper/${serviceId}`);
   }
   assert.equal(identifyService({ message: 'Can I use my passport?', serviceId: 'driving-licence-renewal', history: [] }), 'driving-licence-renewal');
   assert.equal(identifyService({ message: 'I need a certified copy of my marriage certificate', serviceId: 'marriage-registration', history: [] }), 'marriage-certificate');
@@ -314,13 +314,13 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
   const replacement = await (await fetch(base + '/services/nic-replacement')).json();
   assert.equal(replacement.data.readinessAvailable, false);
   assert.ok(replacement.data.requirements.some((item: { title: string }) => /police complaint/i.test(item.title)));
-  assert.equal((await json('/readiness/assess', { sessionId, serviceId: 'nic-replacement', answers: {}, evidenceIds: [] })).status, 404);
+  assert.equal((await json('/readiness/assess', { sessionId, serviceId: 'nic-replacement', answers: {}, evidenceIds: [] })).status, 200, 'guide-only services get a basic check');
   const checklist = await (await fetch(base + '/services/passport-new/checklist?' + new URLSearchParams(answers))).json();
   assert.equal(checklist.data.requirements.length, 4);
   assert.equal((await fetch(base + '/services/driving-licence')).status, 404);
   assert.equal((await json('/chat', { message: '', language: 'en' })).status, 400);
   assert.equal((await json('/chat', { message: 'Tell me a joke', language: 'en' })).status, 200);
-  assert.equal(aiCalls, 0);
+  assert.ok(aiCalls >= 1, 'open questions are answered by Civic AI, not refused');
   const chat = await (await json('/chat', { message: question, language: 'en' })).json();
   assert.equal(chat.data.claims[0].sourceIds[0], 'passport-form');
   assert.equal((await json('/chat', { message: 'passport provider failure', language: 'en' })).status, 429);
@@ -367,7 +367,7 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
   const changed = await (await upload(evidence[1].id)).json();
   ids[1] = changed.data.id;
   const mismatch = await (await assess(ids)).json();
-  assert.equal(mismatch.data.overallScore, 100);
+  assert.equal(mismatch.data.overallScore, 50, 'both documents in a mismatch have a must-fix problem');
   assert.notEqual(mismatch.data.status, 'ready_for_preparation');
   assert.ok(mismatch.data.consistencyIssues.some((issue: { status: string }) => issue.status === 'potential_mismatch'));
   assert.equal((await fetch(base + `/documents/${ids[1]}?sessionId=${sessionId}`, { method: 'DELETE' })).status, 200);

@@ -1,0 +1,38 @@
+{
+  "id": "passport-online",
+  "serviceIds": [
+    "passport-renewal",
+    "passport-damaged"
+  ],
+  "title": "Apply for a passport online (Online Passport Application System)",
+  "portal": {
+    "name": "Department of Immigration and Emigration – Online Passport Application System",
+    "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/#/home"
+  },
+  "sources": [
+    {
+      "title": "Department of Immigration and Emigration – Instructions to Apply Online for a Passport (Local Applicants, PDF)",
+      "url": "https://www.immigration.gov.lk/content/files/guidelines/Instructions%20for%20Online%20TD%20-%20Local%20Applicants%20-english_3.pdf"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Online passport application notice",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=65"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Passports (general information, photo studios)",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=7"
+    },
+    {
+      "title": "Online Passport Application System – portal home and its English screen text",
+      "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/assets/i18n/en.json"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Online Appointment System",
+      "url": "https://eservices.immigration.gov.lk/MakeAppointments/"
+    },
+    {
+      "title": "Daily Mirror – Online appointment system for passports now available",
+      "url": "https://dailymirror.lk/latest-news/Online-appointment-system-for-passports-now-available/342-295359"
+    }
+  ]
+}

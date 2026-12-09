@@ -9,3 +9,14 @@ coverage/
 
 # graft's local graph cache — regenerable, not committed (run `graft build`).
 /graft/
+
+# Helpers Civic AI built at runtime from official sites
+/server/.data/
+
+# Translation work files (inputs/outputs for translators)
+/i18n-work/
+__pycache__/
+
+# Built by `npm run package:extension` (also runs before dev and build)
+/public/downloads/
+/public/demo/ext/
