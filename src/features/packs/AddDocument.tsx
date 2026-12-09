@@ -150,6 +150,13 @@ export function AddDocument({ service, requirement }: { service: GovernmentServi
           </div>
           <p className="mt-0.5 text-sm text-ink-soft">{t('add.trayHint')}</p>
 
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Tile icon={<ImageIcon className="size-5" />} title={t('add.photo')} description={t('add.photoHint')} disabled={Boolean(busy) || full} onClick={() => photoInput.current?.click()} />
+            <Tile icon={<FileText className="size-5" />} title={t('add.pdf')} description={t('add.pdfHint')} disabled={Boolean(busy) || full} onClick={() => pdfInput.current?.click()} />
+            <Tile icon={<Camera className="size-5" />} title={t('add.camera')} description={t('add.cameraHint')} disabled={Boolean(busy) || full} onClick={() => setCamera(true)} />
+            <Tile icon={<Puzzle className="size-5" />} title={t('add.extension')} description={t('add.extensionHint')} disabled={!portal} onClick={() => setExtension(true)} />
+          </div>
+          {(pages.length > 0 || busy === 'preparing') && (
           <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <AnimatePresence initial={false}>
               {pages.map((p, i) => (
@@ -183,13 +190,8 @@ export function AddDocument({ service, requirement }: { service: GovernmentServi
               </li>
             )}
           </ol>
+          )}
 
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Tile icon={<ImageIcon className="size-5" />} title={t('add.photo')} description={t('add.photoHint')} disabled={Boolean(busy) || full} onClick={() => photoInput.current?.click()} />
-            <Tile icon={<FileText className="size-5" />} title={t('add.pdf')} description={t('add.pdfHint')} disabled={Boolean(busy) || full} onClick={() => pdfInput.current?.click()} />
-            <Tile icon={<Camera className="size-5" />} title={t('add.camera')} description={t('add.cameraHint')} disabled={Boolean(busy) || full} onClick={() => setCamera(true)} />
-            <Tile icon={<Puzzle className="size-5" />} title={t('add.extension')} description={t('add.extensionHint')} disabled={!portal} onClick={() => setExtension(true)} />
-          </div>
           <input ref={photoInput} type="file" accept="image/*" multiple className="sr-only" tabIndex={-1} onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ''; void addFiles(f); }} />
           <input ref={pdfInput} type="file" accept="application/pdf" className="sr-only" tabIndex={-1} onChange={(e) => { const f = [...(e.target.files ?? [])]; e.target.value = ''; void addFiles(f); }} />
 
