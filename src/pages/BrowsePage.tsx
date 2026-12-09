@@ -1,7 +1,8 @@
 import * as React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronRight, Search, Sparkles } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
+import GlassLogoButton from '@/src/components/ui/glass-logo-button';
 import { supportedServices } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { rankLocalIntent } from '@/src/lib/services/intent';
@@ -26,6 +27,7 @@ const CATEGORIES: Array<{ id: 'all' | ServiceCategory; labelKey: string }> = [
 /** Every service, searchable and grouped by category; each opens its guided helper. */
 export default function BrowsePage() {
   const { t, tf, language, tc } = useI18n();
+  const navigate = useNavigate();
   const reduce = useReducedMotion();
   const [params, setParams] = useSearchParams();
   const { packForService } = usePacks();
@@ -88,9 +90,16 @@ export default function BrowsePage() {
           {groups.length === 0 && <p className="mt-1 text-sm text-ink-soft">{t('build.ctaHint')}</p>}
           <div className={cn('flex flex-wrap items-center gap-3', groups.length === 0 && 'mt-4 justify-center')}>
             {query.trim().length >= 3 && (
-              <Link to={`/helper/new?${new URLSearchParams({ q: query.trim() })}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-primary-ink shadow-soft hover:opacity-90">
-                <Sparkles className="size-4" aria-hidden />{t('build.cta')}
-              </Link>
+              <GlassLogoButton
+                width={44}
+                height={44}
+                logoHeight={22}
+                radius={14}
+                label={t('build.cta')}
+                onClick={() => navigate(`/helper/new?${new URLSearchParams({ q: query.trim() })}`)}
+              >
+                {t('build.cta')}
+              </GlassLogoButton>
             )}
             <Link to={assistantUrl({ question: query })} className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
               {t('browse.askAi')}

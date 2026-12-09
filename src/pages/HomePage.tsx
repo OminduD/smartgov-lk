@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, AudioLines, Globe, LayoutGrid, Loader2, Mic, Search, Sparkles, Square } from 'lucide-react';
+import { ArrowRight, AudioLines, Globe, LayoutGrid, Loader2, Mic, Search, Square } from 'lucide-react';
 import { onlineGuides } from '@/src/data/online';
 import { ExtensionCard } from '@/src/features/online/ExtensionCard';
 import { HeroCrowd } from '@/src/components/ui/hero-crowd';
@@ -188,9 +188,6 @@ export default function HomePage() {
           <div className="civic-hero-actions flex w-full min-w-0 flex-col items-center">
             {searchBox}
             <div className="civic-hero-links civic-hero-reveal flex w-full max-w-2xl flex-wrap justify-center gap-2.5">
-              <button type="button" onClick={() => navigate('/assistant')} className="civic-hero-cta group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-ink shadow-[0_8px_20px_-9px_var(--color-brand-700)] hover:brightness-110 sm:text-base">
-                <Sparkles className="size-4" aria-hidden />{t('home.askAi')}
-              </button>
               <button type="button" onClick={() => navigate(assistantUrl({ live: true }))} className="group inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-xl bg-surface/90 px-5 text-sm font-semibold text-ink shadow-soft ring-1 ring-line hover:bg-surface sm:text-base">
                 <span className="relative grid size-5 place-items-center">
                   <span className="absolute inset-0 animate-ping rounded-full bg-primary/25 motion-reduce:hidden" aria-hidden />
