@@ -730,10 +730,11 @@
   "chatType": {
     "label": "Chat about",
     "general": "General",
-    "more": "More",
     "search": "Search all services",
     "none": "No service matches. Try another word.",
-    "privacy": "Ask anything. Pick what the chat is about for answers that fit you; a picture you send sets it too. Keep full ID numbers out of chat."
+    "privacy": "Ask anything. Pick what the chat is about for answers that fit you; a picture you send sets it too. Keep full ID numbers out of chat.",
+    "moreHint": "Type above to find any other service.",
+    "why": "Answers fit what you pick. A picture you send sets it too."
   },
   "viewer": {
     "title": "Picture",
