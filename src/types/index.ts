@@ -313,6 +313,8 @@ export interface ChatMessage {
   sources?: SourceReference[];
   claims?: { text: string; sourceIds: string[] }[];
   liveAudio?: LiveBundledAudio;
+  /** Civic AI's answer to a pasted or uploaded screenshot of a form. The filled sample is kept on this tab only. */
+  screenshot?: { guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl?: string };
 }
 
 export interface ChatConversation {

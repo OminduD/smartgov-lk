@@ -702,5 +702,27 @@
     "h2": "Click Open the official site. The site opens in a new tab with the helper on: point at any box to see what to type.",
     "h3": "Keep the CivicReady tab open beside it. It shows the screen you are on, box by box, with Civic AI's help in your language.",
     "howCta": "Find a service"
+  },
+  "shot": {
+    "hint": "Tip: paste a screenshot of any form (Ctrl+V) or drop it here. Civic AI tells you how to fill it and sends back a filled sample.",
+    "attach": "Send a screenshot or photo of a form",
+    "voice": "Speak your question",
+    "voiceStop": "Stop and use what I said",
+    "listening": "Listening…",
+    "live": "Live",
+    "yours": "Your screenshot",
+    "sampleAlt": "Your screenshot with sample answers written in each box",
+    "sampleCaption": "Filled sample: the numbers match the boxes below. The values are examples, not yours.",
+    "download": "Download",
+    "showBoxes": "Show all {n} boxes",
+    "hideBoxes": "Hide the boxes",
+    "sampleGone": "The filled sample was only kept until you closed the tab. Paste the screenshot again to see it."
+  },
+  "recent": {
+    "title": "Recent chats",
+    "empty": "Your chats with Civic AI will appear here. They are kept on this device only.",
+    "untitled": "New chat",
+    "messages": "{n} messages",
+    "delete": "Delete this chat"
   }
 }

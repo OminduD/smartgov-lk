@@ -1,7 +1,10 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, Loader2, Send, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, ImagePlus, Loader2, Mic, Radio, Send, Sparkles, Square, X } from 'lucide-react';
+import { useVoiceInput } from '@/src/lib/voice/voiceClient';
+import { imageFromTransfer } from '@/src/lib/media/filledSample';
+import { askAboutScreenshot, ScreenshotAnswer, type ScreenshotResult } from './ScreenshotAnswer';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
 import { assistantUrl } from '@/src/lib/assistant';
@@ -10,21 +13,24 @@ import { usePacks } from '@/src/features/packs/PacksContext';
 import { cn } from '@/src/lib/utils';
 
 export interface PanelContext {
-  serviceId: string;
+  /** Unset outside a helper: Civic AI answers in general. */
+  serviceId?: string;
   requirementId?: string;
   formId?: string;
   formFieldId?: string;
 }
-type Turn = { role: 'user' | 'assistant'; content: string; followUps?: string[]; failed?: boolean };
+type Turn = { role: 'user' | 'assistant'; content: string; followUps?: string[]; failed?: boolean; image?: string; shot?: ScreenshotResult };
 
 /**
  * Civic AI beside the helper: opens over the right edge (bottom sheet on phones) so the person keeps their
  * place in the form. Form questions go to the form assistant; anything else to the grounded service chat.
  */
-export function AskPanel({ open, context, initialQuestion, onClose }: {
+export function AskPanel({ open, context, initialQuestion, initialImage, onClose }: {
   open: boolean;
   context: PanelContext;
   initialQuestion?: { text: string; nonce: number };
+  /** A screenshot pasted anywhere on the site: sent as soon as the panel opens. */
+  initialImage?: { file: File; nonce: number };
   onClose: () => void;
 }) {
   const { t, tf, language } = useI18n();
@@ -37,8 +43,10 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
   const inputRef = React.useRef<HTMLTextAreaElement>(null);
   const listRef = React.useRef<HTMLDivElement>(null);
 
-  const service = findService(context.serviceId)?.service;
-  const requirement = context.requirementId ? findRequirement(context.requirementId, context.serviceId)?.requirement : undefined;
+  const fileRef = React.useRef<HTMLInputElement>(null);
+  const [dragging, setDragging] = React.useState(false);
+  const service = context.serviceId ? findService(context.serviceId)?.service : undefined;
+  const requirement = context.requirementId && context.serviceId ? findRequirement(context.requirementId, context.serviceId)?.requirement : undefined;
   const formId = context.formId ?? requirement?.formId;
   const topic = requirement?.title ?? service?.name ?? '';
 
@@ -68,11 +76,11 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
     const question = text.trim();
     if (!question || busy) return;
     setDraft('');
-    const history = turns.filter((x) => !x.failed).map((x) => ({ role: x.role, content: x.content }));
+    const history = turns.filter((x) => !x.failed && x.content).map((x) => ({ role: x.role, content: x.content }));
     setTurns((prev) => [...prev, { role: 'user', content: question }]);
     setBusy(true);
     try {
-      if (formId) {
+      if (formId && context.serviceId) {
         const answers = packForService(context.serviceId)?.formAnswers;
         const r = await civicApi.formAssist({ formId, fieldId: context.formFieldId, question, language, answers });
         setTurns((prev) => [...prev, { role: 'assistant', content: r.answer, followUps: r.followUps }]);
@@ -88,6 +96,45 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
       setBusy(false);
     }
   }, [busy, turns, formId, packForService, context.serviceId, context.formFieldId, language, requirement]);
+
+  const sendImage = React.useCallback(async (file: File) => {
+    if (busy) return;
+    const question = draft.trim();
+    setDraft('');
+    const image = URL.createObjectURL(file);
+    setTurns((prev) => [...prev, { role: 'user', content: question, image }]);
+    setBusy(true);
+    try {
+      const shot = await askAboutScreenshot(file, { language, serviceId: context.serviceId, question: question || undefined });
+      setTurns((prev) => [...prev, { role: 'assistant', content: '', shot }]);
+    } catch (e) {
+      setTurns((prev) => [...prev, { role: 'assistant', content: e instanceof Error ? e.message : String(e), failed: true }]);
+    } finally {
+      setBusy(false);
+    }
+  }, [busy, draft, language, context.serviceId]);
+
+  const voice = useVoiceInput({
+    language,
+    autoDetectLanguage: false,
+    aiConfigured: true,
+    onTranscript: (text) => setDraft((prev) => [prev.trim(), text].filter(Boolean).join(' ')),
+    messages: {
+      unsupported: t('assistant.voiceUnsupported'),
+      permissionDenied: t('assistant.voicePermissionDenied'),
+      noSpeech: t('assistant.voiceNoSpeech'),
+      failed: t('assistant.voiceFailed'),
+    },
+  });
+  const recording = voice.status === 'recording';
+
+  const lastImageNonce = React.useRef<number>(-1);
+  React.useEffect(() => {
+    if (open && initialImage && initialImage.nonce !== lastImageNonce.current) {
+      lastImageNonce.current = initialImage.nonce;
+      void sendImage(initialImage.file);
+    }
+  }, [open, initialImage, sendImage]);
 
   const lastNonce = React.useRef<number>(-1);
   React.useEffect(() => {
@@ -113,7 +160,11 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
           animate={{ opacity: 1, x: 0 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
+          onDragOver={(e) => { if ([...e.dataTransfer.items].some((i) => i.type.startsWith('image/'))) { e.preventDefault(); setDragging(true); } }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => { const f = imageFromTransfer(e.dataTransfer); setDragging(false); if (f) { e.preventDefault(); void sendImage(f); } }}
           className={cn(
+            dragging && 'ring-4 ring-primary/40',
             'fixed z-50 flex flex-col bg-surface shadow-[0_20px_60px_-20px_rgb(0_0_0/0.35)] no-print',
             'inset-x-0 bottom-0 h-[78dvh] rounded-t-3xl border-t border-line',
             'lg:inset-x-auto lg:top-[76px] lg:right-3 lg:bottom-3 lg:h-auto lg:w-[400px] lg:rounded-3xl lg:border',
@@ -143,6 +194,7 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
             {turns.length === 0 && (
               <div>
                 <p className="text-sm text-ink-soft">{t('askPanel.intro')}</p>
+                <p className="mt-2 rounded-xl bg-primary-tint px-3 py-2 text-xs text-primary">{t('shot.hint')}</p>
                 <div className="mt-3 flex flex-col items-start gap-2">
                   {starters.map((s) => (
                     <button key={s} type="button" onClick={() => void send(s)} className="rounded-2xl bg-surface-2 px-3 py-2 text-left text-sm hover:bg-primary-tint cursor-pointer">{s}</button>
@@ -153,10 +205,12 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
             {turns.map((turn, i) => (
               <div key={i} className={cn('flex', turn.role === 'user' ? 'justify-end' : 'justify-start')}>
                 <div className={cn(
-                  'max-w-[88%] whitespace-pre-line rounded-2xl px-3 py-2 text-sm',
+                  'whitespace-pre-line rounded-2xl px-3 py-2 text-sm',
+                  turn.shot ? 'w-full' : 'max-w-[88%]',
                   turn.role === 'user' ? 'bg-primary text-primary-ink' : turn.failed ? 'bg-wrong-tint text-wrong' : 'bg-surface-2 text-ink',
                 )}>
-                  {turn.content}
+                  {turn.image && <img src={turn.image} alt={t('shot.yours')} className={cn('max-h-48 rounded-lg', turn.content && 'mb-2')} />}
+                  {turn.shot ? <div className="whitespace-normal"><ScreenshotAnswer result={turn.shot} compact /></div> : turn.content}
                   {turn.role === 'assistant' && i === turns.length - 1 && !!turn.followUps?.length && (
                     <div className="mt-2 flex flex-col items-start gap-1.5">
                       {turn.followUps.map((f) => (
@@ -170,8 +224,24 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
             {busy && <p role="status" className="flex items-center gap-2 text-sm text-ink-soft"><Loader2 className="size-4 animate-spin" aria-hidden />{t('askPanel.thinking')}</p>}
           </div>
 
+          <div className="flex items-center gap-1 border-t border-line px-3 pt-2">
+            <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} title={t('shot.attach')} aria-label={t('shot.attach')} className="grid size-9 place-items-center rounded-full text-ink-soft hover:bg-surface-2 hover:text-ink disabled:opacity-40 cursor-pointer">
+              <ImagePlus className="size-5" aria-hidden />
+            </button>
+            {voice.supported && (
+              <button type="button" disabled={busy || voice.status === 'transcribing'} onClick={() => void voice.toggle()} title={recording ? t('shot.voiceStop') : t('shot.voice')} aria-label={recording ? t('shot.voiceStop') : t('shot.voice')} aria-pressed={recording}
+                className={cn('grid size-9 place-items-center rounded-full disabled:opacity-40 cursor-pointer', recording ? 'bg-wrong text-white' : 'text-ink-soft hover:bg-surface-2 hover:text-ink')}>
+                {voice.status === 'transcribing' ? <Loader2 className="size-5 animate-spin" aria-hidden /> : recording ? <Square className="size-4" aria-hidden /> : <Mic className="size-5" aria-hidden />}
+              </button>
+            )}
+            <button type="button" onClick={() => navigate(assistantUrl({ live: true }))} title={t('shot.live')} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-primary hover:bg-primary-tint cursor-pointer">
+              <Radio className="size-4" aria-hidden />{t('shot.live')}
+            </button>
+            {voice.error && <span role="alert" className="ml-1 truncate text-xs text-wrong">{voice.error}</span>}
+            <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void sendImage(f); }} />
+          </div>
           <form
-            className="flex items-end gap-2 border-t border-line p-3"
+            className="flex items-end gap-2 p-3 pt-2"
             onSubmit={(e) => { e.preventDefault(); void send(draft); }}
           >
             <textarea
@@ -179,9 +249,10 @@ export function AskPanel({ open, context, initialQuestion, onClose }: {
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send(draft); } }}
+              onPaste={(e) => { const f = imageFromTransfer(e.clipboardData); if (f) { e.preventDefault(); e.stopPropagation(); void sendImage(f); } }}
               rows={1}
               maxLength={400}
-              placeholder={t('askPanel.placeholder')}
+              placeholder={recording ? voice.interimTranscript || t('shot.listening') : t('askPanel.placeholder')}
               aria-label={t('askPanel.placeholder')}
               className="max-h-28 min-h-11 flex-1 resize-none rounded-2xl border border-line bg-paper px-3 py-2.5 text-sm focus-visible:outline-2 focus-visible:outline-primary"
             />

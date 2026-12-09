@@ -5,12 +5,17 @@ import {
   CheckCircle2,
   FileCheck2,
   FileText,
+  History,
   MessageSquarePlus,
   RotateCcw,
   ScanLine,
   X,
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
+import { RecentChats } from '@/src/components/assistant/RecentChats';
+import { askAboutScreenshot, ScreenshotAnswer } from '@/src/components/assistant/ScreenshotAnswer';
+import { Sheet } from '@/src/components/ui/sheet';
+import { imageFromTransfer } from '@/src/lib/media/filledSample';
 import {
   type AgentActivity,
   AiOrb,
@@ -86,9 +91,12 @@ export default function AssistantPage() {
     sendChatMessage,
     recordLiveIntroMessage,
     recordLiveScanTurn,
+    deleteConversation,
+    recordScreenshotTurn,
   } = useAppState();
+  const [recentOpen, setRecentOpen] = useState(false);
 
-  const [activeConvId, setActiveConvId] = useState<string>(() => conversations[0]?.id || '');
+  const [activeConvId, setActiveConvId] = useState<string>('');
   const [inputText, setInputText] = useState('');
   const [showAllSuggestions, setShowAllSuggestions] = useState(false);
   const [chatStatus, setChatStatus] = useState<'ready' | 'submitted' | 'streaming' | 'error'>('ready');
@@ -248,8 +256,7 @@ export default function AssistantPage() {
 
   const sending = chatStatus === 'submitted' || chatStatus === 'streaming';
 
-  const activeConversation =
-    conversations.find((c) => c.id === activeConvId) ?? conversations[0];
+  const activeConversation = conversations.find((c) => c.id === activeConvId);
 
   const clearStepTimers = () => {
     for (const timer of stepTimersRef.current) {
@@ -387,6 +394,90 @@ export default function AssistantPage() {
           hasDraft: inputText.trim().length > 0 || Boolean(stagedImage),
           hasAnswered,
         });
+
+  const openConversation = (id: string) => {
+    if (sending) return;
+    resetTurnState();
+    setActiveConvId(id);
+    setRecentOpen(false);
+  };
+
+  const removeConversation = (id: string) => {
+    if (sending) return;
+    deleteConversation(id);
+    if (id === activeConvId) { resetTurnState(); setActiveConvId(''); }
+  };
+
+  /** A screenshot of a form (pasted, dropped or picked): Civic AI says how to fill it and draws a filled sample. */
+  const handleScreenshot = async (file: File) => {
+    if (sending) return;
+    let targetId = activeConversation?.id;
+    if (!targetId) {
+      const created = createConversation(language);
+      targetId = created.id;
+      setActiveConvId(created.id);
+    }
+    const question = inputText.trim();
+    setInputText('');
+    setSendError('');
+    const previewUrl = URL.createObjectURL(file);
+    setPendingPrompt({ convId: targetId, text: question, previewUrl, fileName: file.name || 'screenshot.png', hideDefaultPrompt: !question });
+    setChatStatus('submitted');
+    try {
+      const { guide, sampleUrl } = await askAboutScreenshot(file, { language, serviceId: activeConversation?.serviceId, question: question || undefined });
+      recordScreenshotTurn(targetId, { question, fileName: file.name || 'screenshot.png', previewUrl, guide, sampleUrl, language });
+      setChatStatus('ready');
+      setHasAnswered(true);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : String(error));
+      setChatStatus('error');
+    } finally {
+      setPendingPrompt(null);
+    }
+  };
+
+  const handleScreenshotRef = useRef(handleScreenshot);
+  handleScreenshotRef.current = handleScreenshot;
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const file = imageFromTransfer(e.clipboardData);
+      if (!file) return;
+      e.preventDefault();
+      void handleScreenshotRef.current(file);
+    };
+    const onDragOver = (e: DragEvent) => { if (e.dataTransfer && [...e.dataTransfer.items].some((i) => i.type.startsWith('image/'))) e.preventDefault(); };
+    const onDrop = (e: DragEvent) => {
+      const file = imageFromTransfer(e.dataTransfer);
+      if (!file) return;
+      e.preventDefault();
+      void handleScreenshotRef.current(file);
+    };
+    window.addEventListener('paste', onPaste);
+    window.addEventListener('dragover', onDragOver);
+    window.addEventListener('drop', onDrop);
+    return () => { window.removeEventListener('paste', onPaste); window.removeEventListener('dragover', onDragOver); window.removeEventListener('drop', onDrop); };
+  }, []);
+
+  function resetTurnState() {
+    turnSeqRef.current += 1;
+    clearStepTimers();
+    clearVoiceBurst();
+    clearStagedImage(true);
+    voiceInput.cancel();
+    voiceInput.clearError();
+    voiceSpeaker.stop();
+    voiceSpeaker.clearError();
+    setInputText('');
+    setChatStatus('ready');
+    setActivity(undefined);
+    setHasAnswered(false);
+    setPendingPrompt(null);
+    setHoldingMsgId(null);
+    setStreamingMsgId(null);
+    setStreamStopped(false);
+    setSendError('');
+    setFallbackMatches([]);
+  }
 
   const handleNewConversation = () => {
     turnSeqRef.current += 1;
@@ -729,6 +820,10 @@ export default function AssistantPage() {
               Reset chat
             </Button>
           )}
+          <Button size="sm" variant="ghost" onClick={() => setRecentOpen(true)} className="lg:hidden">
+            <History className="h-4 w-4" aria-hidden="true" />
+            {t('recent.title')}
+          </Button>
           <Button
             size="sm"
             variant="ghost"
@@ -742,7 +837,17 @@ export default function AssistantPage() {
         </div>
       }
     >
-      <div className="flex flex-1 min-h-0 w-full flex-col">
+      <Sheet open={recentOpen} onClose={() => setRecentOpen(false)} title={t('recent.title')}>
+        <RecentChats conversations={conversations} activeId={activeConversation?.id} onOpen={openConversation} onDelete={removeConversation} disabled={sending} />
+      </Sheet>
+      <div className="flex flex-1 min-h-0 w-full">
+        <aside aria-label={t('recent.title')} className="hidden w-64 shrink-0 flex-col border-r border-line lg:flex">
+          <p className="flex items-center gap-2 px-4 pt-5 pb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft"><History className="size-3.5" aria-hidden />{t('recent.title')}</p>
+          <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-4">
+            <RecentChats conversations={conversations} activeId={activeConversation?.id} onOpen={openConversation} onDelete={removeConversation} disabled={sending} />
+          </div>
+        </aside>
+      <div className="flex flex-1 min-h-0 min-w-0 flex-col">
         {/* Active Chat Area */}
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div ref={chatContainerRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-8">
@@ -756,6 +861,7 @@ export default function AssistantPage() {
                 <p className="mt-1.5 max-w-md text-sm text-neutral-600 dark:text-neutral-400">
                   Start by asking a question or picking a topic below to receive tailored checklists and readiness steps.
                 </p>
+                <p className="mt-3 rounded-xl bg-primary-tint px-3 py-2 text-xs text-primary">{t('shot.hint')}</p>
                 <div className="mt-5">
                   <Button
                     type="button"
@@ -817,6 +923,23 @@ export default function AssistantPage() {
                             <p className={msg.attachedImage ? 'mt-2' : undefined}>{msg.content}</p>
                           )}
                         </div>
+                      </div>
+                    );
+                  }
+
+                  if (msg.screenshot) {
+                    return (
+                      <div key={msg.id} className="w-full max-w-2xl rounded-2xl bg-white p-4 dark:bg-neutral-900">
+                        {msg.screenshot.sampleUrl ? (
+                          <ScreenshotAnswer result={{ guide: msg.screenshot.guide, sampleUrl: msg.screenshot.sampleUrl }} />
+                        ) : (
+                          <div className="space-y-2 text-sm">
+                            <p className="font-semibold">{msg.screenshot.guide.title}</p>
+                            {msg.screenshot.guide.summary && <p>{msg.screenshot.guide.summary}</p>}
+                            <ol className="list-decimal space-y-1 pl-5">{msg.screenshot.guide.steps.map((step, i) => <li key={i}>{step}</li>)}</ol>
+                            <p className="text-xs text-ink-soft">{t('shot.sampleGone')}</p>
+                          </div>
+                        )}
                       </div>
                     );
                   }
@@ -1162,6 +1285,7 @@ export default function AssistantPage() {
             </div>
           </form>
         </section>
+      </div>
       </div>
       <CameraCaptureModal
         open={cameraOpen}

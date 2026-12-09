@@ -127,6 +127,14 @@ export const civicApi = {
     request<{ x: { a: number; b: number }; y: { a: number; b: number }; residual: number; used: number }>(`/forms/${formId}/locate?page=${page}`, {
       method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(60_000),
     }),
+  screenshotGuide: (image: Blob, input: { language: SupportedLanguage; serviceId?: string; question?: string }, signal?: AbortSignal) => {
+    const params = new URLSearchParams({ language: input.language });
+    if (input.serviceId) params.set('serviceId', input.serviceId);
+    if (input.question) params.set('question', input.question.slice(0, 400));
+    return request<import('@/src/lib/media/filledSample').ScreenshotGuide>(`/assist/screenshot?${params}`, {
+      method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: signal ?? AbortSignal.timeout(80_000),
+    });
+  },
   draftFormPage: (serviceId: string, requirementId: string, page: number, image: Blob) =>
     request<{ title: string; page: number; fields: import('@/src/features/packs/types').DraftField[] }>(`/forms/draft?${new URLSearchParams({ serviceId, requirementId, page: String(page) })}`, {
       method: 'POST', headers: { 'Content-Type': image.type || 'image/jpeg' }, body: image, signal: AbortSignal.timeout(70_000),

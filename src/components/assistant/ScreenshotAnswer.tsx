@@ -1,0 +1,60 @@
+import * as React from 'react';
+import { Download, ListOrdered } from 'lucide-react';
+import { civicApi } from '@/src/lib/api/civicApi';
+import { drawFilledSample, screenshotToJpeg, type ScreenshotGuide } from '@/src/lib/media/filledSample';
+import { useI18n } from '@/src/lib/i18n';
+
+export type ScreenshotResult = { guide: ScreenshotGuide; sampleUrl: string };
+
+/**
+ * Sends a pasted or uploaded screenshot to Civic AI and draws the filled sample on the device.
+ * Returns the guide and an object URL of the filled PNG (the caller revokes it when the chat is cleared).
+ */
+export async function askAboutScreenshot(file: Blob, input: { language: 'en' | 'si' | 'ta'; serviceId?: string; question?: string }, signal?: AbortSignal): Promise<ScreenshotResult> {
+  const jpeg = await screenshotToJpeg(file);
+  const guide = await civicApi.screenshotGuide(jpeg, input, signal);
+  const sample = await drawFilledSample(jpeg, guide.fields);
+  return { guide, sampleUrl: URL.createObjectURL(sample) };
+}
+
+/** Civic AI's answer to a screenshot: steps, the filled sample of the person's own screenshot, then each box. */
+export function ScreenshotAnswer({ result, compact = false }: { result: ScreenshotResult; compact?: boolean }) {
+  const { t, tf } = useI18n();
+  const { guide, sampleUrl } = result;
+  const [boxesOpen, setBoxesOpen] = React.useState(!compact);
+  return (
+    <div className="space-y-3 text-sm">
+      {guide.title && <p className="font-semibold">{guide.title}</p>}
+      {guide.summary && <p>{guide.summary}</p>}
+      {guide.steps.length > 0 && (
+        <ol className="list-decimal space-y-1 pl-5">{guide.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
+      )}
+      <figure className="overflow-hidden rounded-xl bg-surface ring-1 ring-line">
+        <a href={sampleUrl} target="_blank" rel="noreferrer"><img src={sampleUrl} alt={t('shot.sampleAlt')} className="w-full" /></a>
+        <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-ink-soft">
+          <span>{t('shot.sampleCaption')}</span>
+          <a href={sampleUrl} download="civicready-filled-sample.png" className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline">
+            <Download className="size-3.5" aria-hidden />{t('shot.download')}
+          </a>
+        </figcaption>
+      </figure>
+      <button type="button" onClick={() => setBoxesOpen((v) => !v)} aria-expanded={boxesOpen} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline cursor-pointer">
+        <ListOrdered className="size-4" aria-hidden />{boxesOpen ? t('shot.hideBoxes') : tf('shot.showBoxes', { n: guide.fields.length })}
+      </button>
+      {boxesOpen && (
+        <ol className="space-y-2">
+          {guide.fields.map((f) => (
+            <li key={f.n} className="flex gap-2.5 rounded-xl bg-surface p-2.5 ring-1 ring-line">
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-ink">{f.n}</span>
+              <span className="min-w-0">
+                <span className="block font-semibold">{f.label}{f.required && <span className="ml-1.5 text-xs font-medium text-wrong">{t('online.required')}</span>}</span>
+                {f.whatToWrite && <span className="block">{f.whatToWrite}</span>}
+                {f.example && <span className="mt-0.5 block text-xs text-ink-soft">{t('online.example')}: <span className="font-medium text-[#1d3f8f]">{f.example}</span></span>}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+    </div>
+  );
+}

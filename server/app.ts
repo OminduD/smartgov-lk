@@ -15,6 +15,7 @@ import { resolveApiKeys, type ServerConfig } from './config';
 import { analyzeChatAttachment, analyzeChatImage, answerQuestion } from './controllers/chat';
 import { resolveIntent } from './controllers/intent';
 import { assistForm } from './controllers/formAssist';
+import { guideScreenshot } from './assist/screenshot';
 import { assistFormBodyLimit, assistFormPath, assistOnlineForm, isAllowedExtensionOrigin } from './assist/formGuide';
 import { createOfficialForms } from './controllers/officialForms';
 import { locateFormPage } from './controllers/formLocate';
@@ -143,6 +144,10 @@ export function createApp(
     const page = Number(req.query.page ?? 0);
     if (!Number.isInteger(page) || page < 0 || page > 20) throw new ApiError(400, 'INVALID_PAGE', 'Choose a page of the form.');
     return locateFormPage(String(req.params.id), page, bytes, mimeType, boundedGenerate);
+  }));
+  api.post('/assist/screenshot', aiRateLimit, express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }), asyncRoute((req) => {
+    const { bytes, mime } = validateChatImageBytes(req.body, req.get('content-type'));
+    return guideScreenshot(req.query, bytes, mime, boundedGenerate);
   }));
   api.post('/forms/draft', aiRateLimit, express.raw({ type: () => true, limit: maxDocumentBytes, inflate: false }), asyncRoute((req) => {
     const { bytes, mime } = validateChatImageBytes(req.body, req.get('content-type'));
