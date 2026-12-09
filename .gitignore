@@ -16,3 +16,7 @@ coverage/
 # Translation work files (inputs/outputs for translators)
 /i18n-work/
 __pycache__/
+
+# Built by `npm run package:extension` (also runs before dev and build)
+/public/downloads/
+/public/demo/ext/

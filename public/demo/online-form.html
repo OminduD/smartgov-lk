@@ -36,12 +36,30 @@
     .declare { display: flex; gap: 8px; align-items: flex-start; margin: 18px 0; font-size: 14px; }
     button { font: inherit; font-weight: 600; background: var(--accent); color: #fff; border: 0; border-radius: 4px; padding: 10px 20px; cursor: pointer; }
     #result { margin-top: 14px; font-weight: 600; color: #067647; }
+    .demo-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .demo-bar button { background: #7A243B; padding: 8px 16px; }
+    .demo-bar button:disabled { opacity: .7; cursor: progress; }
+    .demo-bar select { width: auto; padding: 6px 8px; }
+    .demo-bar a { color: #7A243B; font-weight: 600; }
+    #demo-status { color: var(--muted); }
     footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 16px 30px; }
     @media (max-width: 560px) { .two { grid-template-columns: 1fr; } table.grid td { display: block; width: 100% !important; } }
   </style>
 </head>
 <body>
   <div class="notice" role="note">CivicReady practice form, not an official site. Use made-up details only. Nothing you type here is sent anywhere.</div>
+  <div class="demo-bar" id="demo-bar" data-civic-ignore>
+    <button type="button" id="demo-try">Try the extension here</button>
+    <label>Help language
+      <select id="demo-lang" aria-label="Help language">
+        <option value="en">English</option>
+        <option value="si">සිංහල</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+    </label>
+    <a href="../downloads/civicready-extension.zip" download>Download the extension (.zip)</a>
+    <span id="demo-status" role="status"></span>
+  </div>
   <header>
     <div class="wrap">
       <h1>CivicReady practice form, not an official site</h1>
@@ -166,6 +184,104 @@
   <footer>Practice page made for the CivicReady demo. It is not a Sri Lanka Police or government website and does not submit anything.</footer>
 
   <script>
+    // Demo mode (?demo=1 or the "Try the extension here" button): runs the real extension content script
+    // in this page with a small chrome.* shim. Labels go to this site's own /api/assist/form; typed values
+    // stay in the page, exactly as with the installed extension. ?lang=si|ta picks the help language.
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var KEY = 'civicready-demo-settings';
+      var base = new URL('ext/', location.href);
+      var listeners = { message: [], changed: [] };
+      var settings = {};
+      try { settings = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { settings = {}; }
+      var lang = params.get('lang');
+      if (lang === 'en' || lang === 'si' || lang === 'ta') settings.language = lang;
+      if (!settings.language) settings.language = 'en';
+      settings.appUrl = location.origin;
+      settings.backendUrl = location.origin;
+      var tryButton = document.getElementById('demo-try');
+      var langSelect = document.getElementById('demo-lang');
+      var status = document.getElementById('demo-status');
+      langSelect.value = settings.language;
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify({ language: settings.language })); } catch (e) { /* private mode */ }
+      }
+      function pick(keys) {
+        if (keys == null) return Object.assign({}, settings);
+        var list = typeof keys === 'string' ? [keys] : Array.isArray(keys) ? keys : Object.keys(keys);
+        var out = {};
+        list.forEach(function (k) { if (k in settings) out[k] = settings[k]; });
+        return out;
+      }
+      var shim = {
+        runtime: {
+          getURL: function (path) { return new URL(path, base).href; },
+          onMessage: { addListener: function (fn) { listeners.message.push(fn); } },
+          sendMessage: function (message) {
+            if (!message || message.type !== 'civic:assist') return Promise.resolve(undefined);
+            return fetch('/api/assist/form', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ page: message.scan.page, fields: message.scan.fields, language: settings.language }),
+            }).then(function (res) {
+              return res.json().catch(function () { return null; }).then(function (body) {
+                if (!res.ok || !body || !body.ok) {
+                  return { ok: false, code: (body && body.error && body.error.code) || 'SERVER_ERROR', message: (body && body.error && body.error.message) || 'HTTP ' + res.status };
+                }
+                return { ok: true, data: body.data };
+              });
+            }, function (error) { return { ok: false, code: 'NETWORK', message: String(error) }; });
+          },
+        },
+        storage: {
+          local: {
+            get: function (keys) { return Promise.resolve(pick(keys)); },
+            set: function (items) {
+              var changes = {};
+              Object.keys(items).forEach(function (k) { changes[k] = { oldValue: settings[k], newValue: items[k] }; settings[k] = items[k]; });
+              save();
+              listeners.changed.forEach(function (fn) { fn(changes, 'local'); });
+              return Promise.resolve();
+            },
+          },
+          onChanged: { addListener: function (fn) { listeners.changed.push(fn); } },
+        },
+      };
+
+      var loading;
+      function load() {
+        loading = loading || new Promise(function (resolve, reject) {
+          Object.defineProperty(window, 'chrome', { value: shim, configurable: true, writable: true });
+          var script = document.createElement('script');
+          script.src = new URL('content.js', base).href;
+          script.onload = resolve;
+          script.onerror = function () { loading = undefined; reject(new Error('missing')); };
+          document.head.appendChild(script);
+        });
+        return loading;
+      }
+      function start() {
+        tryButton.disabled = true;
+        status.textContent = 'Starting the CivicReady extension in this page…';
+        load().then(function () {
+          return new Promise(function (resolve) { listeners.message[0]({ type: 'civic:start' }, {}, resolve); });
+        }).then(function (result) {
+          status.textContent = result && result.ok
+            ? 'Demo mode: the extension is running in this page. Point at a field, or type a wrong NIC number.'
+            : 'Demo mode: format checks are on, but the CivicReady server did not answer.';
+        }, function () {
+          status.textContent = 'The demo scripts are missing. Run npm run package:extension, then reload.';
+        }).then(function () { tryButton.disabled = false; });
+      }
+      tryButton.addEventListener('click', start);
+      langSelect.addEventListener('change', function () {
+        if (loading) shim.storage.local.set({ language: langSelect.value });
+        else { settings.language = langSelect.value; save(); }
+      });
+      if (params.get('demo') === '1') start();
+    })();
+
     document.getElementById('practice').addEventListener('submit', function (event) {
       event.preventDefault();
       document.getElementById('result').textContent = 'Practice only: nothing was sent.';

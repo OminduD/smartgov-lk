@@ -36,7 +36,11 @@ export function providerError(error: unknown): ApiError {
   if (status === 401 || status === 403 || (status === 400 && error instanceof Error && /API_KEY_INVALID|API key not valid/i.test(error.message))) {
     return new ApiError(503, 'AI_CONFIGURATION', 'The demo operator needs to check the Gemini API key or project permissions.');
   }
-  if (status === 400) return new ApiError(502, 'AI_INPUT_REJECTED', 'Gemini rejected this input. Try a shorter question or a different synthetic file.');
+  if (status === 400) {
+    // The public message stays generic; in development, show why (usually a response-schema feature Gemini refuses).
+    if (process.env.NODE_ENV !== 'production' && error instanceof Error) console.warn('Gemini 400:', error.message.slice(0, 500));
+    return new ApiError(502, 'AI_INPUT_REJECTED', 'Gemini rejected this input. Try a shorter question or a different synthetic file.');
+  }
   if (status === 404) return new ApiError(503, 'AI_MODEL_UNAVAILABLE', 'The configured Gemini model is unavailable.');
   if (status === 408 || status === 504 || (error instanceof Error && /abort|timeout/i.test(error.name))) {
     return new ApiError(504, 'AI_TIMEOUT', 'Gemini did not respond in time. Retry when ready.');

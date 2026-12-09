@@ -1,0 +1,230 @@
+{
+  "id": "aswesuma-online",
+  "serviceIds": ["aswesuma-apply", "aswesuma-appeal"],
+  "title": "Use Aswesuma eServices: check the list, log in, and submit an appeal, objection or update",
+  "portal": {
+    "name": "Welfare Benefits Board – eServices (IWMS)",
+    "url": "https://eservices.wbb.gov.lk"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Welfare Benefits Board – eServices login page",
+      "url": "https://eservices.wbb.gov.lk/dashboard"
+    },
+    {
+      "title": "Welfare Benefits Board – Social Registry 2025 public list",
+      "url": "https://eservices.wbb.gov.lk/aswesuma/2025"
+    },
+    {
+      "title": "Welfare Benefits Board – home page and notices",
+      "url": "https://www.wbb.gov.lk/"
+    },
+    {
+      "title": "Welfare Benefits Board – Main application for submitting claims and objections (paper form, Sinhala)",
+      "url": "https://www.wbb.gov.lk/backend/assets/publications/web/20261030/01%20%E0%B7%84%E0%B7%92%E0%B6%B8%E0%B7%92%E0%B6%9A%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B7%91%E0%B6%B8%E0%B7%8A,%20%E0%B7%80%E0%B7%92%E0%B6%BB%E0%B7%9D%E0%B6%B0%E0%B6%AD%E0%B7%8F%20%E0%B6%89%E0%B6%AF%E0%B7%92%E0%B6%BB%E0%B7%92%E0%B6%B4%E0%B6%AD%E0%B7%8A%20%E0%B6%9A%E0%B7%92%E0%B6%BB%E0%B7%93%E0%B6%B8%E0%B7%9A%20%E0%B6%85%E0%B6%BA%E0%B6%AF%E0%B7%94%E0%B6%B8%E0%B7%8A%E0%B6%B4%E0%B6%AD%E0%B7%8A_%E0%B6%BB%E0%B6%BA%20Final.pdf"
+    },
+    {
+      "title": "Newswire – Deadline for Aswesuma appeals and objections extended to November 15 (WBB statement, 11 Nov 2026)",
+      "url": "https://www.newswire.lk/2026/11/11/deadline-for-aswesuma-appeals-and-objections-extended-to-november-15/"
+    },
+    {
+      "title": "Daily Mirror – Annual information updates begin for 'Aswesuma' beneficiaries",
+      "url": "https://www.dailymirror.lk/breaking-news/Annual-information-updates-begin-for-Aswesuma-beneficiaries/108-324485"
+    }
+  ],
+  "before": [
+    "What this portal does: WBB eServices is not an open, any-time application form. It is where households already in the Aswesuma system log in to update their information, and where appeals and objections are submitted online during the periods WBB announces. It also has a public Social Registry 2025 list. A new Aswesuma application is accepted only when WBB opens an application round. Ask your Divisional Secretariat or call 1924 to find out whether one is open.",
+    "Check that a period is open. WBB opens update, appeal and objection periods in rounds. For example, appeals and objections on the first-phase list closed on 15 November 2026 after an extension. Outside an open period you can only look at the list.",
+    "Your Social Reference Number (HH number), printed on the QR sheet or survey slip you got when your household was registered. It looks like HH-x-x-xx-xx-xxx-xxxxx.",
+    "Your NIC. The annual update also asks for the NIC number listed on the QR sheet.",
+    "The phone with the mobile number registered for your household. The login code is sent there by SMS. If that number is wrong or lost, you cannot fix it online. Update it at your Divisional Secretariat first.",
+    "For an appeal or objection: a short explanation (under 200 words on the paper form) and the details of every family member, the same details asked on Forms A, B and C.",
+    "No fee is listed for using eServices, appealing or objecting."
+  ],
+  "steps": [
+    {
+      "id": "check-list",
+      "title": "Check the list",
+      "screen": "Social Registry 2025",
+      "intro": "Optional, and no login is needed. From the eServices home page click 'Social Registry 2025'. Choose your area to see the registered households, their category and whether they are eligible for Aswesuma.",
+      "fields": [
+        {
+          "id": "district",
+          "label": "Select District",
+          "kind": "select",
+          "whatToEnter": "Your district.",
+          "example": "Colombo"
+        },
+        {
+          "id": "division",
+          "label": "Select Division",
+          "kind": "select",
+          "whatToEnter": "Your Divisional Secretariat division. The list appears after you choose the district."
+        },
+        {
+          "id": "gn-division",
+          "label": "Select GramaNiladari",
+          "kind": "select",
+          "whatToEnter": "Your Grama Niladhari division. The table of households then appears."
+        }
+      ],
+      "tips": [
+        "The table shows Reference, Applicant Full Name, Address, Category and Aswesuma Eligible. Find your household's HH reference and check the result.",
+        "If your household is missing or the result looks wrong, an appeal or objection is the way to raise it, during the period WBB announces.",
+        "WBB's household lookup at iwms.wbb.gov.lk/household/public also shows appeal, objection, bank account and payment status by HH reference number."
+      ]
+    },
+    {
+      "id": "language",
+      "title": "Language",
+      "screen": "Choose Language",
+      "intro": "The first time you open eservices.wbb.gov.lk, choose the language for the site. You can change it later with the language buttons at the top of the page.",
+      "fields": [
+        {
+          "id": "locale",
+          "label": "Select Your Prefered Language",
+          "kind": "radio",
+          "required": true,
+          "options": ["සිංහල", "தமிழ்", "English"],
+          "whatToEnter": "Sinhala, Tamil or English.",
+          "example": "English"
+        }
+      ],
+      "actions": ["Click Change Language"]
+    },
+    {
+      "id": "login-type",
+      "title": "Who you are",
+      "screen": "Welcome to Our Service",
+      "intro": "Say whether your household is already registered for Aswesuma. Registered households log in with their Social Reference Number. Others log in with a mobile number only.",
+      "fields": [
+        {
+          "id": "registered-citizen",
+          "label": "Are you an Aswesuma registered citizen?",
+          "kind": "radio",
+          "required": true,
+          "options": ["Im an Aswesuma registered citizen", "Im not a registered citizen"],
+          "whatToEnter": "Choose the first option if your household was surveyed or registered and has an HH number. Choose the second only if you have never been registered.",
+          "example": "Im an Aswesuma registered citizen",
+          "rules": ["'Im not a registered citizen' skips the reference number and asks for any mobile number. What it lets you do depends on the round WBB has open."]
+        },
+        {
+          "id": "social-reference-number",
+          "label": "Social Reference Number:",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Registered citizens only: your household's HH number, exactly as printed on your QR sheet or survey slip, with the dashes.",
+          "rules": ["The screen shows the patterns HH-x-x-xx-xx-xxx-xxxxx and HH-x-x-xx-xxx-xxxxx."],
+          "mistakes": [
+            "Typing your NIC number here. This box needs the HH number.",
+            "Missing a dash or a zero. Copy it character by character from the slip."
+          ]
+        }
+      ],
+      "actions": ["Click Continue"]
+    },
+    {
+      "id": "phone",
+      "title": "Mobile number",
+      "screen": "Verify Registered Mobile Number",
+      "intro": "For a registered household the portal looks up the mobile number on record and asks 'Is This Your Number?'. If you chose 'Im not a registered citizen', the screen is 'Enter Your Phone Number' and you type your own number.",
+      "fields": [
+        {
+          "id": "phone-number",
+          "label": "Phone Number:",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "Registered households: check that the number shown is the phone you have with you. Not registered: type your mobile number.",
+          "example": "0771234567",
+          "format": "phone"
+        },
+        {
+          "id": "terms",
+          "label": "I accept the Terms and Conditions",
+          "kind": "checkbox",
+          "required": true,
+          "whatToEnter": "Tick the box. Send OTP stays greyed out until you do."
+        }
+      ],
+      "actions": ["Click Send OTP", "Click Continue on the 'SMS Sent' message"],
+      "tips": [
+        "If the number shown is not yours, clicking 'NO, UPDATE NUMBER' only shows 'Please Update the Number via the Divisional Secretariat to login.' Go to the Welfare Benefits unit at your Divisional Secretariat with your NIC and HH number.",
+        "'Failed to find mobile number' usually means the Social Reference Number was typed wrong. Go Back and check it."
+      ]
+    },
+    {
+      "id": "otp",
+      "title": "SMS code",
+      "screen": "Mobile Phone Verification",
+      "intro": "Enter the 6-digit verification code sent to your phone number.",
+      "fields": [
+        {
+          "id": "otp-code",
+          "label": "Enter the 6-digit verification code sent to your phone number.",
+          "kind": "otp",
+          "required": true,
+          "whatToEnter": "The 6 digits from the SMS, one digit per box. You can paste the whole code into the first box.",
+          "example": "482915"
+        }
+      ],
+      "actions": ["Click Verify Account"],
+      "tips": ["If no SMS arrives, wait for the 02:00 timer to finish and click Resend."]
+    },
+    {
+      "id": "appeal-objection-update",
+      "title": "Appeal, objection or update",
+      "screen": "eServices dashboard (after login)",
+      "intro": "After login, the dashboard shows the services WBB has open at that time, such as the annual information update or appeals and objections. These pages are behind the login and were not checked for this guide. The fields below follow WBB's paper claim and objection form and its announcements, so the labels on screen may differ.",
+      "fields": [
+        {
+          "id": "request-type",
+          "label": "Claim for benefits or objection",
+          "kind": "radio",
+          "required": true,
+          "options": ["Claim (appeal)", "Objection"],
+          "whatToEnter": "Claim if you or your family should get benefits but were left out or placed wrongly. Objection if someone ineligible gets benefits or a household's information is wrong.",
+          "example": "Claim (appeal)",
+          "rules": ["Each person may submit only one appeal."]
+        },
+        {
+          "id": "nic",
+          "label": "NIC number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your NIC number. For the annual update, use the NIC number listed on your QR sheet.",
+          "example": "199610312345",
+          "format": "nic"
+        },
+        {
+          "id": "family-details",
+          "label": "Household and family member details",
+          "kind": "textarea",
+          "whatToEnter": "Check and correct the details of every family member: full name, NIC, date of birth, education, occupation, government benefits, disability and long-term illness. Report any change of address or family size since the survey.",
+          "mistakes": ["Listing someone who already belongs to another household. One person in two households causes errors or rejection."]
+        },
+        {
+          "id": "reason",
+          "label": "Reason for the claim or objection",
+          "kind": "textarea",
+          "required": true,
+          "whatToEnter": "Explain clearly why your family should receive benefits, or why the household you object to should not. Keep it short. The paper form allows under 200 words.",
+          "mistakes": ["Giving false information. It can cost you your benefits, and you may have to repay money and face a fine or jail."]
+        }
+      ],
+      "actions": ["Follow the on-screen steps and submit", "Note or screenshot any reference number shown"],
+      "tips": [
+        "The annual information update is compulsory for first-phase households. Those who do not update can be treated as ineligible the next year.",
+        "If you cannot finish online, the Welfare Benefits Information Unit at your Divisional Secretariat can help, or you can hand in the paper form."
+      ]
+    }
+  ],
+  "after": [
+    "Keep any reference number or screenshot of the confirmation. Also keep your QR sheet and HH number. You need them for every later update or appeal.",
+    "Appeal committees appointed by the Welfare Benefits Board decide appeals and objections. WBB announces results through updated lists and Divisional Secretariats. Check the Social Registry list or WBB's household lookup with your HH number.",
+    "If you are selected, payments go to your bank account. Your NIC and bank details must match, or the payment can be held up. Fix mismatches with your bank and Divisional Secretariat.",
+    "To change the mobile number used to log in, visit your Divisional Secretariat. It cannot be changed online.",
+    "For help call the WBB hotline 1924, email info@iwms.wbb.gov.lk, or visit the Welfare Benefits Information Unit at your Divisional Secretariat."
+  ],
+  "reviewed": false
+}

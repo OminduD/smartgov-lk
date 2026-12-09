@@ -1,0 +1,484 @@
+{
+  "id": "tin-online",
+  "serviceIds": ["tin-registration"],
+  "title": "Register for a TIN online as an individual (IRD Taxpayer Registration e-Service)",
+  "portal": {
+    "name": "Inland Revenue Department – Registration eService (RAMIS)",
+    "url": "https://eservices.ird.gov.lk/Registration/TINRegistration/ShowRequestHeader"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Inland Revenue Department – How to register as a taxpayer (quick guide, TIN Registration v0.11)",
+      "url": "https://www.ird.gov.lk/en/eServices/Lists/Registration/Attachments/1/TIN%20Registration%20v0%2011.pdf"
+    },
+    {
+      "title": "Inland Revenue Department – Taxpayer Guidelines for Registration and Update (2026)",
+      "url": "https://www.ird.gov.lk/en/Downloads/SiteAssets/TPR_Guidelines_2026_E.pdf"
+    },
+    {
+      "title": "Inland Revenue Department – e-Services: Taxpayer Registration",
+      "url": "https://www.ird.gov.lk/en/eServices/sitepages/Registration.aspx?menuid=180101"
+    },
+    {
+      "title": "IRD Registration eService (RAMIS) – Taxpayer Registration Details page",
+      "url": "https://eservices.ird.gov.lk/Registration/TINRegistration/ShowRequestHeader"
+    },
+    {
+      "title": "Simplebooks – How to get a TIN number in Sri Lanka online (2026 guide, secondary source)",
+      "url": "https://simplebooks.com/srilanka/tin-registration-in-sri-lanka-latest-update"
+    }
+  ],
+  "before": [
+    "Registering for a TIN online is free. The form takes about 15 minutes. Use an up-to-date Chrome or Edge browser on a computer if you can.",
+    "Your National Identity Card (NIC). Scan both sides into one clear file, a PDF if possible.",
+    "Proof of address if you no longer live at the address on your NIC: a utility bill, a bank statement or passbook, or a Grama Niladhari certificate.",
+    "Your Business Registration certificate, only if you want to add a sole proprietorship registered in your name.",
+    "Your address in English, and your province, district, Divisional Secretariat and Grama Niladhari division.",
+    "A mobile number and an email address you use. The IRD uses them to contact you, and later to send your e-Services PIN.",
+    "Bank name and account number (optional on the form)."
+  ],
+  "steps": [
+    {
+      "id": "registration-type",
+      "title": "Registration type",
+      "screen": "Registration eService - RAMIS – Taxpayer Registration Details",
+      "intro": "On www.ird.gov.lk go to e-Services, then Access to e-Services, and choose the Taxpayer Registration e-Service. Choose your registration type and type the security text. Fields marked * are compulsory.",
+      "fields": [
+        {
+          "id": "registration-type",
+          "label": "Registration type",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose Individual Local if you are a Sri Lankan individual. Foreign nationals choose Individual Foreigner.",
+          "example": "Individual Local",
+          "mistakes": ["Choosing Registered Company or another business type for yourself. A sole proprietorship is added later inside the Individual Local form."]
+        },
+        {
+          "id": "captcha",
+          "label": "Enter the text shown left",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Type the letters and numbers shown in the picture. Click Refresh for a new picture if you cannot read it."
+        },
+        {
+          "id": "purpose",
+          "label": "Purpose of registration",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Why you are registering. Most people choose TAX PURPOSE. The live page shows this box here, and the IRD quick guide shows it again near the end, after the documents.",
+          "example": "TAX PURPOSE"
+        },
+        {
+          "id": "purpose-remarks",
+          "label": "If others, please specify remarks",
+          "kind": "textarea",
+          "whatToEnter": "Only if your purpose is 'others': a short reason.",
+          "rules": ["Not more than 500 characters."]
+        }
+      ],
+      "actions": ["Click Next (or the button shown) to open the application form"]
+    },
+    {
+      "id": "personal-particulars",
+      "title": "Personal particulars",
+      "screen": "Personal particulars",
+      "intro": "Enter your details exactly as on your NIC. English fields are compulsory. The Sinhala and Tamil boxes are optional.",
+      "fields": [
+        {
+          "id": "applicant-reference",
+          "label": "Applicant reference No.",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Leave the type set to NIC and type your NIC number.",
+          "example": "199610312345",
+          "format": "nic",
+          "mistakes": ["Typing the old NIC number when you now have a new 12-digit NIC. Use the number on the card you will upload."]
+        },
+        {
+          "id": "full-name-en",
+          "label": "Full name of applicant (English)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your full name exactly as on your NIC, in English capitals.",
+          "example": "ANURA BANDARA PERERA"
+        },
+        {
+          "id": "full-name-si",
+          "label": "Full name of applicant (Sinhala)",
+          "kind": "text",
+          "whatToEnter": "Optional: your full name in Sinhala."
+        },
+        {
+          "id": "full-name-ta",
+          "label": "Full name of applicant (Tamil)",
+          "kind": "text",
+          "whatToEnter": "Optional: your full name in Tamil."
+        },
+        {
+          "id": "name-initials-en",
+          "label": "Name with initials (English)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Pick your title in the small box, then type your initials and surname.",
+          "example": "A.B. PERERA"
+        },
+        {
+          "id": "name-initials-si",
+          "label": "Name with initials (Sinhala)",
+          "kind": "text",
+          "whatToEnter": "Optional: your name with initials in Sinhala."
+        },
+        {
+          "id": "name-initials-ta",
+          "label": "Name with initials (Tamil)",
+          "kind": "text",
+          "whatToEnter": "Optional: your name with initials in Tamil."
+        },
+        {
+          "id": "date-of-birth",
+          "label": "Date of birth",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "Your date of birth as on your NIC. Use the calendar button.",
+          "example": "1996-04-12",
+          "format": "date"
+        },
+        {
+          "id": "country-of-birth",
+          "label": "Country of birth",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The country you were born in.",
+          "example": "SRI LANKA"
+        },
+        {
+          "id": "gender",
+          "label": "Gender",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Your gender as on your NIC.",
+          "example": "Male"
+        },
+        {
+          "id": "preferred-language",
+          "label": "Preferred language",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Sinhala, Tamil or English. Whenever possible, the IRD uses this language when it writes to you.",
+          "example": "English"
+        },
+        {
+          "id": "preferred-mode",
+          "label": "Preferred mode of communication",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "How the IRD should contact you, for example email. Whenever possible, the IRD uses this method.",
+          "example": "Email"
+        },
+        {
+          "id": "website",
+          "label": "Website URL",
+          "kind": "text",
+          "whatToEnter": "Leave empty unless you have a business website."
+        }
+      ],
+      "tips": ["Nationality is shown as SRI LANKAN and cannot be changed for Individual Local."]
+    },
+    {
+      "id": "permanent-address",
+      "title": "Permanent address",
+      "screen": "PERMANENT ADDRESS",
+      "intro": "Your permanent address, normally the one on your NIC. Only the English address and the area boxes are compulsory.",
+      "fields": [
+        {
+          "id": "perm-premises",
+          "label": "Premises No. (English)",
+          "kind": "text",
+          "whatToEnter": "Your house number.",
+          "example": "12"
+        },
+        {
+          "id": "perm-unit",
+          "label": "Unit No. (English)",
+          "kind": "text",
+          "whatToEnter": "Apartment or unit number, if any."
+        },
+        {
+          "id": "perm-address",
+          "label": "Address (English)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Street and town in English. There are three lines. Use more than one line if needed.",
+          "example": "TEMPLE ROAD, NUGEGODA"
+        },
+        {
+          "id": "perm-address-si",
+          "label": "Address (Sinhala)",
+          "kind": "text",
+          "whatToEnter": "Optional: the same address in Sinhala. Premises No. and Unit No. boxes in Sinhala and Tamil are optional too."
+        },
+        {
+          "id": "perm-address-ta",
+          "label": "Address (Tamil)",
+          "kind": "text",
+          "whatToEnter": "Optional: the same address in Tamil."
+        },
+        {
+          "id": "perm-postal",
+          "label": "Postal code",
+          "kind": "text",
+          "whatToEnter": "The 5-digit postal code.",
+          "example": "10100",
+          "format": "postal"
+        },
+        {
+          "id": "perm-province",
+          "label": "Province",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The province of this address. The IRD asks for the area details for statistics.",
+          "example": "Western"
+        },
+        {
+          "id": "perm-district",
+          "label": "District",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district. The list opens after you choose the province.",
+          "example": "Colombo"
+        },
+        {
+          "id": "perm-ds",
+          "label": "Divisional secretariat",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The Divisional Secretariat. The list opens after you choose the district."
+        },
+        {
+          "id": "perm-gn",
+          "label": "Grama niladhari divisions",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Your Grama Niladhari division. The list opens after you choose the Divisional Secretariat.",
+          "mistakes": ["Guessing the GN division. It is on your GN certificate or voter registration, or ask your Grama Niladhari."]
+        }
+      ]
+    },
+    {
+      "id": "residential-address",
+      "title": "Residential address",
+      "screen": "RESIDENTIAL ADDRESS",
+      "intro": "Where you live now. If it is the same as your permanent address, enter it again.",
+      "fields": [
+        {
+          "id": "res-premises",
+          "label": "Premises No. (English)",
+          "kind": "text",
+          "whatToEnter": "Your house number.",
+          "example": "12"
+        },
+        {
+          "id": "res-address",
+          "label": "Address (English)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Street and town in English.",
+          "example": "TEMPLE ROAD, NUGEGODA",
+          "rules": ["If this address is different from the one on your NIC, upload proof of address in the Supporting Documents section."]
+        },
+        {
+          "id": "res-postal",
+          "label": "Postal code",
+          "kind": "text",
+          "whatToEnter": "The 5-digit postal code.",
+          "example": "10100",
+          "format": "postal"
+        }
+      ],
+      "tips": ["Unit No. and the Sinhala and Tamil address boxes are optional here too."]
+    },
+    {
+      "id": "contact-bank",
+      "title": "Contact and bank",
+      "screen": "CONTACT NUMBER / BANK INFORMATION",
+      "intro": "Give at least a mobile number and email address so the IRD can reach you. Bank details are optional.",
+      "fields": [
+        {
+          "id": "mobile",
+          "label": "Mobile",
+          "kind": "tel",
+          "whatToEnter": "Your mobile number.",
+          "example": "0771234567",
+          "format": "phone"
+        },
+        {
+          "id": "office",
+          "label": "Office",
+          "kind": "tel",
+          "whatToEnter": "Optional: your office phone number."
+        },
+        {
+          "id": "home",
+          "label": "Home",
+          "kind": "tel",
+          "whatToEnter": "Optional: your home landline number."
+        },
+        {
+          "id": "email",
+          "label": "Email address",
+          "kind": "email",
+          "whatToEnter": "An email address you check. The IRD sends your e-Services PIN to the email it has on record.",
+          "example": "a.perera@example.com",
+          "format": "email",
+          "mistakes": ["Leaving the email empty or mistyping it. Without the right email on record you cannot get your PIN by email later."]
+        },
+        {
+          "id": "bank-name",
+          "label": "Bank name",
+          "kind": "select",
+          "whatToEnter": "Optional: your bank, from the list."
+        },
+        {
+          "id": "account-no",
+          "label": "Account No.",
+          "kind": "text",
+          "whatToEnter": "Optional: your account number at that bank."
+        }
+      ]
+    },
+    {
+      "id": "individual-business",
+      "title": "Individual business",
+      "screen": "INDIVIDUAL BUSINESS",
+      "intro": "Only if you run a business registered in your own name (a sole proprietorship). Click Add Business and fill in the pop-up. If you have no registered business, skip this section.",
+      "fields": [
+        {
+          "id": "business-name",
+          "label": "Name of business",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The business name as on your Business Registration certificate.",
+          "example": "PERERA TRADERS"
+        },
+        {
+          "id": "business-reg-no",
+          "label": "Registration No.",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Leave the type as BR and type the business registration number from the certificate."
+        },
+        {
+          "id": "principal-activity",
+          "label": "Principal activity of business",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose the main activity of the business. Further boxes open to narrow it down."
+        },
+        {
+          "id": "commencement-date",
+          "label": "Date of commencement",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The date the business started.",
+          "format": "date"
+        },
+        {
+          "id": "boi-registered",
+          "label": "BOI registered",
+          "kind": "radio",
+          "required": true,
+          "options": ["Yes", "No"],
+          "whatToEnter": "Yes only if the business is registered with the Board of Investment.",
+          "example": "No"
+        },
+        {
+          "id": "primary-business",
+          "label": "Is it primary business?",
+          "kind": "radio",
+          "required": true,
+          "options": ["Yes", "No"],
+          "whatToEnter": "Yes if this is your main business.",
+          "example": "Yes"
+        },
+        {
+          "id": "business-address",
+          "label": "Address (English)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The business address in English. Premises No., Unit No. and Postal code are also on this pop-up."
+        }
+      ],
+      "actions": ["Click Add Business", "Fill in the pop-up and click Save", "Repeat for each business"],
+      "tips": [
+        "To delete a business you added, tick the box next to its Registration No. and click Remove.",
+        "Upload the Business Registration certificate in the next section."
+      ]
+    },
+    {
+      "id": "supporting-documents",
+      "title": "Supporting documents",
+      "screen": "Supporting Documents",
+      "intro": "Upload your NIC and any other documents. For each one, choose the document type first, then pick the file.",
+      "fields": [
+        {
+          "id": "document-type",
+          "label": "Document Type",
+          "kind": "select",
+          "whatToEnter": "The kind of document, for example SUPPORTING DOCUMENT.",
+          "example": "SUPPORTING DOCUMENT"
+        },
+        {
+          "id": "sub-document-type",
+          "label": "Sub Document Type",
+          "kind": "select",
+          "whatToEnter": "The exact document, such as your NIC, a utility bill, or a business registration certificate. Start with your NIC."
+        },
+        {
+          "id": "select-files",
+          "label": "Select Files",
+          "kind": "file",
+          "required": true,
+          "whatToEnter": "Choose the scanned file from your computer and click Open.",
+          "rules": [
+            "Upload both sides of your NIC.",
+            "Add proof of address if you live somewhere other than the address on your NIC."
+          ],
+          "mistakes": ["Uploading a blurred photo or only the front of the NIC. The IRD checks your documents before issuing the TIN."]
+        }
+      ],
+      "actions": ["Choose Document Type and Sub Document Type", "Click Select Files, pick the file and click Open", "Repeat for each document"],
+      "tips": ["Each uploaded file is listed under Document Name. Click Remove to delete a wrong file."]
+    },
+    {
+      "id": "review-submit",
+      "title": "Check and submit",
+      "screen": "Summary and DECLARATION",
+      "intro": "Check that the purpose of registration is right and click Save. A summary of your whole application appears. Check it carefully, then submit under the declaration.",
+      "fields": [],
+      "actions": ["Click Save", "Check the summary", "Click Submit at the bottom of the Declaration section"],
+      "tips": [
+        "The declaration says the information is true, correct and complete, and that there are penalties for giving incorrect information.",
+        "Use Back to correct anything before you submit."
+      ]
+    },
+    {
+      "id": "acknowledgement",
+      "title": "Acknowledgement",
+      "screen": "TAXPAYER REGISTRATION – SUCCESSFUL TRANSMISSION",
+      "intro": "The acknowledgement screen shows your Applicant reference No., your name, the Acknowledgement No. and the date and time of submission.",
+      "fields": [],
+      "actions": ["Write down the Acknowledgement No.", "Click Print to keep a copy"],
+      "tips": ["You need the acknowledgement number if you follow up with the IRD about your registration."]
+    }
+  ],
+  "after": [
+    "The IRD checks your details and documents before it issues the TIN. The quick guide's acknowledgement screen says a notification will be sent within 5 working days. Your TIN certificate comes to the email or postal address in your application. It can take longer when many applications are waiting.",
+    "Keep the TIN certificate safe. Banks, the RMV, land registries and other offices may ask for it.",
+    "To use IRD e-Services, for example to file a return, request an IRD PIN with the 'Request for IRD PIN' e-Service. The PIN is emailed to the email address the IRD has for you, or you can choose to get it by post.",
+    "A TIN alone does not register you for income tax or VAT. If you are liable, register for each tax type separately through e-Services.",
+    "Anyone can check a registration with 'Authenticity of Registration' on eservices.ird.gov.lk.",
+    "For help call the IRD Call Centre on 1944, or visit the Taxpayer Services Unit at the IRD head office, Sir Chittampalam A. Gardiner Mawatha, Colombo 02 (Monday to Friday, 8.30 am to 4.00 pm)."
+  ],
+  "reviewed": false
+}

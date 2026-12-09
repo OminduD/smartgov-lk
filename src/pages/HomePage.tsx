@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, AudioLines, LayoutGrid, Loader2, Mic, Search, Sparkles, Square } from 'lucide-react';
+import { ArrowRight, AudioLines, Globe, LayoutGrid, Loader2, Mic, Search, Sparkles, Square } from 'lucide-react';
+import { onlineGuides } from '@/src/data/online';
+import { ExtensionCard } from '@/src/features/online/ExtensionCard';
 import { HeroCrowd } from '@/src/components/ui/hero-crowd';
 import { assistantUrl } from '@/src/lib/assistant';
 import { findService, supportedServices } from '@/src/data/services/registry';
@@ -17,7 +19,7 @@ import type { GovernmentService } from '@/src/types';
 type Outcome = { kind: 'idle' } | { kind: 'finding' };
 
 export default function HomePage() {
-  const { t, language, dict: { landing } } = useI18n();
+  const { t, tf, language, dict: { landing } } = useI18n();
   const titleId = React.useId();
   const navigate = useNavigate();
   const [text, setText] = React.useState('');
@@ -207,6 +209,33 @@ export default function HomePage() {
           </div>
         </div>
         <HeroCrowd />
+      </section>
+
+      <section aria-labelledby="home-online" className="civic-container mx-auto max-w-6xl py-12">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+          <div>
+            <h2 id="home-online" className="flex items-center gap-2 text-2xl font-bold"><Globe className="size-6 text-primary" aria-hidden />{t('online.homeTitle')}</h2>
+            <p className="mt-1 text-ink-soft">{t('online.homeBody')}</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+              {onlineGuides.map((g) => {
+                const s = findService(g.serviceIds[0])?.service;
+                if (!s) return null;
+                return (
+                  <li key={g.id}>
+                    <Link to={`/helper/${s.id}/online`} className="flex h-full items-center gap-3 rounded-(--radius-card) bg-surface p-4 shadow-soft hover:bg-surface-2">
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-semibold leading-snug">{serviceName(s, language)}</span>
+                        <span className="block text-xs text-ink-soft">{new URL(g.portal.url).host} · {tf('online.stepsCount', { n: g.steps.length })}</span>
+                      </span>
+                      <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <ExtensionCard />
+        </div>
       </section>
     </>
   );

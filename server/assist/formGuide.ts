@@ -94,21 +94,24 @@ function localisedName({ service }: ServiceDefinition, language: AssistFormReque
 }
 
 function responseSchema(ids: [string, ...string[]], serviceIds: [string, ...string[]]) {
-  return z.strictObject({
-    formTitle: z.string().max(160),
-    formPurpose: z.string().max(400),
+  // Gemini's response schema: plain objects, no array or length limits (lengths are clipped after parsing).
+  return z.object({
+    formTitle: z.string(),
+    formPurpose: z.string(),
     matchedServiceId: z.enum(serviceIds),
-    fields: z.array(z.strictObject({
+    fields: z.array(z.object({
       id: z.enum(ids),
-      translatedLabel: z.string().max(200),
-      whatToWrite: z.string().max(400),
-      example: z.string().max(120),
+      translatedLabel: z.string(),
+      whatToWrite: z.string(),
+      example: z.string(),
       kind: z.enum(fieldKinds),
       required: z.boolean(),
-      caution: z.string().max(300),
-    })).max(40),
+      caution: z.string(),
+    })),
   });
 }
+
+const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max - 1).trimEnd()}…` : s).trim();
 
 export async function assistOnlineForm(body: unknown, generate: Generate) {
   const input = assistFormRequest.parse(body);
@@ -152,18 +155,18 @@ export async function assistOnlineForm(body: unknown, generate: Generate) {
     const kind = deterministicKind(field.type) ?? guide.kind;
     return [{
       id: field.id,
-      translatedLabel: guide.translatedLabel || field.label,
-      whatToWrite: guide.whatToWrite,
-      example: fictionalExamples[kind] ?? guide.example,
+      translatedLabel: clip(guide.translatedLabel, 200) || field.label,
+      whatToWrite: clip(guide.whatToWrite, 400),
+      example: fictionalExamples[kind] ?? clip(guide.example, 120),
       kind,
       required: field.required || guide.required,
-      caution: guide.caution,
+      caution: clip(guide.caution, 300),
     }];
   });
 
   return {
-    formTitle: result.formTitle || input.page.title,
-    formPurpose: result.formPurpose,
+    formTitle: clip(result.formTitle, 160) || input.page.title,
+    formPurpose: clip(result.formPurpose, 400),
     matchedServiceId: matched?.service.id ?? null,
     service: matched
       ? { name: localisedName(matched, input.language), mandatoryDocuments: mandatoryDocuments(matched), guidePath: `/helper/${matched.service.id}` }

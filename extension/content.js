@@ -80,6 +80,8 @@
 
   function isVisible(el) {
     if (el.disabled) return false;
+    // Pages can opt controls out (the practice form's own demo toolbar does).
+    if (el.closest('[data-civic-ignore]')) return false;
     if (!el.getClientRects().length) return false;
     const rect = el.getBoundingClientRect();
     if (rect.width < 2 && rect.height < 2) return false;

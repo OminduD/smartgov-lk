@@ -16,6 +16,8 @@ import CheckPage from '@/src/pages/CheckPage';
 import FixPage from '@/src/pages/FixPage';
 import BuildHelperPage from '@/src/pages/BuildHelperPage';
 import ReadyPage from '@/src/pages/ReadyPage';
+import OnlineGuidePage from '@/src/pages/OnlineGuidePage';
+import ExtensionPage from '@/src/pages/ExtensionPage';
 import MyDocumentsPage from '@/src/pages/MyDocumentsPage';
 import { ServiceGate } from '@/src/features/helper/ServiceGate';
 import { restoreDiscoveredServices } from '@/src/lib/services/discovered';
@@ -59,7 +61,9 @@ export default function App() {
                 <Route path="/helper/:serviceId/fix" element={<FixPage />} />
                 <Route path="/helper/:serviceId/fix/:requirementId" element={<FixPage />} />
                 <Route path="/helper/:serviceId/ready" element={<ReadyPage />} />
+                <Route path="/helper/:serviceId/online" element={<OnlineGuidePage />} />
               </Route>
+              <Route path="/extension" element={<ExtensionPage />} />
               <Route path="/my" element={<MyDocumentsPage />} />
               <Route path="/my/:packId" element={<MyDocumentsPage />} />
               {import.meta.env.DEV && (

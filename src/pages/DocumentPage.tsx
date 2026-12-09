@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Download, ExternalLink, Loader2, PenLine, RefreshCcw, ShieldCheck, Upload } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Download, ExternalLink, Globe, Loader2, PenLine, RefreshCcw, ShieldCheck, Upload } from 'lucide-react';
 import { findService } from '@/src/data/services/registry';
 import { getFormMap } from '@/src/data/forms';
 import type { FormMap } from '@/src/data/forms/schema';
@@ -13,6 +13,7 @@ import { FormGuide } from '@/src/features/forms/FormGuide';
 import { DraftFormGuide } from '@/src/features/forms/DraftFormGuide';
 import { isFormLike, officialFormPdf } from '@/src/lib/services/forms';
 import { PrepareGuide } from '@/src/features/forms/PrepareGuide';
+import { onlineGuideFor } from '@/src/data/online';
 import { formTitle } from '@/src/features/forms/text';
 import { RequirementIcon } from '@/src/features/packs/requirementIcon';
 import { AddDocument } from '@/src/features/packs/AddDocument';
@@ -64,6 +65,9 @@ export default function DocumentPage() {
   const isForm = Boolean(requirement.formId);
   // Forms we haven't mapped still get the box-by-box guide, built by Civic AI from the official PDF or the person's copy.
   const formLike = isFormLike(requirement);
+  // Printouts of an online application (UGC, Mahapola): the online step-by-step guide is the "how to fill".
+  const online = onlineGuideFor(service.id);
+  const onlinePart = Boolean(online) && /print(out|ed)|online|on the printout/i.test(requirement.title);
   const officialPdf = !map ? officialFormPdf(service, requirement) : undefined;
   const tab: Tab = (params.get('tab') as Tab | null) ?? 'where';
   const setTab = (next: Tab) => setParams((p) => { p.set('tab', next); return p; }, { replace: true });
@@ -179,6 +183,17 @@ export default function DocumentPage() {
               </ul>
             )}
           </div>
+        )}
+
+        {tab === 'fill' && onlinePart && online && (
+          <Link to={`/helper/${service.id}/online?step=${/grama niladhari|certif/i.test(requirement.title) ? online.steps.length : 1}`} className="mb-6 flex items-center gap-4 rounded-(--radius-card) bg-primary p-4 text-primary-ink shadow-soft hover:brightness-110">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-ink/15"><Globe className="size-6" aria-hidden /></span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold">{t('online.docCardTitle')}</span>
+              <span className="block text-sm opacity-90">{tf('online.docCardBody', { portal: new URL(online.portal.url).host })}</span>
+            </span>
+            <ArrowRight className="size-5 shrink-0" aria-hidden />
+          </Link>
         )}
 
         {tab === 'fill' && !formLike && (

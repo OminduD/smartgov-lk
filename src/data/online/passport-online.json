@@ -1,0 +1,837 @@
+{
+  "id": "passport-online",
+  "serviceIds": [
+    "passport-renewal",
+    "passport-damaged"
+  ],
+  "title": "Apply for a passport online (Online Passport Application System)",
+  "portal": {
+    "name": "Department of Immigration and Emigration – Online Passport Application System",
+    "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/#/home"
+  },
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    {
+      "title": "Department of Immigration and Emigration – Instructions to Apply Online for a Passport (Local Applicants, PDF)",
+      "url": "https://www.immigration.gov.lk/content/files/guidelines/Instructions%20for%20Online%20TD%20-%20Local%20Applicants%20-english_3.pdf"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Online passport application notice",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=65"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Passports (general information, photo studios)",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=7"
+    },
+    {
+      "title": "Online Passport Application System – portal home and its English screen text",
+      "url": "https://eservices.immigration.gov.lk/onlinetd/OnlineTD/assets/i18n/en.json"
+    },
+    {
+      "title": "Department of Immigration and Emigration – Online Appointment System",
+      "url": "https://eservices.immigration.gov.lk/MakeAppointments/"
+    },
+    {
+      "title": "Daily Mirror – Online appointment system for passports now available",
+      "url": "https://dailymirror.lk/latest-news/Online-appointment-system-for-passports-now-available/342-295359"
+    }
+  ],
+  "before": [
+    "Online applications are only for people who already have a Sri Lankan passport. If this is your first passport, or you have lost your passport, you cannot apply online. Go to the Head Office in Battaramulla or a regional office instead.",
+    "You must be in Sri Lanka and aged 16 to 60. The system checks border records and stops you if they show you are abroad.",
+    "Your existing passport. You enter its number and must bring it with you to the fingerprint visit.",
+    "Your National Identity Card (NIC), old 9-digit plus V/X or new 12-digit, and its issue date (printed on the card).",
+    "A photo acknowledgement number from an approved photo studio. The studio uploads your photo and gives you a slip. Printed photos are not accepted, and without this number you cannot apply online.",
+    "Scanned copies of the originals, saved as JPG files under 5 MB each: NIC (both sides) and birth certificate. Also your marriage certificate if you use your spouse's surname, your dual citizenship certificate if you have one, and your citizenship certificate if it applies to you. Photocopies are not accepted.",
+    "A mobile number in your own name for the OTP and SMS updates, and a working email address.",
+    "A sheet of clean white paper and a black pen for the signature template.",
+    "A Visa, Mastercard or American Express card to pay online, or you can pay at a Bank of Ceylon branch. Check the current fee on the portal. Online card payments add a convenience fee, and fees are not refunded."
+  ],
+  "steps": [
+    {
+      "id": "start-notice",
+      "title": "Start",
+      "screen": "Online Passport Application System",
+      "intro": "On the home page choose 'Applicants residing in Sri Lanka', then 'Apply Passport'. Before you continue, an important notice explains the rules.",
+      "fields": [
+        {
+          "id": "notice-agree",
+          "label": "I have carefully reviewed and comprehended the information provided above.",
+          "kind": "checkbox",
+          "required": true,
+          "whatToEnter": "Read the notice, then tick this box. It confirms that you already hold a passport, you are aged 16 to 60, fees are not refunded, and you cannot change or cancel the application once it is submitted."
+        }
+      ],
+      "actions": [
+        "Click Apply Passport",
+        "Tick the box and click Agreed"
+      ],
+      "tips": [
+        "You can switch the site to සිංහල or தமிழ் at the top, but you must fill in the application itself in English.",
+        "If you see 'Allocated limit has been reached', the daily quota is full. Try again the next day."
+      ]
+    },
+    {
+      "id": "otp-login",
+      "title": "Mobile OTP",
+      "screen": "USER VERIFICATION USING OTP",
+      "intro": "Returning users sign in with their mobile number and a one-time code. If this is your first time, click Register first (see the next step).",
+      "fields": [
+        {
+          "id": "login-mobile",
+          "label": "If you have already registered, Please enter your mobile number.",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "The 10-digit mobile number you registered with, starting 07.",
+          "example": "0771234567",
+          "format": "phone",
+          "mistakes": [
+            "Entering +94 or leaving out the leading 0. Use the 071XXXXXXX form shown on screen."
+          ]
+        },
+        {
+          "id": "login-otp",
+          "label": "OTP",
+          "kind": "otp",
+          "required": true,
+          "whatToEnter": "The code sent to your phone by SMS.",
+          "example": "482915",
+          "rules": [
+            "The code expires. If you see 'OTP has been expired', send a new one."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Send OTP",
+        "Enter the code and click Confirm"
+      ],
+      "tips": [
+        "'Number is not registered in the system' means you need to click Register first."
+      ]
+    },
+    {
+      "id": "register",
+      "title": "Register",
+      "screen": "Please provide the following information to register",
+      "intro": "First-time users only. You create your account with your name, email and mobile number, then confirm it with a code.",
+      "fields": [
+        {
+          "id": "reg-surname",
+          "label": "Surname",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your surname in English capitals, as on your NIC.",
+          "example": "PERERA"
+        },
+        {
+          "id": "reg-other-names",
+          "label": "Other Names",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your other names in full, in English capitals.",
+          "example": "KAMAL"
+        },
+        {
+          "id": "reg-email",
+          "label": "Email",
+          "kind": "email",
+          "required": true,
+          "whatToEnter": "An email address you can open now.",
+          "example": "a.perera@example.com",
+          "format": "email"
+        },
+        {
+          "id": "reg-mobile",
+          "label": "Mobile/ Phone No",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "Your own mobile number. All OTPs, the reference number and the payment and appointment messages go here.",
+          "example": "0771234567",
+          "format": "phone",
+          "mistakes": [
+            "Using someone else's phone. The department advises using only a number you own and bringing that phone to the office."
+          ]
+        },
+        {
+          "id": "reg-otp",
+          "label": "OTP",
+          "kind": "otp",
+          "required": true,
+          "whatToEnter": "On the 'Verify Your Acount' box, type the code you were sent.",
+          "example": "482915"
+        }
+      ],
+      "actions": [
+        "Click Submit",
+        "Enter the code to verify your account"
+      ],
+      "tips": [
+        "'Registration is already completed for the Mobile Number or the Email Address' means you are already registered. Go back and sign in with OTP."
+      ]
+    },
+    {
+      "id": "document-checklist",
+      "title": "Document checklist",
+      "screen": "Document Checklist",
+      "intro": "Answer a few questions so the system can tell you which scanned documents to upload. You also get a checklist reference number.",
+      "fields": [
+        {
+          "id": "have-scans",
+          "label": "1. Do you have the required scanned documents with you?",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Yes, I do have the documents",
+            "No, I do not have the documents"
+          ],
+          "whatToEnter": "Choose Yes if your JPG scans are ready. If you choose No, download the reference number so you can upload the documents later."
+        },
+        {
+          "id": "in-sri-lanka",
+          "label": "2. Are you in Sri Lanka?",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "I am in sri lanka",
+            "I am not in sri lanka"
+          ],
+          "whatToEnter": "You must be in Sri Lanka to use this service.",
+          "rules": [
+            "Being in Sri Lanka is mandatory to submit online applications."
+          ]
+        },
+        {
+          "id": "checklist-questions",
+          "label": "Please Answer the following Questions",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "whatToEnter": "Answer each question truthfully. The questions are: Is this your first passport application? Do you have your previous passport with you? Are you born in a foreign country? Are you a dual citizenship holder? Are you 21 years or older? Do you wish to add your profession to your travel document? Female applicants: do you wish to use your spouse's surname after marriage?",
+          "rules": [
+            "If you answer that this is your first passport, the system will not let you apply online."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Continue",
+        "Click Download & Continue to save your reference number"
+      ],
+      "tips": [
+        "Keep the downloaded reference number. It shows the exact list of documents you must upload."
+      ]
+    },
+    {
+      "id": "basic-info",
+      "title": "Basic info",
+      "screen": "Basic Info",
+      "intro": "Choose the service type, then enter your NIC details and your latest passport number. The system checks these against its records before you can go on.",
+      "fields": [
+        {
+          "id": "service-type",
+          "label": "Service Type",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Priority Service",
+            "Normal Service"
+          ],
+          "whatToEnter": "Priority Service is the urgent option: the passport is sent soon after you give your fingerprints. Normal Service takes longer and costs less. The screen shows each fee, so check it there.",
+          "rules": [
+            "Check the current fee on the portal."
+          ]
+        },
+        {
+          "id": "nic-no",
+          "label": "Enter NIC No",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your NIC number with no spaces. The new card has 12 digits. The old card has 9 digits and then V or X.",
+          "example": "199610312345",
+          "format": "nic",
+          "mistakes": [
+            "Adding spaces or dashes.",
+            "Using a new NIC number that is completely different from your old one. If your NIC was fully re-numbered, apply at an office."
+          ]
+        },
+        {
+          "id": "nic-issue-date",
+          "label": "NIC Issue Date",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The issue date printed on your NIC.",
+          "example": "15/06/2014",
+          "format": "date"
+        },
+        {
+          "id": "dob",
+          "label": "Date of Birth (Should be over 16)",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "Your date of birth as on your birth certificate. To move between years, click the year in the calendar.",
+          "example": "12/04/1996",
+          "format": "date"
+        },
+        {
+          "id": "gender",
+          "label": "Gender",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose your gender as on your NIC and birth certificate.",
+          "example": "Male"
+        },
+        {
+          "id": "latest-passport-no",
+          "label": "Enter your latest passport number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The number of your most recent passport (a letter followed by digits), then click Verify.",
+          "example": "N1234567",
+          "rules": [
+            "You must enter your previous passport number if you have one, or the application is blocked automatically."
+          ],
+          "mistakes": [
+            "Entering an older passport. The system will say 'You have not entered your latest passport number'."
+          ]
+        },
+        {
+          "id": "have-passport",
+          "label": "Do you have the above mentioned passport?",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "No. I have lost it",
+            "Yes. I have it with me"
+          ],
+          "whatToEnter": "Choose 'Yes. I have it with me' only if you physically have it. If it is lost, you cannot continue online. Make a police complaint and go to an immigration office.",
+          "rules": [
+            "Then tick the Passport Availability Declaration. You must show this passport at the service location, or the application is stopped and the fee is not refunded."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Verify after the NIC details",
+        "Click Verify after the passport number",
+        "Click Next"
+      ],
+      "tips": [
+        "'NIC number doesn't match with the passport number provided' means the passport on record for your NIC is different. Check that it is your latest one.",
+        "'An Application Already Exists for your NIC' means you have already started one. Use Check Status or Resolve Application Issues on the home page."
+      ]
+    },
+    {
+      "id": "photo-studio",
+      "title": "Photo",
+      "screen": "Photo Studio Information",
+      "intro": "Link the digital photo that an approved studio uploaded for you.",
+      "fields": [
+        {
+          "id": "photo-taken",
+          "label": "I Have Already Taken a Photo",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "I Have Already Taken a Photo",
+            "No. I do not have a Photo taken at Studio"
+          ],
+          "whatToEnter": "Choose 'I Have Already Taken a Photo'. Without a studio photo you cannot apply online."
+        },
+        {
+          "id": "photo-ack-no",
+          "label": "Photo Acknowledgement Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The acknowledgement number on the slip the photo studio gave you, with no spaces.",
+          "example": "PS123456789",
+          "mistakes": [
+            "Typing a number from someone else's slip. It must match your NIC, or you will see 'NIC Number doesn't match with the Acknowledgement number'."
+          ]
+        },
+        {
+          "id": "photo-ack-no-confirm",
+          "label": "Re-enter Photo Acknowledgement Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Type the same number again, then click Verify. Your photo, name, ID number, date of birth and the photo expiry date then appear. Check them.",
+          "example": "PS123456789",
+          "rules": [
+            "The photo must be recent. If you see 'Photo Acknowledgement Number Expired', take a new photo."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Verify",
+        "Click Next"
+      ],
+      "tips": [
+        "You can find approved studios on immigration.gov.lk under Authorized Photo Studios."
+      ]
+    },
+    {
+      "id": "service-location",
+      "title": "Service location",
+      "screen": "Fingerprint Submission Location",
+      "intro": "Pick where you will go to give your fingerprints and signature. Applicants aged 60 or over only give a signature.",
+      "fields": [
+        {
+          "id": "ds-branch",
+          "label": "Please choose a nearby Immigration branch or Divisional Secretariat office as your service location",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose the Head Office (Battaramulla), a regional immigration office, or a Divisional Secretariat that has a DRP unit, whichever is easiest for you to reach.",
+          "example": "Homagama Divisional Secretariat"
+        }
+      ],
+      "actions": [
+        "Click Next"
+      ],
+      "tips": [
+        "Only some of the listed locations take photos and signatures. Read the note that appears under your choice."
+      ]
+    },
+    {
+      "id": "courier",
+      "title": "Delivery",
+      "screen": "7. Courier Service Information",
+      "intro": "Choose how your new passport reaches you and give the delivery address.",
+      "fields": [
+        {
+          "id": "want-courier",
+          "label": "Do you wish to select a courier service to deliver your passport?",
+          "kind": "radio",
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "whatToEnter": "Choose Yes to have it delivered to your door. The screen notes that a courier fee may be charged on top, so check the amount shown."
+        },
+        {
+          "id": "courier-service",
+          "label": "Courier Service",
+          "kind": "select",
+          "whatToEnter": "Pick one of the listed courier companies."
+        },
+        {
+          "id": "delivery-district",
+          "label": "Delivery District",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district of the delivery address.",
+          "example": "Colombo"
+        },
+        {
+          "id": "addr-no",
+          "label": "No.",
+          "kind": "text",
+          "whatToEnter": "House or building number.",
+          "example": "25"
+        },
+        {
+          "id": "addr-line1",
+          "label": "Address Line 1",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Street or road name.",
+          "example": "TEMPLE ROAD"
+        },
+        {
+          "id": "addr-line2",
+          "label": "Address Line 2",
+          "kind": "text",
+          "whatToEnter": "Area or lane, if any.",
+          "example": "PAMANKADA"
+        },
+        {
+          "id": "addr-line3",
+          "label": "Address Line 3",
+          "kind": "text",
+          "whatToEnter": "Any extra address detail, or leave blank."
+        },
+        {
+          "id": "addr-city",
+          "label": "City",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Town or city.",
+          "example": "COLOMBO 06"
+        },
+        {
+          "id": "postal-code",
+          "label": "Postal Code",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The 5-digit postal code for the address.",
+          "example": "10100",
+          "format": "postal"
+        },
+        {
+          "id": "contact-1",
+          "label": "Contact No. 1",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "A number the courier can call on delivery day.",
+          "example": "0771234567",
+          "format": "phone"
+        },
+        {
+          "id": "contact-2",
+          "label": "Contact No. 2",
+          "kind": "tel",
+          "whatToEnter": "A second number, such as a family member's. Optional.",
+          "example": "0112345678",
+          "format": "phone"
+        }
+      ],
+      "actions": [
+        "Click Next",
+        "Click Fill Application"
+      ]
+    },
+    {
+      "id": "application-form",
+      "title": "Application form",
+      "screen": "Online Passport Application System",
+      "intro": "This is the passport application itself. Some boxes are already filled from earlier screens. Type everything in English block capitals, exactly as on your birth certificate and NIC.",
+      "fields": [
+        {
+          "id": "type-of-service",
+          "label": "1. Type of Service",
+          "kind": "radio",
+          "options": [
+            "Normal",
+            "One Day"
+          ],
+          "whatToEnter": "This is filled from the service type you chose earlier. Check that it is right."
+        },
+        {
+          "id": "type-of-td",
+          "label": "2. Type of Travel Document",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "All Countries",
+            "Middle East Countries",
+            "Emergency Certificate",
+            "Identity Certificate"
+          ],
+          "whatToEnter": "Choose All Countries for a normal passport."
+        },
+        {
+          "id": "present-td-no",
+          "label": "3. Present Travel Document No. (If any)",
+          "kind": "text",
+          "whatToEnter": "Your current passport number. This is usually filled in already.",
+          "example": "N1234567"
+        },
+        {
+          "id": "nmrp-no",
+          "label": "4. NMRP No. (If any)",
+          "kind": "text",
+          "whatToEnter": "Leave blank unless you were given an NMRP number."
+        },
+        {
+          "id": "nic",
+          "label": "5. National Identity Card No.",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your NIC number. This is filled from the Basic Info screen.",
+          "example": "199610312345",
+          "format": "nic"
+        },
+        {
+          "id": "surname",
+          "label": "6. Surname",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your surname in capitals, as on your birth certificate. If you are a married woman using your husband's surname, enter that and upload your marriage certificate.",
+          "example": "PERERA",
+          "mistakes": [
+            "Spelling the name differently from the birth certificate or the old passport. Any difference can hold up your application."
+          ]
+        },
+        {
+          "id": "other-names",
+          "label": "7. Other Names",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "All your other names in full, in capitals, with no initials.",
+          "example": "KAMAL ASANKA",
+          "mistakes": [
+            "Writing initials, such as A.B., instead of the full names."
+          ]
+        },
+        {
+          "id": "addr-perm-1",
+          "label": "8.1 Permanent Address Line1",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "House number and street.",
+          "example": "25, TEMPLE ROAD"
+        },
+        {
+          "id": "addr-perm-2",
+          "label": "8.2 Permanent Address Line2",
+          "kind": "text",
+          "whatToEnter": "Area or village.",
+          "example": "PAMANKADA"
+        },
+        {
+          "id": "addr-perm-city",
+          "label": "8.3 Permanent Address City",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Town or city.",
+          "example": "COLOMBO 06"
+        },
+        {
+          "id": "addr-perm-district",
+          "label": "8.4 District",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district of your permanent address.",
+          "example": "Colombo"
+        },
+        {
+          "id": "date-of-birth",
+          "label": "9. Date of Birth",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "Choose the Date, Month and Year exactly as on your birth certificate.",
+          "example": "12/04/1996",
+          "format": "date"
+        },
+        {
+          "id": "birth-cert-no",
+          "label": "10. Birth Certificate",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Type the birth certificate number (the entry No.), then choose the District where the birth was registered.",
+          "example": "1234",
+          "mistakes": [
+            "Entering the certificate's serial number instead of the registration entry number."
+          ]
+        },
+        {
+          "id": "place-of-birth",
+          "label": "11. Place of Birth",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The place of birth as on your birth certificate, in capitals.",
+          "example": "COLOMBO"
+        },
+        {
+          "id": "sex",
+          "label": "12. Sex",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Female",
+            "Male"
+          ],
+          "whatToEnter": "As on your birth certificate.",
+          "example": "Male"
+        },
+        {
+          "id": "profession",
+          "label": "13. Select Profession/ Occupation/ Job",
+          "kind": "select",
+          "whatToEnter": "Choose your job from the list, or leave it empty if you don't want a profession shown. If yours is not listed, the system asks you to pick the closest title or leave it empty.",
+          "example": "ACCOUNTANT"
+        },
+        {
+          "id": "dual-citizenship",
+          "label": "14. Have you obtained Dual Citizenship in Sri Lanka?",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "whatToEnter": "Most people choose No. If you choose Yes, enter your Dual Citizenship No. and fill in fields 17 and 18."
+        },
+        {
+          "id": "mobile",
+          "label": "15. Mobile/ Phone No. (to be notified via SMS when passport is ready for collection)",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "Your own mobile number.",
+          "example": "0771234567",
+          "format": "phone"
+        },
+        {
+          "id": "email",
+          "label": "16. E-mail Address",
+          "kind": "email",
+          "whatToEnter": "Your email address. Dual citizens must fill this in.",
+          "example": "a.perera@example.com",
+          "format": "email"
+        },
+        {
+          "id": "foreign-nationality",
+          "label": "17. Foreign Nationality",
+          "kind": "select",
+          "whatToEnter": "Dual citizens only: your other country. Everyone else leaves this blank."
+        },
+        {
+          "id": "foreign-passport-no",
+          "label": "18. Foreign Passport No.",
+          "kind": "text",
+          "whatToEnter": "Dual citizens only: your foreign passport number. Everyone else leaves this blank."
+        }
+      ],
+      "actions": [
+        "Click Save",
+        "Continue to Upload Documents"
+      ],
+      "tips": [
+        "After you submit, you cannot change any detail, so check every spelling now."
+      ]
+    },
+    {
+      "id": "upload-documents",
+      "title": "Upload documents",
+      "screen": "Upload Documents",
+      "intro": "Upload a scan of each document on the list, plus your signature on the department's template.",
+      "fields": [
+        {
+          "id": "doc-files",
+          "label": "Please Upload the Digital Copies of the following Documents",
+          "kind": "file",
+          "required": true,
+          "whatToEnter": "For each document listed (NIC, birth certificate, and marriage or citizenship certificates if they apply to you), click Select File, choose the scan, then click Upload.",
+          "rules": [
+            "Only JPG/JPEG files are accepted, each under 5 MB.",
+            "Scan the original documents. Photocopies are not allowed."
+          ],
+          "mistakes": [
+            "Uploading a PDF or PNG, or a blurry phone photo with the edges cut off."
+          ]
+        },
+        {
+          "id": "marriage-district",
+          "label": "Select Marriage Certificate Issued District",
+          "kind": "select",
+          "whatToEnter": "Only if you are uploading a marriage certificate: the district where it was issued.",
+          "example": "Colombo"
+        },
+        {
+          "id": "signature",
+          "label": "Download Signature Template",
+          "kind": "file",
+          "required": true,
+          "whatToEnter": "Download the template, print it, sign inside the box, then scan it and upload the scan as a JPG.",
+          "rules": [
+            "Sign inside the given space without crossing the outlines.",
+            "Use clean white paper, or the background will print darker around your signature.",
+            "Use a black pen.",
+            "The scan must be clear enough for your signature to be checked."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Save & Continue"
+      ]
+    },
+    {
+      "id": "verify-submit",
+      "title": "Check and submit",
+      "screen": "Verify and Submit Application",
+      "intro": "Read through everything you entered, plus your photo, signature and uploaded documents.",
+      "fields": [
+        {
+          "id": "declaration",
+          "label": "I hereby declare that the information given here is true and accurate to the best of my knowledge.",
+          "kind": "checkbox",
+          "required": true,
+          "whatToEnter": "Tick this box only after you have checked every detail."
+        }
+      ],
+      "actions": [
+        "Use Edit Application to fix mistakes",
+        "Click Submit Application / Agree and Submit",
+        "Click Print Application to keep a copy"
+      ],
+      "tips": [
+        "Once it is submitted you will get an SMS with your application reference number. Keep it, because you need it to pay, check the status or change your appointment."
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Payment",
+      "screen": "Payment",
+      "intro": "Pay the application fee. The screen shows the Application Fee, any Courier Fee and Convenience Fee, and the Total Fee.",
+      "fields": [
+        {
+          "id": "pay-method",
+          "label": "Payment",
+          "kind": "radio",
+          "required": true,
+          "options": [
+            "Pay online",
+            "Pay at bank"
+          ],
+          "whatToEnter": "With Pay online you pay by card straight away. With Pay at bank you download the receipt, print it and pay at any Bank of Ceylon branch.",
+          "rules": [
+            "Fees are not refundable. Check the current fee on the portal."
+          ]
+        },
+        {
+          "id": "card-type",
+          "label": "Please select card type that you wish to continue this payment with.",
+          "kind": "radio",
+          "options": [
+            "VISA",
+            "Mastercard",
+            "American Express"
+          ],
+          "whatToEnter": "Pay online only: choose your card type, then click Pay Now and finish on the bank's payment page.",
+          "rules": [
+            "Paying online adds a convenience fee."
+          ]
+        }
+      ],
+      "actions": [
+        "Click Pay Now (or Download Receipt for Pay at bank)",
+        "Note the Payment Reference Number"
+      ],
+      "tips": [
+        "You will get an SMS once your payment is confirmed. If you leave without paying, use Make Payment on the home page with your reference number."
+      ]
+    },
+    {
+      "id": "appointment",
+      "title": "Appointment",
+      "screen": "Reserve an Appointment Location for Fingerprint Submission",
+      "intro": "Confirm the office where you will give your fingerprints.",
+      "fields": [
+        {
+          "id": "appointment-location",
+          "label": "Appointment Location",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose the service location you picked earlier, or another one that suits you better.",
+          "example": "Homagama Divisional Secretariat"
+        }
+      ],
+      "actions": [
+        "Click Reserve Appointment Location"
+      ],
+      "tips": [
+        "You will receive your appointment date once your payment is done.",
+        "You can re-schedule the appointment up to 3 times per application, using Change Appointment on the home page."
+      ]
+    }
+  ],
+  "after": [
+    "Wait for the SMS saying the department has accepted your application, with your fingerprint date. Do not go to the office before that SMS arrives.",
+    "Go to the selected service location on your date. Take the SMS, your existing passport, the original NIC, the original birth certificate, your marriage certificate if it applies to you, and the phone with your registered number.",
+    "Applicants aged 16 to 60 give fingerprints and a signature there, and a photo may be taken. Applicants aged 60 or over only give a signature.",
+    "If you fail to show your existing passport, the application is stopped and the fee is not refunded.",
+    "After the fingerprints, the passport is posted or couriered to your delivery address. Urgent (Priority) applications take a few days and Normal ones take longer. Use Check Status on the portal with your reference number.",
+    "If the department puts your application on hold, for example because of an unclear document, you will be told. Fix it with Resolve Application Issues on the portal home page.",
+    "For help, call the Department of Immigration and Emigration hotline on 1962."
+  ],
+  "reviewed": false
+}

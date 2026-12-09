@@ -1,0 +1,721 @@
+{
+  "id": "ugc-online",
+  "serviceIds": ["university-admission"],
+  "title": "Apply online for state university admission (UGC)",
+  "portal": { "name": "University Grants Commission – Application for University Admission", "url": "https://admission.ugc.ac.lk/" },
+  "verifiedAt": "2026-12-09",
+  "sources": [
+    { "title": "UGC – Admission to Undergraduate Courses of the Universities in Sri Lanka, Academic Year 2025/2026 (handbook, English), Section 5: Method of online application for university admission", "url": "https://www.ugc.ac.lk/downloads/admissions/Handbook_2025_26/student_handbook_english.pdf" },
+    { "title": "UGC – University admission, Academic Year 2025/2026 (press notice)", "url": "https://www.ugc.ac.lk/downloads/admissions/paperAdvertisement/year2026/EnglishAd-2.pdf" },
+    { "title": "UGC – Application for University Admission (online application and user registration)", "url": "https://admission.ugc.ac.lk/" },
+    { "title": "University Grants Commission – official website", "url": "https://www.ugc.ac.lk/" }
+  ],
+  "before": [
+    "Your G.C.E. (A/L) result must meet the minimum requirements: at least S grades in all three subjects in one sitting, within three attempts, and at least 30% for the Common General Paper.",
+    "Read the UGC admissions handbook for the year, especially Section 2.2 (which subjects let you apply for which courses), Section 3.1 (Uni-Codes) and Section 5 (the online application). You can buy it from the UGC, its agents or by post; check the current press notice for the price.",
+    "Find the opening and closing dates in the UGC press notice for the year. Dates change every year, so check the current notice.",
+    "Your own National Identity Card (NIC). You need its number and date of issue. If you used a different NIC at the A/L, keep that number and date of issue too.",
+    "A clear scan or phone photo of both sides of your NIC, as one file. Do not edit it.",
+    "Your A/L index number and the year you sat. Keep your O/L index number and year, and the index numbers of any earlier A/L attempts.",
+    "Your own email account. Create one first if you do not have one. Do not use a friend's or an internet café's email.",
+    "A mobile phone that can receive SMS. It can be yours or a parent's, but it cannot be used by another applicant in the same year.",
+    "Your school details: the name, district and telephone number of each school you attended in the last few years, and the date you joined. The handbook asks about schools attended since 1 January 2023 for the 2025/2026 intake.",
+    "A list of the courses and universities you want, in order, using the Uni-Code list in the handbook. Note which ones need an aptitude test or specific O/L passes.",
+    "Turn off autofill in your web browser before you start. UGC asks you to do this.",
+    "No computer or internet? Open University of Sri Lanka regional and study centres and Internet Technology Distance Learning Hubs (ITDLH) help you apply free of charge. The list is at the end of Section 5 of the handbook. You can also call 1919."
+  ],
+  "steps": [
+    {
+      "id": "register-ids",
+      "title": "Register: NIC and index number",
+      "screen": "Register as a User",
+      "intro": "On the UGC site, choose \"Click Here to Register\" under REGISTRATION. Pick your language first. The screens then appear in Sinhala, Tamil or English, but you must type everything in English. Hold the mouse over each i icon to see help for that box.",
+      "fields": [
+        {
+          "id": "language",
+          "label": "Language",
+          "kind": "select",
+          "options": ["English", "සිංහල", "தமிழ்"],
+          "whatToEnter": "Choose the language you read best. This only changes the language of the screens and help text.",
+          "example": "English",
+          "rules": ["Whatever language you choose, type all your details in English."]
+        },
+        {
+          "id": "nic-number",
+          "label": "NIC Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your National Identity Card number exactly as printed on the card. For a new 12-digit NIC, type all 12 digits.",
+          "example": "200512345678",
+          "format": "nic",
+          "mistakes": ["Typing a parent's NIC number. It must be your own card."]
+        },
+        {
+          "id": "re-nic-number",
+          "label": "Re-NIC Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Type the same NIC number again. Type it, do not paste it, so a mistake shows up.",
+          "example": "200512345678",
+          "format": "nic"
+        },
+        {
+          "id": "nic-date-of-issue",
+          "label": "NIC - Date of issue",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The date of issue printed on your NIC.",
+          "example": "2021-06-15",
+          "format": "date"
+        },
+        {
+          "id": "al-index-number",
+          "label": "Index Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Under \"Details of G.C.E. (A/L)\", type the index number you used at the A/L examination for this year's results (from your admission card or result sheet).",
+          "example": "1234567",
+          "format": "index",
+          "mistakes": ["Typing your O/L index number here.", "Typing an index number from an earlier A/L attempt instead of the one for this year."]
+        },
+        {
+          "id": "al-id-type",
+          "label": "ID Type used at the G.C.E (A/L)",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The type of identity document you used when you sat the A/L. For most students this is NIC.",
+          "example": "NIC"
+        },
+        {
+          "id": "al-nic-number",
+          "label": "NIC Number used at the G.C.E (A/L)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The NIC number you gave for the A/L exam. Usually it is the same as your NIC number above. If you used an old NIC that was later replaced, type the old number.",
+          "example": "200512345678",
+          "format": "nic"
+        },
+        {
+          "id": "al-nic-date-of-issue",
+          "label": "Date of issue of NIC used at the G.C.E (A/L)",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The date of issue of the NIC you used at the A/L.",
+          "example": "2021-06-15",
+          "format": "date"
+        }
+      ],
+      "actions": ["Click Next"],
+      "tips": ["The handbook's screenshot shows dates as YYYY-MM-DD, picked from a calendar."]
+    },
+    {
+      "id": "registration-details",
+      "title": "Register: your details and login",
+      "screen": "Registration Details",
+      "intro": "Enter your name, birth details, a copy of your NIC, and the email, mobile number and password you will use to log in. Type your name only in BLOCK CAPITAL letters.",
+      "fields": [
+        {
+          "id": "title",
+          "label": "Title",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose your title, for example Mr. or Miss.",
+          "example": "Mr."
+        },
+        {
+          "id": "name-with-initials",
+          "label": "Name of the Applicant with initials (English Block Letters Eg: BANDARA DPS)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your surname, then your initials, in capital letters, the way the portal's example shows it. A.B. PERERA is typed as PERERA AB.",
+          "example": "PERERA AB",
+          "rules": ["Use BLOCK CAPITAL letters only."],
+          "mistakes": ["Writing the initials first (AB PERERA). Follow the portal's example: surname first."]
+        },
+        {
+          "id": "full-name",
+          "label": "Applicant's Full Name (English Block Letters)",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your full name in capital letters, as on your birth certificate and the name you used for the A/L.",
+          "example": "ANURA BANDARA PERERA",
+          "rules": ["If this name is different from the name you used at the A/L, you must post an affidavit for the name change with your printed application. You sign it on a Rs. 50 stamp."]
+        },
+        {
+          "id": "date-of-birth",
+          "label": "Date of Birth",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "Your date of birth as on your birth certificate and NIC.",
+          "example": "2005-05-03",
+          "format": "date"
+        },
+        {
+          "id": "place-of-birth",
+          "label": "Place of Birth (District)",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district where you were born, from the list. The list shows a number and name, for example 01 - Colombo.",
+          "example": "01 - Colombo"
+        },
+        {
+          "id": "civil-status",
+          "label": "Civil Status",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose your civil status. Most applicants choose Unmarried.",
+          "example": "Unmarried"
+        },
+        {
+          "id": "gender",
+          "label": "Gender",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose your gender.",
+          "example": "Male"
+        },
+        {
+          "id": "scanned-id",
+          "label": "Scanned Copy of ID (One file only)",
+          "kind": "file",
+          "required": true,
+          "whatToEnter": "Upload one file showing both sides of your NIC. A clear scan or phone photo is fine.",
+          "rules": ["Only one file. Put the front and back on the same page or image."],
+          "mistakes": ["A blurry, cut-off or dark photo. UGC may delay or reject your application.", "Editing the image in any way. An altered or forged NIC copy leads to rejection."]
+        },
+        {
+          "id": "email",
+          "label": "Enter your Email Address",
+          "kind": "email",
+          "required": true,
+          "whatToEnter": "Your own email address that you can open. UGC sends your User ID and a verification link here, and later a PDF of your application.",
+          "example": "a.perera@example.com",
+          "format": "email",
+          "mistakes": ["Using someone else's email. Your terms-and-conditions declaration says it is your own."]
+        },
+        {
+          "id": "re-email",
+          "label": "Re-Email Address",
+          "kind": "email",
+          "required": true,
+          "whatToEnter": "Type the same email address again.",
+          "example": "a.perera@example.com",
+          "format": "email"
+        },
+        {
+          "id": "mobile",
+          "label": "Mobile Phone Number",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "A mobile number that will receive the SMS activation code. It can be yours, your father's, your mother's or someone close to you.",
+          "example": "0771234567",
+          "format": "phone",
+          "rules": ["The same mobile number cannot be used by another applicant in the same year. Brothers, sisters or friends applying in the same year need different numbers."]
+        },
+        {
+          "id": "re-mobile",
+          "label": "Re-Mobile Phone Number",
+          "kind": "tel",
+          "required": true,
+          "whatToEnter": "Type the same mobile number again.",
+          "example": "0771234567",
+          "format": "phone"
+        },
+        {
+          "id": "password",
+          "label": "Password",
+          "kind": "password",
+          "required": true,
+          "whatToEnter": "Make your own password. You need it every time you log in, including later to change your Uni-Code order and to get your selection letter.",
+          "rules": ["At least eight characters.", "Do not use your NIC number or your name.", "Mix at least three of: capital letters, small letters, numbers and symbols."],
+          "mistakes": ["Letting someone at a centre or café choose it and keep it. Keep it to yourself."]
+        },
+        {
+          "id": "re-password",
+          "label": "Re-Password",
+          "kind": "password",
+          "required": true,
+          "whatToEnter": "Type the same password again."
+        },
+        {
+          "id": "terms",
+          "label": "I confirm and declare that I have carefully read, understood and agree with the terms and conditions for using this online service",
+          "kind": "radio",
+          "required": true,
+          "options": ["I Agree", "I do not Agree"],
+          "whatToEnter": "Read the terms first, then choose I Agree. They say you are an A/L candidate, the NIC, index number and email are your own, and that your online application only counts once UGC receives the signed printout by post.",
+          "example": "I Agree"
+        }
+      ],
+      "actions": ["Click Register", "You should see \"Successfully registered. Check your email and mobile SMS inbox\""]
+    },
+    {
+      "id": "activate-account",
+      "title": "Activate your account",
+      "screen": "ACTIVATE ACCOUNT",
+      "intro": "Open the email from UGC and click the verification link. This opens the activation screen. Enter the User ID from the email and the code sent by SMS.",
+      "fields": [
+        {
+          "id": "user-id",
+          "label": "User ID",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The User ID sent to your email with the verification link. Copy it exactly."
+        },
+        {
+          "id": "sms-code",
+          "label": "SMS Code",
+          "kind": "otp",
+          "required": true,
+          "whatToEnter": "The activation code sent by SMS to the mobile number you gave."
+        }
+      ],
+      "actions": ["Click Activate", "You should see \"Your account has been successfully activated.\""],
+      "tips": ["No email? Check your spam or junk folder.", "Write down your User ID and keep it safe. You need it to log in now and later."]
+    },
+    {
+      "id": "login",
+      "title": "Log in",
+      "screen": "LOGIN",
+      "intro": "On the home screen choose \"Click Here to Login\" under LOGIN (Login to Submit your Application). You can stop at any step, log out, and log in again later to continue where you left off.",
+      "fields": [
+        {
+          "id": "login-user-id",
+          "label": "User ID",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "The User ID from your UGC email."
+        },
+        {
+          "id": "login-password",
+          "label": "Password",
+          "kind": "password",
+          "required": true,
+          "whatToEnter": "The password you made when you registered.",
+          "mistakes": ["Forgot it? Use the Forgot Password link on this screen. Do not register again with another email."]
+        }
+      ],
+      "actions": ["Click Login"],
+      "tips": ["The application has four steps. Each Save & Next button saves that step. You cannot move on until the compulsory boxes are filled."]
+    },
+    {
+      "id": "step-1-personal",
+      "title": "Step 1: Personal details",
+      "screen": "STEP 1 – Personal Details of the Applicant",
+      "intro": "Your home address, contact details and parents' or guardian's details. Use BLOCK CAPITAL letters for names and addresses, and separate each part of the address with a comma.",
+      "fields": [
+        {
+          "id": "permanent-address",
+          "label": "Permanent Address of Residence",
+          "kind": "textarea",
+          "required": true,
+          "whatToEnter": "Your permanent home address in capital letters, with a comma between each part (number, street, town).",
+          "example": "NO 12, TEMPLE ROAD, KADUWELA",
+          "rules": ["BLOCK CAPITAL letters only.", "If your address changes before or after the cut-off marks are released, tell the UGC at once."]
+        },
+        {
+          "id": "residence-district",
+          "label": "Administrative District",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district your permanent address is in.",
+          "example": "01 - Colombo"
+        },
+        {
+          "id": "fixed-phone",
+          "label": "Fixed Telephone Number",
+          "kind": "tel",
+          "whatToEnter": "Your home landline number, if you have one. The handbook example writes it as 038-2212345.",
+          "example": "0112345678",
+          "format": "phone"
+        },
+        {
+          "id": "residing-since",
+          "label": "Since when you have been residing at the above address?",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The date you started living at this address. If you have lived there since birth, use your date of birth.",
+          "example": "2005-05-03",
+          "format": "date"
+        },
+        {
+          "id": "race",
+          "label": "Race",
+          "kind": "select",
+          "whatToEnter": "Choose from the list.",
+          "example": "Sinhala"
+        },
+        {
+          "id": "religion",
+          "label": "Religion",
+          "kind": "select",
+          "whatToEnter": "Choose from the list.",
+          "example": "Buddhism"
+        },
+        {
+          "id": "citizen-by-descent",
+          "label": "Citizen by descent",
+          "kind": "select",
+          "whatToEnter": "Whether you are a Sri Lankan citizen by descent. Most people born in Sri Lanka to Sri Lankan parents choose Yes. If unsure, hold the mouse over the i icon.",
+          "example": "Yes"
+        },
+        {
+          "id": "contact-address",
+          "label": "Contact Address",
+          "kind": "textarea",
+          "required": true,
+          "whatToEnter": "The address where letters from UGC will reach you. It is usually the same as your permanent address.",
+          "example": "NO 12, TEMPLE ROAD, KADUWELA"
+        },
+        {
+          "id": "postal-code",
+          "label": "Postal Code",
+          "kind": "text",
+          "whatToEnter": "The postal code of your contact address. The screen has a link to help you find it.",
+          "example": "10640",
+          "format": "postal"
+        },
+        {
+          "id": "father-name",
+          "label": "Father's full name",
+          "kind": "text",
+          "whatToEnter": "Your father's full name in capital letters.",
+          "example": "SUNIL BANDARA PERERA"
+        },
+        {
+          "id": "mother-name",
+          "label": "Mother's full name",
+          "kind": "text",
+          "whatToEnter": "Your mother's full name in capital letters.",
+          "example": "KAMALA PERERA"
+        },
+        {
+          "id": "guardian-name",
+          "label": "Guardian's full name",
+          "kind": "text",
+          "whatToEnter": "Your guardian's full name in capital letters. If a parent is your guardian, type that parent's name.",
+          "example": "SUNIL BANDARA PERERA"
+        },
+        {
+          "id": "contact-person",
+          "label": "Contact Person",
+          "kind": "radio",
+          "required": true,
+          "options": ["Father", "Mother", "Guardian"],
+          "whatToEnter": "Who UGC should contact for you.",
+          "example": "Father"
+        },
+        {
+          "id": "parent-address",
+          "label": "Address of Father/Mother or Guardian",
+          "kind": "textarea",
+          "whatToEnter": "The contact person's address in capital letters.",
+          "example": "NO 12, TEMPLE ROAD, KADUWELA"
+        },
+        {
+          "id": "parent-fixed-phone",
+          "label": "Father/Mother or Guardian Fixed Telephone Number",
+          "kind": "tel",
+          "whatToEnter": "The contact person's landline, if any.",
+          "example": "0112345678",
+          "format": "phone"
+        },
+        {
+          "id": "parent-mobile",
+          "label": "Mobile",
+          "kind": "tel",
+          "whatToEnter": "The contact person's mobile number.",
+          "example": "0771234567",
+          "format": "phone"
+        }
+      ],
+      "actions": ["Click Save & Next"]
+    },
+    {
+      "id": "step-2-results",
+      "title": "Step 2: O/L and A/L results",
+      "screen": "STEP 2 – G.C.E. (O/L) and G.C.E. (A/L) Results",
+      "intro": "Some of your O/L and A/L results may already be filled in from the Department of Examinations. Check every line. UGC checks what you enter against the Department's records.",
+      "fields": [
+        {
+          "id": "ol-category",
+          "label": "Category of G.C.E. (O/L)",
+          "kind": "select",
+          "whatToEnter": "The kind of O/L you sat. For the Sri Lankan O/L this is Local G.C.E.(O/L).",
+          "example": "Local G.C.E.(O/L)"
+        },
+        {
+          "id": "ol-year",
+          "label": "Year",
+          "kind": "number",
+          "whatToEnter": "The year of your O/L examination (the exam year printed on your result sheet).",
+          "example": "2021"
+        },
+        {
+          "id": "ol-index",
+          "label": "Index Number",
+          "kind": "text",
+          "whatToEnter": "Your O/L index number. If you sat the O/L more than once, click Add and enter each attempt.",
+          "example": "12345678",
+          "format": "index"
+        },
+        {
+          "id": "ol-name",
+          "label": "Name used in G.C.E. (O/L) Examination",
+          "kind": "text",
+          "whatToEnter": "Your name as it appears on your O/L result sheet.",
+          "example": "ANURA BANDARA PERERA"
+        },
+        {
+          "id": "ol-accept",
+          "label": "Above results",
+          "kind": "radio",
+          "required": true,
+          "options": ["Accept", "Change"],
+          "whatToEnter": "Check the O/L grades shown (English, Maths, Science and others). Choose Accept if they are correct. Choose Change only if they are wrong, then enter the right results.",
+          "example": "Accept"
+        },
+        {
+          "id": "al-exam-district",
+          "label": "Administrative District from which G.C.E. (Advanced Level) Examination was taken",
+          "kind": "select",
+          "whatToEnter": "The district where you sat the A/L. This may already be filled in.",
+          "example": "01 - Colombo"
+        },
+        {
+          "id": "al-admission-district",
+          "label": "From which Administrative District should you be considered for university admission as per admission rules?",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district you compete in for a university place. It is the district of the school you attended for at least one year during the three years before the A/L. If you went to more than one school, it is the district where you studied longest, which must be at least one year.",
+          "example": "01 - Colombo",
+          "rules": ["Cut-off marks are set separately for each district, so this choice matters.", "If you did not attend any school for at least one year in that period, your district is the one where you permanently live. You must then post your original School Leaving Certificate or Pupil's Record Sheet and a Grama Niladhari certificate (DS4)."],
+          "mistakes": ["Choosing the district where you live now, or a district you think has lower cut-offs, instead of the one the rule gives. Your principal (or a JP for private candidates) certifies your schools, and UGC checks them."]
+        },
+        {
+          "id": "al-accept",
+          "label": "Above results",
+          "kind": "radio",
+          "required": true,
+          "options": ["Accept", "Change"],
+          "whatToEnter": "Check the A/L row: year, index number, your three subjects and grades, medium, Common General Test mark and Z-score. Choose Accept if everything is correct.",
+          "example": "Accept",
+          "mistakes": ["Clicking Accept without reading. Compare each value with your result sheet first."]
+        },
+        {
+          "id": "cgt-other",
+          "label": "Common General Test Results (Other than the above results)",
+          "kind": "text",
+          "whatToEnter": "Only if you scored 30% or more for the Common General Test in an earlier attempt but not this time: click Add and give that attempt's Year, Index Number and Marks. Otherwise leave it empty.",
+          "rules": ["You need at least 30% for the Common General Paper in one of your allowed attempts."]
+        },
+        {
+          "id": "previous-al-attempts",
+          "label": "If you have previously sat the G.C.E.(A/L) Examination in any attempt other than the above using the same ID used at G.C.E.(A/L) Examination 2025 or different ID Enter the year and index number of each such attempt even if you had taken only a single subject",
+          "kind": "text",
+          "whatToEnter": "Enter the Year and Index Number of every earlier A/L attempt and click Add for each one, even if you sat only one subject. If this is your first attempt, leave it empty.",
+          "example": "2024 / 7654321",
+          "mistakes": ["Hiding an earlier attempt. All attempts are checked with the Department of Examinations, and the three-attempt rule applies."]
+        },
+        {
+          "id": "break-reason",
+          "label": "If there was a break in the sequence of sittings, give reasons therefore",
+          "kind": "textarea",
+          "whatToEnter": "Only if you skipped a year between A/L attempts: write the reason briefly. Otherwise leave it empty."
+        },
+        {
+          "id": "late-first-sitting-reason",
+          "label": "If you had not sat the G.C.E. A/L Examination at the first available occasion after the G.C.E. (Ordinary Level) Examination, give reasons therefore.",
+          "kind": "textarea",
+          "whatToEnter": "Only if you did not sit the A/L at the first chance after your O/L: write the reason briefly. Otherwise leave it empty."
+        }
+      ],
+      "actions": ["Click Save and Next"],
+      "tips": ["The screen label in the handbook's 2025/2026 screenshot names the exam year (for example \"G.C.E.(A/L) Examination 2025\"). Your year may differ."]
+    },
+    {
+      "id": "step-3-school",
+      "title": "Step 3: School details",
+      "screen": "STEP 3 – School Details of Applicant",
+      "intro": "Tell UGC which schools you attended. This decides your district for selection, so it must match your school records. Schools are listed under the district they are in.",
+      "fields": [
+        {
+          "id": "candidate-type",
+          "label": "State whether you have sat the G.C.E. (A/L) Examination, 2025 as a School or Private Candidate?",
+          "kind": "radio",
+          "required": true,
+          "options": ["School Candidate", "Private Candidate"],
+          "whatToEnter": "Choose School Candidate if you sat the A/L through your school. Choose Private Candidate if you applied to sit it yourself.",
+          "example": "School Candidate",
+          "rules": ["The year in this question is the exam year for that intake."]
+        },
+        {
+          "id": "school-district",
+          "label": "Administrative District",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "The district where your school is. Choose this first so the right list of schools appears.",
+          "example": "01 - Colombo",
+          "mistakes": ["Choosing your home district when your school is in another district. Your school will not appear."]
+        },
+        {
+          "id": "school-name",
+          "label": "Name of School and Address",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose your school from the list (school candidates: the school you sat the A/L from).",
+          "example": "CO/SAMPLE MAHA VIDYALAYA, KADUWELA",
+          "rules": ["If your school is not in the list for its district, call 1919."]
+        },
+        {
+          "id": "school-phone",
+          "label": "School Telephone Number",
+          "kind": "tel",
+          "whatToEnter": "Your school's telephone number.",
+          "example": "0112345678",
+          "format": "phone"
+        },
+        {
+          "id": "school-admission-date",
+          "label": "Date of Admission of the Applicant to School",
+          "kind": "date",
+          "required": true,
+          "whatToEnter": "The date you joined this school, as in the school admission register. Ask the school office if you do not know it.",
+          "example": "2011-01-10",
+          "format": "date",
+          "rules": ["Your principal checks this date against school records and corrects it with a signature if it is wrong."]
+        },
+        {
+          "id": "other-schools",
+          "label": "If you had joined that school on any date after 1st January 2023, give particulars in respect of each School you had attended during the 5 year period prior to that date.",
+          "kind": "text",
+          "whatToEnter": "Only if you joined your A/L school recently: for each earlier school choose the District and School Name, enter the From and To dates, and click Add. Private candidates see a similar table for every school attended since the date given on the screen.",
+          "rules": ["The date on the screen (1st January 2023 for the 2025/2026 intake) changes every year."]
+        },
+        {
+          "id": "registered-before",
+          "label": "Were/ Are you registered at any time as an internal student of any institution mentioned in Section 1.7 of the University Admissions Handbook?",
+          "kind": "radio",
+          "required": true,
+          "options": ["Yes", "No"],
+          "whatToEnter": "Choose No unless you have already been registered as an internal student at a state university or another institution listed in Section 1.7 of the handbook. If Yes, read Section 1.7 first: you may not be eligible.",
+          "example": "No"
+        },
+        {
+          "id": "foreign-scholarship",
+          "label": "Have you received a foreign scholarship channelled through the Office of the Ministry of Higher Education to follow a course at First Degree level at any time?",
+          "kind": "radio",
+          "required": true,
+          "options": ["Yes", "No"],
+          "whatToEnter": "Choose No unless you have received such a scholarship for a first degree.",
+          "example": "No"
+        }
+      ],
+      "actions": ["Click Save and Next"],
+      "tips": ["Private candidates must post the original School Leaving Certificate (or Pupil's Record Sheet) and the original Grama Niladhari certificate (DS4) with the printed application. Copies are not accepted."]
+    },
+    {
+      "id": "step-4-courses",
+      "title": "Step 4: Courses and universities",
+      "screen": "STEP 4 – Courses of Study and Universities according to your order of preference",
+      "intro": "Build your list of courses and universities, from the one you want most to the one you want least. Each course at a university has its own Uni-Code. UGC tries to place you in your highest choice that your Z-score reaches for your district. You are never placed in a course and university you did not list, even if your Z-score is high enough.",
+      "fields": [
+        {
+          "id": "course",
+          "label": "Courses",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose a course of study. The list only shows courses you can apply for with your three A/L subjects.",
+          "example": "Information Technology"
+        },
+        {
+          "id": "university",
+          "label": "University",
+          "kind": "select",
+          "required": true,
+          "whatToEnter": "Choose a university that runs that course, then click Add. Repeat for every course and university you would accept, in your order of preference.",
+          "example": "University of Moratuwa",
+          "rules": [
+            "You can list up to 125 Uni-Codes (2025/2026 handbook). UGC strongly advises listing as many eligible ones as you would really accept, whatever your Z-score and last year's cut-offs.",
+            "Do not add the same course at the same university twice.",
+            "Use the up and down arrow buttons at the top of the list to reorder, and the x button to remove one.",
+            "Courses marked # in the Uni-Code list need a practical or aptitude test. List them here, and also apply to that university for the test when it advertises. You need both a pass and the cut-off mark.",
+            "Courses marked @ need specific O/L passes. You must post a certified copy of your O/L results (certified by your principal or a JP), or you will not be considered for them."
+          ],
+          "mistakes": [
+            "Listing only a few popular courses. If you do not reach their cut-offs, you get nothing.",
+            "Putting a course you want less above one you want more. If you are selected for the higher one, you are not moved down; UGC treats your order as your true wish.",
+            "Adding a course you would not actually attend. Selection depends on your order, and you get only one chance at a free state university place."
+          ]
+        }
+      ],
+      "actions": ["Click Add after each choice", "Click View to check the whole application"],
+      "tips": ["Read Section 3.1 of the handbook on Uni-Codes before you fill this step.", "The printed application shows your choices as a numbered list of Uni-Codes. Check it against the Uni-Code list in the handbook."]
+    },
+    {
+      "id": "view-submit",
+      "title": "Check and submit",
+      "screen": "View and submit your application",
+      "intro": "Click View to see everything you entered in all four steps. You can still change anything before you submit. Check every step carefully.",
+      "fields": [
+        {
+          "id": "submit-index",
+          "label": "Index Number",
+          "kind": "text",
+          "required": true,
+          "whatToEnter": "Your A/L index number again, to confirm the submission.",
+          "example": "1234567",
+          "format": "index"
+        },
+        {
+          "id": "submit-declaration",
+          "label": "I hereby declare that the information provided by me is true and correct, and I assume responsibility for its accuracy",
+          "kind": "checkbox",
+          "required": true,
+          "whatToEnter": "Tick this only after you have checked every step.",
+          "rules": ["After you submit, you cannot change your details without UGC's permission. The only exception is changing your Uni-Code order once, after the closing date (see the last step)."]
+        }
+      ],
+      "actions": ["Click Submit"]
+    },
+    {
+      "id": "print",
+      "title": "Print the application",
+      "screen": "Print",
+      "intro": "After you submit, click Print to download your application as a PDF. A copy is also emailed to you. UGC only considers your application when it receives the signed printout by registered post before the closing date.",
+      "fields": [],
+      "actions": ["Click Print to download the PDF", "Print it on a laser printer"],
+      "tips": [
+        "Black-and-white printing is recommended. A laser printer must be used.",
+        "Make sure the sheet of bar codes prints with the application. There is also a bar code at the bottom of each page.",
+        "Never edit or change the PDF. A changed printout is rejected and can lead to legal action."
+      ]
+    },
+    {
+      "id": "change-order",
+      "title": "Later: change your Uni-Code order (once)",
+      "screen": "Change the order of \"Uni-Codes\" online",
+      "intro": "Optional. Within two weeks after the closing date you may log in once to reorder, add or remove Uni-Codes. Your new list replaces your whole old list.",
+      "fields": [],
+      "actions": ["Log in, make the changes, and print the new order"],
+      "tips": [
+        "You can do this only once, and only within two weeks of the closing date.",
+        "Sign and date the printed new order with the same signature as on your first application, and post it by registered post to reach UGC within the same two weeks. If it does not arrive in time, your old order is used.",
+        "Changes by letter, fax or email are not accepted."
+      ]
+    }
+  ],
+  "after": [
+    "Read and sign the Applicant's Declaration (Section 06 of the printout) and write the date. An unsigned application is rejected.",
+    "School candidates: take the printout to your principal, who checks and certifies Section 07 (your schools) with signature, date and official frank. Private candidates: have Section 07 certified by a Justice of the Peace or Commissioner for Oaths.",
+    "Cut out the printed bar codes and paste one on the top right-hand corner of each supporting document, on both sides. Use only your own bar codes.",
+    "Supporting documents, if they apply to you: a certified copy of your O/L results (for courses needing specific O/L passes); the original School Leaving Certificate or Pupil's Record Sheet and original Grama Niladhari certificate (DS4) for private candidates or anyone whose district is decided by residence; an affidavit signed on a Rs. 50 stamp if your name differs from the name you used at the A/L.",
+    "Put the documents between pages 2 and 3 of the signed application, place it in an A4 envelope, and send it by registered post to: Deputy Secretary/ University Admissions, University Grants Commission, No. 20, Ward Place, Colombo 07. It must arrive before the closing date. Hand delivery is not accepted.",
+    "Keep a photocopy of everything you post, the registered-post receipt, your User ID and password, and the emailed PDF.",
+    "If you listed courses needing a practical or aptitude test, watch for press notices from those universities and apply to them directly to sit the test.",
+    "After UGC publishes the cut-off marks, log in on ugc.ac.lk (University Registrations) with the email and password you used to apply, verify with the OTP, download your letter of selection, and register online for your course before the last date. The registration fee and steps are in the handbook.",
+    "Not selected, or think there is an error? Appeal within three weeks of the cut-off marks being published, using the specimen appeal form on the UGC website. Each appeal has a fee; check the current handbook. Do not use an appeal to change your Uni-Code order.",
+    "Help: Government Information Centre 1919, or the UGC information centre on 011-2695301 or 011-2695302."
+  ],
+  "reviewed": false
+}

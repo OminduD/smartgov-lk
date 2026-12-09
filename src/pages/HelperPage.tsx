@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Loader2, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Globe, Loader2, Sparkles } from 'lucide-react';
+import { onlineGuideFor } from '@/src/data/online';
 import { findService, serviceRegistry } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { serviceName } from '@/src/lib/services/display';
@@ -66,6 +67,7 @@ export default function HelperPage() {
   const { shown, hidden } = splitRequirements(service, answers);
   const canCheck = Boolean(pack?.documents.some((d) => d.versions.length > 0));
   const related = relatedHelpers(service);
+  const online = onlineGuideFor(service.id);
   const basic = service.readinessAvailable === false;
 
   const demoSet = demoEnabled(location.search) ? demoSets[service.id] : undefined;
@@ -130,6 +132,17 @@ export default function HelperPage() {
             </React.Fragment>
           ))}
         </p>
+      )}
+
+      {online && (
+        <Link to={`/helper/${service.id}/online`} className="mt-5 flex items-center gap-4 rounded-(--radius-card) bg-primary p-4 text-primary-ink shadow-soft hover:brightness-110">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-ink/15"><Globe className="size-6" aria-hidden /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{t('online.helperCardTitle')}</span>
+            <span className="block text-sm opacity-90">{tf('online.helperCardBody', { steps: online.steps.length, portal: new URL(online.portal.url).host })}</span>
+          </span>
+          <ChevronRight className="size-5 shrink-0" aria-hidden />
+        </Link>
       )}
 
       {questions.map((q) => (

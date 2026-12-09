@@ -39,6 +39,7 @@ export function Shell() {
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{t('shell.notOfficial')}</span>
           <Link to="/services" className="underline-offset-2 hover:text-ink hover:underline">{t('shell.services')}</Link>
+          <Link to="/extension" className="underline-offset-2 hover:text-ink hover:underline">{t('shell.extension')}</Link>
           <Link to="/settings" className="underline-offset-2 hover:text-ink hover:underline">{t('shell.settings')}</Link>
         </p>
       </footer>
