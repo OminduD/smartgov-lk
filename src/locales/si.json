@@ -317,7 +317,8 @@
     "haveCopy": "ආකෘති පත්‍රය දැනටමත් ඔබ ළඟ තිබේද?",
     "haveCopyHint": "ඡායාරූපයක් හෝ PDF එකක් උඩුගත කරන්න. ඔබේම පිටපත මත කොටුවෙන් කොටුව පුරවන මාර්ගෝපදේශයක් අපි සකසා දෙන්නම්.",
     "uploadCopy": "ඔබේ ආකෘති පත්‍රය උඩුගත කරන්න",
-    "officialForm": "නිල ආකෘති පත්‍රය (PDF)"
+    "officialForm": "නිල ආකෘති පත්‍රය (PDF)",
+    "whichForm": "Which form are you filling?"
   },
   "formGuide": {
     "showExample": "පුරවන ලද උදාහරණය පෙන්වන්න",

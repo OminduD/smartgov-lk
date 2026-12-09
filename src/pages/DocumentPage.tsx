@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Download, ExternalLink, Globe, Loader2, PenLine, RefreshCcw, ShieldCheck, Upload } from 'lucide-react';
-import { findService } from '@/src/data/services/registry';
+import { alternativeFormIds, findService } from '@/src/data/services/registry';
 import { getFormMap } from '@/src/data/forms';
 import type { FormMap } from '@/src/data/forms/schema';
 import { applyUserPages } from '@/src/data/forms/transform';
@@ -30,9 +30,14 @@ export default function DocumentPage() {
   const service = definition?.service;
   const requirement = service?.requirements.find((r) => r.id === requirementId);
   const [map, setMap] = React.useState<FormMap | undefined | null>(null);
+  // Some items have more than one official form (B121 or E41): the person picks which one they are filling.
+  const formChoices = requirement?.formId ? [requirement.formId, ...(alternativeFormIds[requirement.id] ?? [])] : [];
+  const [formChoice, setFormChoice] = React.useState<string>();
+  const formId = formChoice && formChoices.includes(formChoice) ? formChoice : requirement?.formId;
+  const [choiceTitles, setChoiceTitles] = React.useState<Record<string, string>>({});
   const [showExample, setShowExample] = React.useState(false);
   const [official, setOfficial] = React.useState<Awaited<ReturnType<typeof civicApi.formStatus>>>();
-  const userPages = useUserPages(serviceId ?? '', requirement?.formId);
+  const userPages = useUserPages(serviceId ?? '', formId);
   const pageInput = React.useRef<HTMLInputElement>(null);
   const [pickPage, setPickPage] = React.useState(0);
   const [pendingFiles, setPendingFiles] = React.useState<File[]>();
@@ -40,18 +45,29 @@ export default function DocumentPage() {
 
   // The current official form is fetched live by the server; the guide uses it when it is the one we mapped.
   React.useEffect(() => {
-    if (!requirement?.formId) return;
+    if (!formId) return;
     let live = true;
-    civicApi.formStatus(requirement.formId).then((s) => live && setOfficial(s), () => undefined);
+    setOfficial(undefined);
+    civicApi.formStatus(formId).then((s) => live && setOfficial(s), () => undefined);
     return () => { live = false; };
-  }, [requirement?.formId]);
+  }, [formId]);
 
   React.useEffect(() => {
     let live = true;
     setMap(null);
-    getFormMap(requirement?.formId).then((m) => live && setMap(m));
+    getFormMap(formId).then((m) => live && setMap(m));
     return () => { live = false; };
-  }, [requirement?.formId]);
+  }, [formId]);
+
+  const choiceKey = formChoices.join(',');
+  React.useEffect(() => {
+    if (formChoices.length < 2) return;
+    let live = true;
+    Promise.all(formChoices.map((id) => getFormMap(id).then((m) => [id, m ? formTitle(m, language).split(/[:：]/)[0] : id.toUpperCase()] as const)))
+      .then((pairs) => live && setChoiceTitles(Object.fromEntries(pairs)));
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [choiceKey, language]);
 
   if (!service || !requirement) {
     return (
@@ -209,6 +225,18 @@ export default function DocumentPage() {
             onPendingUsed={() => setPendingFiles(undefined)}
             onCheck={() => { setTab('add'); window.scrollTo({ top: 0 }); }}
           />
+        )}
+
+        {tab === 'fill' && isForm && formChoices.length > 1 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2" role="radiogroup" aria-label={t('doc.whichForm')}>
+            <span className="text-sm font-semibold">{t('doc.whichForm')}</span>
+            {formChoices.map((id) => (
+              <button key={id} type="button" role="radio" aria-checked={formId === id} onClick={() => setFormChoice(id)}
+                className={cn('rounded-full px-3.5 py-1.5 text-sm font-semibold ring-1 cursor-pointer', formId === id ? 'bg-primary text-primary-ink ring-primary' : 'bg-surface ring-line hover:bg-surface-2')}>
+                {choiceTitles[id] ?? id.toUpperCase()}
+              </button>
+            ))}
+          </div>
         )}
 
         {tab === 'fill' && isForm && (

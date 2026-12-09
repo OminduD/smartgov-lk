@@ -56,6 +56,11 @@ export const serviceRegistry: readonly ServiceDefinition[] = [
 ];
 
 /** Requirements whose title names an official form, linked to their form map id (§5.1). */
+/** Other official forms the person may need instead (offered as a switch on the guide), e.g. E41 for Muslim marriages. */
+export const alternativeFormIds: Record<string, string[]> = {
+  'req-marriage-certificate-1': ['e41'],
+};
+
 const formIds: Record<string, string> = {
   'req-passport-form': 'k35a',
   'req-passport-renewal-2': 'k35a',
@@ -75,6 +80,9 @@ const formIds: Record<string, string> = {
   'req-aswesuma-appeal-2': 'aswesuma-claim',
   'req-aswesuma-appeal-3': 'aswesuma-form-b',
   'req-aswesuma-appeal-4': 'aswesuma-claim',
+  // B121 covers General and Kandyan marriages; its first box tells Muslim-marriage applicants to use the E41 map instead.
+  'req-marriage-certificate-1': 'b121',
+  'req-marriage-registration-1': 'marriage-notice',
 };
 for (const { service } of serviceRegistry) {
   for (const requirement of service.requirements) {

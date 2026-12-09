@@ -5,6 +5,10 @@ const civil = 'https://www.rgd.gov.lk/web/index.php/en/services/civil-registrati
 const ebmd = reference('rgd-ebmd-copy-service', rgd, 'Request certified copies of birth, marriage and death certificates online', 'https://www.rgd.gov.lk/web/index.php/en/e-services/e-bmd/request-certified-copies-of-birth-marriage-and-death-certificates-online', 'Local and overseas applications, payments and collection');
 const marriageCopies = reference('rgd-marriage-certified-copies', rgd, 'Obtaining certified and translated marriage certificates', civil + '/marriage/obtain-certified-copies-translations', 'Certified copies and translation');
 const marriageForms = reference('rgd-marriage-service-forms', rgd, 'Marriage application forms', civil + '/marriage/downloads', 'B100, C3, B121, E41 and related forms');
+const marriageFormPdf = 'https://www.rgd.gov.lk/web/images/application_forms/marriage/';
+const b121Form = reference('rgd-b121-form', rgd, 'Form B121 application for a General or Kandyan marriage certificate or search of registers', marriageFormPdf + 'Application_for_certificate_of_marriage_2017-04-25.pdf', 'Applicant, parties, registration and search particulars');
+const e41Form = reference('rgd-e41-form', rgd, 'Form E41 application for a Muslim marriage or divorce certificate or search of registers', marriageFormPdf + 'muslim_marriage_or_divorsetion_form_2017-04-25.pdf', 'Applicant, parties, registration and search particulars');
+const b100Form = reference('rgd-b100-notice-form', rgd, 'Form B100 notice of marriage', marriageFormPdf + 'Notice_of_marriage_2017-04-25.pdf', 'Particulars of both parties, residence declaration and witnesses');
 const marriageRegister = reference('rgd-marriage-registration', rgd, 'Marriage registrations', civil + '/marriage/marriage-registration', 'General, church, mixed-nationality, Kandyan, Muslim and mission registration');
 const deathCopies = reference('rgd-death-certified-copies', rgd, 'Obtaining certified and translated death certificates', civil + '/death/obtain-copies-translations', 'Certified copies and translation');
 const deathCopyForm = reference('rgd-death-certificate-search-form', rgd, 'Form B63a for a death certificate copy or register search', 'https://rgd.gov.lk/web/images/pdf/death/Application_for_death_certificate_or_search_registeres_2017-04-25.pdf', 'Applicant and register search particulars');
@@ -39,6 +43,7 @@ const marriageCertificate = officialGuide({
   ],
   fees: { text: 'RGD lists LKR 120 per copy when registration details are known. If a record search of up to two years is needed, RGD lists LKR 250 for the first copy and LKR 120 for an additional copy.', source: marriageCopies },
   timing: copyTiming,
+  forms: [b121Form, e41Form],
   answers: [
     ['nil-result', 'What if the marriage record cannot be found?', ['not found', 'no record', 'nil', 'registered', 'b38'], 'Ask the original Registrar Division to search its registers. RGD says it issues a Form B38 notification if the marriage is not registered.', marriageCopies],
     ['overseas-copy', 'Can I request a copy from overseas?', ['abroad', 'overseas', 'embassy', 'mission', 'digital', 'email'], overseasCopy, ebmd],
@@ -67,6 +72,7 @@ const marriageRegistration = officialGuide({
     ['Foreign party evidence and RGD licence', 'Applicable to the Sri Lankan–foreign national route. The registrar asks for the foreign party’s passport and visa, originals and copies of the applicable supporting documents, and the RGD licence.', marriageRegister, false],
   ],
   fees: { text: 'For General registration, RGD lists separate cash fees of LKR 120 for entering a notice, LKR 120 for the registrar’s notice certificate and LKR 900 for solemnization. The published special early licence is LKR 120 and the outside-office home licence is LKR 60 when applicable. Ask the registrar for the applicable schedule for other routes.', source: marriageRegister },
+  forms: [b100Form],
   timing: { text: 'The standard General and Kandyan notice period is 14 days. RGD quotes 14 working days for clearance for a marriage between a Sri Lankan and a foreign national once documents reach its Head Office.', source: marriageRegister },
   answers: [
     ['eligibility', 'Who can register a General or Kandyan marriage?', ['eligible', 'eligibility', 'age', '18', 'divorce', 'prior marriage', 'relationship'], 'RGD requires both parties to be at least 18, outside the prohibited degrees of relationship and free of an existing valid marriage for General or Kandyan registration. When both parties are Muslim, RGD directs couples to the Muslim marriage process. If either party was previously married, ask the registrar what proof of dissolution or death is needed.', marriageRegister],

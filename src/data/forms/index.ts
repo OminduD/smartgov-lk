@@ -15,6 +15,9 @@ const loaders: Record<string, () => Promise<{ default: unknown }>> = {
   'aswesuma-application': () => import('./aswesuma-application.json'),
   'aswesuma-claim': () => import('./aswesuma-claim.json'),
   'aswesuma-form-b': () => import('./aswesuma-form-b.json'),
+  b121: () => import('./b121.json'),
+  e41: () => import('./e41.json'),
+  'marriage-notice': () => import('./marriage-notice.json'),
 };
 
 const cache = new Map<string, Promise<FormMap | undefined>>();

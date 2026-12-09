@@ -1,0 +1,632 @@
+{
+  "id": "e41",
+  "title": "Form E 41: Application for a Muslim marriage or divorce certificate or search of registers",
+  "titleSi": "E 41 ආකෘතිය: මුස්ලිම් විවාහ හෝ දික්කසාද සහතික සහ/හෝ ලේඛන සෙවීම සඳහා අයදුම් පත්‍රය",
+  "titleTa": "E 41 படிவம்: முஸ்லிம் விவாக அல்லது விவாகரத்து அத்தாட்சிப் பத்திரத்திற்கும்/பதிவுப் புத்தகங்களைத் தேடுதற்குமான விண்ணப்பம்",
+  "reviewed": false,
+  "serviceIds": [
+    "marriage-certificate"
+  ],
+  "file": "/forms/e41.pdf",
+  "source": {
+    "url": "https://www.rgd.gov.lk/web/images/application_forms/marriage/muslim_marriage_or_divorsetion_form_2017-04-25.pdf",
+    "retrievedAt": "2026-12-09"
+  },
+  "pages": [
+    {
+      "index": 0,
+      "widthPt": 599.04,
+      "heightPt": 864
+    },
+    {
+      "index": 1,
+      "widthPt": 597.12,
+      "heightPt": 862.08
+    }
+  ],
+  "sections": [
+    {
+      "id": "applicant",
+      "title": "You and the request",
+      "titleSi": "ඔබ සහ ඉල්ලීම",
+      "page": 0,
+      "box": [
+        282.9,
+        105,
+        402.9,
+        955
+      ]
+    },
+    {
+      "id": "parties",
+      "title": "The couple",
+      "titleSi": "යුවළ",
+      "page": 0,
+      "box": [
+        402.9,
+        105,
+        485.4,
+        955
+      ]
+    },
+    {
+      "id": "registration",
+      "title": "Where it was registered",
+      "titleSi": "ලියාපදිංචි කළ ස්ථානය",
+      "page": 0,
+      "box": [
+        485.4,
+        105,
+        771.8,
+        955
+      ]
+    },
+    {
+      "id": "payment",
+      "title": "Fee",
+      "titleSi": "ගාස්තුව",
+      "page": 0,
+      "box": [
+        771.8,
+        105,
+        828.0,
+        955
+      ]
+    },
+    {
+      "id": "sign",
+      "title": "Authorisation, date and signature",
+      "titleSi": "අවසරය, දිනය සහ අත්සන",
+      "page": 1,
+      "box": [
+        296.4,
+        12,
+        477.8,
+        955
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "applicant-name",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        284.3,
+        511,
+        320.4,
+        953
+      ],
+      "officialLabel": "Name of Applicant",
+      "label": "Your name",
+      "labelSi": "ඔබේ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write your own full name. This form is for Muslim marriages and divorces; General and Kandyan marriages use Form B121.",
+      "whatToWriteSi": "ඔබේම සම්පූර්ණ නම ලියන්න. මෙම ආකෘතිය මුස්ලිම් විවාහ සහ දික්කසාද සඳහා ය; සාමාන්‍ය සහ උඩරට විවාහ සඳහා B121 ආකෘතිය භාවිත කරන්න.",
+      "example": "MOHAMED IRFAN FAZAL",
+      "rules": [
+        "Full name, not initials",
+        "Write in Sinhala, Tamil or English"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "සිංහලෙන්, දෙමළෙන් හෝ ඉංග්‍රීසියෙන් ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the name of the person on the certificate instead of your own"
+      ],
+      "number": "1",
+      "freeText": true
+    },
+    {
+      "id": "applicant-address",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        320.4,
+        511,
+        359.9,
+        953
+      ],
+      "officialLabel": "Applicant's Postal Address",
+      "label": "Your postal address",
+      "labelSi": "ඔබේ තැපැල් ලිපිනය",
+      "kind": "address",
+      "required": "always",
+      "whatToWrite": "Write the address where the certificate should be posted.",
+      "whatToWriteSi": "සහතිකය තැපැල් කළ යුතු ලිපිනය ලියන්න.",
+      "example": "12 TEMPLE ROAD, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Leaving out the postal town"
+      ],
+      "number": "2",
+      "freeText": true
+    },
+    {
+      "id": "marriage-or-divorce",
+      "sectionId": "applicant",
+      "page": 0,
+      "box": [
+        359.9,
+        511,
+        402.9,
+        953
+      ],
+      "officialLabel": "Whether Application refers to a Marriage or a Divorce",
+      "label": "Marriage or divorce",
+      "labelSi": "විවාහයක් හෝ දික්කසාදයක්",
+      "kind": "text",
+      "required": "always",
+      "whatToWrite": "Write MARRIAGE for a marriage certificate, or DIVORCE for a divorce certificate.",
+      "whatToWriteSi": "විවාහ සහතිකයක් සඳහා MARRIAGE (විවාහය) ද, දික්කසාද සහතිකයක් සඳහා DIVORCE (දික්කසාදය) ද ලියන්න.",
+      "example": "MARRIAGE",
+      "rules": [
+        "One word: MARRIAGE or DIVORCE"
+      ],
+      "rulesSi": [
+        "එක් වචනයක්: MARRIAGE හෝ DIVORCE"
+      ],
+      "commonMistakes": [
+        "Leaving it blank"
+      ],
+      "number": "3",
+      "freeText": true,
+      "ask": {
+        "id": "certificate-of",
+        "question": "Do you need a marriage or a divorce certificate?",
+        "options": [
+          {
+            "value": "marriage",
+            "label": "Marriage",
+            "whatToWrite": "Write MARRIAGE."
+          },
+          {
+            "value": "divorce",
+            "label": "Divorce",
+            "whatToWrite": "Write DIVORCE."
+          }
+        ]
+      }
+    },
+    {
+      "id": "male-party",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        402.9,
+        511,
+        443.8,
+        953
+      ],
+      "officialLabel": "Full Name of Male Party",
+      "label": "Husband's full name",
+      "labelSi": "පුරුෂ පාර්ශ්වයේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the husband's full name as it was registered.",
+      "whatToWriteSi": "ලියාපදිංචි කළ පරිදි ස්වාමිපුරුෂයාගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "MOHAMED IRFAN FAZAL",
+      "rules": [
+        "Full name, not initials",
+        "Same spelling as in the register"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම",
+        "ලේඛනයේ ඇති අක්ෂර වින්‍යාසයම"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "4",
+      "freeText": true
+    },
+    {
+      "id": "female-party",
+      "sectionId": "parties",
+      "page": 0,
+      "box": [
+        443.8,
+        511,
+        485.4,
+        953
+      ],
+      "officialLabel": "Full Name of Female Party",
+      "label": "Wife's full name",
+      "labelSi": "ස්ත්‍රී පාර්ශ්වයේ සම්පූර්ණ නම",
+      "kind": "full_name",
+      "required": "always",
+      "whatToWrite": "Write the wife's full name as it was registered.",
+      "whatToWriteSi": "ලියාපදිංචි කළ පරිදි බිරිඳගේ සම්පූර්ණ නම ලියන්න.",
+      "example": "FATHIMA RIZNA HUSSAIN",
+      "rules": [
+        "Full name, not initials"
+      ],
+      "rulesSi": [
+        "මුලකුරු නොව සම්පූර්ණ නම"
+      ],
+      "commonMistakes": [
+        "Writing only initials"
+      ],
+      "number": "5",
+      "freeText": true
+    },
+    {
+      "id": "place",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        485.4,
+        511,
+        523.6,
+        953
+      ],
+      "officialLabel": "Place where the Marriage was contracted or Divorce effected",
+      "label": "Where the marriage or divorce took place",
+      "labelSi": "විවාහය හෝ දික්කසාදය සිදු කළ ස්ථානය",
+      "kind": "place",
+      "required": "always",
+      "whatToWrite": "Write the place (mosque, home address or town) where the marriage was contracted or the divorce was effected.",
+      "whatToWriteSi": "විවාහය සිදු කළ හෝ දික්කසාදය සිදු වූ ස්ථානය (පල්ලිය, නිවසේ ලිපිනය හෝ නගරය) ලියන්න.",
+      "example": "JUMMA MOSQUE, MAHARAGAMA",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing your current address instead of where it took place"
+      ],
+      "number": "6",
+      "freeText": true
+    },
+    {
+      "id": "registrar-name",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        525.0,
+        511,
+        588.1,
+        953
+      ],
+      "officialLabel": "Name of Registrar, Officiating Priest or Quazi, who registered the Marriage or Divorce",
+      "label": "Who registered it",
+      "labelSi": "ලියාපදිංචි කළ රෙජිස්ට්‍රාර්, කාර්ය නිරත පූජකයා හෝ කාසි",
+      "kind": "full_name",
+      "required": "optional",
+      "whatToWrite": "Write the name of the Muslim Marriage Registrar (or the Quazi, for a divorce) who registered it. It is on the certificate. Leave blank if you do not know.",
+      "whatToWriteSi": "ලියාපදිංචි කළ මුස්ලිම් විවාහ රෙජිස්ට්‍රාර්ගේ (දික්කසාදයක් නම් කාසිගේ) නම ලියන්න. එය සහතිකයේ සඳහන් වේ. නොදන්නේ නම් හිස්ව තබන්න.",
+      "example": "M.H. RAZEEK",
+      "rules": [
+        "Write clearly with a blue or black pen"
+      ],
+      "rulesSi": [
+        "නිල් හෝ කළු පෑනෙන් පැහැදිලිව ලියන්න"
+      ],
+      "commonMistakes": [
+        "Writing the name of a witness or the Wali"
+      ],
+      "number": "7",
+      "freeText": true
+    },
+    {
+      "id": "jurisdiction",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        588.1,
+        511,
+        624.1,
+        953
+      ],
+      "officialLabel": "His area of jurisdiction",
+      "label": "His area",
+      "labelSi": "ඔහුගේ අධිකරණ කොට්ඨාසය",
+      "kind": "place",
+      "required": "optional",
+      "whatToWrite": "Write the area the registrar or Quazi covers, if you know it.",
+      "whatToWriteSi": "රෙජිස්ට්‍රාර් හෝ කාසි භාර ප්‍රදේශය දන්නේ නම් ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing your own address"
+      ],
+      "number": "7 (i)",
+      "freeText": true
+    },
+    {
+      "id": "office",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        624.1,
+        511,
+        658.1,
+        953
+      ],
+      "officialLabel": "His place of Office",
+      "label": "His office",
+      "labelSi": "ඔහුගේ කාර්යාලය පිහිටි ස්ථානය",
+      "kind": "place",
+      "required": "optional",
+      "whatToWrite": "Write where the registrar's or Quazi's office is, if you know it.",
+      "whatToWriteSi": "රෙජිස්ට්‍රාර්ගේ හෝ කාසිගේ කාර්යාලය පිහිටි ස්ථානය දන්නේ නම් ලියන්න.",
+      "example": "MAHARAGAMA",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing your own address"
+      ],
+      "number": "7 (ii)",
+      "freeText": true
+    },
+    {
+      "id": "district",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        658.8,
+        511,
+        696.3,
+        953
+      ],
+      "officialLabel": "Revenue District where the Marriage was contracted or Divorce effected",
+      "label": "District",
+      "labelSi": "ආදායම් දිස්ත්‍රික්කය",
+      "kind": "district",
+      "required": "always",
+      "whatToWrite": "Write the district where the marriage was contracted or the divorce effected. Send this form to the District Registrar (Kachcheri) of that district.",
+      "whatToWriteSi": "විවාහය හෝ දික්කසාදය සිදු වූ දිස්ත්‍රික්කය ලියන්න. මෙම ආකෘතිය එම දිස්ත්‍රික්කයේ දිස්ත්‍රික් රෙජිස්ට්‍රාර් (කච්චේරිය) වෙත යවන්න.",
+      "example": "COLOMBO",
+      "rules": [],
+      "rulesSi": [],
+      "commonMistakes": [
+        "Writing the district where you live now"
+      ],
+      "number": "8",
+      "freeText": true
+    },
+    {
+      "id": "registration-entry",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        696.3,
+        511,
+        735.1,
+        953
+      ],
+      "officialLabel": "Date of Registration of Marriage or Divorce and entry Number (if known)",
+      "label": "Registration date and number (if known)",
+      "labelSi": "ලියාපදිංචි කළ දිනය සහ ඇතුළත් කිරීමේ අංකය (දන්නේ නම්)",
+      "kind": "number",
+      "required": "optional",
+      "whatToWrite": "If you have an old certificate, copy the registration date and entry number from it. This makes the cheaper fee apply.",
+      "whatToWriteSi": "පැරණි සහතිකයක් තිබේ නම් එහි ඇති ලියාපදිංචි දිනය සහ ඇතුළත් කිරීමේ අංකය පිටපත් කරන්න. එවිට අඩු ගාස්තුව අදාළ වේ.",
+      "example": "No. 456, 2020-06-15",
+      "rules": [
+        "Registration date and entry number, from an earlier certificate"
+      ],
+      "rulesSi": [
+        "පැරණි සහතිකයක ඇති ලියාපදිංචි දිනය සහ අංකය"
+      ],
+      "commonMistakes": [
+        "Writing your NIC number here"
+      ],
+      "number": "9",
+      "freeText": true,
+      "ask": {
+        "id": "know-entry",
+        "question": "Do you know the registration number or date (it is printed on an old certificate)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Copy the registration date and entry number from the old certificate."
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Leave this box blank. Fill the search period instead.",
+            "skip": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "search-period",
+      "sectionId": "registration",
+      "page": 0,
+      "box": [
+        735.1,
+        511,
+        771.8,
+        953
+      ],
+      "officialLabel": "If Number or date of Registration entry is not known period of search desired",
+      "label": "Years to search (if you do not know the entry)",
+      "labelSi": "සෙවිය යුතු කාලය (ලියාපදිංචි අංකය නොදන්නේ නම්)",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "If you do not know the registration number or date, write the period the office should search, at most two years.",
+      "whatToWriteSi": "ලියාපදිංචි අංකය හෝ දිනය නොදන්නේ නම්, සෙවිය යුතු කාලය ලියන්න. උපරිමය අවුරුදු දෙකකි.",
+      "example": "2020 TO 2021",
+      "rules": [
+        "At most 2 years"
+      ],
+      "rulesSi": [
+        "උපරිම අවුරුදු 2යි"
+      ],
+      "commonMistakes": [
+        "Asking for more than two years"
+      ],
+      "number": "10",
+      "condition": "Only if you do not know the registration number or date",
+      "freeText": true,
+      "ask": {
+        "id": "know-entry",
+        "question": "Do you know the registration number or date (it is printed on an old certificate)?",
+        "options": [
+          {
+            "value": "yes",
+            "label": "Yes",
+            "whatToWrite": "Leave this box blank.",
+            "skip": true
+          },
+          {
+            "value": "no",
+            "label": "No",
+            "whatToWrite": "Write the years the office should search, for example 2020 TO 2021. At most two years."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amount-paid",
+      "sectionId": "payment",
+      "page": 0,
+      "box": [
+        771.8,
+        511,
+        826.6,
+        953
+      ],
+      "officialLabel": "Total value of stamps attached in payment of charges (see note below)",
+      "label": "Fee you paid",
+      "labelSi": "ගෙවූ ගාස්තුව",
+      "kind": "number",
+      "required": "always",
+      "whatToWrite": "Write the total fee you paid. This form dates from when fees were paid in stamps; ask the District Registrar's office how to pay today (RGD takes cash or a Bank of Ceylon deposit receipt for paper requests). The form prints LKR 100 per copy when you give the registration date or entry number and LKR 200 when the office must search up to two years of registers; RGD now lists LKR 120 per copy and LKR 250 for a search. Check the current fee before paying.",
+      "whatToWriteSi": "ඔබ ගෙවූ මුළු ගාස්තුව ලියන්න. මෙම ආකෘතිය මුද්දරවලින් ගාස්තු ගෙවූ කාලයේ එකකි; දැන් ගෙවන ආකාරය දිස්ත්‍රික් රෙජිස්ට්‍රාර් කාර්යාලයෙන් විමසන්න. ආකෘතියේ ලියාපදිංචි දිනය හෝ අංකය දෙන විට පිටපතකට රු. 100 ක් සහ අවුරුදු දෙකක් දක්වා සෙවීමකට රු. 200 ක් ලෙස සඳහන් වේ; දැන් RGD පිටපතකට රු. 120 ක් සහ සෙවීමකට රු. 250 ක් ලෙස දක්වයි. ගෙවීමට පෙර වත්මන් ගාස්තුව තහවුරු කරගන්න.",
+      "example": "120",
+      "rules": [
+        "Fee × number of copies",
+        "Attach the receipt"
+      ],
+      "rulesSi": [
+        "ගාස්තුව × පිටපත් ගණන",
+        "රිසිට්පත අමුණන්න"
+      ],
+      "commonMistakes": [
+        "Paying by ATM or online transfer, which the office does not accept for paper requests",
+        "Forgetting the receipt"
+      ],
+      "number": "11",
+      "freeText": true
+    },
+    {
+      "id": "authorisation",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        299.2,
+        15,
+        416.9,
+        952
+      ],
+      "officialLabel": "I authorize the officers of the Registrar-General's Department to make search on my behalf… (To be struck off if the applicant makes the search himself.)",
+      "label": "Permission for the office to search",
+      "labelSi": "කාර්යාලයට සෙවීමට අවසරය",
+      "kind": "text",
+      "required": "conditional",
+      "whatToWrite": "Leave this paragraph as it is if the office will search the registers for you. Strike it out only if you will search the registers yourself.",
+      "whatToWriteSi": "කාර්යාලය ඔබ වෙනුවෙන් ලේඛන සොයන්නේ නම් මෙම ඡේදය එලෙසම තබන්න. ඔබම සොයන්නේ නම් පමණක් එය කපා හරින්න.",
+      "example": "",
+      "rules": [
+        "Strike out only if you search yourself"
+      ],
+      "rulesSi": [
+        "ඔබම සොයන්නේ නම් පමණක් කපා හරින්න"
+      ],
+      "commonMistakes": [
+        "Striking it out when you want the office to search"
+      ],
+      "condition": "Strike out only if you will search the registers yourself",
+      "freeText": true,
+      "ask": {
+        "id": "self-search",
+        "question": "Will you search the registers yourself?",
+        "options": [
+          {
+            "value": "no",
+            "label": "No, the office searches",
+            "whatToWrite": "Leave this paragraph as it is.",
+            "skip": true
+          },
+          {
+            "value": "yes",
+            "label": "Yes, I search myself",
+            "whatToWrite": "Draw one line through this paragraph."
+          }
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        422.4,
+        65,
+        444.6,
+        190
+      ],
+      "officialLabel": "Date",
+      "label": "Date you sign",
+      "labelSi": "අත්සන් කරන දිනය",
+      "kind": "date",
+      "required": "always",
+      "whatToWrite": "Write today's date on the dotted line.",
+      "whatToWriteSi": "තිත් රේඛාව මත අද දිනය ලියන්න.",
+      "example": "09/12/2026",
+      "rules": [
+        "Day/month/year"
+      ],
+      "rulesSi": [
+        "දිනය/මාසය/වර්ෂය"
+      ],
+      "commonMistakes": [
+        "Leaving the date empty"
+      ],
+      "freeText": true
+    },
+    {
+      "id": "signature",
+      "sectionId": "sign",
+      "page": 1,
+      "box": [
+        419.0,
+        645,
+        443.2,
+        940
+      ],
+      "officialLabel": "Signature of Applicant",
+      "label": "Your signature",
+      "labelSi": "ඔබේ අත්සන",
+      "kind": "signature",
+      "required": "always",
+      "whatToWrite": "Sign on the dotted line above \"Signature of Applicant\".",
+      "whatToWriteSi": "\"අයදුම්කරුගේ අත්සන\" යන්නට ඉහළ තිත් රේඛාව මත අත්සන් කරන්න.",
+      "example": "M.I.Fazal",
+      "rules": [
+        "Sign as on your NIC"
+      ],
+      "rulesSi": [
+        "ඔබේ හැඳුනුම්පතේ ලෙස අත්සන් කරන්න"
+      ],
+      "commonMistakes": [
+        "Forgetting to sign"
+      ],
+      "freeText": true
+    }
+  ]
+}
