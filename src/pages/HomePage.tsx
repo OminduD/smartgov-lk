@@ -225,7 +225,7 @@ export default function HomePage() {
                     <Link to={`/helper/${s.id}/online`} className="flex h-full items-center gap-3 rounded-(--radius-card) bg-surface p-4 shadow-soft hover:bg-surface-2">
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold leading-snug">{serviceName(s, language)}</span>
-                        <span className="block text-xs text-ink-soft">{new URL(g.portal.url).host} · {tf('online.stepsCount', { n: g.steps.length })}</span>
+                        <span className="block text-xs text-ink-soft">{new URL(g.portal.url).host}</span>
                       </span>
                       <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden />
                     </Link>

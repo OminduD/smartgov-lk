@@ -1,12 +1,10 @@
-import * as React from 'react';
+import { Link } from 'react-router-dom';
 import { Download, Eye, ShieldCheck, Languages, Puzzle } from 'lucide-react';
 import { useI18n } from '@/src/lib/i18n';
-import { cn } from '@/src/lib/utils';
 
-/** The CivicReady browser extension: what it does, how to install it, and a live demo on a practice form. */
+/** The CivicReady browser extension: what it does, how to install it, and how it works with the CivicReady tab. */
 export default function ExtensionPage() {
-  const { t, language } = useI18n();
-  const [demoLang, setDemoLang] = React.useState(language);
+  const { t } = useI18n();
   const steps = ['s1', 's2', 's3', 's4', 's5'] as const;
   return (
     <div className="mx-auto max-w-5xl">
@@ -45,25 +43,17 @@ export default function ExtensionPage() {
           <p className="mt-2 text-xs text-ink-soft">{t('ext.privacy')}</p>
         </div>
 
-        <div className="rounded-(--radius-card) bg-surface p-3 shadow-soft">
-          <div className="flex flex-wrap items-center justify-between gap-2 px-2 pt-1">
-            <h2 className="text-lg font-semibold">{t('ext.demoTitle')}</h2>
-            <div className="flex rounded-full bg-surface-2 p-0.5 text-xs font-semibold" role="tablist" aria-label={t('ext.demoLang')}>
-              {(['en', 'si', 'ta'] as const).map((l) => (
-                <button key={l} type="button" role="tab" aria-selected={demoLang === l} onClick={() => setDemoLang(l)} className={cn('rounded-full px-3 py-1 cursor-pointer', demoLang === l ? 'bg-surface shadow-soft' : 'text-ink-soft')}>
-                  {l === 'en' ? 'English' : l === 'si' ? 'සිංහල' : 'தமிழ்'}
-                </button>
-              ))}
-            </div>
-          </div>
-          <p className="px-2 pt-1 text-sm text-ink-soft">{t('ext.demoHint')}</p>
-          <iframe
-            key={demoLang}
-            title={t('ext.demoTitle')}
-            src={`/demo/online-form.html?demo=1&lang=${demoLang}`}
-            className="mt-3 h-[640px] w-full rounded-xl border border-line bg-white"
-          />
-          <a href={`/demo/online-form.html?demo=1&lang=${demoLang}`} target="_blank" rel="noreferrer" className="mt-2 inline-block px-2 text-sm font-semibold text-primary hover:underline">{t('ext.demoOpen')}</a>
+        <div className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
+          <h2 className="text-lg font-semibold">{t('ext.howTitle')}</h2>
+          <ol className="mt-4 space-y-3">
+            {(['h1', 'h2', 'h3'] as const).map((h, i) => (
+              <li key={h} className="flex gap-3 text-sm">
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary-tint text-xs font-bold text-primary">{i + 1}</span>
+                <span>{t(`ext.${h}`)}</span>
+              </li>
+            ))}
+          </ol>
+          <Link to="/services" className="mt-5 inline-flex h-10 items-center rounded-(--radius-control) bg-surface-2 px-4 text-sm font-semibold hover:bg-line">{t('ext.howCta')}</Link>
         </div>
       </section>
     </div>

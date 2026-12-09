@@ -1,454 +1,61 @@
 {
   "id": "mahapola-online",
-  "serviceIds": ["mahapola-scholarship"],
+  "serviceIds": [
+    "mahapola-scholarship"
+  ],
   "title": "Mahapola scholarship online registration",
-  "portal": { "name": "Mahapola Online Registration (Mahapola Higher Education Scholarship Trust Fund)", "url": "https://mahapola.lk/BankApp2025/" },
-  "verifiedAt": "2026-12-09",
+  "portal": {
+    "name": "Mahapola Online Registration (Mahapola Higher Education Scholarship Trust Fund)",
+    "url": "https://mahapola.lk/BankApp2025/"
+  },
   "sources": [
-    { "title": "Mahapola Trust Fund – Important notice to Mahapola scholarship recipients (online registration, 2024/2025)", "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=128:not-registered-2024-25&catid=8:latest-news&Itemid=124&lang=en" },
-    { "title": "Mahapola Online Registration portal – login page", "url": "https://mahapola.lk/BankApp2025/" },
-    { "title": "Instructions for Online Registration published on the website of the Mahapola Trust Fund (Eastern University notice, 2024/2025)", "url": "https://esn.ac.lk/sites/default/files/2026-07/Notice.pdf" },
-    { "title": "University of Colombo, Faculty of Science – Online Registration of Mahapola Scholarship (2024/2025 intake)", "url": "https://science.cmb.ac.lk/study-areas/online-registration-of-mahapola-scholarship/" },
-    { "title": "University of Jaffna Welfare Services – Awarding of Mahapola Higher Education Scholarship (2024/2025)", "url": "https://welfare.jfn.ac.lk/2026/07/21/awarding-of-mahapola-higher-education-scholarship/" },
-    { "title": "University of Kelaniya – Mahapola online registration instructions", "url": "https://news.kln.ac.lk/images/news25/January/not15/Instructions.pdf" },
-    { "title": "Rajarata University – Mahapola bank detail change request (bank detail labels)", "url": "https://www.rjt.ac.lk/wp-content/uploads/2022/05/mahapola-bank-detail-change.pdf" },
-    { "title": "Sri Lanka Law College – Mahapola scholarship application (family, income and Grama Niladhari / Divisional Secretary certification sections)", "url": "https://www.sllc.ac.lk/uploaded_docs/1758278240_Mahapola.pdf" },
-    { "title": "SLIATE – Mahapola scholarship application, academic year 2026", "url": "https://www.sliate.ac.lk/attachments/article/486/2026%20Acdemic%20Year%20Mahapola%20%20Application.pdf" },
-    { "title": "SLIATE – Instructions for applicants to fill the Mahapola scholarship application form (2026)", "url": "https://www.sliate.ac.lk/attachments/article/486/Instruction%20Form%20(Mahapola).pdf" },
-    { "title": "Mahapola Trust Fund – Eligibility criteria", "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=38&Itemid=160&lang=en" },
-    { "title": "Mahapola Trust Fund – Restructuring of Mahapola scholarship monthly installment payments (guideline)", "url": "https://mahapola.lk/images/pdf/2020/Guideline_English.pdf" }
-  ],
-  "before": [
-    "Check that your name is on the Mahapola selection list. The Trust Fund sends the list to your university, and the registration notice on mahapola.lk links to it.",
-    "Have your NIC with you. You log in with your NIC number. Some universities also tell students to have their Mahapola Scholarship Number ready, so ask your welfare or student services division for it.",
-    "Open an individual savings account in your own name at Bank of Ceylon or People's Bank if you don't have one. Joint accounts are not accepted, and the account must be active.",
-    "Have your passbook ready. You need the bank name, branch name, branch code and account number exactly as the bank shows them. Get a copy of the passbook's first page, or an account confirmation from the bank.",
-    "Use your own mobile number and email address, and make sure both work. The Trust Fund sends all notices and payment SMS to them for the whole scholarship period.",
-    "Collect your family details: your parents' full names, occupations and gross annual income, details of brothers and sisters in school (18 or under) or in university, and any income from land, estates or rented houses.",
-    "Keep the documents that prove the income ready for the Grama Niladhari: salary particulars from the employer, pension letters, death certificates, birth certificates of school-going siblings, and a Divisional Secretariat income assessment if your parents are self-employed or earn from land or rent.",
-    "Check the deadline on the latest notice from mahapola.lk or your university. Dates change every year."
-  ],
-  "steps": [
     {
-      "id": "login",
-      "title": "Log in",
-      "screen": "Please enter verification details",
-      "intro": "Open mahapola.lk/BankApp2025/ (or the link in the latest notice) and log in with your National Identity Card number. Only students on the selection list can log in.",
-      "fields": [
-        {
-          "id": "nic-number",
-          "label": "NIC Number:",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "Your own NIC number. Use the new 12-digit number, or the old 9 digits plus V or X, exactly as printed on your card.",
-          "example": "200512345678",
-          "format": "nic",
-          "rules": ["It must be the NIC number you gave the University Grants Commission when you applied for university, because the selection list is matched on it."],
-          "mistakes": ["Entering a parent's NIC.", "Adding spaces or dashes.", "Using an old 9-digit number when you have since been issued a 12-digit card (or the reverse). Try the other one if you're told you're not on the list, then contact your university."]
-        },
-        {
-          "id": "scholarship-number",
-          "label": "Mahapola Scholarship Number",
-          "kind": "text",
-          "required": false,
-          "whatToEnter": "Only if the portal asks for it. Your university's welfare or student services division gives you this number with the selection list.",
-          "mistakes": ["Entering your university registration number or A/L index number instead."]
-        }
-      ],
-      "actions": ["Click the button to continue (the label isn't confirmed; it may be Submit or Login)."],
-      "tips": ["If the portal says your NIC isn't found, you may not be on the list for this intake. Ask your university's welfare division. If you weren't selected, you appeal to the UGC through your university."]
+      "title": "Mahapola Trust Fund – Important notice to Mahapola scholarship recipients (online registration, 2024/2025)",
+      "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=128:not-registered-2024-25&catid=8:latest-news&Itemid=124&lang=en"
     },
     {
-      "id": "student-details",
-      "title": "Your details",
-      "screen": "Student details",
-      "intro": "Check, or fill in, your personal and university details. Much of this may already be filled in from the selection list. Correct anything that doesn't match your NIC.",
-      "fields": [
-        {
-          "id": "full-name",
-          "label": "Full Name",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "Your full name in English block letters, exactly as on your NIC and your university registration.",
-          "example": "ARUNA BANDARA PERERA",
-          "mistakes": ["Using a shortened or nickname form. The university checks the name against your bank account and records."]
-        },
-        {
-          "id": "name-with-initials",
-          "label": "Name with initials",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "Your initials followed by your surname, as on your passbook.",
-          "example": "A.B. PERERA",
-          "rules": ["It should match the account name in your passbook, or the bank details may be rejected when the university checks them."]
-        },
-        {
-          "id": "gender",
-          "label": "Gender",
-          "kind": "radio",
-          "options": ["Male", "Female"],
-          "whatToEnter": "Choose your gender as on your NIC.",
-          "example": "Male"
-        },
-        {
-          "id": "date-of-birth",
-          "label": "Date of Birth",
-          "kind": "date",
-          "whatToEnter": "Your date of birth as on your NIC and birth certificate.",
-          "example": "2005-05-02",
-          "format": "date"
-        },
-        {
-          "id": "permanent-address",
-          "label": "Permanent Address",
-          "kind": "textarea",
-          "required": true,
-          "whatToEnter": "Your family's permanent home address, not your hostel or boarding place. Your Grama Niladhari certifies details for this address.",
-          "example": "No. 12, Temple Road, Kandy",
-          "mistakes": ["Giving the boarding address near the university. The Grama Niladhari of your home division must recognise you."]
-        },
-        {
-          "id": "al-index",
-          "label": "Index Number",
-          "kind": "text",
-          "whatToEnter": "The G.C.E. (A/L) index number you were admitted to university on.",
-          "example": "1234567",
-          "format": "index"
-        },
-        {
-          "id": "university-course",
-          "label": "University / Course",
-          "kind": "text",
-          "whatToEnter": "The university (and faculty) and course you were selected for. These are usually filled in already. Check that they are right.",
-          "example": "University of Peradeniya – Faculty of Arts – Bachelor of Arts",
-          "mistakes": ["Leaving a wrong university or course without telling your welfare division. Students who transferred must have it corrected by the university."]
-        }
-      ],
-      "actions": ["Click Next / Save to continue."],
-      "tips": ["These field labels are inferred from Mahapola application forms. The online screen may group or word them differently."]
+      "title": "Mahapola Online Registration portal – login page",
+      "url": "https://mahapola.lk/BankApp2025/"
     },
     {
-      "id": "family-details",
-      "title": "Family details",
-      "screen": "Family Details",
-      "intro": "Give details of your parents and of brothers and sisters. The parental income limit for an ordinary scholarship is Rs. 500,000 a year. If you're employed, your earnings are added. If you're married and employed, your own family (you and your spouse) is used instead of your parents.",
-      "fields": [
-        {
-          "id": "father-name",
-          "label": "Details of Father – Full Name",
-          "kind": "text",
-          "whatToEnter": "Your father's full name.",
-          "example": "SUNIL BANDARA PERERA"
-        },
-        {
-          "id": "father-living",
-          "label": "Whether living or not",
-          "kind": "radio",
-          "options": ["Living", "Not living"],
-          "whatToEnter": "Say whether your father is living. If he has died, keep a copy of the death certificate to show the Grama Niladhari and university.",
-          "example": "Living"
-        },
-        {
-          "id": "father-occupation",
-          "label": "Father's occupation",
-          "kind": "text",
-          "whatToEnter": "His occupation. If he's retired or has died, give the job he had before. If he has no job, write that (e.g. 'Not employed'). Don't leave it blank.",
-          "example": "Farmer",
-          "rules": ["If he's retired, also give the date of retirement. If his service was terminated, give that date too."]
-        },
-        {
-          "id": "father-income",
-          "label": "State gross annual income Rs.",
-          "kind": "number",
-          "whatToEnter": "His total income for the year before deductions: salary with all allowances, pension, business or farming income. Use the income period the current notice gives (usually the last full calendar year).",
-          "example": "240000",
-          "rules": ["A salaried parent needs salary particulars certified by the employer. A self-employed parent needs an income assessment report certified by the Divisional Secretariat.", "The Grama Niladhari certifies this figure, so it must be realistic for your family."],
-          "mistakes": ["Giving monthly income instead of annual (multiply monthly by 12).", "Leaving out allowances, pensions or a second job.", "Under-stating income. If the details are found to be false, the scholarship can be cancelled and action taken against you."]
-        },
-        {
-          "id": "mother-name",
-          "label": "Details of Mother – Full Name",
-          "kind": "text",
-          "whatToEnter": "Your mother's full name.",
-          "example": "KUSUMA PERERA"
-        },
-        {
-          "id": "mother-occupation",
-          "label": "Mother's occupation",
-          "kind": "text",
-          "whatToEnter": "Her occupation, or 'Housewife' / 'Not employed'. Same rules as for your father: say whether she is living, and give retirement or termination dates if they apply.",
-          "example": "Housewife"
-        },
-        {
-          "id": "mother-income",
-          "label": "State gross annual income Rs.",
-          "kind": "number",
-          "whatToEnter": "Her total income for the year before deductions. Enter 0 only if she truly has no income.",
-          "example": "0"
-        },
-        {
-          "id": "siblings-school",
-          "label": "State details of school going brothers and sisters who are 18 years or below",
-          "kind": "textarea",
-          "whatToEnter": "For each brother or sister aged 18 or under who is in school: name, date of birth, age, and the name of the school. If you have none, write 'None'.",
-          "example": "K.D. PERERA – 2011-03-14 – 15 – Kandy Central College",
-          "rules": ["Keep certified copies of their birth certificates. The Grama Niladhari checks these details."]
-        },
-        {
-          "id": "siblings-university",
-          "label": "If you have any brothers or sisters following courses of study in a university/institute, give following details",
-          "kind": "textarea",
-          "whatToEnter": "For each brother or sister in a university or higher education institute: name, institution, course, year, and whether they get Mahapola or a bursary. If none, write 'None'.",
-          "example": "None"
-        },
-        {
-          "id": "total-parent-income",
-          "label": "Total gross annual income of father and mother Rs.",
-          "kind": "number",
-          "whatToEnter": "Father's plus mother's gross annual income.",
-          "example": "240000",
-          "rules": ["For an ordinary scholarship this must be Rs. 500,000 or less a year (check the latest eligibility notice)."]
-        }
-      ],
-      "actions": ["Click Next / Save to continue."],
-      "tips": [
-        "If your parents are separated and there are no legal documents to prove it, the Trust Fund decides the income ceiling after reports from the Grama Niladhari for your division. Ask your university what to attach.",
-        "If you're under a legal guardian, give the guardian's details and keep the court documents.",
-        "These labels come from the Mahapola paper application forms. The online screen may word them differently."
-      ]
+      "title": "Instructions for Online Registration published on the website of the Mahapola Trust Fund (Eastern University notice, 2024/2025)",
+      "url": "https://esn.ac.lk/sites/default/files/2026-07/Notice.pdf"
     },
     {
-      "id": "property-income",
-      "title": "Land, property and your own income",
-      "screen": "Income details",
-      "intro": "List income your family gets from land and houses, and any income you earn yourself. The Grama Niladhari checks these against what they know about your family.",
-      "fields": [
-        {
-          "id": "land-income",
-          "label": "Income from estates, fields, lands etc.",
-          "kind": "textarea",
-          "whatToEnter": "For each piece of land, paddy field or estate owned by your family: owner's name, relationship to you, location, what is cultivated, extent, and annual income in rupees. If none, write 'None'.",
-          "example": "SUNIL BANDARA PERERA – Father – Kandy – Paddy – 1 acre – 60000",
-          "rules": ["An income assessment report from the Divisional Secretariat is needed to prove this income."]
-        },
-        {
-          "id": "house-income",
-          "label": "Income from houses rented or leased",
-          "kind": "textarea",
-          "whatToEnter": "For each house or building your family rents or leases out: owner, relationship, address, assessment number and annual rent. If none, write 'None'.",
-          "example": "None"
-        },
-        {
-          "id": "own-employment",
-          "label": "If you are involved in any work generating income",
-          "kind": "textarea",
-          "whatToEnter": "If you have a job or business, give the company name, post, salary and date of appointment. If not, write 'None'.",
-          "example": "None",
-          "rules": ["Doing a job or business to earn income while receiving Mahapola can lead to the scholarship being cancelled."]
-        },
-        {
-          "id": "family-total-income",
-          "label": "Total gross annual income of the family, inclusive of the income from houses and property Rs.",
-          "kind": "number",
-          "whatToEnter": "Parents' income plus income from land, houses and any other source, for the whole year.",
-          "example": "300000"
-        }
-      ],
-      "actions": ["Click Next / Save to continue."]
+      "title": "University of Colombo, Faculty of Science – Online Registration of Mahapola Scholarship (2024/2025 intake)",
+      "url": "https://science.cmb.ac.lk/study-areas/online-registration-of-mahapola-scholarship/"
     },
     {
-      "id": "bank-details",
-      "title": "Bank details",
-      "screen": "Bank Account Registration",
-      "intro": "Enter the account your Mahapola installments will be paid into. This is the most important screen. Copy each detail from your passbook carefully.",
-      "fields": [
-        {
-          "id": "bank-name",
-          "label": "Name of the Bank",
-          "kind": "select",
-          "required": true,
-          "options": ["Bank of Ceylon", "Peoples Bank"],
-          "whatToEnter": "Choose Bank of Ceylon or People's Bank. These are the only banks accepted.",
-          "example": "Peoples Bank",
-          "mistakes": ["Opening an account at another bank (NSB, a private bank). Payments are only made to BOC or People's Bank."]
-        },
-        {
-          "id": "bank-code",
-          "label": "Bank Code",
-          "kind": "text",
-          "whatToEnter": "The bank's code. It may fill in automatically when you choose the bank. People's Bank is 7135.",
-          "example": "7135"
-        },
-        {
-          "id": "branch-name",
-          "label": "Branch Name",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "The branch where you opened the account, as printed in your passbook.",
-          "example": "Kandy"
-        },
-        {
-          "id": "branch-code",
-          "label": "Branch Code",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "The branch code printed in your passbook, or ask the bank. It is a short number, not the account number.",
-          "example": "123",
-          "mistakes": ["Entering the bank code (7010 / 7135) in this box.", "Guessing the branch code. A wrong code can send the payment back."]
-        },
-        {
-          "id": "account-number",
-          "label": "Account Number",
-          "kind": "text",
-          "required": true,
-          "whatToEnter": "Your account number exactly as in your passbook, with every digit and no spaces.",
-          "example": "0001234567",
-          "rules": ["The account must be an individual savings account in your own name. Joint accounts are not accepted.", "The account must be active, not dormant or closed.", "Your university checks this against your passbook copy before sending it to the Trust Fund."],
-          "mistakes": ["Dropping leading zeros.", "Giving a parent's account or a joint account.", "Changing the account later. Payments may be suspended if you change bank details without the Trust Fund's approval procedure."]
-        }
-      ],
-      "actions": ["Click Next / Save to continue."],
-      "tips": ["Check the bank details twice before you move on. You may not be able to edit them after you submit."]
+      "title": "University of Jaffna Welfare Services – Awarding of Mahapola Higher Education Scholarship (2024/2025)",
+      "url": "https://welfare.jfn.ac.lk/2026/07/21/awarding-of-mahapola-higher-education-scholarship/"
     },
     {
-      "id": "contact",
-      "title": "Contact details",
-      "screen": "Contact details",
-      "intro": "Give a mobile number and email address that you will keep for the whole scholarship. The Trust Fund sends notices, and an SMS when each payment is credited, to these.",
-      "fields": [
-        {
-          "id": "mobile",
-          "label": "Mobile No.",
-          "kind": "tel",
-          "required": true,
-          "whatToEnter": "Your own mobile number, 10 digits starting with 07.",
-          "example": "0771234567",
-          "format": "phone",
-          "mistakes": ["Giving a parent's or friend's number that you won't keep."]
-        },
-        {
-          "id": "email",
-          "label": "Email",
-          "kind": "email",
-          "required": true,
-          "whatToEnter": "An email address you check regularly. Your university email is fine if you will keep it through your course.",
-          "example": "a.perera@example.com",
-          "format": "email"
-        },
-        {
-          "id": "fixed-phone",
-          "label": "Fixed Telephone No.",
-          "kind": "tel",
-          "required": false,
-          "whatToEnter": "A home landline if you have one. Leave blank if not.",
-          "format": "phone"
-        }
-      ],
-      "actions": ["Click Next / Save to continue."]
+      "title": "University of Kelaniya – Mahapola online registration instructions",
+      "url": "https://news.kln.ac.lk/images/news25/January/not15/Instructions.pdf"
     },
     {
-      "id": "declaration",
-      "title": "Declaration and submit",
-      "screen": "Declaration",
-      "intro": "Read your details once more, then confirm the declaration and submit. After you submit, you may not be able to change the details.",
-      "fields": [
-        {
-          "id": "declaration",
-          "label": "I certify that the details given by me in this form are true and accurate to my knowledge and belief.",
-          "kind": "checkbox",
-          "required": true,
-          "whatToEnter": "Tick it only after checking every screen, especially the bank details.",
-          "rules": ["If any details are found to be false or inaccurate, your application can be rejected, the scholarship cancelled, and action taken against you."]
-        }
-      ],
-      "actions": ["Click Submit."],
-      "tips": ["Submit well before the deadline. Late registration can delay or stop your payments."]
+      "title": "Rajarata University – Mahapola bank detail change request (bank detail labels)",
+      "url": "https://www.rjt.ac.lk/wp-content/uploads/2022/05/mahapola-bank-detail-change.pdf"
     },
     {
-      "id": "print",
-      "title": "Print the application",
-      "screen": "Print Application",
-      "intro": "After submitting, download and print the completed Mahapola Scholarship Registration Application. You need the paper copy for the certification and to hand in to your university.",
-      "fields": [],
-      "actions": ["Click Print Application and print or save the PDF."],
-      "tips": ["Print it on A4 and check every page printed, including the certification section at the end.", "Keep a saved PDF copy as well, in case you need to print again."]
+      "title": "Sri Lanka Law College – Mahapola scholarship application (family, income and Grama Niladhari / Divisional Secretary certification sections)",
+      "url": "https://www.sllc.ac.lk/uploaded_docs/1758278240_Mahapola.pdf"
     },
     {
-      "id": "grama-niladhari",
-      "title": "Grama Niladhari certification",
-      "screen": "Grama Niladhari certification (on the printout)",
-      "intro": "The last section of the printed application is for your Grama Niladhari. Don't fill it in yourself. Take the printout to the GN of your permanent address division. The GN checks your family and income details and fills in, signs and stamps this section.",
-      "fields": [
-        {
-          "id": "gn-name",
-          "label": "Name of the Grama Niladhari",
-          "kind": "text",
-          "whatToEnter": "Leave blank. The Grama Niladhari writes their name. Make sure the GN division matches your permanent address."
-        },
-        {
-          "id": "gn-recommendation",
-          "label": "Recommendation",
-          "kind": "textarea",
-          "whatToEnter": "Leave blank. The Grama Niladhari writes their recommendation after checking your siblings, your parents' income, income from land and houses, and any job you have."
-        },
-        {
-          "id": "gn-signature",
-          "label": "Grama Niladhari's Signature & seal",
-          "kind": "text",
-          "whatToEnter": "Leave blank. The GN signs and places their official seal. A certification without the seal may not be accepted."
-        },
-        {
-          "id": "gn-date",
-          "label": "Date",
-          "kind": "date",
-          "whatToEnter": "Leave blank. The GN writes the date they certify it."
-        }
-      ],
-      "tips": [
-        "Take with you: the printout, your NIC, your parents' NICs if possible, and the income proofs (employer salary particulars, pension letter, Divisional Secretariat income assessment for self-employed parents or land and rent income, death certificates if a parent has died, birth certificates of school-going siblings).",
-        "What the GN checks, based on Mahapola application forms: your school-going and university brothers and sisters, income from houses and land compared with your family's likely income, your own employment if any, and your parents' annual income. The GN then certifies that your declaration is accurate with signature and official stamp.",
-        "Go to the GN's office on their duty days and allow time. Don't wait until the last week before the deadline.",
-        "If the printout also has a Divisional Secretary section, take it to your Divisional Secretariat after the GN has signed."
-      ]
+      "title": "SLIATE – Mahapola scholarship application, academic year 2026",
+      "url": "https://www.sliate.ac.lk/attachments/article/486/2026%20Acdemic%20Year%20Mahapola%20%20Application.pdf"
     },
     {
-      "id": "divisional-secretary",
-      "title": "Divisional Secretary (if on your printout)",
-      "screen": "Divisional Secretary certification (on the printout)",
-      "intro": "Some Mahapola applications also have a section for the Divisional Secretary, who certifies the GN's signature and the income assessment. Complete this step only if your printout has this section or your university asks for it.",
-      "fields": [
-        {
-          "id": "ds-name",
-          "label": "Name of the Divisional Secretary / Additional Divisional Secretary",
-          "kind": "text",
-          "whatToEnter": "Leave blank. The Divisional Secretariat fills it in."
-        },
-        {
-          "id": "ds-recommendation",
-          "label": "Recommendation",
-          "kind": "textarea",
-          "whatToEnter": "Leave blank. The Divisional Secretary or Additional Divisional Secretary writes it."
-        },
-        {
-          "id": "ds-signature",
-          "label": "Divisional Secretary's Signature",
-          "kind": "text",
-          "whatToEnter": "Leave blank. Signed with the official stamp at the Divisional Secretariat."
-        }
-      ]
+      "title": "SLIATE – Instructions for applicants to fill the Mahapola scholarship application form (2026)",
+      "url": "https://www.sliate.ac.lk/attachments/article/486/Instruction%20Form%20(Mahapola).pdf"
+    },
+    {
+      "title": "Mahapola Trust Fund – Eligibility criteria",
+      "url": "https://mahapola.lk/index.php?option=com_content&view=article&id=38&Itemid=160&lang=en"
+    },
+    {
+      "title": "Mahapola Trust Fund – Restructuring of Mahapola scholarship monthly installment payments (guideline)",
+      "url": "https://mahapola.lk/images/pdf/2020/Guideline_English.pdf"
     }
-  ],
-  "after": [
-    "Print the completed registration application with the Print Application button.",
-    "Take the printout to the Grama Niladhari of your permanent address division (and the Divisional Secretariat if your printout has that section) to get the certification section filled in, signed and stamped.",
-    "Sign the application yourself where it says Applicant's Signature, and date it.",
-    "Get a copy of your bank passbook's first page, or an account confirmation from the bank. Some universities ask for it to be certified by the bank or by a faculty officer (DR / SAR / AR).",
-    "Hand the signed, certified printout and the passbook copy to your faculty or the university's welfare / student services division before their deadline. Some faculties also ask to see your NIC and university ID. Check your faculty's notice.",
-    "Your university checks your bank details against the online application and sends them to the Trust Fund.",
-    "Payments: each month the university recommends students with at least 80% attendance, and the Trust Fund credits the installment straight to your account. You get an SMS when it's credited. Check the latest notice for the current amount.",
-    "Don't change your bank account or phone number without telling your university. If you must change bank details, use the Trust Fund's change request through your university.",
-    "If you weren't selected, appeal to the UGC through your university before the date in the latest notice.",
-    "For help, contact the Trust Fund at mahapola@mahapola.lk, 011 268 5011, or the hotline 078 180 0888 (office hours)."
-  ],
-  "reviewed": false
+  ]
 }

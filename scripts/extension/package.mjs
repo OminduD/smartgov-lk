@@ -1,10 +1,8 @@
 // Packages the CivicReady browser extension:
 //  1. public/downloads/civicready-extension.zip: unzips to civicready-extension/ (manifest.json inside),
 //     ready for chrome://extensions → Load unpacked.
-//  2. public/demo/ext/: the content script and its modules, so the practice form can run the real
-//     extension code in the page (?demo=1) without installing anything.
 // Node built-ins only. Run: npm run package:extension
-import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync } from 'node:zlib';
@@ -13,9 +11,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const extensionDir = join(root, 'extension');
 export const zipFolder = 'civicready-extension';
 const zipPath = join(root, 'public/downloads/civicready-extension.zip');
-const demoDir = join(root, 'public/demo/ext');
-/** Files the demo page loads: the content script and the modules it imports. */
-export const demoFiles = ['content.js', 'lib/formats.js', 'lib/i18n.js'];
 
 /** Extension files to ship, as forward-slash paths relative to extension/. Tests and docs stay out. */
 export function extensionFiles(dir = extensionDir) {
@@ -106,15 +101,10 @@ export function packageExtension() {
   mkdirSync(dirname(zipPath), { recursive: true });
   writeFileSync(zipPath, zip);
 
-  rmSync(demoDir, { recursive: true, force: true });
-  for (const file of demoFiles) {
-    mkdirSync(dirname(join(demoDir, file)), { recursive: true });
-    copyFileSync(join(extensionDir, file), join(demoDir, file));
-  }
   return { zipPath, bytes: zip.length, files: files.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const { bytes, files } = packageExtension();
-  console.log(`civicready-extension.zip: ${files} files, ${(bytes / 1024).toFixed(1)} kB → public/downloads/; demo scripts → public/demo/ext/`);
+  console.log(`civicready-extension.zip: ${files} files, ${(bytes / 1024).toFixed(1)} kB → public/downloads/`);
 }

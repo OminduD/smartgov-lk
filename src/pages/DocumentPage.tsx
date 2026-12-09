@@ -202,7 +202,7 @@ export default function DocumentPage() {
         )}
 
         {tab === 'fill' && onlinePart && online && (
-          <Link to={`/helper/${service.id}/online?step=${/grama niladhari|certif/i.test(requirement.title) ? online.steps.length : 1}`} className="mb-6 flex items-center gap-4 rounded-(--radius-card) bg-primary p-4 text-primary-ink shadow-soft hover:brightness-110">
+          <Link to={`/helper/${service.id}/online`} className="mb-6 flex items-center gap-4 rounded-(--radius-card) bg-primary p-4 text-primary-ink shadow-soft hover:brightness-110">
             <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-ink/15"><Globe className="size-6" aria-hidden /></span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">{t('online.docCardTitle')}</span>

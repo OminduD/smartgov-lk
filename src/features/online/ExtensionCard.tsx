@@ -12,7 +12,6 @@ export function ExtensionCard({ compact = false }: { compact?: boolean }) {
       <p className="mt-1 text-sm">{t('online.extBody')}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         <Link to="/extension" className="inline-flex h-10 items-center gap-1.5 rounded-(--radius-control) bg-primary px-4 text-sm font-semibold text-primary-ink">{t('online.extGet')}</Link>
-        <a href="/demo/online-form.html?demo=1" className="inline-flex h-10 items-center gap-1.5 rounded-(--radius-control) bg-surface px-4 text-sm font-semibold ring-1 ring-line hover:bg-surface-2">{t('online.extTry')}</a>
       </div>
     </section>
   );

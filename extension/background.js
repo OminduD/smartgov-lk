@@ -44,6 +44,59 @@ async function guideFor(scan) {
   }
 }
 
+// ---------- Live pages: the CivicReady tab shows the portal page the person has open ----------
+// Each portal tab with the helper on reports its labels (never values). CivicReady tabs connect a
+// port named 'civic-live' (through the content script relay) and receive every change.
+
+/** Open CivicReady tabs. */
+const livePorts = new Set();
+
+/** tabId → { scan, focus, at }. Kept in session storage so a service-worker restart doesn't lose it. */
+async function livePages() {
+  return (await chrome.storage.session.get('livePages')).livePages ?? {};
+}
+async function saveLivePages(pages) {
+  await chrome.storage.session.set({ livePages: pages });
+}
+/** Live-page updates run one at a time, so two quick reports can't overwrite each other. */
+let liveQueue = Promise.resolve();
+function enqueue(work) {
+  liveQueue = liveQueue.then(work).catch(() => {});
+}
+function broadcast(message) {
+  for (const port of livePorts) {
+    try { port.postMessage(message); } catch { livePorts.delete(port); }
+  }
+}
+
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'civic-live') return;
+  livePorts.add(port);
+  port.onDisconnect.addListener(() => livePorts.delete(port));
+  port.onMessage.addListener(async (message) => {
+    if (message?.type === 'hello') {
+      const pages = await livePages();
+      port.postMessage({ type: 'live:pages', pages: Object.entries(pages).map(([tabId, page]) => ({ tabId: Number(tabId), ...page })) });
+    } else if (message?.type === 'enable' && typeof message.host === 'string' && /^[a-z0-9.-]{1,253}$/i.test(message.host)) {
+      // "Help me on this site": remember the host, and switch on any tab already open there.
+      const host = message.host.toLowerCase();
+      const { alwaysHosts = [] } = await chrome.storage.local.get('alwaysHosts');
+      if (!alwaysHosts.includes(host)) await chrome.storage.local.set({ alwaysHosts: [...alwaysHosts, host] });
+      for (const tab of await chrome.tabs.query({})) {
+        if (tab.id !== undefined) chrome.tabs.sendMessage(tab.id, { type: 'civic:start-if-host', host }).catch(() => {});
+      }
+    }
+  });
+});
+
+chrome.tabs.onRemoved.addListener(async (tabId) => {
+  const pages = await livePages();
+  if (!pages[tabId]) return;
+  delete pages[tabId];
+  await saveLivePages(pages);
+  broadcast({ type: 'live:gone', tabId });
+});
+
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message?.type === 'civic:assist') {
     guideFor(message.scan).then(
@@ -51,6 +104,35 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       (error) => sendResponse({ ok: false, code: error.code ?? 'NETWORK', message: String(error.message ?? error) }),
     );
     return true; // keeps the channel open for the async answer
+  }
+  const tabId = sender.tab?.id;
+  if (tabId !== undefined && message?.type === 'civic:live') {
+    enqueue(async () => {
+      const pages = await livePages();
+      pages[tabId] = { scan: message.scan, focus: message.focus ?? null, at: Date.now() };
+      await saveLivePages(pages);
+      broadcast({ type: 'live:page', tabId, ...pages[tabId] });
+    });
+    return false;
+  }
+  if (tabId !== undefined && message?.type === 'civic:live-focus') {
+    enqueue(async () => {
+      const pages = await livePages();
+      if (!pages[tabId]) return;
+      pages[tabId].focus = typeof message.id === 'string' ? message.id : null;
+      await saveLivePages(pages);
+      broadcast({ type: 'live:focus', tabId, focus: pages[tabId].focus });
+    });
+    return false;
+  }
+  if (tabId !== undefined && message?.type === 'civic:live-stop') {
+    enqueue(async () => {
+      const pages = await livePages();
+      delete pages[tabId];
+      await saveLivePages(pages);
+      broadcast({ type: 'live:gone', tabId });
+    });
+    return false;
   }
   if (message?.type === 'civic:status' && sender.tab?.id !== undefined) {
     chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: '#7A243B' });

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { inflateRawSync } from 'node:zlib';
-import { buildZip, crc32, demoFiles, extensionFiles, zipFolder } from './package.mjs';
+import { buildZip, crc32, extensionFiles, zipFolder } from './package.mjs';
 
 /** Reads a zip through its central directory, checking every entry's CRC. */
 function readZip(zip: Buffer) {
@@ -55,7 +55,7 @@ test('the extension package holds the manifest and everything it names, but no t
     ...Object.values(manifest.icons as Record<string, string>),
     ...manifest.web_accessible_resources.flatMap((item: { resources: string[] }) => item.resources),
   ];
-  for (const file of [...named, ...demoFiles]) assert.ok(files.includes(file), `${file} is packaged`);
+  for (const file of named) assert.ok(files.includes(file), `${file} is packaged`);
 });
 
 function buildZipEntry(files: string[], wanted: string) {

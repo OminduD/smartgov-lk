@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CivicReady form helper",
   "short_name": "CivicReady",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Plain-language help, in English, Sinhala and Tamil, for online government forms. Reads field labels only, never what you type.",
   "minimum_chrome_version": "116",
   "icons": {

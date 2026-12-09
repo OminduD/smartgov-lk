@@ -42,14 +42,9 @@ for (const file of readdirSync(formsDir).filter((f) => /^[a-z0-9-]+\.json$/.test
 
 for (const sample of allSamples()) { add(sample.alt); sample.notes.forEach(add); }
 
-// Online application guides: titles, intros, guidance (field labels stay as the portal prints them).
+// Online portals: only their titles (screens and fields are read live from the portal).
 for (const file of readdirSync('src/data/online').filter((f) => f.endsWith('.json'))) {
-  const g = JSON.parse(readFileSync(`src/data/online/${file}`, 'utf8'));
-  add(g.title); g.before.forEach(add); g.after.forEach(add);
-  for (const step of g.steps) {
-    add(step.title); add(step.intro); step.actions?.forEach(add); step.tips?.forEach(add);
-    for (const f of step.fields) { add(f.whatToEnter); f.rules?.forEach(add); f.mistakes?.forEach(add); }
-  }
+  add(JSON.parse(readFileSync(`src/data/online/${file}`, 'utf8')).title);
 }
 
 mkdirSync('i18n-work', { recursive: true });

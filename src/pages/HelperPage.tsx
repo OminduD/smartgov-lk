@@ -139,7 +139,7 @@ export default function HelperPage() {
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-ink/15"><Globe className="size-6" aria-hidden /></span>
           <span className="min-w-0 flex-1">
             <span className="block font-semibold">{t('online.helperCardTitle')}</span>
-            <span className="block text-sm opacity-90">{tf('online.helperCardBody', { steps: online.steps.length, portal: new URL(online.portal.url).host })}</span>
+            <span className="block text-sm opacity-90">{tf('online.helperCardBody', { portal: new URL(online.portal.url).host })}</span>
           </span>
           <ChevronRight className="size-5 shrink-0" aria-hidden />
         </Link>

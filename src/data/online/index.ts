@@ -1,6 +1,6 @@
 import { onlineGuideSchema, type OnlineGuide } from './schema';
 
-// Every researched online guide in this folder (src/data/online/<id>.json), validated on load.
+// Every online portal in this folder (src/data/online/<id>.json), validated on load.
 const files = import.meta.glob('./*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 
 export const onlineGuides: OnlineGuide[] = Object.entries(files)

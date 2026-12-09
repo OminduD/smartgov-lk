@@ -28,30 +28,15 @@ The extension calls the API at `http://127.0.0.1:3001` by default. To use anothe
 
 For development you can also **Load unpacked** this `extension/` folder directly. It needs no build.
 
-## Try it without installing (demo mode)
+## Live help in the CivicReady tab
 
-Open the practice form with `?demo=1`:
+Open an online application in CivicReady (for example `/helper/passport-renewal/online`) and click **Open the official site**. That turns the helper on for the portal and opens it in a new tab.
 
-- Dev: `http://localhost:3000/demo/online-form.html?demo=1`
-- Production: `https://<your-site>/demo/online-form.html?demo=1`
+- On the portal tab, the helper reads the screen's title, headings and field labels (never values) and shows its dots and cards as usual.
+- It also sends those labels to the service worker, which passes them to every open CivicReady tab. The content script on the CivicReady tab relays them to the page with `window.postMessage`, on the page's own origin only. The relay only runs when the page has `<meta name="civicready-app">` and its origin is the **CivicReady app address** in Settings (or `localhost:3000` / `127.0.0.1:3000`).
+- The CivicReady tab shows that screen's real boxes and asks Civic AI to explain each one in the app's language. Focusing a box on the portal highlights its card. Moving to the next screen (including hash routes like `#/application`) updates the tab.
 
-Add `&lang=si` or `&lang=ta` for Sinhala or Tamil help. Without `?demo=1`, click **Try the extension here** on the page; the page's language menu also switches the help language.
-
-Demo mode runs the **real** `content.js`, `lib/formats.js` and `lib/i18n.js` in the page. `npm run package:extension` copies them to `public/demo/ext/`, and a small `chrome.*` shim stands in for the extension APIs:
-
-- messages go to the same site's `/api/assist/form`
-- settings are kept in `localStorage`
-- `getURL` points at `demo/ext/`
-
-So the dots, cards, red underlines and format checks look and behave exactly as they do in the installed extension. Typed values still never leave the page.
-
-If the extension is installed too, don't also click its toolbar button on this page, or you'll get two sets of dots.
-
-## Demo script
-
-1. Open `/demo/online-form.html?demo=1`, or open it without `?demo=1` and use the installed extension's **Help me fill this page** button. It's a fictional police-clearance-style practice form, titled "CivicReady practice form, not an official site".
-2. Point at the NIC field to see its card. Type `12345` and click away: a red underline and a fix hint appear. Type `961234567V` and the underline clears.
-3. Switch the language to සිංහල or தமிழ். The cards update in that language.
+Nothing about a portal's screens is written by hand in CivicReady: if the extension isn't installed, the page says so and links to `/extension`.
 
 ## Settings (in the popup)
 

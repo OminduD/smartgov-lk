@@ -5,6 +5,44 @@
   if (window.__civicReadyLoaded) return;
   window.__civicReadyLoaded = true;
 
+  // ---------- On the CivicReady app itself: relay live portal pages to it ----------
+  // The app page carries <meta name="civicready-app">. Only its own origin (the app address in the
+  // extension's settings, or the local dev addresses) gets the relay. Nothing here reads the app page.
+  if (document.querySelector('meta[name="civicready-app"]')) {
+    const LOCAL_APPS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+    let port = null;
+    const toPage = (message) => window.postMessage({ source: 'civicready-extension', ...message }, location.origin);
+    const connect = () => {
+      if (port) return port;
+      try {
+        port = chrome.runtime.connect({ name: 'civic-live' });
+      } catch {
+        return null; // extension was reloaded: this old content script is orphaned
+      }
+      port.onMessage.addListener(toPage);
+      port.onDisconnect.addListener(() => { port = null; });
+      return port;
+    };
+    chrome.storage.local.get('appUrl').then(({ appUrl }) => {
+      let appOrigin = '';
+      try { appOrigin = new URL(appUrl || LOCAL_APPS[0]).origin; } catch { /* bad setting */ }
+      if (location.origin !== appOrigin && !LOCAL_APPS.includes(location.origin)) return;
+      window.addEventListener('message', (event) => {
+        if (event.source !== window || event.origin !== location.origin) return;
+        const data = event.data;
+        if (data?.source !== 'civicready-app') return;
+        if (data.type === 'live:hello') {
+          toPage({ type: 'live:present', version: chrome.runtime.getManifest().version });
+          connect()?.postMessage({ type: 'hello' });
+        } else if (data.type === 'live:enable' && typeof data.host === 'string') {
+          connect()?.postMessage({ type: 'enable', host: data.host });
+        }
+      });
+      toPage({ type: 'live:present', version: chrome.runtime.getManifest().version });
+    });
+    return;
+  }
+
   const MAX_FIELDS = 40;
   const MAX_OPTIONS = 12;
   const SKIP_TYPES = new Set(['password', 'hidden', 'file', 'submit', 'button', 'reset', 'image']);
@@ -342,6 +380,7 @@
 
       const show = () => openCard(info.id);
       field.addEventListener('focus', show, { signal });
+      field.addEventListener('focus', () => chrome.runtime.sendMessage({ type: 'civic:live-focus', id: info.id }).catch(() => {}), { signal });
       field.addEventListener('mouseenter', show, { signal });
       field.addEventListener('mouseleave', () => scheduleClose(), { signal });
       field.addEventListener('blur', () => { runCheck(record); scheduleClose(); }, { signal });
@@ -540,6 +579,7 @@
 
     const { scan, elements } = scanPage();
     bindFields(elements);
+    reportLive(scan);
     chrome.runtime.sendMessage({ type: 'civic:status', active: true }).catch(() => {});
     if (!scan.fields.length) {
       setStatus('noFields');
@@ -563,6 +603,17 @@
     return { ok: false, code: response?.code ?? 'NETWORK', count: scan.fields.length };
   }
 
+  /** Where this page is, without the query string (it can carry tokens). Hash routes (#/application) are kept. */
+  function livePath() {
+    const hash = location.hash.startsWith('#/') ? location.hash.split('?')[0].slice(0, 120) : '';
+    return location.pathname.slice(0, 200) + hash;
+  }
+
+  /** Sends the page's labels (never values) to any open CivicReady tab, through the service worker. */
+  function reportLive(scan, focus = null) {
+    chrome.runtime.sendMessage({ type: 'civic:live', scan: { ...scan, path: livePath() }, focus }).catch(() => {});
+  }
+
   function stop() {
     if (!state) return;
     runToken++;
@@ -575,6 +626,7 @@
     state.ui.host.remove();
     state = null;
     chrome.runtime.sendMessage({ type: 'civic:status', active: false }).catch(() => {});
+    chrome.runtime.sendMessage({ type: 'civic:live-stop' }).catch(() => {});
   }
 
   function onKeydown(event) {
@@ -582,6 +634,8 @@
   }
 
   let rescanTimer = 0;
+  addEventListener('hashchange', () => { if (state) void start(); });
+
   function onMutation() {
     clearTimeout(rescanTimer);
     rescanTimer = setTimeout(() => {
@@ -604,6 +658,10 @@
     if (message?.type === 'civic:start') {
       start().then(sendResponse, (error) => sendResponse({ ok: false, code: 'ERROR', message: String(error) }));
       return true;
+    }
+    if (message?.type === 'civic:start-if-host') {
+      if (message.host === location.hostname && !state) void start();
+      return false;
     }
     if (message?.type === 'civic:stop') {
       stop();
