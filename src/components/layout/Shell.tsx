@@ -30,12 +30,12 @@ export function Shell() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18, ease: 'easeOut' }}
-          className={cn('w-full flex-1', location.pathname === '/' ? '' : 'mx-auto max-w-6xl px-4 pt-4 pb-28 sm:px-6')}
+          className={cn('w-full flex-1', location.pathname === '/' ? '' : 'px-4 pt-4 pb-28 sm:px-6 lg:px-10')}
         >
           <Outlet />
       </motion.main>
 
-      <footer className="mx-auto w-full max-w-6xl px-4 pb-24 text-xs text-ink-soft sm:px-6 no-print">
+      <footer className="w-full px-4 pb-24 lg:px-10 text-xs text-ink-soft sm:px-6 no-print">
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <span>{t('shell.notOfficial')}</span>
           <Link to="/services" className="underline-offset-2 hover:text-ink hover:underline">{t('shell.services')}</Link>

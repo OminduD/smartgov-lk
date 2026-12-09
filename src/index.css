@@ -133,16 +133,14 @@
 @layer components {
   .civic-container {
     width: 100%;
-    max-width: var(--page-max-width);
     margin-inline: auto;
     padding-inline: var(--page-gutter);
   }
 
   .civic-page-container {
     width: 100%;
-    max-width: 80rem;
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 6vw, 5.5rem);
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
   }
 }
 

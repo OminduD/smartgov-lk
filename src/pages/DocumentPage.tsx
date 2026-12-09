@@ -98,7 +98,7 @@ export default function DocumentPage() {
   const checkedOn = official?.lastModified ? new Date(official.lastModified).toLocaleDateString(language === 'en' ? 'en-GB' : language, { day: 'numeric', month: 'short', year: 'numeric' }) : undefined;
 
   return (
-    <div className={cn('mx-auto', tab === 'fill' ? 'max-w-6xl' : 'max-w-3xl')}>
+    <div className="w-full">
       <div className="screen-only">
         <Link to={`/helper/${service.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-ink">
           <ArrowLeft className="size-4" aria-hidden />{serviceName(service, language)}

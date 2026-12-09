@@ -30,7 +30,7 @@ export default function OnlineGuidePage() {
   const others = pages.filter((p) => p !== current);
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <Link to={`/helper/${service.id}`} className="inline-flex items-center gap-1 text-sm font-semibold text-ink-soft hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden />{serviceName(service, language)}
       </Link>

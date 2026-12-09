@@ -103,7 +103,7 @@ export default function HelperPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <header className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('helper.kicker')}</p>

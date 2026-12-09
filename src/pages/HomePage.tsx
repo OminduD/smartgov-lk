@@ -211,7 +211,7 @@ export default function HomePage() {
         <HeroCrowd />
       </section>
 
-      <section aria-labelledby="home-online" className="civic-container mx-auto max-w-6xl py-12">
+      <section aria-labelledby="home-online" className="civic-container py-12">
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
             <h2 id="home-online" className="flex items-center gap-2 text-2xl font-bold"><Globe className="size-6 text-primary" aria-hidden />{t('online.homeTitle')}</h2>

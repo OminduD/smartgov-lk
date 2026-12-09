@@ -7,7 +7,7 @@ export default function ExtensionPage() {
   const { t } = useI18n();
   const steps = ['s1', 's2', 's3', 's4', 's5'] as const;
   return (
-    <div className="mx-auto max-w-5xl">
+    <div className="w-full">
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t('ext.kicker')}</p>
       <h1 className="mt-1 text-3xl font-bold leading-tight sm:text-4xl">{t('ext.title')}</h1>
       <p className="mt-2 max-w-2xl text-lg text-ink-soft">{t('ext.subtitle')}</p>

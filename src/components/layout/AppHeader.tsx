@@ -61,7 +61,7 @@ export function AppHeader({ wide = false }: { wide?: boolean } = {}) {
   const { t } = useI18n();
   return (
     <header className="sticky top-0 z-40 bg-paper/90 backdrop-blur-sm no-print">
-      <div className={cn('mx-auto flex h-16 w-full items-center justify-between gap-2 px-4 sm:px-6', !wide && 'max-w-6xl')}>
+      <div className={cn('flex h-16 w-full items-center justify-between gap-2 px-4 sm:px-6 lg:px-10', wide && 'lg:px-6')}>
         <Link to="/" aria-label={t('shell.home')} className="inline-flex shrink-0 items-center gap-2 rounded-lg text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
           <img src={brandMark} alt="" width={30} height={30} className="size-7.5" />
           <span className="max-[22rem]:sr-only">{t('brand.name')}</span>

@@ -48,7 +48,7 @@ export default function CheckPage() {
   const basic = service.readinessAvailable === false;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <Link to={`/helper/${service.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden />{serviceName(service, language)}
       </Link>

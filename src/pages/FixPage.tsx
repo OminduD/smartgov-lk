@@ -85,7 +85,7 @@ export default function FixPage() {
   const skippedCount = Object.values(outcome).filter((v) => v === 'skipped').length;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="w-full">
       <Link to={requirement ? `/helper/${service.id}/doc/${requirement.id}` : `/helper/${service.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-ink-soft hover:text-ink">
         <ArrowLeft className="size-4" aria-hidden />{requirement ? requirementTitle(requirement.id, language) : serviceName(service, language)}
       </Link>

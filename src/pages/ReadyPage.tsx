@@ -30,7 +30,7 @@ export default function ReadyPage() {
   const score = pack?.lastScore ?? null;
 
   return (
-    <div className="mx-auto max-w-3xl print:max-w-none">
+    <div className="w-full print:max-w-none">
       <Link to={`/helper/${service.id}`} className="text-sm font-semibold text-ink-soft hover:text-ink no-print">← {serviceName(service, language)}</Link>
 
       <motion.header

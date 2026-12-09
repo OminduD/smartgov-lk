@@ -31,7 +31,7 @@ function PackList() {
   const sorted = [...packs].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).filter((p) => findService(p.serviceId));
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <h1 className="text-3xl font-bold">{t('my.title')}</h1>
       <p className="mt-1 text-ink-soft">{t('my.subtitle')}</p>
       {!ready ? null : sorted.length === 0 ? (
@@ -94,7 +94,7 @@ function PackDetail({ packId }: { packId: string }) {
   const docs = pack.documents.filter((d) => d.versions.length);
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <Link to="/my" className="text-sm font-semibold text-ink-soft hover:text-ink">← {t('my.title')}</Link>
       <div className="mt-3 flex flex-wrap items-center gap-4">
         <h1 className="min-w-0 flex-1 text-2xl font-bold sm:text-3xl">{serviceName(service, language)}</h1>
