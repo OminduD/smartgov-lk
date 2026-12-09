@@ -13,9 +13,11 @@ import {
 } from 'lucide-react';
 import { WorkspaceShell } from '@/src/components/layout/AppShell';
 import { RecentChats } from '@/src/components/assistant/RecentChats';
+import { ChatTypePicker } from '@/src/components/assistant/ChatTypePicker';
 import { askAboutScreenshot, ScreenshotAnswer } from '@/src/components/assistant/ScreenshotAnswer';
 import { Sheet } from '@/src/components/ui/sheet';
 import { imageFromTransfer } from '@/src/lib/media/filledSample';
+import { openImage } from '@/src/components/ui/image-viewer';
 import {
   type AgentActivity,
   AiOrb,
@@ -93,7 +95,10 @@ export default function AssistantPage() {
     recordLiveScanTurn,
     deleteConversation,
     recordScreenshotTurn,
+    setConversationService,
   } = useAppState();
+  /** Chat type before the first message creates the conversation. */
+  const [draftType, setDraftType] = useState<string | undefined>(undefined);
   const [recentOpen, setRecentOpen] = useState(false);
 
   const [activeConvId, setActiveConvId] = useState<string>('');
@@ -142,6 +147,8 @@ export default function AssistantPage() {
     status: 'processing' | 'ready' | 'error';
     attachment?: ChatImageAttachment;
     error?: string;
+    /** The picture itself, so a form screenshot can also get a filled sample. */
+    file?: File;
   } | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
@@ -257,6 +264,14 @@ export default function AssistantPage() {
   const sending = chatStatus === 'submitted' || chatStatus === 'streaming';
 
   const activeConversation = conversations.find((c) => c.id === activeConvId);
+  /** The chat's type: a service (passport, NIC…) or undefined for a general chat. Set by a picture, the question, or the person. */
+  const chatType = activeConversation ? activeConversation.serviceId : draftType;
+  const setChatType = (serviceId: string | undefined) => {
+    if (activeConversation) setConversationService(activeConversation.id, serviceId);
+    else setDraftType(serviceId);
+  };
+  const setChatTypeRef = useRef(setChatType);
+  setChatTypeRef.current = setChatType;
 
   const clearStepTimers = () => {
     for (const timer of stepTimersRef.current) {
@@ -307,6 +322,7 @@ export default function AssistantPage() {
         attachmentKind,
         previewUrl,
         status: 'processing',
+        file: attachmentKind === 'image' ? file : undefined,
       };
     });
     window.requestAnimationFrame(() => inputRef.current?.focus());
@@ -334,6 +350,8 @@ export default function AssistantPage() {
       (attachment) => {
         if (controller.signal.aborted) return;
         setStagedImage((prev) => (prev?.id === uploadId ? { ...prev, status: 'ready', attachment } : prev));
+        // A picture of a passport, NIC, form… sets the chat's type to that service.
+        if (attachment.context.detectedServiceId) setChatTypeRef.current(attachment.context.detectedServiceId);
         if (imageAbortRef.current === controller) imageAbortRef.current = null;
       },
       (error) => {
@@ -408,49 +426,53 @@ export default function AssistantPage() {
     if (id === activeConvId) { resetTurnState(); setActiveConvId(''); }
   };
 
-  /** A screenshot of a form (pasted, dropped or picked): Civic AI says how to fill it and draws a filled sample. */
-  const handleScreenshot = async (file: File) => {
-    if (sending) return;
+  /**
+   * A picture sent with an optional question: if it is a form (a screenshot of a website screen or a paper form),
+   * Civic AI says how to fill it and draws a filled sample. Returns false when it isn't a form, so the normal
+   * picture chat answers instead.
+   */
+  const tryFormScreenshot = async (file: File, question: string, previewUrl: string | undefined, fileName: string): Promise<boolean> => {
     let targetId = activeConversation?.id;
     if (!targetId) {
-      const created = createConversation(language);
+      const created = createConversation(language, draftType);
       targetId = created.id;
       setActiveConvId(created.id);
     }
-    const question = inputText.trim();
-    setInputText('');
+    const url = previewUrl ?? URL.createObjectURL(file);
     setSendError('');
-    const previewUrl = URL.createObjectURL(file);
-    setPendingPrompt({ convId: targetId, text: question, previewUrl, fileName: file.name || 'screenshot.png', hideDefaultPrompt: !question });
+    setPendingPrompt({ convId: targetId, text: question, previewUrl: url, fileName, hideDefaultPrompt: !question });
     setChatStatus('submitted');
     try {
-      const { guide, sampleUrl } = await askAboutScreenshot(file, { language, serviceId: activeConversation?.serviceId, question: question || undefined });
-      recordScreenshotTurn(targetId, { question, fileName: file.name || 'screenshot.png', previewUrl, guide, sampleUrl, language });
+      const { guide, sampleUrl } = await askAboutScreenshot(file, { language, serviceId: chatType, question: question || undefined });
+      recordScreenshotTurn(targetId, { question, fileName, previewUrl: url, guide, sampleUrl, language });
+      setInputText('');
+      setStagedImage(null);
       setChatStatus('ready');
       setHasAnswered(true);
-    } catch (error) {
-      setSendError(error instanceof Error ? error.message : String(error));
-      setChatStatus('error');
-    } finally {
       setPendingPrompt(null);
+      return true;
+    } catch {
+      setPendingPrompt(null);
+      setChatStatus('ready');
+      return false;
     }
   };
 
-  const handleScreenshotRef = useRef(handleScreenshot);
-  handleScreenshotRef.current = handleScreenshot;
+  const handleImageSelectRef = useRef(handleImageSelect);
+  handleImageSelectRef.current = handleImageSelect;
   useEffect(() => {
     const onPaste = (e: ClipboardEvent) => {
       const file = imageFromTransfer(e.clipboardData);
       if (!file) return;
       e.preventDefault();
-      void handleScreenshotRef.current(file);
+      handleImageSelectRef.current(file);
     };
     const onDragOver = (e: DragEvent) => { if (e.dataTransfer && [...e.dataTransfer.items].some((i) => i.type.startsWith('image/'))) e.preventDefault(); };
     const onDrop = (e: DragEvent) => {
       const file = imageFromTransfer(e.dataTransfer);
       if (!file) return;
       e.preventDefault();
-      void handleScreenshotRef.current(file);
+      handleImageSelectRef.current(file);
     };
     window.addEventListener('paste', onPaste);
     window.addEventListener('dragover', onDragOver);
@@ -490,6 +512,7 @@ export default function AssistantPage() {
     voiceSpeaker.clearError();
     const created = createConversation(language);
     setActiveConvId(created.id);
+    setDraftType(undefined);
     setInputText('');
     setChatStatus('ready');
     setActivity(undefined);
@@ -526,6 +549,9 @@ export default function AssistantPage() {
   const handleSend = async (promptOverride?: string) => {
     const stagedForTurn = !promptOverride ? stagedImage : null;
     const rawText = (promptOverride ?? inputText).trim();
+    if (stagedForTurn?.file && !sending) {
+      if (await tryFormScreenshot(stagedForTurn.file, rawText, stagedForTurn.previewUrl, stagedForTurn.fileName || 'screenshot.png')) return;
+    }
     const hideDefaultPrompt = !rawText && Boolean(stagedForTurn);
     const text = rawText || (stagedForTurn ? t('assistant.imageReadyPrompt') : '');
     if (!text || sending) return;
@@ -538,7 +564,7 @@ export default function AssistantPage() {
 
     let targetId = activeConversation?.id;
     if (!targetId) {
-      const created = createConversation(language);
+      const created = createConversation(language, draftType);
       targetId = created.id;
       setActiveConvId(created.id);
     }
@@ -911,7 +937,8 @@ export default function AssistantPage() {
                             <img
                               src={msg.attachedImage.previewUrl}
                               alt={msg.attachedImage.fileName}
-                              className="max-h-48 max-w-full rounded-lg object-contain"
+                              onClick={() => openImage(msg.attachedImage!.previewUrl!, msg.attachedImage!.fileName)}
+                              className="max-h-48 max-w-full cursor-zoom-in rounded-lg object-contain"
                             />
                           ) : msg.attachedImage ? (
                             <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
@@ -1081,7 +1108,8 @@ export default function AssistantPage() {
                           <img
                             src={pendingPrompt.previewUrl}
                             alt={pendingPrompt.fileName ?? 'Uploaded image'}
-                            className="max-h-48 max-w-full rounded-lg object-contain"
+                            onClick={() => openImage(pendingPrompt.previewUrl!, pendingPrompt.fileName ?? '')}
+                            className="max-h-48 max-w-full cursor-zoom-in rounded-lg object-contain"
                           />
                         ) : pendingPrompt.fileName ? (
                           <div className="inline-flex max-w-full items-center gap-2 rounded-lg bg-white/15 px-2.5 py-1.5 text-xs text-white">
@@ -1133,7 +1161,8 @@ export default function AssistantPage() {
             className="bg-neutral-50/90 px-4 py-3.5 backdrop-blur-xs sm:px-8 dark:bg-neutral-950/90"
           >
             <div className="mx-auto w-full max-w-3xl">
-            <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400">{t('workflow.chatPrivacy')}</p>
+            <div className="mb-2"><ChatTypePicker value={chatType} onChange={setChatType} disabled={sending} /></div>
+            <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400">{t('chatType.privacy')}</p>
             <label className="mb-2 flex items-center gap-2 text-xs">
               <input
                 type="checkbox"
@@ -1241,7 +1270,8 @@ export default function AssistantPage() {
                       <img
                         src={stagedImage.previewUrl}
                         alt={stagedImage.fileName}
-                        className="h-14 w-14 rounded-xl object-cover ring-1 ring-neutral-200 dark:ring-neutral-700"
+                        onClick={() => openImage(stagedImage.previewUrl!, stagedImage.fileName)}
+                        className="h-14 w-14 cursor-zoom-in rounded-xl object-cover ring-1 ring-neutral-200 dark:ring-neutral-700"
                       />
                       <button
                         type="button"

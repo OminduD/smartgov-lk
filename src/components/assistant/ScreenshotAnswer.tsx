@@ -3,6 +3,7 @@ import { Download, ListOrdered } from 'lucide-react';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { drawFilledSample, screenshotToJpeg, type ScreenshotGuide } from '@/src/lib/media/filledSample';
 import { useI18n } from '@/src/lib/i18n';
+import { openImage } from '@/src/components/ui/image-viewer';
 
 export type ScreenshotResult = { guide: ScreenshotGuide; sampleUrl: string };
 
@@ -30,7 +31,9 @@ export function ScreenshotAnswer({ result, compact = false }: { result: Screensh
         <ol className="list-decimal space-y-1 pl-5">{guide.steps.map((s, i) => <li key={i}>{s}</li>)}</ol>
       )}
       <figure className="overflow-hidden rounded-xl bg-surface ring-1 ring-line">
-        <a href={sampleUrl} target="_blank" rel="noreferrer"><img src={sampleUrl} alt={t('shot.sampleAlt')} className="w-full" /></a>
+        <button type="button" onClick={() => openImage(sampleUrl, t('shot.sampleAlt'), 'civicready-filled-sample.png')} className="block w-full cursor-zoom-in" aria-label={t('viewer.open')}>
+          <img src={sampleUrl} alt={t('shot.sampleAlt')} className="w-full" />
+        </button>
         <figcaption className="flex items-center justify-between gap-2 px-3 py-2 text-xs text-ink-soft">
           <span>{t('shot.sampleCaption')}</span>
           <a href={sampleUrl} download="civicready-filled-sample.png" className="inline-flex shrink-0 items-center gap-1 font-semibold text-primary hover:underline">

@@ -112,6 +112,8 @@ interface AppState {
   createConversation: (language: SupportedLanguage, initialServiceId?: string) => ChatConversation;
   resetConversation: (conversationId: string) => void;
   deleteConversation: (conversationId: string) => void;
+  /** The chat's type (a service id), or undefined for a general chat. */
+  setConversationService: (conversationId: string, serviceId: string | undefined) => void;
   recordScreenshotTurn: (conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage }) => void;
   resetDemoData: () => void;
 }
@@ -404,6 +406,14 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     return assistant;
   }
 
+  function setConversationService(conversationId: string, serviceId: string | undefined) {
+    setConversations((previous) => {
+      const next = previous.map((item) => (item.id === conversationId ? { ...item, serviceId } : item));
+      conversationsRef.current = next;
+      return next;
+    });
+  }
+
   function deleteConversation(conversationId: string) {
     setConversations((previous) => {
       const next = previous.filter((item) => item.id !== conversationId);
@@ -503,7 +513,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     },
     signOutMock: resetDemoData,
     createOrGetSessionForService, updateSession, addDocument, deleteDocument, clearAllDocuments,
-    runSessionAssessment, sendChatMessage, recordLiveIntroMessage, recordLiveScanTurn, setConversationImage, createConversation, resetConversation, deleteConversation, recordScreenshotTurn, resetDemoData,
+    runSessionAssessment, sendChatMessage, recordLiveIntroMessage, recordLiveScanTurn, setConversationImage, createConversation, resetConversation, deleteConversation, setConversationService, recordScreenshotTurn, resetDemoData,
   }}>{children}</AppStateContext.Provider>;
 }
 

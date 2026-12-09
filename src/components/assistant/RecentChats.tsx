@@ -2,6 +2,8 @@ import { MessageSquare, Trash2 } from 'lucide-react';
 import type { ChatConversation } from '@/src/types';
 import { useI18n } from '@/src/lib/i18n';
 import { cn } from '@/src/lib/utils';
+import { findService } from '@/src/data/services/registry';
+import { serviceName } from '@/src/lib/services/display';
 
 /** Past Civic AI chats on this device, newest first. */
 export function RecentChats({ conversations, activeId, onOpen, onDelete, disabled }: {
@@ -11,7 +13,7 @@ export function RecentChats({ conversations, activeId, onOpen, onDelete, disable
   onDelete: (id: string) => void;
   disabled?: boolean;
 }) {
-  const { t, tf, language } = useI18n();
+  const { t, language } = useI18n();
   const chats = conversations
     .filter((c) => c.messages.length > 0)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
@@ -39,7 +41,7 @@ export function RecentChats({ conversations, activeId, onOpen, onDelete, disable
             <MessageSquare className="mt-0.5 size-4 shrink-0 opacity-70" aria-hidden />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium">{c.title === 'New Citizen Inquiry' ? t('recent.untitled') : c.title}</span>
-              <span className="block text-xs text-ink-soft">{when(c.updatedAt)} · {tf('recent.messages', { n: c.messages.length })}</span>
+              <span className="block text-xs text-ink-soft">{(c.serviceId && findService(c.serviceId) ? serviceName(findService(c.serviceId)!.service, language) : t('chatType.general'))} · {when(c.updatedAt)}</span>
             </span>
           </button>
           <button

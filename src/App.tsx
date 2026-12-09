@@ -16,6 +16,7 @@ import CheckPage from '@/src/pages/CheckPage';
 import FixPage from '@/src/pages/FixPage';
 import BuildHelperPage from '@/src/pages/BuildHelperPage';
 import ReadyPage from '@/src/pages/ReadyPage';
+import { ImageViewer } from '@/src/components/ui/image-viewer';
 import OnlineGuidePage from '@/src/pages/OnlineGuidePage';
 import ExtensionPage from '@/src/pages/ExtensionPage';
 import MyDocumentsPage from '@/src/pages/MyDocumentsPage';
@@ -38,6 +39,7 @@ export default function App() {
       <AppStateProvider>
         <PacksProvider>
         <BrowserRouter>
+          <ImageViewer />
           <Routes>
             <Route path="/dashboard" element={<Navigate to="/my" replace />} />
             <Route path="/assistant" element={<AssistantPage />} />

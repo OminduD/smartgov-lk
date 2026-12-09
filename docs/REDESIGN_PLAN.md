@@ -1,6 +1,6 @@
 # CivicReady redesign: the guided helper
 
-**For the builder (Opus 5.5).** This is the complete brief for rebuilding CivicReady's user experience. Read it all before you start. Work through the phases in order. At the end of each phase, run `npm run lint`, `npm test` and `npm run build`, then commit. When this document doesn't cover a decision, pick the simplest option that keeps the product principles below and note it in `docs/DECISIONS.md`.
+**For the builder (Hydrogen).** This is the complete brief for rebuilding CivicReady's user experience. Read it all before you start. Work through the phases in order. At the end of each phase, run `npm run lint`, `npm test` and `npm run build`, then commit. When this document doesn't cover a decision, pick the simplest option that keeps the product principles below and note it in `docs/DECISIONS.md`.
 
 - **Deadline:** DevFest Sri Lanka "AI Kasthiram" submission, **Thu 10 Dec 2026, 23:59**. The judges score the demo video: Google AI depth 25%, impact 25%, originality 20%, working prototype 15%, clarity 10%, responsible AI 5%.
 - **Branch:** create `feat/guided-helper` from `main` and never push to `main` directly.
@@ -516,7 +516,7 @@ A Chrome MV3 extension, also loadable in Edge. It has no build step: plain JS mo
   - Returns `{ formTitle, formPurpose, matchedServiceId, service (name, mandatory documents, guidePath), fields: [{ id, translatedLabel, whatToWrite, example, kind, required, caution }] }`.
   - **Origin rule:** allow `chrome-extension://<32 a–p>` origins on this route only, optionally restricted by `ALLOWED_EXTENSION_IDS`.
   - **JSON body limit:** 64 kB on this route only; keep 16 kB elsewhere.
-  - **Prototype:** `git stash list` holds a prototype of this module as `server/assist/formGuide.ts` (stash message "claude: form scan/assist server endpoints"). Recreate it on top of the current `main` instead of popping the stash, which conflicts.
+  - **Prototype:** `git stash list` holds a prototype of this module as `server/assist/formGuide.ts` (stash message "gemini: form scan/assist server endpoints"). Recreate it on top of the current `main` instead of popping the stash, which conflicts.
 - **UI (content script, inside a Shadow DOM so page styles can't leak in):**
   - A small CivicReady dot appears at the right edge of each field that has guidance.
   - Hovering or focusing the field shows a card: label in the user's language, **what to write**, an **example**, a **caution**, and a **"Ask CivicReady"** link that opens the web app's helper.

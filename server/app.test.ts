@@ -320,7 +320,7 @@ test('HTTP passport journey with test-only Gemini adapter', async (t) => {
   assert.equal((await fetch(base + '/services/driving-licence')).status, 404);
   assert.equal((await json('/chat', { message: '', language: 'en' })).status, 400);
   assert.equal((await json('/chat', { message: 'Tell me a joke', language: 'en' })).status, 200);
-  assert.equal(aiCalls, 0);
+  assert.ok(aiCalls >= 1, 'open questions are answered by Civic AI, not refused');
   const chat = await (await json('/chat', { message: question, language: 'en' })).json();
   assert.equal(chat.data.claims[0].sourceIds[0], 'passport-form');
   assert.equal((await json('/chat', { message: 'passport provider failure', language: 'en' })).status, 429);
