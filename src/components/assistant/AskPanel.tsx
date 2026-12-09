@@ -233,7 +233,7 @@ export function AskPanel({ open, context, initialQuestion, initialImage, onClose
                   turn.role === 'user' ? 'bg-primary text-primary-ink' : turn.failed ? 'bg-wrong-tint text-wrong' : 'bg-surface-2 text-ink',
                 )}>
                   {turn.image && <img src={turn.image} alt={t('shot.yours')} onClick={() => openImage(turn.image!, t('shot.yours'))} className={cn('max-h-48 cursor-zoom-in rounded-lg', turn.content && 'mb-2')} />}
-                  {turn.shot ? <div className="whitespace-normal"><ScreenshotAnswer result={turn.shot} compact /></div> : turn.role === 'assistant' ? stripMarkdown(turn.content) : turn.content}
+                  {turn.shot ? <div className="whitespace-normal"><ScreenshotAnswer result={turn.shot} compact serviceId={context.serviceId ?? turn.shot.guide.serviceId} /></div> : turn.role === 'assistant' ? stripMarkdown(turn.content) : turn.content}
                   {turn.role === 'assistant' && i === turns.length - 1 && !!turn.followUps?.length && (
                     <div className="mt-2 flex flex-col items-start gap-1.5">
                       {turn.followUps.map((f) => (

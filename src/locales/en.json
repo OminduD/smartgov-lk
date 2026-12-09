@@ -718,7 +718,10 @@
     "hideBoxes": "Hide the boxes",
     "sampleGone": "The filled sample was only kept until you closed the tab. Paste the screenshot again to see it.",
     "remove": "Remove the picture",
-    "staged": "Add a question if you like, then send."
+    "staged": "Add a question if you like, then send.",
+    "helperBody": "Get the full step-by-step helper: what to bring, each form box by box, and a check of your documents.",
+    "openHelper": "Open the step-by-step helper",
+    "openLive": "Live help on the official site"
   },
   "recent": {
     "title": "Recent chats",

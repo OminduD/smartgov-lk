@@ -114,7 +114,7 @@ interface AppState {
   deleteConversation: (conversationId: string) => void;
   /** The chat's type (a service id), or undefined for a general chat. */
   setConversationService: (conversationId: string, serviceId: string | undefined) => void;
-  recordScreenshotTurn: (conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage }) => void;
+  recordScreenshotTurn: (conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage; serviceId?: string }) => void;
   resetDemoData: () => void;
 }
 
@@ -422,7 +422,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     });
   }
 
-  function recordScreenshotTurn(conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage }) {
+  function recordScreenshotTurn(conversationId: string, input: { question: string; fileName: string; previewUrl: string; guide: import('@/src/lib/media/filledSample').ScreenshotGuide; sampleUrl: string; language: SupportedLanguage; serviceId?: string }) {
     const now = new Date().toISOString();
     const user: ChatMessage = {
       id: crypto.randomUUID(), role: 'user', content: input.question, timestamp: now, language: input.language,
@@ -431,6 +431,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
     const assistant: ChatMessage = {
       id: crypto.randomUUID(), role: 'assistant', content: input.guide.summary || input.guide.title, timestamp: now, language: input.language,
       screenshot: { guide: input.guide, sampleUrl: input.sampleUrl },
+      ...(input.serviceId ? { detectedServiceId: input.serviceId } : {}),
     };
     setConversations((previous) => {
       const next = previous.map((item) => item.id === conversationId

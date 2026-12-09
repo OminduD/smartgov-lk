@@ -11,7 +11,7 @@ export interface ScreenshotField {
   whatToWrite: string;
   example: string;
 }
-export interface ScreenshotGuide { title: string; summary: string; steps: string[]; fields: ScreenshotField[] }
+export interface ScreenshotGuide { title: string; summary: string; steps: string[]; fields: ScreenshotField[]; /** The service this form belongs to, when known. */ serviceId?: string }
 
 const MAX_EDGE = 1600;
 

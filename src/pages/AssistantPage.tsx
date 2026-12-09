@@ -444,7 +444,9 @@ export default function AssistantPage() {
     setChatStatus('submitted');
     try {
       const { guide, sampleUrl } = await askAboutScreenshot(file, { language, serviceId: chatType, question: question || undefined });
-      recordScreenshotTurn(targetId, { question, fileName, previewUrl: url, guide, sampleUrl, language });
+      const formService = chatType ?? guide.serviceId;
+      recordScreenshotTurn(targetId, { question, fileName, previewUrl: url, guide, sampleUrl, language, serviceId: formService });
+      if (!chatType && formService) setConversationService(targetId, formService);
       setInputText('');
       setStagedImage(null);
       setChatStatus('ready');
@@ -964,7 +966,7 @@ export default function AssistantPage() {
                     return (
                       <div key={msg.id} className="w-full max-w-2xl rounded-2xl bg-white p-4 dark:bg-neutral-900">
                         {msg.screenshot.sampleUrl ? (
-                          <ScreenshotAnswer result={{ guide: msg.screenshot.guide, sampleUrl: msg.screenshot.sampleUrl }} />
+                          <ScreenshotAnswer result={{ guide: msg.screenshot.guide, sampleUrl: msg.screenshot.sampleUrl }} serviceId={msg.detectedServiceId ?? activeConversation?.serviceId} />
                         ) : (
                           <div className="space-y-2 text-sm">
                             <p className="font-semibold">{msg.screenshot.guide.title}</p>
