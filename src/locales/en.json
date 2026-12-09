@@ -24,7 +24,7 @@
     "searchPlaceholder": "e.g. Passport",
     "searchButton": "Find Service",
     "popularTitle": "Popular citizen services",
-    "popularSubtitle": "Select a service to view verified-structure checklists, eligibility guidance, and demonstration requirements.",
+    "popularSubtitle": "Select a service to see what to bring, who can apply and how to fill each form.",
     "howItWorksTitle": "How document preparation works",
     "howItWorksSubtitle": "A clear, guided path from understanding eligibility to verifying document consistency before visiting an office.",
     "step1Title": "Identify your scenario",
@@ -40,10 +40,9 @@
     "trustPoint2Title": "Masked sensitive identifiers",
     "trustPoint2Desc": "National Identity Card numbers and document IDs are masked on dashboard cards and summary previews.",
     "trustPoint3Title": "Explicit user control",
-    "trustPoint3Desc": "Review consent preferences before analysis and remove uploaded demonstration documents anytime from your vault."
+    "trustPoint3Desc": "You decide what is checked, and you can delete your documents from this device at any time."
   },
   "common": {
-    "demoBadge": "Demonstration Data",
     "unofficialReport": "Unofficial Preparation Assessment",
     "viewDetails": "View details",
     "continue": "Continue",
@@ -142,7 +141,7 @@
     "liveHearingYou": "Listening:",
     "liveThinking": "Checking document & preparing answer...",
     "liveSpeakingReply": "Speaking — just talk or tap mic to interrupt",
-    "livePrivacyNotice": "Use sample documents only · Sensitive numbers are not copied",
+    "livePrivacyNotice": "You don't need to read out full ID numbers. Sensitive numbers are not stored.",
     "liveMicDeniedNotice": "Microphone unavailable — live camera scan is active without voice",
     "liveScanFailed": "Could not analyze the live camera frame. Hold steady to retry."
   },
@@ -323,7 +322,7 @@
   "formGuide": {
     "showExample": "Show filled example",
     "hideExample": "Hide example",
-    "print": "Print practice copy",
+    "print": "Print this guide",
     "askAbout": "Ask about this form",
     "loading": "Opening the official form…",
     "loadFailed": "We couldn't open the form here. Use the download link instead.",
@@ -416,7 +415,7 @@
     "and": "and"
   },
   "add": {
-    "consent": "Use sample documents. Don't upload real IDs in this demo.",
+    "consent": "Your document is checked, then deleted from our server. Your copy stays on this device only.",
     "photo": "Photo",
     "photoHint": "From your gallery",
     "pdf": "PDF",
@@ -663,7 +662,7 @@
     "extTitle": "Get this help on the real site",
     "extBody": "The CivicReady browser extension explains each box of an online government form as you fill it, in English, Sinhala or Tamil, and spots format mistakes before you submit.",
     "extGet": "Get the extension",
-    "extTry": "Try the demo",
+    "extTry": "See how it works",
     "practice": "Practice copy, not the real site",
     "showExample": "Example",
     "tryIt": "Try it",

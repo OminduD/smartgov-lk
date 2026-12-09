@@ -18,7 +18,8 @@ export const demoFixes: Record<string, string> = {
 };
 
 export function demoEnabled(search: string) {
-  return import.meta.env.DEV || new URLSearchParams(search).get('demo') === '1';
+  // Sample documents only when asked for (?demo=1), never by default: people upload their own.
+  return new URLSearchParams(search).get('demo') === '1';
 }
 
 /** Fetches a demo file and normalises it exactly like a user upload. */

@@ -161,7 +161,7 @@ export default function SettingsPage() {
           <CardHeader>
             <CardTitle>Privacy & Document Controls</CardTitle>
             <CardDescription>
-              Clear temporary synthetic evidence and start a fresh guest session.
+              Clear the documents checked in this session and start fresh.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">

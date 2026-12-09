@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Camera, ExternalLink, FileText, Image as ImageIcon, Loader2, Plus, Puzzle, ScanSearch, ShieldAlert, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Camera, ExternalLink, FileText, Image as ImageIcon, Loader2, Plus, Puzzle, ScanSearch, ShieldAlert, ShieldCheck, X } from 'lucide-react';
 import { useI18n } from '@/src/lib/i18n';
 import { onlineChannelUrl } from '@/src/lib/services/display';
 import { fileToPages, isPdf, MAX_PAGES, stitchPages } from '@/src/lib/media/normalizeUpload';
@@ -120,8 +120,8 @@ export function AddDocument({ service, requirement }: { service: GovernmentServi
 
   return (
     <div className="space-y-4">
-      <p className="flex items-start gap-2 rounded-xl bg-warn-tint px-3 py-2.5 text-sm font-medium text-warn">
-        <ShieldAlert className="mt-0.5 size-4 shrink-0" aria-hidden />{t('add.consent')}
+      <p className="flex items-start gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-sm text-ink-soft">
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-ok" aria-hidden />{t('add.consent')}
       </p>
 
       {version && !showTray && (
