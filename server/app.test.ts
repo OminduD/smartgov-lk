@@ -639,11 +639,11 @@ test('voice validation, WAV header generation, and HTTP transcribe/speak routes 
 test('multi-key Gemini config routes chat to GEMINI_API_KEY and document/voice to dedicated keys with fallback', async (t) => {
   assert.deepEqual(
     resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-key', GEMINI_DOCUMENT_API_KEY: 'doc-key', GEMINI_VOICE_API_KEY: 'voice-key' })),
-    { core: 'core-key', document: 'doc-key', voice: 'voice-key' }
+    { core: ['core-key'], document: ['doc-key'], voice: ['voice-key'] }
   );
   assert.deepEqual(
-    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-only' })),
-    { core: 'core-only', document: 'core-only', voice: 'core-only' }
+    resolveApiKeys(getConfig({ GEMINI_API_KEY: 'core-one, , core-two, core-one', GEMINI_DOCUMENT_API_KEY: '' })),
+    { core: ['core-one', 'core-two'], document: ['core-one', 'core-two'], voice: ['core-one', 'core-two'] }
   );
 
   const docAndVoiceConfig = getConfig({ GEMINI_DOCUMENT_API_KEY: 'doc-only-key', GEMINI_VOICE_API_KEY: 'voice-only-key' });

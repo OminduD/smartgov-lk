@@ -31,18 +31,16 @@ export function createGenAiClient(apiKey: string | undefined): GoogleGenAI | und
 
 export function providerError(error: unknown): ApiError {
   if (error instanceof ApiError) return error;
-  const status = typeof error === 'object' && error && 'status' in error ? Number(error.status) : undefined;
+  const status = statusOf(error);
   if (status === 429) return new ApiError(429, 'AI_RATE_LIMIT', 'Gemini quota is currently exhausted. Try again later.');
-  if (status === 401 || status === 403 || (status === 400 && error instanceof Error && /API_KEY_INVALID|API key not valid/i.test(error.message))) {
+  if (status === 401 || status === 403 || (status === 400 && error instanceof Error && /API_KEY_INVALID|API_KEY_EXPIRED|API key (?:not valid|expired)/i.test(error.message))) {
     return new ApiError(503, 'AI_CONFIGURATION', 'The service operator needs to check the Gemini API key or project permissions.');
   }
   if (status === 400) {
-    // The public message stays generic; in development, show why (usually a response-schema feature Gemini refuses).
-    if (process.env.NODE_ENV !== 'production' && error instanceof Error) console.warn('Gemini 400:', error.message.slice(0, 500));
     return new ApiError(502, 'AI_INPUT_REJECTED', 'Civic AI could not read this. Try a shorter question, or a clearer photo or PDF.');
   }
   if (status === 404) return new ApiError(503, 'AI_MODEL_UNAVAILABLE', 'The configured Gemini model is unavailable.');
-  if (status === 408 || status === 504 || (error instanceof Error && /abort|timeout/i.test(error.name))) {
+  if (isTimeout(error)) {
     return new ApiError(504, 'AI_TIMEOUT', 'Gemini did not respond in time. Retry when ready.');
   }
   return new ApiError(503, 'AI_UNAVAILABLE', 'Gemini is temporarily unavailable. Try again.');
@@ -79,21 +77,24 @@ export function createResponseCache(max = 300, ttlMs = 6 * 60 * 60 * 1000, now =
   };
 }
 
-export function cacheKey(task: GenerateTask, model: string, instructions: string, parts: Part[], schemaJson: unknown) {
-  return createHash('sha256').update(JSON.stringify([task, model, instructions, parts, schemaJson])).digest('hex');
+function cacheKey(request: GenerateRequest, model: string, schemaJson: unknown) {
+  const { task, instructions, parts, search = false } = request;
+  return createHash('sha256').update(JSON.stringify([task, model, instructions, parts, schemaJson, search])).digest('hex');
 }
-
-const splitList = (value: string | undefined) => (value ?? '').split(',').map((item) => item.trim()).filter(Boolean);
 
 function statusOf(error: unknown) {
   return typeof error === 'object' && error && 'status' in error ? Number(error.status) : undefined;
 }
 
-/** How long a model/key pair should rest after a quota or overload error (ms), or 0 if the error isn't a capacity error. */
+function isTimeout(error: unknown) {
+  const status = statusOf(error);
+  return status === 408 || status === 504 || (error instanceof Error && /abort|timeout/i.test(error.name));
+}
+
+/** Cooldown in milliseconds after a quota error, overload, or timeout. */
 export function cooldownFor(error: unknown): number {
   const status = statusOf(error);
-  // A model-side deadline is an overload too: rest briefly and try the next model.
-  if (status === 504) return 30 * 1000;
+  if (isTimeout(error)) return 30 * 1000;
   if (status !== 429 && status !== 503) return 0;
   const message = error instanceof Error ? error.message : String(error);
   return /per ?day|daily|PerDay|quota.*day/i.test(message) ? 60 * 60 * 1000 : 60 * 1000;
@@ -104,30 +105,69 @@ export interface GeneratorOptions {
   now?: () => number;
 }
 
-export function createGenerator(config: ServerConfig, options: GeneratorOptions = {}): Generate {
-  const keys = resolveApiKeys(config);
+/** Shares client reuse, round-robin ordering, and failover across Gemini callers. */
+export function createGeminiKeyPool(options: GeneratorOptions = {}) {
   const now = options.now ?? (() => Date.now());
   const factory = options.clientFactory ?? createGenAiClient;
   const clientsByKey = new Map<string, ModelClient>();
-  const getClient = (apiKey: string) => {
-    let client = clientsByKey.get(apiKey);
-    if (!client) {
-      client = factory(apiKey);
-      if (client) clientsByKey.set(apiKey, client);
-    }
-    return client;
+  const rotation = new Map<string[], number>();
+  const cooldowns = new Map<string, { until: number; error: ApiError }>();
+
+  return {
+    rotate(keys: string[]) {
+      if (!keys.length) throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
+      const offset = rotation.get(keys) ?? 0;
+      rotation.set(keys, (offset + 1) % keys.length);
+      return [...keys.slice(offset), ...keys.slice(0, offset)];
+    },
+
+    async tryModel<T>(keys: string[], model: string, call: (client: ModelClient) => Promise<T>, search = false): Promise<T> {
+      let lastError: ApiError | undefined;
+      let coolingError: ApiError | undefined;
+      for (const apiKey of keys) {
+        const modelSlot = `${apiKey}|${model}`;
+        const searchSlot = `${apiKey}|search`;
+        // Grounding has its own quota. A key can still handle ordinary requests after a grounding refusal.
+        const searchCooldown = search ? cooldowns.get(searchSlot) : undefined;
+        const cooldown = searchCooldown && searchCooldown.until > now() ? searchCooldown : cooldowns.get(modelSlot);
+        if (cooldown && cooldown.until > now()) {
+          coolingError ??= cooldown.error;
+          continue;
+        }
+
+        try {
+          const client = clientsByKey.get(apiKey) ?? factory(apiKey);
+          if (!client) continue;
+          clientsByKey.set(apiKey, client);
+          return await call(client);
+        } catch (error) {
+          const mapped = providerError(error);
+          if (mapped.code === 'AI_INPUT_REJECTED') throw mapped;
+          if (search && mapped.code === 'AI_RATE_LIMIT') {
+            lastError = new ApiError(503, 'SEARCH_UNAVAILABLE', 'Google Search grounding is not available right now.');
+            cooldowns.set(searchSlot, { until: now() + 60 * 60 * 1000, error: lastError });
+          } else {
+            lastError = mapped;
+            const rest = cooldownFor(error);
+            if (rest) cooldowns.set(modelSlot, { until: now() + rest, error: mapped });
+          }
+        }
+      }
+      throw lastError ?? coolingError ?? new ApiError(503, 'AI_UNAVAILABLE', 'Gemini is temporarily unavailable. Try again.');
+    },
   };
-  const cooldownUntil = new Map<string, number>();
-  const cache = createResponseCache(300, 6 * 60 * 60 * 1000, now);
-  const fallbackModels = splitList(config.GEMINI_FALLBACK_MODELS);
-  let rotation = 0;
-  // Search grounding has its own (often zero) quota: a refusal there must not rest the key for normal calls.
-  let searchBlockedUntil = 0;
+}
+
+export function createGenerator(config: ServerConfig, options: GeneratorOptions = {}): Generate {
+  const keys = resolveApiKeys(config);
+  const keyPool = createGeminiKeyPool(options);
+  const cache = createResponseCache(300, 6 * 60 * 60 * 1000, options.now);
+  const fallbackModels = config.GEMINI_FALLBACK_MODELS.split(/\s*,\s*/);
 
   const primaryFor = (task: GenerateTask): { keys: string[]; model: string } => {
-    if (task === 'transcribe') return { keys: splitList(keys.voice), model: config.GEMINI_VOICE_MODEL ?? config.GEMINI_MODEL };
-    if (documentTasks.has(task)) return { keys: splitList(keys.document), model: config.GEMINI_DOCUMENT_MODEL ?? config.GEMINI_MODEL };
-    return { keys: splitList(keys.core), model: config.GEMINI_MODEL };
+    if (task === 'transcribe') return { keys: keys.voice, model: config.GEMINI_VOICE_MODEL ?? config.GEMINI_MODEL };
+    if (documentTasks.has(task)) return { keys: keys.document, model: config.GEMINI_DOCUMENT_MODEL ?? config.GEMINI_MODEL };
+    return { keys: keys.core, model: config.GEMINI_MODEL };
   };
 
   const callModel = async (client: ModelClient, model: string, request: GenerateRequest, jsonSchema: unknown, thinking: boolean) => {
@@ -162,50 +202,39 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
   return async (request) => {
     const { task } = request;
     const primary = primaryFor(task);
-    if (!primary.keys.length) throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
-    if (request.search && searchBlockedUntil > now()) throw new ApiError(503, 'SEARCH_UNAVAILABLE', 'Google Search grounding is not available right now.');
     const { $schema: _schema, ...jsonSchema } = z.toJSONSchema(request.schema);
     const models = [...new Set([primary.model, ...fallbackModels])];
-    const offset = rotation++ % primary.keys.length;
-    const rotatedKeys = [...primary.keys.slice(offset), ...primary.keys.slice(0, offset)];
     const useCache = cachedTasks.has(task);
-    let lastError: unknown;
+    let rotatedKeys: string[] | undefined;
+    let lastError: ApiError | undefined;
 
     for (const model of models) {
-      const key = useCache ? cacheKey(task, model, request.instructions, request.parts, jsonSchema) : '';
+      const key = useCache ? cacheKey(request, model, jsonSchema) : '';
       if (useCache) {
         const hit = cache.get(key);
         if (hit !== undefined) return structuredClone(hit);
       }
-      for (const apiKey of rotatedKeys) {
-        const slot = `${apiKey}|${model}`;
-        if ((cooldownUntil.get(slot) ?? 0) > now()) continue;
-        const client = getClient(apiKey);
-        if (!client) continue;
-        try {
-          let value: unknown;
+      try {
+        rotatedKeys ??= keyPool.rotate(primary.keys);
+        const value = await keyPool.tryModel(rotatedKeys, model, async (client) => {
           try {
-            value = await callModel(client, model, request, jsonSchema, extractionTasks.has(task));
+            return await callModel(client, model, request, jsonSchema, extractionTasks.has(task));
           } catch (error) {
-            // Older models reject thinking levels: retry once without it rather than failing the user.
-            if (statusOf(error) === 400 && error instanceof Error && /thinking/i.test(error.message)) {
-              value = await callModel(client, model, request, jsonSchema, false);
-            } else throw error;
+            // Older models can reject thinking levels. Retry once without the option.
+            if (extractionTasks.has(task) && statusOf(error) === 400 && error instanceof Error && /thinking/i.test(error.message)) {
+              return callModel(client, model, request, jsonSchema, false);
+            }
+            throw error;
           }
-          if (useCache) cache.set(key, value);
-          return value;
-        } catch (error) {
-          lastError = error;
-          if (request.search && statusOf(error) === 429) {
-            searchBlockedUntil = now() + 60 * 60 * 1000;
-            throw new ApiError(503, 'SEARCH_UNAVAILABLE', 'Google Search grounding is not available right now.');
-          }
-          const rest = cooldownFor(error);
-          if (!rest) throw providerError(error);
-          cooldownUntil.set(slot, now() + rest);
-        }
+        }, request.search);
+        if (useCache) cache.set(key, value);
+        return value;
+      } catch (error) {
+        const mapped = providerError(error);
+        if (mapped.code !== 'AI_RATE_LIMIT' && mapped.code !== 'AI_TIMEOUT' && mapped.code !== 'AI_UNAVAILABLE') throw mapped;
+        lastError = mapped;
       }
     }
-    throw lastError ? providerError(lastError) : new ApiError(429, 'AI_RATE_LIMIT', 'Gemini quota is currently exhausted. Try again later.');
+    throw lastError ?? new ApiError(503, 'AI_UNAVAILABLE', 'Gemini is temporarily unavailable. Try again.');
   };
 }

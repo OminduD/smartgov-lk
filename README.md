@@ -23,11 +23,15 @@ Create a local `.env` from [.env.example](.env.example) if needed and set `GEMIN
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Server-only Gemini Developer API key. |
+| `GEMINI_API_KEY` | Server-only Gemini Developer API key or comma-separated list. |
+| `GEMINI_DOCUMENT_API_KEY` | Optional key or list for image and document extraction. Defaults to `GEMINI_API_KEY`. |
+| `GEMINI_VOICE_API_KEY` | Optional key or list for speech-to-text and text-to-speech. Defaults to `GEMINI_API_KEY`. |
 | `GEMINI_MODEL` | Text model, defaults to `gemini-3.1-flash-lite`. |
 | `GEMINI_DOCUMENT_MODEL` | Optional multimodal override. Defaults to the text model. |
 | `PORT` | API port, set to 3001 by default locally and injected by Cloud Run. |
 | `ENABLE_SYNTHETIC_ANALYSIS` | Upload gate. The loopback dev launcher defaults to enabled, and production defaults to disabled. |
+
+For multiple keys, use `GEMINI_API_KEY=your_first_key,your_second_key` in `.env` and restart the server. The server rotates the starting key and tries the next available key when Gemini times out, returns an empty or unusable response, hits a quota, or encounters a credential or service error.
 
 The default model supports text and inline multimodal inputs, including PDF. Check your project's access and limits with the optional live smoke. [Model documentation](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) · [Pricing and free tier](https://aistudio.google.com/docs/pricing)
 

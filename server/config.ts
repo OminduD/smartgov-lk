@@ -1,13 +1,13 @@
 import { z } from 'zod';
 
 const modelName = z.string().regex(/^gemini-[a-z0-9.-]+$/);
-const apiKey = z.string().trim().min(1).optional();
+const apiKeyList = z.string().optional();
 
 const environmentSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
-  GEMINI_API_KEY: apiKey,
-  GEMINI_DOCUMENT_API_KEY: apiKey,
-  GEMINI_VOICE_API_KEY: apiKey,
+  GEMINI_API_KEY: apiKeyList,
+  GEMINI_DOCUMENT_API_KEY: apiKeyList,
+  GEMINI_VOICE_API_KEY: apiKeyList,
   GEMINI_MODEL: modelName.default('gemini-3.1-flash-lite'),
   GEMINI_DOCUMENT_MODEL: modelName.optional(),
   GEMINI_VOICE_MODEL: modelName.optional(),
@@ -19,12 +19,16 @@ const environmentSchema = z.object({
 
 export type ServerConfig = ReturnType<typeof getConfig>;
 
-/** Resolves the Gemini API keys: core (chat), document (image/document with fallback to core), and voice (STT + TTS with fallback to core). */
+/** Dedicated document and voice keys override the shared list when configured. */
 export function resolveApiKeys(config: ServerConfig) {
+  const parseKeys = (value = '') => [...new Set(value.split(',').map((key) => key.trim()).filter(Boolean))];
+  const core = parseKeys(config.GEMINI_API_KEY);
+  const document = parseKeys(config.GEMINI_DOCUMENT_API_KEY);
+  const voice = parseKeys(config.GEMINI_VOICE_API_KEY);
   return {
-    core: config.GEMINI_API_KEY,
-    document: config.GEMINI_DOCUMENT_API_KEY ?? config.GEMINI_API_KEY,
-    voice: config.GEMINI_VOICE_API_KEY ?? config.GEMINI_API_KEY,
+    core,
+    document: document.length ? document : core,
+    voice: voice.length ? voice : core,
   };
 }
 

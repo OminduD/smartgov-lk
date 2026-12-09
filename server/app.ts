@@ -111,16 +111,16 @@ export function createApp(
   api.get('/health', (_req, res) => {
     const keys = resolveApiKeys(config);
     const aiFeatures = {
-      chat: Boolean(keys.core),
-      document: Boolean(keys.document),
-      voiceInput: Boolean(keys.voice),
-      tts: Boolean(keys.voice),
+      chat: keys.core.length > 0,
+      document: keys.document.length > 0,
+      voiceInput: keys.voice.length > 0,
+      tts: keys.voice.length > 0,
     };
     res.json({
       ok: true,
       data: {
         status: 'ok',
-        aiConfigured: Boolean(keys.core || keys.document || keys.voice),
+        aiConfigured: aiFeatures.chat || aiFeatures.document || aiFeatures.voiceInput,
         aiFeatures,
         syntheticAnalysisEnabled: config.ENABLE_SYNTHETIC_ANALYSIS === 'true',
       },

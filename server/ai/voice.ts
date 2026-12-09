@@ -3,7 +3,7 @@ import type { SupportedLanguage } from '../../src/types';
 import { resolveApiKeys, type ServerConfig } from '../config';
 import { ApiError } from '../errors';
 import { speakRequest, transcribeQuery } from '../validation';
-import { createGenAiClient, providerError, type Generate } from './gemini';
+import { createGeminiKeyPool, providerError, type Generate, type GeneratorOptions } from './gemini';
 
 export const maxVoiceBytes = 4 * 1024 * 1024;
 
@@ -117,8 +117,9 @@ export async function transcribeAudio(
 const MAX_SERVER_TTS_CACHE = 24;
 
 /** Builds a Gemini-backed speech synthesizer supporting Sinhala, Tamil, and English text. */
-export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech {
-  const client = createGenAiClient(resolveApiKeys(config).voice?.split(',')[0]?.trim());
+export function createSpeechSynthesizer(config: ServerConfig, options: GeneratorOptions = {}): SynthesizeSpeech {
+  const keys = resolveApiKeys(config).voice;
+  const keyPool = createGeminiKeyPool(options);
 
   const baseCandidates = [
     ...new Set([
@@ -132,9 +133,6 @@ export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech 
   const audioCache = new Map<string, { audio: Buffer; mimeType: string }>();
 
   return async (payload) => {
-    if (!client) {
-      throw new ApiError(503, 'AI_NOT_CONFIGURED', 'The operator needs to configure Gemini on the server.');
-    }
     const { text, language, voice } = speakRequest.parse(payload);
     const chosenVoice = voice ?? 'Kore';
     const cacheKey = `${chosenVoice}:${language}:${text}`;
@@ -143,6 +141,7 @@ export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech 
       return cached;
     }
 
+    const rotatedKeys = keyPool.rotate(keys);
     const orderedCandidates = preferredModel
       ? [preferredModel, ...baseCandidates.filter((m) => m !== preferredModel)]
       : baseCandidates;
@@ -154,32 +153,28 @@ export function createSpeechSynthesizer(config: ServerConfig): SynthesizeSpeech 
         const promptText = model.includes('2.5-flash')
           ? `Read the following text aloud verbatim without adding any extra words:\n${text}`
           : text;
-        const result = await client.models.generateContent({
-          model,
-          contents: [
-            {
-              role: 'user',
-              parts: [{ text: promptText }],
-            },
-          ],
-          config: {
-            responseModalities: ['AUDIO'],
-            speechConfig: {
-              voiceConfig: {
-                prebuiltVoiceConfig: {
-                  voiceName: chosenVoice,
+        const inline = await keyPool.tryModel(rotatedKeys, model, async (client) => {
+          const result = await client.models.generateContent({
+            model,
+            contents: [{ role: 'user', parts: [{ text: promptText }] }],
+            config: {
+              responseModalities: ['AUDIO'],
+              speechConfig: {
+                voiceConfig: {
+                  prebuiltVoiceConfig: {
+                    voiceName: chosenVoice,
+                  },
                 },
               },
+              abortSignal: AbortSignal.timeout(27_000),
             },
-            abortSignal: AbortSignal.timeout(27_000),
-          },
+          });
+          const part = result.candidates?.[0]?.content?.parts?.find((item) => item.inlineData?.data);
+          if (!part?.inlineData?.data) {
+            throw new ApiError(502, 'AI_OUTPUT_INVALID', 'Gemini did not return spoken audio. Try again.');
+          }
+          return { data: part.inlineData.data, mimeType: part.inlineData.mimeType };
         });
-
-        const part = result.candidates?.[0]?.content?.parts?.find((item) => item.inlineData?.data);
-        const inline = part?.inlineData;
-        if (!inline?.data) {
-          throw new ApiError(502, 'AI_OUTPUT_INVALID', 'Gemini did not return spoken audio. Try again.');
-        }
         const rawAudio = Buffer.from(inline.data, 'base64');
         const mime = inline.mimeType?.toLowerCase() ?? '';
         const isWav =
