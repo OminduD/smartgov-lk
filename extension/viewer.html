@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CivicReady PDF Reader</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <div class="workspace">
+    <main class="pdf-pane">
+      <div class="toolbar">
+        <div class="brand-mini">
+          <img src="icons/icon32.png" alt="" width="20" height="20">
+          <strong id="doc-title">CivicReady PDF Reader</strong>
+        </div>
+        <div class="toolbar-controls">
+          <button id="zoom-out" type="button" title="Zoom out">−</button>
+          <span id="zoom-label">100%</span>
+          <button id="zoom-in" type="button" title="Zoom in">+</button>
+          <select id="language" aria-label="Language"></select>
+          <button id="close-viewer" type="button" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div id="fallback-picker" class="picker-banner" hidden>
+        <p id="picker-prompt"></p>
+        <label class="file-btn">
+          <span id="picker-btn-text"></span>
+          <input id="file-input" type="file" accept="application/pdf,.pdf">
+        </label>
+      </div>
+
+      <div id="pdf-scroll" class="pdf-scroll"></div>
+    </main>
+  </div>
+
+  <div id="card" class="card" role="dialog" hidden></div>
+
+  <section id="bubble-win" class="bubble-win" aria-live="polite">
+    <header class="bubble-header">
+      <div class="bubble-tabs" role="tablist">
+        <button id="tab-guide" type="button" role="tab" aria-selected="true" class="active"></button>
+        <button id="tab-chat" type="button" role="tab" aria-selected="false"></button>
+      </div>
+      <div class="bubble-header-btns">
+        <button id="bubble-min" type="button" aria-label="Minimize">▾</button>
+        <button id="bubble-close" type="button" aria-label="Close">✕</button>
+      </div>
+    </header>
+
+    <div id="view-guide" class="bubble-body"></div>
+
+    <div id="view-chat" class="bubble-chat" hidden>
+      <div id="chat-messages" class="chat-messages"></div>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" type="text" autocomplete="off" maxlength="600">
+        <button id="chat-send" type="submit"></button>
+      </form>
+    </div>
+  </section>
+
+  <button id="bubble-fab" class="bubble-fab" type="button" aria-label="CivicReady">
+    <img src="icons/icon32.png" alt="" width="22" height="22">
+    <span id="bubble-badge" class="bubble-badge" hidden>0</span>
+  </button>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

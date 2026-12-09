@@ -6,7 +6,7 @@ import { ApiError } from '../errors';
 
 export type GenerateTask =
   | 'chat' | 'document' | 'transcribe'
-  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist' | 'discover' | 'prepare' | 'assistForm' | 'translate';
+  | 'intent' | 'check' | 'patch' | 'formMap' | 'letter' | 'formAssist' | 'discover' | 'prepare' | 'assistForm' | 'assistContent' | 'translate';
 
 export type Generate = (request: {
   task: GenerateTask;
@@ -50,11 +50,11 @@ type GenerateRequest = Parameters<Generate>[0];
 type ModelClient = Pick<GoogleGenAI, 'models'>;
 
 /** Tasks that read or classify (no reasoning needed): thinking is turned down to the minimum. */
-const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist', 'assistForm', 'translate']);
+const extractionTasks = new Set<GenerateTask>(['document', 'transcribe', 'intent', 'check', 'patch', 'formMap', 'letter', 'formAssist', 'assistForm', 'assistContent', 'translate']);
 /** Tasks whose answers are reusable for identical input. `check` is cached too: same bytes → same reading. */
-const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document', 'discover', 'prepare']);
-const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist', 'discover', 'prepare', 'assistForm', 'translate']);
-const documentTasks = new Set<GenerateTask>(['document', 'check', 'patch', 'formMap', 'letter']);
+const slowTasks = new Set<GenerateTask>(['check', 'formMap', 'document', 'discover', 'prepare', 'assistContent']);
+const cachedTasks = new Set<GenerateTask>(['intent', 'formMap', 'letter', 'check', 'formAssist', 'discover', 'prepare', 'assistForm', 'assistContent', 'translate']);
+const documentTasks = new Set<GenerateTask>(['document', 'check', 'patch', 'formMap', 'letter', 'assistContent']);
 
 /** Small LRU with TTL, keyed by a sha256 of the whole request. */
 export function createResponseCache(max = 300, ttlMs = 6 * 60 * 60 * 1000, now = () => Date.now()) {
@@ -170,7 +170,7 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
     return { keys: keys.core, model: config.GEMINI_MODEL };
   };
 
-  const callModel = async (client: ModelClient, model: string, request: GenerateRequest, jsonSchema: unknown, thinking: boolean) => {
+  const callModel = async (client: ModelClient, model: string, request: GenerateRequest, jsonSchema: unknown, thinkingLevel?: ThinkingLevel) => {
     const result = await client.models.generateContent({
       model,
       contents: [{ role: 'user', parts: request.parts }],
@@ -180,10 +180,10 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
         responseJsonSchema: jsonSchema,
         maxOutputTokens: request.maxOutputTokens ?? 1800,
         temperature: 0.1,
-        ...(thinking ? { thinkingConfig: { thinkingLevel: ThinkingLevel.MINIMAL } } : {}),
+        ...(thinkingLevel ? { thinkingConfig: { thinkingLevel } } : {}),
         ...(request.search ? { tools: [{ googleSearch: {} }] } : {}),
         // Reading a whole multi-page document takes longer than a chat turn.
-        abortSignal: AbortSignal.timeout(request.search ? 90_000 : slowTasks.has(request.task) ? 50_000 : 27_000),
+        abortSignal: AbortSignal.timeout(request.search ? 90_000 : request.task === 'assistContent' ? 85_000 : slowTasks.has(request.task) ? 50_000 : 27_000),
       },
     });
     try {
@@ -217,12 +217,17 @@ export function createGenerator(config: ServerConfig, options: GeneratorOptions 
       try {
         rotatedKeys ??= keyPool.rotate(primary.keys);
         const value = await keyPool.tryModel(rotatedKeys, model, async (client) => {
+          const level = task === 'assistContent'
+            ? ThinkingLevel.LOW
+            : extractionTasks.has(task)
+              ? ThinkingLevel.MINIMAL
+              : undefined;
           try {
-            return await callModel(client, model, request, jsonSchema, extractionTasks.has(task));
+            return await callModel(client, model, request, jsonSchema, level);
           } catch (error) {
             // Older models can reject thinking levels. Retry once without the option.
-            if (extractionTasks.has(task) && statusOf(error) === 400 && error instanceof Error && /thinking/i.test(error.message)) {
-              return callModel(client, model, request, jsonSchema, false);
+            if (level && statusOf(error) === 400 && error instanceof Error && /thinking/i.test(error.message)) {
+              return callModel(client, model, request, jsonSchema, undefined);
             }
             throw error;
           }

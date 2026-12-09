@@ -124,6 +124,8 @@ function LiveScreen({ page }: { page: LivePage }) {
   }, [page.focus, reduce]);
 
   const { scan } = page;
+  const contentGuide = scan.contentGuide;
+  const effectiveService = guide?.service ?? contentGuide?.service;
   return (
     <section aria-live="polite" className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
       <p className="flex items-center gap-2 text-xs font-semibold text-ok">
@@ -131,25 +133,38 @@ function LiveScreen({ page }: { page: LivePage }) {
         {tf('online.live.liveFrom', { host: scan.page.host })}
         <span className="truncate font-normal text-ink-soft">{scan.path}</span>
       </p>
-      <h2 className="mt-2 text-xl font-bold">{guide?.formTitle || scan.page.headings[0] || scan.page.title}</h2>
+      <h2 className="mt-2 text-xl font-bold">{guide?.formTitle || contentGuide?.title || scan.page.headings[0] || scan.page.title}</h2>
       {scan.page.headings.length > 0 && <p className="mt-0.5 text-sm text-ink-soft">{scan.page.headings.join(' · ')}</p>}
-      {guide?.formPurpose && <p className="mt-2">{guide.formPurpose}</p>}
+      {(guide?.formPurpose || contentGuide?.summary) && <p className="mt-2">{guide?.formPurpose || contentGuide?.summary}</p>}
 
-      {!guide && !error && scan.fields.length > 0 && (
+      {contentGuide && contentGuide.keyPoints.length > 0 && (
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+          {contentGuide.keyPoints.map((kp, idx) => (
+            <li key={`${kp.title}-${idx}`}>{kp.title ? <strong>{kp.title}: </strong> : null}{kp.detail}</li>
+          ))}
+        </ul>
+      )}
+      {contentGuide && contentGuide.steps.length > 0 && (
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
+          {contentGuide.steps.map((step, idx) => <li key={`${idx}-${step.slice(0, 20)}`}>{step}</li>)}
+        </ol>
+      )}
+
+      {!guide && !contentGuide && !error && scan.fields.length > 0 && (
         <p role="status" className="mt-3 flex items-center gap-2 rounded-xl bg-primary-tint px-3 py-2 text-sm text-primary"><Sparkles className="size-4" aria-hidden />{t('online.live.reading')}</p>
       )}
       {error && <p role="alert" className="mt-3 rounded-xl bg-warn-tint px-3 py-2 text-sm text-warn">{t('online.live.failed')}</p>}
 
-      {guide?.service && guide.service.mandatoryDocuments.length > 0 && (
+      {effectiveService && effectiveService.mandatoryDocuments.length > 0 && (
         <div className="mt-4 rounded-xl bg-surface-2 p-3 text-sm">
           <p className="font-semibold">{t('online.live.bring')}</p>
-          <ul className="mt-1 list-disc pl-5">{guide.service.mandatoryDocuments.map((d) => <li key={d}>{d}</li>)}</ul>
+          <ul className="mt-1 list-disc pl-5">{effectiveService.mandatoryDocuments.map((d) => <li key={d}>{d}</li>)}</ul>
         </div>
       )}
 
-      {scan.fields.length === 0 ? (
+      {scan.fields.length === 0 && !contentGuide ? (
         <p className="mt-4 rounded-xl bg-surface-2 p-4 text-sm">{t('online.live.noFields')}</p>
-      ) : (
+      ) : scan.fields.length > 0 ? (
         <ol className="mt-5 space-y-3">
           {scan.fields.map((field, i) => (
             <li key={field.id} ref={(el) => { if (el) cards.current.set(field.id, el); else cards.current.delete(field.id); }}>
@@ -157,7 +172,7 @@ function LiveScreen({ page }: { page: LivePage }) {
             </li>
           ))}
         </ol>
-      )}
+      ) : null}
     </section>
   );
 }

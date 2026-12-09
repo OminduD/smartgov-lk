@@ -3,7 +3,7 @@
   "name": "CivicReady form helper",
   "short_name": "CivicReady",
   "version": "0.2.0",
-  "description": "Plain-language help, in English, Sinhala and Tamil, for online government forms. Reads field labels only, never what you type.",
+  "description": "Plain-language help, in English, Sinhala and Tamil, for online forms, PDFs, images, and any webpage content.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon16.png",
@@ -36,7 +36,10 @@
     }
   ],
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting",
+    "contextMenus"
   ],
   "host_permissions": [
     "http://127.0.0.1:3001/*",
@@ -50,7 +53,13 @@
     {
       "resources": [
         "lib/formats.js",
-        "lib/i18n.js"
+        "lib/i18n.js",
+        "lib/pdfjs/pdf.min.mjs",
+        "lib/pdfjs/pdf.worker.min.mjs",
+        "viewer.html",
+        "viewer.css",
+        "viewer.js",
+        "icons/icon32.png"
       ],
       "matches": [
         "<all_urls>"

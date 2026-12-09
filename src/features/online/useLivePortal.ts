@@ -8,7 +8,15 @@ type Language = 'en' | 'si' | 'ta';
  */
 
 export type LiveField = { id: string; label: string; type: string; required: boolean; options?: string[] };
-export type LiveScan = { page: { title: string; host: string; headings: string[] }; path: string; fields: LiveField[] };
+export type LiveContentGuide = {
+  contentType: string;
+  title: string;
+  summary: string;
+  keyPoints: { title: string; detail: string }[];
+  steps: string[];
+  service: { name: string; mandatoryDocuments: string[]; guidePath: string } | null;
+};
+export type LiveScan = { page: { title: string; host: string; headings: string[] }; path: string; fields: LiveField[]; contentGuide?: LiveContentGuide };
 export type LivePage = { tabId: number; scan: LiveScan; focus: string | null; at: number };
 
 export type LiveGuideField = {
@@ -88,7 +96,7 @@ const guideCache = new Map<string, Promise<LiveGuide>>();
 /** Civic AI's plain-language guidance for the fields on a live page, in the app's language. */
 export function useLiveGuide(scan: LiveScan | undefined, language: Language) {
   const [state, setState] = React.useState<{ key: string; guide?: LiveGuide; error?: string }>({ key: '' });
-  const key = scan?.fields.length ? JSON.stringify([language, scan.page, scan.fields]) : '';
+  const key = scan?.fields.length && !scan.contentGuide ? JSON.stringify([language, scan.page, scan.fields]) : '';
 
   React.useEffect(() => {
     if (!scan || !key) return;

@@ -1,14 +1,14 @@
 # CivicReady browser extension
 
-Grammarly-style help on online government forms, in English, සිංහල and தமிழ். It's a Chrome Manifest V3 extension that also loads in Microsoft Edge. There is no build step: the files in this folder are the extension.
+Grammarly-style help for online government forms, PDFs, images, and any webpage content, in English, සිංහල and தமிழ். It's a Chrome Manifest V3 extension that also loads in Microsoft Edge. There is no build step: the files in this folder are the extension.
 
 ## What it does
 
-- It stays quiet until you click **Help me fill this page** in the toolbar popup, or until you tick **Always help on this site** for that site.
-- It reads the form's **labels** only: the page title, the h1–h3 headings, and up to 40 visible fields. For each field it reads the label, type, whether it's required, and up to 12 options. It sends these to the CivicReady server (`POST /api/assist/form`), which returns plain-language guidance for each field.
-- A small CivicReady dot appears at the right edge of each field that has guidance. Point at or focus the field to see a card with the label in your language, **what to write**, a made-up **example**, a **caution**, and an **Ask CivicReady** link that opens the web app's assistant.
+- It stays quiet until you click **Help me with this page** or **Scan visible screen** in the toolbar popup, right-click (**CivicReady: Scan & explain… / Explain this image / Explain selected text**), or tick **Always help on this site** for that site.
+- **HTML forms**: reads the form's **labels** only (never what you type) and sends them to `POST /api/assist/form`, adding dots, guidance cards, and on-device format checks.
+- **PDF windows, images, and any content**: captures the visible tab or image (or reads the page text / selection) on explicit user request and sends it to `POST /api/assist/content`. Numbered markers appear directly over PDF form boxes or image regions, alongside a plain-language summary, key points, and next steps in the CivicReady panel (with a **Re-scan current view** button as you scroll through PDF pages).
 - **On-device format checks** (NIC, phone, date, postal code, email, full name) run inside the page while you type. A problem shows a red underline and a fix hint. These checks never make a network call.
-- One server call per page structure: the service worker caches the answer in `chrome.storage.session`, keyed by host, path, language and a hash of the field labels.
+- One server call per page structure or content snapshot: the service worker caches answers in `chrome.storage.session`.
 
 ### Privacy
 
@@ -45,9 +45,9 @@ Nothing about a portal's screens is written by hand in CivicReady: if the extens
 
 ## Server side
 
-- `server/assist/formGuide.ts` handles `POST /api/assist/form`.
-- It accepts `chrome-extension://<id>` origins on this route only. The manifest carries a public `key`, so the extension's id is always `ioojebelioheefhmlfapbeibijfofemn`, on every machine. In production the server accepts only that id unless `ALLOWED_EXTENSION_IDS=<id>[,<id>…]` says otherwise (set it when the Chrome Web Store gives the published extension its own id). In development any extension id is accepted.
-- The JSON body limit on this route is 64 kB. Other routes keep their own limits.
+- `server/assist/formGuide.ts` handles `POST /api/assist/form` (64 kB JSON limit).
+- `server/assist/contentGuide.ts` handles `POST /api/assist/content` (6 MB JSON limit for optional resized viewport/image captures + page text).
+- Both routes accept `chrome-extension://<id>` origins. The manifest carries a public `key`, so the extension's id is always `ioojebelioheefhmlfapbeibijfofemn`, on every machine. In production the server accepts only that id unless `ALLOWED_EXTENSION_IDS=<id>[,<id>…]` says otherwise (set it when the Chrome Web Store gives the published extension its own id). In development any extension id is accepted.
 
 ## Files
 
