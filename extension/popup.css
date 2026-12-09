@@ -8,7 +8,7 @@
 }
 * { box-sizing: border-box; }
 body {
-  width: 320px;
+  width: 340px;
   margin: 0;
   font: 14px/1.45 system-ui, "Segoe UI", "Noto Sans Sinhala", "Iskoola Pota", "Noto Sans Tamil", "Latha", Roboto, sans-serif;
   color: var(--ink);
@@ -27,12 +27,23 @@ select:focus-visible, input:focus-visible, button:focus-visible, summary:focus-v
 button { font: inherit; font-weight: 600; border-radius: 8px; padding: 7px 12px; border: 1px solid var(--brand); background: #fff; color: var(--brand); cursor: pointer; }
 button.primary { background: var(--brand); color: #fff; padding: 10px 12px; font-size: 15px; }
 button.primary:hover { background: var(--brand-dark); }
+button.secondary { background: #f8f2f4; color: var(--brand); border-color: #d9bfc7; font-size: 13px; }
+button.secondary:hover { background: #f0e3e7; }
 button:disabled { opacity: .6; cursor: progress; }
 .check { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
 .check input { margin-top: 3px; accent-color: var(--brand); }
 .status { margin: 0; min-height: 1.2em; font-size: 13px; color: var(--muted); }
 .status.error { color: #912018; }
 .status.ok { color: #067647; }
+.result { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; max-height: 260px; overflow: auto; background: #fcfafb; }
+.result[hidden] { display: none; }
+.result h2 { margin: 0 0 4px; font-size: 14px; }
+.result h3 { margin: 8px 0 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.result p { margin: 0 0 6px; font-size: 13px; }
+.result ul, .result ol { margin: 4px 0 6px; padding-left: 18px; font-size: 13px; }
+.result li { margin-bottom: 3px; }
+.result .pill { display: inline-block; font-size: 11px; font-weight: 700; background: #f4e8ec; color: var(--brand); border-radius: 999px; padding: 1px 8px; margin-bottom: 4px; }
+.result a { display: inline-block; margin-top: 6px; color: var(--brand); font-weight: 600; font-size: 13px; }
 details { border-top: 1px solid var(--line); padding-top: 8px; }
 summary { cursor: pointer; font-weight: 600; color: var(--muted); }
 form { display: grid; gap: 8px; margin-top: 8px; }

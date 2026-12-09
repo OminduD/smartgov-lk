@@ -17,6 +17,8 @@ import { resolveIntent } from './controllers/intent';
 import { assistForm } from './controllers/formAssist';
 import { guideScreenshot } from './assist/screenshot';
 import { assistFormBodyLimit, assistFormPath, assistOnlineForm, isAllowedExtensionOrigin } from './assist/formGuide';
+import { assistContentBodyLimit, assistContentPath, assistUniversalContent } from './assist/contentGuide';
+import { assistBubbleChat, assistChatBodyLimit, assistChatPath } from './assist/chatGuide';
 import { createOfficialForms } from './controllers/officialForms';
 import { locateFormPage } from './controllers/formLocate';
 import { draftFormPage } from './controllers/formDraft';
@@ -89,8 +91,8 @@ export function createApp(
     // Fetch Metadata describes the browser's public URL even when a proxy rewrites Host.
     const origin = req.get('origin');
     const site = req.get('sec-fetch-site');
-    // The CivicReady browser extension may call the form-guide route, and only that route.
-    if (req.path === assistFormPath && isAllowedExtensionOrigin(origin)) {
+    // The CivicReady browser extension may call only the extension assist routes.
+    if ((req.path === assistFormPath || req.path === assistContentPath || req.path === assistChatPath) && isAllowedExtensionOrigin(origin)) {
       res.set({ 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'content-type', Vary: 'Origin' });
       return req.method === 'OPTIONS' ? void res.sendStatus(204) : next();
     }
@@ -105,6 +107,8 @@ export function createApp(
   // Registered before the 16 kB JSON parser: it may carry a small JPEG crop of the user's own page.
   api.post('/forms/assist', aiRateLimit, express.json({ limit: '600kb' }), asyncRoute((req) => assistForm(req.body, boundedGenerate)));
   api.post(assistFormPath, aiRateLimit, express.json({ limit: assistFormBodyLimit }), asyncRoute((req) => assistOnlineForm(req.body, boundedGenerate)));
+  api.post(assistContentPath, aiRateLimit, express.json({ limit: assistContentBodyLimit }), asyncRoute((req) => assistUniversalContent(req.body, boundedGenerate)));
+  api.post(assistChatPath, aiRateLimit, express.json({ limit: assistChatBodyLimit }), asyncRoute((req) => assistBubbleChat(req.body, boundedGenerate)));
   // Before the 16 kB parser: a batch of content strings can be larger.
   api.post('/translate', rateLimit(60), express.json({ limit: '64kb' }), asyncRoute((req) => translateTexts(req.body, boundedGenerate)));
   api.use(express.json({ limit: '16kb' }));

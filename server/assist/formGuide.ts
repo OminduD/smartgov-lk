@@ -54,10 +54,10 @@ export type AssistFormRequest = z.infer<typeof assistFormRequest>;
 export const fieldKinds = ['nic', 'phone', 'date', 'postal_code', 'email', 'full_name', 'address', 'number', 'choice', 'text', 'other'] as const;
 export type FieldKind = (typeof fieldKinds)[number];
 
-const languageName = { en: 'English', si: 'Sinhala', ta: 'Tamil' } as const;
+export const languageName = { en: 'English', si: 'Sinhala', ta: 'Tamil' } as const;
 
 /** Fixed fictional examples for identity-like kinds, so a real person's details can never appear as an example. */
-const fictionalExamples: Partial<Record<FieldKind, string>> = {
+export const fictionalExamples: Partial<Record<FieldKind, string>> = {
   nic: '200012345678',
   phone: '0771234567',
   email: 'a.perera@example.com',
@@ -72,7 +72,7 @@ export function candidateServices(input: AssistFormRequest): ServiceDefinition[]
   return unique(matchServiceDefinitions(input.fields.map((f) => f.label).join(' \n '))).slice(0, 6);
 }
 
-function serviceFacts(definition: ServiceDefinition) {
+export function serviceFacts(definition: ServiceDefinition) {
   const { service } = definition;
   return {
     id: service.id,
@@ -85,11 +85,11 @@ function serviceFacts(definition: ServiceDefinition) {
   };
 }
 
-function mandatoryDocuments({ service }: ServiceDefinition) {
+export function mandatoryDocuments({ service }: ServiceDefinition) {
   return service.requirements.filter((r) => r.mandatory && !r.appliesWhen).map((r) => r.title).slice(0, 8);
 }
 
-function localisedName({ service }: ServiceDefinition, language: AssistFormRequest['language']) {
+export function localisedName({ service }: ServiceDefinition, language: AssistFormRequest['language']) {
   return (language === 'si' ? service.nameSi : language === 'ta' ? service.nameTa : service.name) || service.name;
 }
 
