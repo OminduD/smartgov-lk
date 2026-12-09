@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { Camera, FileDown, FileText, Image as ImageIcon, Loader2, Plus, RotateCcw, Sparkles } from 'lucide-react';
+import { Camera, FileDown, FileText, Image as ImageIcon, Loader2, Plus, RotateCcw } from 'lucide-react';
+import { GlassLogoMark } from '@/src/components/ui/glass-logo-button';
 import type { FormMap } from '@/src/data/forms/schema';
 import { civicApi } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
@@ -155,7 +156,7 @@ export function DraftFormGuide({ service, requirement, onCheck, officialPdf, pen
     <div className="space-y-4">
       {!draft && (
         <section className="rounded-(--radius-card) bg-surface p-5 shadow-soft">
-          <h2 className="flex items-center gap-2 font-semibold"><Sparkles className="size-5 text-primary" aria-hidden />{t('draft.title')}</h2>
+          <h2 className="flex items-center gap-2 font-semibold"><GlassLogoMark className="size-5 shrink-0" aria-hidden />{t('draft.title')}</h2>
           <p className="mt-1 text-sm text-ink-soft">{officialPdf ? t('draft.bodyOfficial') : t('draft.body')}</p>
           {officialPdf && (
             <div className="mt-4 rounded-2xl bg-primary-tint p-4">
@@ -176,7 +177,7 @@ export function DraftFormGuide({ service, requirement, onCheck, officialPdf, pen
       {draft && (
         <>
           <div className="flex flex-wrap items-center gap-2 rounded-xl bg-warn-tint px-3 py-2.5 text-sm text-warn">
-            <Sparkles className="size-4 shrink-0" aria-hidden />
+            <GlassLogoMark className="size-4 shrink-0" aria-hidden />
             <span className="min-w-0 flex-1">{tf('draft.banner', { count: draft.pages.reduce((n, p) => n + p.fields.length, 0) })}</span>
             {draft.pages.length < MAX_DRAFT_PAGES && (
               <Button size="sm" variant="outline" disabled={Boolean(busy)} onClick={() => photoInput.current?.click()}><Plus className="size-4" aria-hidden />{t('draft.addPage')}</Button>

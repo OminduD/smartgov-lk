@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowUpRight, ImagePlus, Loader2, Mic, Radio, Send, Sparkles, Square, X } from 'lucide-react';
+import { ArrowUpRight, ImagePlus, Loader2, Mic, Radio, Send, Square, X } from 'lucide-react';
+import { GlassLogoMark } from '@/src/components/ui/glass-logo-button';
 import { useVoiceInput } from '@/src/lib/voice/voiceClient';
 import { imageFromTransfer } from '@/src/lib/media/filledSample';
 import { openImage } from '@/src/components/ui/image-viewer';
@@ -195,7 +196,7 @@ export function AskPanel({ open, context, initialQuestion, initialImage, onClose
           )}
         >
           <header className="flex items-start gap-3 border-b border-line px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary-tint text-primary"><Sparkles className="size-5" aria-hidden /></span>
+            <span className="grid size-9 shrink-0 place-items-center"><GlassLogoMark className="size-9" aria-hidden /></span>
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{t('askPanel.title')}</p>
               {topic && <p className="truncate text-xs text-ink-soft">{tf('askPanel.about', { topic })}</p>}

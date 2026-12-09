@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { AlertTriangle, CheckCircle2, ExternalLink, ListChecks, Loader2, RotateCcw, Sparkles } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, ExternalLink, ListChecks, Loader2, RotateCcw } from 'lucide-react';
+import { GlassLogoMark } from '@/src/components/ui/glass-logo-button';
 import { Button } from '@/src/components/ui/button';
 import { civicApi, type PrepareGuide as Guide } from '@/src/lib/api/civicApi';
 import { useI18n } from '@/src/lib/i18n';
@@ -68,7 +69,7 @@ export function PrepareGuide({ service, requirement, onReady }: { service: Gover
     <div className="space-y-4">
       {sample && <SampleCard sample={sample} />}
       <p className="flex items-start gap-2 rounded-xl bg-primary-tint px-3 py-2.5 text-sm text-ink">
-        <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />{guide.summary}
+        <GlassLogoMark className="mt-0.5 size-4 shrink-0" aria-hidden />{guide.summary}
       </p>
 
       <section className="rounded-(--radius-card) bg-surface p-5 shadow-soft">

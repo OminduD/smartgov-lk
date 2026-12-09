@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import GlassLogoButton from '@/src/components/ui/glass-logo-button';
 import { useI18n } from '@/src/lib/i18n';
 import { assistantUrl, type AskDetail } from '@/src/lib/assistant';
 import { imageFromTransfer } from '@/src/lib/media/filledSample';
@@ -66,16 +66,18 @@ export function AskAnything() {
   return (
     <>
       {!open && (
-        <button
-          type="button"
+        <GlassLogoButton
+          width={64}
+          height={64}
+          logoHeight={28}
+          radius={22}
+          label={t('shell.askAnything')}
           onClick={() => { setExtra({}); setOpen(true); }}
-          aria-label={t('shell.askAnything')}
-          aria-expanded={open}
-          className="fixed right-4 bottom-4 z-40 inline-flex h-14 items-center gap-2 rounded-full bg-primary px-4 font-semibold text-primary-ink shadow-[0_12px_28px_-10px_var(--color-brand-700)] transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:right-6 sm:bottom-6 sm:px-5 no-print cursor-pointer"
+          style={{ position: 'fixed' }}
+          className="right-4 bottom-4 z-40 sm:right-6 sm:bottom-6 no-print"
         >
-          <Sparkles className="size-6" aria-hidden />
-          <span className="hidden sm:inline">{t('shell.askAnything')}</span>
-        </button>
+          {t('shell.askAnything')}
+        </GlassLogoButton>
       )}
       <AskPanel
         open={open}

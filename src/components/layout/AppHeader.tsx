@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom';
-import { FolderOpen, LayoutGrid, Moon, Sparkles, Sun } from 'lucide-react';
+import { FolderOpen, LayoutGrid, Moon, Sun } from 'lucide-react';
 import { useI18n } from '@/src/lib/i18n';
 import { useAppState } from '@/src/features/store/AppStateContext';
 import { cn } from '@/src/lib/utils';
@@ -95,11 +95,10 @@ export function AppHeader({ wide = false }: { wide?: boolean } = {}) {
           <ThemeToggle />
           <Link
             to="/assistant"
-            aria-label={t('shell.civicAi')}
-            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-3 text-sm font-semibold text-primary-ink shadow-[0_6px_16px_-8px_var(--color-brand-700)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
+            aria-label={t('shell.askAnything')}
+            className="inline-flex h-10 items-center rounded-full bg-primary px-3.5 text-sm font-semibold text-primary-ink shadow-[0_6px_16px_-8px_var(--color-brand-700)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-4"
           >
-            <Sparkles className="size-4" aria-hidden />
-            <span className="hidden sm:inline">{t('shell.civicAi')}</span>
+            <span>{t('shell.askAnything')}</span>
           </Link>
         </div>
       </div>

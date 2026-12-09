@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Globe, Loader2, Sparkles } from 'lucide-react';
+import { ChevronDown, ChevronRight, ExternalLink, FlaskConical, Globe, Loader2 } from 'lucide-react';
+import { GlassLogoMark } from '@/src/components/ui/glass-logo-button';
 import { onlineGuideFor } from '@/src/data/online';
 import { findService, serviceRegistry } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
@@ -111,7 +112,7 @@ export default function HelperPage() {
           <p className="mt-2 text-ink-soft">{tc(service.shortDescription)}</p>
           {service.id.startsWith('ai-') && (
             <p className="mt-3 flex items-start gap-2 rounded-xl bg-warn-tint px-3 py-2 text-sm text-warn">
-              <Sparkles className="mt-0.5 size-4 shrink-0" aria-hidden />
+              <GlassLogoMark className="mt-0.5 size-4 shrink-0" aria-hidden />
               <span>{tf('build.banner', { date: service.lastReviewed })}</span>
             </p>
           )}
