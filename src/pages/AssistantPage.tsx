@@ -877,13 +877,13 @@ export default function AssistantPage() {
         {/* Active Chat Area */}
         <section className="flex min-h-0 min-w-0 flex-1 flex-col">
           <div className="border-b border-line px-4 py-2.5 sm:px-8">
-            <div className="mx-auto flex w-full max-w-3xl items-center gap-3">
+            <div className="mx-auto flex w-full max-w-4xl items-center gap-3">
               <ChatTypePicker value={chatType} onChange={setChatType} disabled={sending} />
               <p className="hidden min-w-0 truncate text-xs text-ink-soft sm:block">{t('chatType.why')}</p>
             </div>
           </div>
           <div ref={chatContainerRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-6 sm:px-8">
-            <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col space-y-5">
+            <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col space-y-5">
             {!hasMessages && !showPendingForActive ? (
               <div className="my-auto flex flex-col items-center justify-center py-12 text-center">
                 <AiOrb decorative size="lg" state={orbState} className="mb-3" />
@@ -1166,7 +1166,7 @@ export default function AssistantPage() {
             }}
             className="bg-neutral-50/90 px-4 py-3.5 backdrop-blur-xs sm:px-8 dark:bg-neutral-950/90"
           >
-            <div className="mx-auto w-full max-w-3xl">
+            <div className="mx-auto w-full max-w-4xl">
             <p className="mb-2 text-xs text-neutral-600 dark:text-neutral-400">{t('chatType.privacy')}</p>
             <label className="mb-2 flex items-center gap-2 text-xs">
               <input

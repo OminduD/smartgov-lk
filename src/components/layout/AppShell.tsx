@@ -183,13 +183,13 @@ export function WorkspaceShell({
         flush && 'lg:h-dvh lg:overflow-hidden'
       )}
     >
-      <AppHeader />
+      <AppHeader wide={flush} />
 
       {/* Main Content */}
       <main
         className={cn(
           'flex-1',
-          flush ? 'mx-auto flex min-h-0 w-full max-w-6xl flex-col p-0' : 'civic-page-container py-6 sm:py-8'
+          flush ? 'flex min-h-0 w-full flex-col p-0' : 'civic-page-container py-6 sm:py-8'
         )}
       >
         <div
