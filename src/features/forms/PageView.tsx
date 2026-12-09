@@ -33,16 +33,23 @@ export function HandwrittenExample({ field, map }: { field: FormField; map: Form
           const chars = [...part.text];
           lines = Array.from({ length: rows }, (_, r) => chars.slice(r * perRow, (r + 1) * perRow).join('')).filter(Boolean);
         } else lines = [part.text];
+        // Free text must fit the box: no taller than the row, no larger than handwriting on paper (~2% of the
+        // page height), and narrow enough for the longest line (wrapping onto a second line in tall boxes).
+        const boxH = Math.max(1, part.box[2] - part.box[0]);
+        const longest = Math.max(1, ...lines.map((l) => l.length));
+        const twoLines = !boxed && rows === 1 && (boxH * 0.68) >= 40 && longest > 12;
+        const widthFit = (92 / (longest * 0.62)) * (twoLines ? 2 : 1);
+        const textSize = `min(${68 / rows}cqh, ${(2000 / boxH).toFixed(1)}cqh, ${widthFit.toFixed(1)}cqw)`;
         return (
           <div key={i} aria-hidden style={boxStyle(part.box)} className="container-size pointer-events-none font-hand text-[#1d3fbf] dark:text-[#1d3fbf]">
             {lines.map((line, r) => (
-              <div key={r} className="flex items-center" style={{ height: `${100 / rows}%`, fontSize: field.kind === 'checkbox' ? '80cqh' : field.kind === 'signature' ? '38cqh' : `${68 / rows}cqh` }}>
+              <div key={r} className="flex items-center" style={{ height: `${100 / rows}%`, fontSize: field.kind === 'checkbox' ? `min(80cqh, ${(2000 / boxH).toFixed(1)}cqh, 80cqw)` : field.kind === 'signature' ? `min(38cqh, ${(2400 / boxH).toFixed(1)}cqh)` : boxed ? `${68 / rows}cqh` : textSize }}>
                 {boxed ? (
                   [...line].map((ch, c) => (
                     <span key={c} className="inline-block text-center leading-none" style={{ width: `${(pitch / width) * 100}%` }}>{ch === ' ' ? ' ' : ch}</span>
                   ))
                 ) : (
-                  <span className={cn('w-full leading-none', field.kind === 'checkbox' ? 'text-center' : field.kind === 'signature' ? 'pl-[10%] -rotate-3 italic' : 'pl-[4%]')}>{line}</span>
+                  <span className={cn('w-full leading-[1.05]', field.kind === 'checkbox' ? 'text-center' : field.kind === 'signature' ? 'pl-[10%] -rotate-3 italic' : 'pl-[4%]')}>{line}</span>
                 )}
               </div>
             ))}

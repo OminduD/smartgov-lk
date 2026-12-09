@@ -90,7 +90,7 @@ const mahapolaScholarship = officialGuide({
     ['Bank passbook copy or account confirmation', 'Open an account in your own name at Bank of Ceylon or People’s Bank. Joint accounts are not accepted. Give a passbook copy or a confirmation from the bank.', registration],
     ['Signed registration printout', 'Print the completed online application, sign it and hand it to your university.', registration],
     ['Mobile number and email address', 'Give your own working mobile number and email, and keep them active for the whole scholarship period.', registration],
-    ['Grama Niladhari report (separated parents)', 'Only if your parents are separated and there are no legal documents to prove it. The Trust Fund decides the income ceiling after reports from the Grama Niladhari. Police reports for the same division are also needed.', eligibility, false],
+    ['Grama Niladhari certification (on the printout)', 'Not a separate report: the last section of the online application is for your Grama Niladhari. Print the completed application and take it to the Grama Niladhari of your division, who checks your family details (including separated parents, if that applies) and signs and stamps that section.', registration],
   ],
   fees: { text: 'No application fee is listed. From 2026, the UGC states the Mahapola installment is Rs. 10,000 a month (up from Rs. 7,500). Payment is up to 10 installments per academic year, one per month while your course is running.', source: handbook },
   timing: { text: 'Installments are paid monthly on your university’s recommendation, directly into your bank account, and the Trust Fund sends an SMS when the money is credited. Registration deadlines are announced on mahapola.lk, so check the current notice.', source: guideline },

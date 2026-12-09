@@ -2,6 +2,7 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertTriangle, CircleSlash, ExternalLink, Info, Link2, PenLine } from 'lucide-react';
 import type { FormField, FormMap } from '@/src/data/forms/schema';
+import type { Box } from '@/src/types';
 import { findRequirement } from '@/src/data/services/registry';
 import { useI18n } from '@/src/lib/i18n';
 import { cn } from '@/src/lib/utils';
@@ -13,12 +14,26 @@ const Heading = ({ children }: { children: React.ReactNode }) => (
   <p className="text-xs font-semibold uppercase tracking-wide text-ink-soft">{children}</p>
 );
 
-/** Small or square boxes would blow up to full card width; keep a crop at most ~9rem tall. */
-function cropMaxWidth(map: FormMap, field: FormField): string {
+const MIN_CROP_ASPECT = 2.4;
+
+/** The crop around a box: padded, and widened around narrow or tall boxes so it is landscape and shows context. */
+function cropFrame(map: FormMap, field: FormField): Box {
   const [y0, x0, y1, x1] = padBox(field.box, 6);
   const page = map.pages.find((p) => p.index === field.page) ?? map.pages[0];
+  const heightPt = ((y1 - y0) / 1000) * page.heightPt;
+  const wantWidth = Math.min(1000, ((heightPt * MIN_CROP_ASPECT) / page.widthPt) * 1000);
+  if (x1 - x0 >= wantWidth) return [y0, x0, y1, x1];
+  const mid = (x0 + x1) / 2;
+  const left = Math.max(0, Math.min(1000 - wantWidth, mid - wantWidth / 2));
+  return [y0, left, y1, left + wantWidth];
+}
+
+/** Keep a crop at most ~9rem tall (small boxes would otherwise blow up to full card width). */
+function cropMaxWidth(map: FormMap, pageIndex: number, frame: Box): string {
+  const [y0, x0, y1, x1] = frame;
+  const page = map.pages.find((p) => p.index === pageIndex) ?? map.pages[0];
   const aspect = ((x1 - x0) * page.widthPt) / Math.max(1, (y1 - y0) * page.heightPt);
-  return `max(8rem, ${(aspect * 9).toFixed(2)}rem)`;
+  return `${(aspect * 9).toFixed(2)}rem`;
 }
 
 /** One box of the form: what to write (personalised), example, options explained, rules, mistakes, and Ask. */
@@ -114,12 +129,12 @@ export function FieldCard({
         {showExample && (
           <div>
             <Heading>{t('formGuide.example')}</Heading>
-            <div className="mt-1 overflow-hidden rounded-lg ring-1 ring-line" style={{ maxWidth: cropMaxWidth(map, field) }}>
+            <div className="mt-1 overflow-hidden rounded-lg ring-1 ring-line" style={{ maxWidth: cropMaxWidth(map, field.page, cropFrame(map, field)) }}>
               <PageView
                 map={map}
                 pageIndex={field.page}
                 image={images?.[field.page]}
-                frame={padBox(field.box, 6)}
+                frame={cropFrame(map, field)}
                 examples={hasExample ? [field] : []}
                 numbers={false}
                 marks={option !== null && field.options?.[option] ? [field.options[option].box] : []}
